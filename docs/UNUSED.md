@@ -167,7 +167,32 @@ controlled by the `SalesPitch` switch in `Debug.xml` (off by default).
 
 ---
 
-## 4. Debug and development features
+## 4. Unused script (Lua) functions
+
+The engine exposes 85 functions to Lua across nine libraries, and the scripts
+on the disc call only **22** of them. The full table, with handler addresses,
+is in [LUA_API.md](LUA_API.md). The notable unused ones:
+
+| Binding | What it suggests |
+|---|---|
+| `Game.StartWeaponShopScreen` | the leftover weapon dealer can be opened from script |
+| `Game.StartRaceConfigScreen` / `StopRaceConfigScreen` | a pre-race setup screen; `GetRaceConfigSetup` *is* used by the generic library |
+| `Game.UseVehicles`, `Game.MultiPlayerGame` | toggles for vehicles and multiplayer |
+| `Game.GetPOILevel` / `SetPOILevel` | "points of interest" with levels, probably mission markers |
+| `Game.SetDayNumber` / `GetDayNumber` | a multi-day clock on top of the time-of-day cycle |
+| `Game.DoesNodeExist`, `Game.ResetCamera` | general helpers |
+| `Cutscene.Start` / `Cutscene.End` | an in-engine cutscene system, never used |
+| `Mission.StartMission`, `Fail`, `Active`, `MakeAvailable`, `MakeUnavailable` | a mission structure; only `Mission.Success` is referenced |
+| `HUD.CreateKeyLocation`, `FlashKeyLocation(For)`, `DeleteKeyLocation`, `SetMovieBars` | objective markers on the HUD and letterbox bars |
+| `Sound.MusicStop`, `MusicFadeIn/Out`, `MusicSetVolume`, `AmbientSetVolume` | music control beyond starting a track |
+| `Viewport.DisplayViewport`, `DisplaySplashScreen`, `RemoveSplashScreen` | split-screen / splash control |
+| `Ruler.*` (all 9) | distance and facing tests between objects (`IsBehind`, `IsLeftOf`, ...) |
+| `Debug.BreakPoint`, `DrawSphere`, `DumpObjectTable`, `TestCreation` | script debugging aids |
+| `Camera:` 17 of 20 methods | subject tracking, framing zoom, depth of field, camera shake (`SetJitter`), "humanise" |
+
+---
+
+## 5. Debug and development features
 
 ### `Debug.xml` (loose on disc)
 The demo boots with **`SkipFrontend="Yes"`**, so the whole front end (main
@@ -223,7 +248,7 @@ asset fails to load), `clip.bog`, `Seethru.bog`, `white.bog`, and
 
 ---
 
-## 5. PlayStation 2 and PC leftovers in the XBE
+## 6. PlayStation 2 and PC leftovers in the XBE
 
 - Strings that mention PS2 memory-card IOP modules (`MCSERV.IRX`,
   `MCMAN.IRX`).

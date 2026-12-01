@@ -1,5 +1,38 @@
 # Hand-named symbols. Format:  ADDRESS  NAME  [func]   # comment
 # These override every automatically generated name in asm/.
 # Add `func` to force an address to be treated as a function entry.
+#
+# Lua here is 5.0 built with LUA_NUMBER = float (TValue is 8 bytes and
+# numbers are loaded with fild/fstp dword).
 
-00209677 _mainXapiStartup func   # XBE entry point (XAPI CRT startup)
+# --- Lua 5.0 core API (lapi.c), confirmed against luaL_openlib ------------
+00157D50 lua_negindex          # static helper, L passed in eax
+00157E60 lua_settop func
+00157F10 lua_insert func
+00157FA0 lua_pushvalue func
+00157FD0 lua_type func
+00158000 lua_typename func
+00158280 lua_pushnumber func
+0015BAE0 lua_tonumber func
+0015BC30 lua_rawset func
+0015D6C0 lua_gettable func
+0015D750 lua_settable func
+0015F340 lua_pushstring func
+0015F370 lua_newtable func
+0015FEA0 lua_pushfstring func
+001621A0 lua_pushcclosure func
+
+# --- Lua internals ---------------------------------------------------------
+0015B020 luaH_set func
+0015D2A0 luaV_settable func
+
+# --- Lua auxiliary library (lauxlib.c) --------------------------------------
+00168D50 luaL_callmeta func
+00168E10 luaL_openlib func
+0016B3C0 luaL_argerror func
+0016B550 luaL_checklstring func
+0016B620 luaL_checknumber func
+
+# --- C runtime ----------------------------------------------------------------
+00214290 _ftol func
+002154A3 floor func

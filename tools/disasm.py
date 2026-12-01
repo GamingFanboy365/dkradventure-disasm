@@ -10,10 +10,13 @@ so `tools/verify.py` can rebuild the sections from the listings and check them
 against the original executable byte for byte.
 
 Names come from (in priority order):
-  1. config/symbols.txt  (hand-written:  ADDRESS NAME  [# comment])
-  2. kernel thunk table  (xboxkrnl ordinals)
-  3. MSVC RTTI           (vtables -> Class::vftable, Class::vfunc_NN)
-  4. auto names          (func_XXXXXXXX, loc_XXXXXXXX, jtbl_, str_, dat_)
+  1. config/symbols.txt      hand-written:  ADDRESS NAME [func]  # comment
+  2. build/xdk_symbols.txt  XDK library signatures (tools/xdksig.py)
+  3. analysis passes        Lua bindings (luaL_reg tables), RTTI scalar
+                            deleting destructors
+  4. kernel thunk table     xboxkrnl ordinals
+  5. MSVC RTTI              vtables -> Class__vftable, Class__vfunc_NN
+  6. auto names             func_XXXXXXXX, loc_XXXXXXXX, jtbl_, str_, dat_
 
 Usage:
     python3 tools/disasm.py baserom/default.xbe [-o asm] [--sections .text,D3D]
@@ -61,7 +64,7 @@ def is_printable_string(b):
 
 
 class Disassembler:
-    def __init__(self, xbe, symbols_path=None):
+    def __init__(self, xbe, symbols_path=None, lib_symbols_path=None):
         self.x = xbe
         self.md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
         self.md.detail = True
@@ -78,8 +81,11 @@ class Disassembler:
         self.comments = {}
         self.xrefs = collections.defaultdict(set)
         self.strings = {}          # addr -> decoded text
+        self.lib_names = {}
         if symbols_path and os.path.exists(symbols_path):
             self.load_symbols(symbols_path)
+        if lib_symbols_path and os.path.exists(lib_symbols_path):
+            self.load_symbols(lib_symbols_path, into=self.lib_names)
 
     # -- address helpers -------------------------------------------------
     def code_sec(self, va):
@@ -95,14 +101,15 @@ class Disassembler:
         b = self.x.read(va, 4)
         return struct.unpack("<I", b)[0] if len(b) == 4 else None
 
-    def load_symbols(self, path):
+    def load_symbols(self, path, into=None):
+        into = self.user_names if into is None else into
         for line in open(path, encoding="utf-8"):
             line = line.split("#", 1)[0].strip()
             if not line:
                 continue
             parts = line.split()
             addr = int(parts[0], 16)
-            self.user_names[addr] = parts[1]
+            into[addr] = parts[1]
             if len(parts) > 2 and parts[2] == "func":
                 self.funcs.add(addr)
 
@@ -151,6 +158,24 @@ class Disassembler:
                 self.vtables[vt] = (cls, off, entries)
         self.typedescs = tds
         self.cols = cols
+        # class hierarchy: COL+16 -> ClassHierarchyDescriptor
+        self.hierarchy = {}
+        for col, (tdname, off) in cols.items():
+            chd = dwords.get(col + 16)
+            if chd is None or chd not in dwords:
+                continue
+            nbase = dwords.get(chd + 8, 0)
+            bca = dwords.get(chd + 12)
+            if not bca or nbase > 64:
+                continue
+            bases = []
+            for i in range(nbase):
+                bcd = dwords.get(bca + 4 * i)
+                td = dwords.get(bcd) if bcd else None
+                if td in tds:
+                    bases.append(demangle_rtti(tds[td]) or tds[td])
+            if bases:
+                self.hierarchy[bases[0]] = bases[1:]
 
     def off_to_va(self, off):
         if off < self.x.size_of_headers:
@@ -297,10 +322,21 @@ class Disassembler:
             for s in self.code_secs:
                 va = s.vaddr
                 end = s.vaddr + s.raw_size
+                prev_term = False
                 while va < end:
                     if va in self.insns:
+                        mn = self.insns[va][1]
+                        prev_term = mn in ("ret", "jmp")
                         va += self.insns[va][0]
                         continue
+                    if prev_term and self.validates_as_code(va, packed=True):
+                        seeds.append(va)
+                        prev_term = False
+                        va += 1
+                        while va < end and va not in self.insns:
+                            va += 1
+                        continue
+                    prev_term = False
                     if va in self.claimed_data:
                         va += 1
                         continue
@@ -308,12 +344,13 @@ class Disassembler:
                     if b in PAD_BYTES:
                         va += 1
                         continue
-                    if self.looks_like_prologue(va):
+                    if self.looks_like_prologue(va) or self.validates_as_code(va):
                         seeds.append(va)
                     # skip to the next decoded instruction
                     nxt = va + 1
                     while nxt < end and nxt not in self.insns and nxt not in self.claimed_data:
-                        if self.x.read(nxt - 1, 1)[0] in (0xCC, 0x90, 0xC3) and self.looks_like_prologue(nxt):
+                        if self.x.read(nxt - 1, 1)[0] in (0xCC, 0x90, 0xC3) and \
+                                (self.looks_like_prologue(nxt) or self.validates_as_code(nxt)):
                             seeds.append(nxt)
                         nxt += 1
                     va = nxt
@@ -345,6 +382,38 @@ class Disassembler:
         b"\xff\x25",            # jmp [import]
     ]
 
+    BAD_MNEMONICS = {"in", "out", "insb", "insd", "outsb", "outsd", "hlt", "cli", "sti",
+                     "arpl", "bound", "into", "les", "lds", "aaa", "aas", "daa", "das",
+                     "aam", "aad", "salc", "int1", "iretd", "lock", "wait", "sahf", "lahf"}
+
+    def validates_as_code(self, va, limit=4096, packed=False):
+        """Speculatively decode from va; accept only clean straight-line code
+        that ends in ret/jmp after a 16-byte aligned start or padding
+        (or, with packed=True, directly after a ret/jmp)."""
+        prev = self.x.read(va - 1, 1)
+        if not packed and va % 16 and not (prev and prev[0] in (0xCC, 0x90)):
+            return False
+        if self.x.read(va, 2) == b"\0\0":
+            return False
+        p = va
+        n = 0
+        while p < va + limit:
+            if p in self.claimed_data:
+                return False
+            if p in self.insns:
+                return n >= 2
+            insn = self.decode_at(p)
+            if insn is None or insn.mnemonic in self.BAD_MNEMONICS or insn.id == x86.X86_INS_INT3:
+                return False
+            if insn.bytes[:2] == b"\0\0":  # add [eax], al: almost always data
+                return False
+            n += 1
+            g = set(insn.groups)
+            if x86.X86_GRP_RET in g or insn.id == x86.X86_INS_JMP:
+                return n >= 2
+            p += insn.size
+        return False
+
     def looks_like_prologue(self, va):
         b = self.x.read(va, 3)
         if not any(b.startswith(p) for p in self.PROLOGUES):
@@ -371,7 +440,7 @@ class Disassembler:
         seeds = [self.x.entry] + list(extra_seeds)
         for vt, (cls, off, entries) in self.vtables.items():
             seeds.extend(entries)
-        for a in self.user_names:
+        for a in list(self.user_names) + list(self.lib_names):
             if self.code_sec(a) and a in self.funcs:
                 seeds.append(a)
         for s in self.code_secs:
@@ -387,10 +456,123 @@ class Disassembler:
         log(f"  gap sweep: {len(self.insns)} insns, {len(self.funcs)} funcs ({time.time()-t0:.1f}s)")
         self.funcs = {f for f in self.funcs if f in self.insns}
         self.find_strings()
+        self.sorted_insns = sorted(self.insns)
+        self.sorted_funcs = sorted(self.funcs)
+        self.auto_names = {}
+        self.find_lua_tables()
+        self.find_destructors()
         self.assign_names()
+
+    # -- higher level naming passes ---------------------------------------
+    LUA_STDLIBS = {"base", "coroutine", "debug", "math", "string", "table", "io", "os"}
+
+    def func_containing(self, va):
+        i = bisect.bisect_right(self.sorted_funcs, va) - 1
+        return self.sorted_funcs[i] if i >= 0 else None
+
+    def insns_after(self, va, count):
+        i = bisect.bisect_left(self.sorted_insns, va)
+        return [(a, self.insns[a]) for a in self.sorted_insns[i:i + count]]
+
+    def cstr_ident(self, va):
+        t = self.x.cstr(va) if self.in_image(va) else ""
+        return t if re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]{0,63}", t or "") else None
+
+    def find_lua_tables(self):
+        """Find luaL_reg {name, func} arrays and name the C functions."""
+        text = self.code_sec(self.x.entry)
+        self.lua_libs = {}
+        for s in self.x.sections:
+            if s.name not in (".data", ".rdata"):
+                continue
+            va, end = s.vaddr, s.vaddr + s.raw_size - 8
+            while va < end:
+                entries = []
+                p = va
+                while p < end:
+                    a, f = self.u32(p), self.u32(p + 4)
+                    nm = self.cstr_ident(a)
+                    if nm and text.vaddr <= f < text.vaddr + text.raw_size and f in self.insns:
+                        entries.append((nm, f))
+                        p += 8
+                    else:
+                        break
+                if len(entries) >= 2 and self.u32(p) == 0 and self.u32(p + 4) == 0:
+                    lib = self.lua_lib_name(va)
+                    self.lua_libs[va] = (lib, entries)
+                    va = p + 8
+                else:
+                    va += 4
+        an = self.auto_names
+        for tbl, (lib, entries) in self.lua_libs.items():
+            std = lib in self.LUA_STDLIBS
+            an[tbl] = f"luaReg_{lib}" if std else f"LuaReg_{lib}"
+            for nm, f in entries:
+                an.setdefault(f, f"lua_{lib}_{nm}" if std else f"Lua_{lib}_{nm}")
+            reg = getattr(self, "_lua_reg_func", {}).get(tbl)
+            if reg is not None:
+                an.setdefault(reg, f"luaopen_{lib}" if std else f"LuaRegister_{lib}")
+                if not std:
+                    # engine libraries push one closure per entry that
+                    # dispatches through the table by upvalue index
+                    for a, (_sz, mn, ops, _raw) in self.insns_after(reg, 60):
+                        if mn == "ret":
+                            break
+                        if mn == "push" and ops.startswith("0x") and int(ops, 16) in self.funcs:
+                            an.setdefault(int(ops, 16), f"LuaDispatch_{lib}")
+                            break
+
+    def lua_lib_name(self, tbl):
+        self._lua_reg_func = getattr(self, "_lua_reg_func", {})
+        for ref in sorted(self.xrefs.get(tbl, ())):
+            if ref not in self.insns:
+                continue
+            following = self.insns_after(ref, 40)
+            # luaL_openlib(L, NULL, reg, 0) -> base library
+            if len(following) > 1 and following[0][1][1] == "push" and \
+                    following[1][1][1] == "push" and following[1][1][2] == "0":
+                self._lua_reg_func[tbl] = self.func_containing(ref)
+                return "base"
+            for a, (_sz, mn, ops, _raw) in following[1:]:
+                if mn == "ret":
+                    break
+                if mn == "push" and ops.startswith("0x"):
+                    nm = self.cstr_ident(int(ops, 16))
+                    if nm:
+                        self._lua_reg_func[tbl] = self.func_containing(ref)
+                        return nm
+        return f"lib_{tbl:08X}"
+
+    DTOR_TEST = re.compile(r"^byte ptr \[esp \+ (?:4|8|0xc|0x10)\], 1$")
+
+    def find_destructors(self):
+        """MSVC scalar deleting destructors: `call ~T; test [esp+n],1; je; call delete`."""
+        callee_users = collections.defaultdict(set)
+        found = []
+        for vt, (cls, off, entries) in self.vtables.items():
+            for f in entries[:2]:
+                body = self.insns_after(f, 14)
+                calls = []
+                for a, (_sz, mn, ops, _raw) in body:
+                    if mn == "call" and ops.startswith("0x"):
+                        calls.append(int(ops, 16))
+                    if mn == "test" and self.DTOR_TEST.match(ops):
+                        found.append((f, cls, calls[0] if calls else None))
+                        if calls:
+                            callee_users[calls[0]].add(cls)
+                        break
+                    if mn in ("ret", "jmp"):
+                        break
+        an = self.auto_names
+        for f, cls, callee in found:
+            base = ident(cls)
+            an.setdefault(f, f"{base}__scalar_deleting_dtor")
+            if callee and len(callee_users[callee]) == 1:
+                an.setdefault(callee, f"{base}__dtor")
 
     def assign_names(self):
         n = self.names
+        n.update(self.auto_names)
         for t, o in self.x.kernel_imports:
             n[t] = "__imp__" + EXPORTS.get(o, f"ord_{o}")
         for vt, (cls, off, entries) in self.vtables.items():
@@ -402,7 +584,7 @@ class Disassembler:
         for td, name in self.typedescs.items():
             d = demangle_rtti(name)
             n.setdefault(td, ident(d or name) + "__RTTI_TypeDescriptor")
-        n[self.x.entry] = "_mainXapiStartup"  # XAPI entry stub (mainCRTStartup)
+        n.update(self.lib_names)
         for a in sorted(self.funcs):
             n.setdefault(a, f"func_{a:08X}")
         for a in sorted(self.labels):
@@ -542,6 +724,16 @@ class Disassembler:
         with open(os.path.join(outdir, "symbols.txt"), "w") as f:
             for a in sorted(self.names):
                 f.write(f"{a:08X} {self.names[a]}\n")
+        with open(os.path.join(outdir, "classes.txt"), "w") as f:
+            for cls in sorted(self.hierarchy):
+                bases = self.hierarchy[cls]
+                f.write(cls + (" : " + ", ".join(bases) if bases else "") + "\n")
+        with open(os.path.join(outdir, "lua_bindings.csv"), "w") as f:
+            f.write("table,library,function,address,symbol\n")
+            for tbl in sorted(self.lua_libs):
+                lib, entries = self.lua_libs[tbl]
+                for nm, fa in entries:
+                    f.write(f"{tbl:08X},{lib},{nm},{fa:08X},{self.names[fa]}\n")
         with open(os.path.join(outdir, "kernel_imports.csv"), "w") as f:
             f.write("thunk,ordinal,name\n")
             for t, o in self.x.kernel_imports:
@@ -584,10 +776,12 @@ def main():
     ap.add_argument("xbe")
     ap.add_argument("-o", "--out", default="asm")
     ap.add_argument("--symbols", default=os.path.join(os.path.dirname(__file__), "..", "config", "symbols.txt"))
+    ap.add_argument("--lib-symbols", default=os.path.join(os.path.dirname(__file__), "..", "build", "xdk_symbols.txt"),
+                    help="generated XDK library names (tools/xdksig.py)")
     ap.add_argument("--sections", help="comma separated list of sections to write")
     a = ap.parse_args()
     x = xbelib.parse(a.xbe)
-    d = Disassembler(x, a.symbols)
+    d = Disassembler(x, a.symbols, a.lib_symbols)
     log("analysing...")
     d.run()
     log(f"{len(d.funcs)} functions, {len(d.insns)} instructions, "

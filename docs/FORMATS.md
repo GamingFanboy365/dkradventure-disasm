@@ -6,7 +6,7 @@
 |---|---|
 | `default.xbe` | The executable (see below) |
 | `Game.xml` | Platform render/input settings (PC values; Xbox/PS2 sections empty) |
-| `Debug.xml` | Boot-time debug switches (see [UNUSED.md](UNUSED.md#4-debug-and-development-features)) |
+| `Debug.xml` | Boot-time debug switches (see [UNUSED.md](UNUSED.md#5-debug-and-development-features)) |
 | `archive.bin` / `archive.imp` | Shared archive: setup XML, characters, vehicles, weapons, front end, HUD, fonts, shaders, generic world models, skydomes |
 | `nrhino.bin` / `nrhino.imp` | "Nintendo Rhino" world |
 | `srhino.bin` / `srhino.imp` | "Sony Rhino" world |

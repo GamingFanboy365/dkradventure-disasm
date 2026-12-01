@@ -6,19 +6,33 @@ Adventure**, a GameCube Diddy Kong Racing sequel that was never made.
 - [docs/GAME.md](docs/GAME.md): what the game was meant to be, and facts
   about the build
 - [docs/UNUSED.md](docs/UNUSED.md): unused and leftover content
+- [docs/LUA_API.md](docs/LUA_API.md): the Lua scripting API, and which
+  parts the demo uses
 - [docs/FORMATS.md](docs/FORMATS.md): XBE layout, archive formats, engine
   modules
 
-## Status
+## Progress
+
+<!-- progress:start -->
+**Overall completion: 11.00%** `██░░░░░░░░░░░░░░░░░░`
+
+| Area | Disassembled | Named | Class known | Completion | Functions named |
+|---|---|---|---|---|---|
+| Game code (.text) | 99.29% | 3.94% | 16.08% | **11.97%** | 1,179 / 25,147 |
+| XDK libraries | 70.58% | 7.76% | 0.00% | **7.76%** | 301 / 4,005 |
+| **All code** | 92.27% | 4.82% | 12.37% | **11.00%** | 1,480 / 29,152 |
+
+*Disassembled* = bytes decoded as instructions (padding excluded). *Named* = function bytes with a real name. *Class known* = RTTI says which class the virtual function belongs to, but not what it does. *Completion* = named + ½ class-known, by bytes. Regenerate with `make progress`.
+<!-- progress:end -->
 
 | | |
 |---|---|
 | Target | `default.xbe`, SHA-1 `c361f295cfaf924a733a1fa09dbd9deaab8040d3` |
-| Listing round trip | **byte-identical** (every section rebuilt from `asm/` matches) |
-| Functions found | ~23,000 (about 744k instructions) |
-| Vtables named from RTTI | 948 |
+| Listing round trip | **byte-identical**: every section rebuilt from `asm/` matches |
+| Vtables named from RTTI | 948 (class hierarchy in `asm/classes.txt`) |
+| Lua bindings recovered | 85 engine + 83 standard-library functions |
+| XDK functions matched by signature | ~350 (D3D8, DSound, XGraphics, XNet, XAPI) |
 | Kernel imports named | 163 |
-| Hand-named symbols | see `config/symbols.txt` |
 
 ## Setup
 
@@ -31,10 +45,17 @@ prototype.
 3. Run:
 
 ```bash
-make            # checks the hash, disassembles into asm/, verifies the round trip
+make            # check hash, XDK signatures, disassemble into asm/, verify, progress
 make info       # print XBE header, sections and linked XDK libraries
 make extract DDK=/path/to/ddk   # unpack archive/nrhino/srhino into extracted/
+make luadoc     # regenerate docs/LUA_API.md (uses extracted/ for usage marks)
+make progress   # recompute the progress table in this README
 ```
+
+`make` clones [XbSymbolDatabase](https://github.com/Cxbx-Reloaded/XbSymbolDatabase)
+into `build/` the first time, to name XDK library functions. Its signature
+files are only read as data, never built or run. Without network access,
+skip that step with `make NOXDK=1`.
 
 ## Output (`asm/`, generated)
 
@@ -43,13 +64,15 @@ make extract DDK=/path/to/ddk   # unpack archive/nrhino/srhino into extracted/
 | `text.s`, `d3d.s`, ... `xtlid.s` | One listing per XBE section |
 | `functions.csv` | Every detected function: address, section, size, name, xref count |
 | `vtables.csv` | Vtables recovered through RTTI, with class name and slot count |
+| `classes.txt` | RTTI class hierarchy (`Class : bases...`) |
+| `lua_bindings.csv` | Every Lua C function: library, name, handler |
 | `kernel_imports.csv` | Kernel thunk table → xboxkrnl export names |
 | `symbols.txt` | Every name used in the listings |
 
 Each line in a listing has the form:
 
 ```
-glabel cCameraPropertyBase__vfunc_00
+glabel cCameraPropertyBase__scalar_deleting_dtor
 /* 00011230 f6 44 24 04 01                 */  test byte ptr [esp + 4], 1
 ```
 
@@ -62,25 +85,31 @@ duplicate a byte.
 Names are applied in this priority order:
 
 1. `config/symbols.txt`: hand-written names. **Add your findings here.**
-2. xboxkrnl imports: `__imp__KeQueryPerformanceCounter` etc.
-3. RTTI: `Namespace__Class__vftable`, `Namespace__Class__vfunc_NN`.
-4. Automatic: `func_`, `loc_`, `jtbl_` (switch tables), `str_`, `dat_`.
+2. `build/xdk_symbols.txt`: XDK library functions matched by signature.
+3. Analysis passes: Lua bindings (`Lua_Game_SetGameTime`,
+   `lua_string_format`, `LuaRegister_*`, `LuaDispatch_*`) and RTTI
+   destructors (`Class__scalar_deleting_dtor`, `Class__dtor`).
+4. xboxkrnl imports: `__imp__KeQueryPerformanceCounter` etc.
+5. RTTI: `Namespace__Class__vftable`, `Namespace__Class__vfunc_NN`.
+6. Automatic: `func_`, `loc_`, `jtbl_` (switch tables), `str_`, `dat_`.
 
 ## Tools
 
 | Script | Purpose |
 |---|---|
 | `tools/xbe.py` | XBE header/section/library parser |
-| `tools/disasm.py` | Recursive-descent disassembler (capstone) with RTTI, jump-table and string handling |
+| `tools/disasm.py` | Recursive-descent disassembler (capstone) with RTTI, Lua, jump-table and string handling |
 | `tools/verify.py` | Byte-exact round-trip check of the listings |
+| `tools/xdksig.py` | XDK library signature matcher (reads XbSymbolDatabase as data) |
+| `tools/progress.py` | Progress metrics; updates the table above |
+| `tools/luadoc.py` | Generates `docs/LUA_API.md` |
 | `tools/archive.py` | List/extract the `.bin`/`.imp` archives (with LZSS) |
 | `tools/xboxkrnl.py` | Kernel export ordinal table (from nxdk, CC0) |
 
 ## Next steps
 
-- Name the XDK library functions (D3D, DSOUND, XAPI, LIBCMT) by matching
-  them against XDK 5659 signatures.
-- Locate the Lua 5.0 core and the bound engine functions (`Game.*`,
-  `Player:*`, `Sound.*`); their names are in the string table.
+- Trace the object-method bindings (`Player:Ride`, `Vehicle:Create`, ...).
+- Name the remaining LIBCMT and Lua core functions (most of the unnamed
+  `.text` code between `0x157000` and `0x172000` is Lua 5.0).
 - Follow the level-select code to see whether the missing levels can be
   reached.
