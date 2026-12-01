@@ -92,6 +92,19 @@
 0032C278 _pctype
 0032C280 __mb_cur_max
 00218EB2 _control87 func                 # FPU control word
+# formatted output (fake string FILE: _flag 0x42, _cnt INT_MAX or caller's count)
+0021AF1D _output func                    # printf-family formatter ("(null)")
+0021A6AC _woutput func                   # wide formatter
+0021A4F7 _flsbuf func
+0021634D sprintf func
+002163D6 _snprintf func
+00216994 _vsnprintf func
+0021720D vfprintf func
+002162DD _snwprintf func                 # two terminating NUL bytes
+002163A5 _scprintf func                  # (moderate) no buffer, INT_MAX count
+# hand-written string routines (0x7EFEFEFF zero-byte trick)
+002155A0 memchr func
+00216430 strncpy func                    # copies up to NUL, then zero-pads
 002154A3 floor func
 
 # --- Environments / level loading -------------------------------------------
