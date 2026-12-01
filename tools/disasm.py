@@ -465,6 +465,7 @@ class Disassembler:
         self.find_lua_tables()
         self.find_lua_method_tables()
         self.find_destructors()
+        self.find_constructors()
         self.assign_names()
 
     # -- higher level naming passes ---------------------------------------
@@ -613,6 +614,87 @@ class Disassembler:
             for n, f in methods:
                 owner = "ObjectProxy" if users[f] > 1 else cls
                 self.auto_names.setdefault(f, f"Lua_{owner}_{n}")
+
+    VT_STORE = re.compile(r"^dword ptr \[(e[a-z]{2})\], (0x[0-9a-f]+)$")
+
+    def function_body(self, f):
+        i = bisect.bisect_right(self.sorted_funcs, f)
+        end = self.sorted_funcs[i] if i < len(self.sorted_funcs) else f + 0x10000
+        j = bisect.bisect_left(self.sorted_insns, f)
+        out = []
+        while j < len(self.sorted_insns) and self.sorted_insns[j] < end:
+            a = self.sorted_insns[j]
+            out.append((a,) + self.insns[a])
+            j += 1
+        return out
+
+    def find_constructors(self):
+        """MSVC constructors store the vtable into `this` and return `this`;
+        functions that store a vtable into a fresh operator_new result are
+        factories.  Only primary (offset 0) vtables are considered."""
+        primary = {vt: cls for vt, (cls, off, _e) in self.vtables.items() if off == 0}
+        new_fn = 0x001321B0
+        an = self.auto_names
+        ctor_of = collections.defaultdict(list)
+        for f in self.sorted_funcs:
+            if f in an or f in self.user_names or f in self.lib_names:
+                continue
+            body = self.function_body(f)
+            if not body or len(body) > 2000:
+                continue
+            this_regs = {"ecx"}
+            fresh = set()          # registers holding an operator_new result
+            this_store = []
+            new_store = []
+            returns_this = False
+            for a, _sz, mn, ops, _raw in body:
+                if mn == "mov":
+                    m = re.fullmatch(r"(e[a-z]{2}), (e[a-z]{2})", ops)
+                    if m:
+                        dst, src = m.groups()
+                        this_regs.discard(dst)
+                        fresh.discard(dst)
+                        if src in this_regs:
+                            this_regs.add(dst)
+                        if src in fresh:
+                            fresh.add(dst)
+                        continue
+                    m = self.VT_STORE.match(ops)
+                    if m and int(m.group(2), 16) in primary:
+                        cls = primary[int(m.group(2), 16)]
+                        if m.group(1) in this_regs:
+                            this_store.append(cls)
+                        elif m.group(1) in fresh:
+                            new_store.append(cls)
+                        continue
+                    m = re.match(r"(e[a-z]{2}), ", ops)
+                    if m:
+                        this_regs.discard(m.group(1))
+                        fresh.discard(m.group(1))
+                elif mn == "call":
+                    if ops.startswith("0x") and int(ops, 16) == new_fn:
+                        fresh = {"eax"}
+                    else:
+                        fresh.discard("eax")
+                    this_regs.discard("eax")
+                    this_regs.discard("ecx")
+                    this_regs.discard("edx")
+                elif mn == "ret":
+                    break
+            # did the function end by returning this?  (mov eax, <this reg>; ... ret)
+            tail = body[-4:]
+            for _a, _sz, mn, ops, _raw in tail:
+                m = re.fullmatch(r"eax, (e[a-z]{2})", ops) if mn == "mov" else None
+                if m and m.group(1) in ("esi", "edi", "ebx", "ecx", "ebp"):
+                    returns_this = True
+            if this_store and returns_this:
+                ctor_of[this_store[-1]].append(f)
+            elif new_store and not this_store and len(set(new_store)) == 1:
+                an.setdefault(f, f"{ident(new_store[-1])}__new")
+        for cls, fs in ctor_of.items():
+            base = ident(cls)
+            for k, f in enumerate(sorted(fs)):
+                an.setdefault(f, f"{base}__ctor" if k == 0 else f"{base}__ctor_{k + 1}")
 
     DTOR_TEST = re.compile(r"^byte ptr \[esp \+ (?:4|8|0xc|0x10)\], 1$")
 

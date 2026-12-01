@@ -14,13 +14,13 @@ Adventure**, a GameCube Diddy Kong Racing sequel that was never made.
 ## Progress
 
 <!-- progress:start -->
-**Overall completion: 12.25%** `██░░░░░░░░░░░░░░░░░░`
+**Overall completion: 14.88%** `███░░░░░░░░░░░░░░░░░`
 
 | Area | Classified | Named | Class known | Completion | Functions named |
 |---|---|---|---|---|---|
-| Game code (.text) | 99.82% | 4.80% | 16.08% | **12.84%** | 1,310 / 25,143 |
+| Game code (.text) | 99.82% | 8.43% | 15.64% | **16.25%** | 2,139 / 25,143 |
 | XDK libraries | 83.24% | 10.30% | 0.00% | **10.30%** | 533 / 4,012 |
-| **All code** | 95.76% | 6.07% | 12.37% | **12.25%** | 1,843 / 29,155 |
+| **All code** | 95.76% | 8.86% | 12.04% | **14.88%** | 2,672 / 29,155 |
 
 *Classified* = code-section bytes that are either decoded instructions or data the code refers to (padding excluded); the rest is still unknown. *Named* = function bytes with a real name. *Class known* = RTTI says which class the virtual function belongs to, but not what it does. *Completion* = named + ½ class-known, by bytes. Regenerate with `make progress`.
 <!-- progress:end -->
@@ -93,8 +93,10 @@ Names are applied in this priority order:
 2. `build/xdk_symbols.txt`: XDK library functions matched by signature.
 3. Analysis passes: Lua bindings (`Lua_Game_SetGameTime`,
    `Lua_Agent_Ride`, `lua_string_format`, `LuaRegister_*`, `LuaDispatch_*`,
-   `LuaClass_*__thunk`) and RTTI destructors
-   (`Class__scalar_deleting_dtor`, `Class__dtor`).
+   `LuaClass_*__thunk`), RTTI destructors
+   (`Class__scalar_deleting_dtor`, `Class__dtor`), constructors (store the
+   vtable into `this` and return it: `Class__ctor`) and factories (vtable
+   stored into a fresh `operator_new` block: `Class__new`).
 4. xboxkrnl imports: `__imp__KeQueryPerformanceCounter` etc.
 5. RTTI: `Namespace__Class__vftable`, `Namespace__Class__vfunc_NN`.
 6. Automatic: `func_`, `loc_`, `jtbl_` (switch tables), `str_`, `dat_`.

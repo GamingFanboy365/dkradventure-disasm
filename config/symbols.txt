@@ -99,3 +99,6 @@
 00098F90 B1Model__Create func
 000A7CB0 cVehicleProxy__LuaCreate func   # Vehicle:Create
 000B63D0 cTriggerProxy__LuaCreate func   # Trigger:Create
+
+# --- memory --------------------------------------------------------------------
+001321B0 operator_new func              # (size); routes through the engine allocator
