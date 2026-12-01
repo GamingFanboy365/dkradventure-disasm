@@ -493,6 +493,7 @@ class Disassembler:
         self.find_constructors()
         self.find_profiled_allocations()
         self.find_class_name_getters()
+        self.find_serialisers()
         self.name_virtuals()
         self.assign_names()
 
@@ -739,6 +740,28 @@ class Disassembler:
                     if m and self.in_image(int(m.group(1), 16)):
                         if self.x.cstr(int(m.group(1), 16)) in (cls, short):
                             an.setdefault(f, f"{ident(cls)}__GetClassName")
+
+    FIELD_NAME = re.compile(r"^m[A-Z][A-Za-z0-9_-]*$")
+
+    def find_serialisers(self):
+        """Oats::cSerialiseObject: virtual slot 01 reads/writes the object's
+        fields by name ("mBaseRect", "mAction-..."); an implementation that
+        references two or more such names is Serialise."""
+        an = self.auto_names
+        for vt, (cls, off, entries) in self.vtables.items():
+            if off or len(entries) < 2:
+                continue
+            f = entries[1]
+            if f in an and "__vfunc_" not in an[f]:
+                continue
+            n = 0
+            for _a, _sz, mn, ops, _raw in self.function_body(f):
+                for h in re.findall(r"0x[0-9a-f]{6,8}", ops):
+                    v = int(h, 16)
+                    if v in self.strings and self.FIELD_NAME.match(self.strings[v]):
+                        n += 1
+            if n >= 2:
+                an[f] = f"{ident(cls)}__Serialise"
 
     MEMPROF_PUSH = 0x001F6BE0
 

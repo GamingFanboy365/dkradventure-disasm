@@ -16,13 +16,13 @@ Adventure**, a GameCube Diddy Kong Racing sequel that was never made.
 ## Progress
 
 <!-- progress:start -->
-**Overall completion: 15.72%** `███░░░░░░░░░░░░░░░░░`
+**Overall completion: 15.79%** `███░░░░░░░░░░░░░░░░░`
 
 | Area | Classified | Named | Class known | Completion | Functions named |
 |---|---|---|---|---|---|
-| Game code (.text) | 99.82% | 10.16% | 14.35% | **17.34%** | 2,462 / 24,880 |
+| Game code (.text) | 99.82% | 10.36% | 14.16% | **17.44%** | 2,513 / 24,880 |
 | XDK libraries | 83.24% | 10.30% | 0.00% | **10.30%** | 533 / 3,983 |
-| **All code** | 95.76% | 10.20% | 11.05% | **15.72%** | 2,995 / 28,863 |
+| **All code** | 95.76% | 10.35% | 10.89% | **15.79%** | 3,046 / 28,863 |
 
 *Classified* = code-section bytes that are either decoded instructions or data the code refers to (padding excluded); the rest is still unknown. *Named* = function bytes with a real name. *Class known* = RTTI says which class the virtual function belongs to, but not what it does. *Completion* = named + ½ class-known, by bytes. Regenerate with `make progress`.
 <!-- progress:end -->
