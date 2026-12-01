@@ -14,13 +14,13 @@ Adventure**, a GameCube Diddy Kong Racing sequel that was never made.
 ## Progress
 
 <!-- progress:start -->
-**Overall completion: 11.00%** `██░░░░░░░░░░░░░░░░░░`
+**Overall completion: 11.99%** `██░░░░░░░░░░░░░░░░░░`
 
 | Area | Disassembled | Named | Class known | Completion | Functions named |
 |---|---|---|---|---|---|
-| Game code (.text) | 99.29% | 3.94% | 16.08% | **11.97%** | 1,179 / 25,147 |
-| XDK libraries | 70.58% | 7.76% | 0.00% | **7.76%** | 301 / 4,005 |
-| **All code** | 92.27% | 4.82% | 12.37% | **11.00%** | 1,480 / 29,152 |
+| Game code (.text) | 99.29% | 4.46% | 16.08% | **12.50%** | 1,266 / 25,147 |
+| XDK libraries | 70.58% | 10.30% | 0.00% | **10.30%** | 533 / 4,012 |
+| **All code** | 92.27% | 5.81% | 12.37% | **11.99%** | 1,799 / 29,159 |
 
 *Disassembled* = bytes decoded as instructions (padding excluded). *Named* = function bytes with a real name. *Class known* = RTTI says which class the virtual function belongs to, but not what it does. *Completion* = named + ½ class-known, by bytes. Regenerate with `make progress`.
 <!-- progress:end -->
@@ -30,8 +30,8 @@ Adventure**, a GameCube Diddy Kong Racing sequel that was never made.
 | Target | `default.xbe`, SHA-1 `c361f295cfaf924a733a1fa09dbd9deaab8040d3` |
 | Listing round trip | **byte-identical**: every section rebuilt from `asm/` matches |
 | Vtables named from RTTI | 948 (class hierarchy in `asm/classes.txt`) |
-| Lua bindings recovered | 85 engine + 83 standard-library functions |
-| XDK functions matched by signature | ~350 (D3D8, DSound, XGraphics, XNet, XAPI) |
+| Lua bindings recovered | 85 engine functions, 80 object methods (Vehicle/Agent/Trigger), 83 standard-library functions |
+| XDK symbols | ~650 (D3D8, DSound, XGraphics, XNet, XAPI), via XbSymbolDatabase |
 | Kernel imports named | 163 |
 
 ## Setup
@@ -53,9 +53,14 @@ make progress   # recompute the progress table in this README
 ```
 
 `make` clones [XbSymbolDatabase](https://github.com/Cxbx-Reloaded/XbSymbolDatabase)
-into `build/` the first time, to name XDK library functions. Its signature
-files are only read as data, never built or run. Without network access,
-skip that step with `make NOXDK=1`.
+into `build/` the first time, to name XDK library functions. By default its
+signature files are only read as data. `make xdk-cli` also builds and runs
+the project's own scanner, which adds SDK globals and functions it finds
+through cross-references; `make xdk` then merges both. Without network
+access, skip all of this with `make NOXDK=1`.
+
+`.claude/settings.json` allows Claude Code to run exactly those cmake/scanner
+commands without a permission prompt.
 
 ## Output (`asm/`, generated)
 
@@ -87,8 +92,9 @@ Names are applied in this priority order:
 1. `config/symbols.txt`: hand-written names. **Add your findings here.**
 2. `build/xdk_symbols.txt`: XDK library functions matched by signature.
 3. Analysis passes: Lua bindings (`Lua_Game_SetGameTime`,
-   `lua_string_format`, `LuaRegister_*`, `LuaDispatch_*`) and RTTI
-   destructors (`Class__scalar_deleting_dtor`, `Class__dtor`).
+   `Lua_Agent_Ride`, `lua_string_format`, `LuaRegister_*`, `LuaDispatch_*`,
+   `LuaClass_*__thunk`) and RTTI destructors
+   (`Class__scalar_deleting_dtor`, `Class__dtor`).
 4. xboxkrnl imports: `__imp__KeQueryPerformanceCounter` etc.
 5. RTTI: `Namespace__Class__vftable`, `Namespace__Class__vfunc_NN`.
 6. Automatic: `func_`, `loc_`, `jtbl_` (switch tables), `str_`, `dat_`.
@@ -108,8 +114,9 @@ Names are applied in this priority order:
 
 ## Next steps
 
-- Trace the object-method bindings (`Player:Ride`, `Vehicle:Create`, ...).
+- Trace the `Debug.xml` parser to find out how the boot environment is
+  chosen (it says `Desert`, but the demo loads a Rhino world).
 - Name the remaining LIBCMT and Lua core functions (most of the unnamed
   `.text` code between `0x157000` and `0x172000` is Lua 5.0).
-- Follow the level-select code to see whether the missing levels can be
-  reached.
+- Name the 80 object-method handlers' callees: the Agent/Vehicle classes
+  behind them are the core of the gameplay code.

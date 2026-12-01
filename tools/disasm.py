@@ -454,12 +454,16 @@ class Disassembler:
         log(f"  data ptrs: {len(self.insns)} insns, {len(self.funcs)} funcs ({time.time()-t0:.1f}s)")
         self.sweep_gaps()
         log(f"  gap sweep: {len(self.insns)} insns, {len(self.funcs)} funcs ({time.time()-t0:.1f}s)")
+        # library names that land on a decoded instruction are function entries
+        # (names that land on data, e.g. D3D render-state globals, stay labels)
+        self.funcs.update(a for a in self.lib_names if a in self.insns)
         self.funcs = {f for f in self.funcs if f in self.insns}
         self.find_strings()
         self.sorted_insns = sorted(self.insns)
         self.sorted_funcs = sorted(self.funcs)
         self.auto_names = {}
         self.find_lua_tables()
+        self.find_lua_method_tables()
         self.find_destructors()
         self.assign_names()
 
@@ -543,6 +547,73 @@ class Disassembler:
                         return nm
         return f"lib_{tbl:08X}"
 
+    def find_lua_method_tables(self):
+        """Script classes (Vehicle:, Agent:, Trigger:) use 16-byte entries
+        {const char *name, 0, member-function pointer, this-adjust}; the
+        pointers are filled in by C++ static initialisers at startup."""
+        writes = {}
+        regs = {}
+        for a in self.sorted_insns:
+            _sz, mn, ops, _raw = self.insns[a]
+            if mn == "mov":
+                m = re.fullmatch(r"(e[a-d]x), (0x[0-9a-f]+)", ops)
+                if m:
+                    v = int(m.group(2), 16)
+                    regs[m.group(1)] = v if v in self.insns else None
+                    continue
+                m = re.fullmatch(r"dword ptr \[(0x[0-9a-f]+)\], (e[a-d]x)", ops)
+                if m and regs.get(m.group(2)):
+                    writes[int(m.group(1), 16)] = regs[m.group(2)]
+                    continue
+            if mn in ("call", "ret", "jmp"):
+                regs = {}
+        ents = {}
+        for slot, f in writes.items():
+            e = slot - 8
+            if not self.in_image(e) or self.x.va_to_off(e) is None:
+                continue
+            nm = self.cstr_ident(self.u32(e) or 0)
+            if nm:
+                ents[e] = (nm, f)
+        tables, cur = [], []
+        for e in sorted(ents):
+            if cur and e != cur[-1][0] + 16:
+                tables.append(cur)
+                cur = []
+            cur.append((e,) + ents[e])
+        if cur:
+            tables.append(cur)
+        self.lua_classes = {}
+        for t in tables:
+            if len(t) < 2:
+                continue
+            start = t[0][0]
+            cls = None
+            needle = f"0x{start:x}"
+            refs = set(self.xrefs.get(start, ())) | {
+                a for a in self.sorted_insns if needle in self.insns[a][2]}
+            for ref in sorted(refs):
+                for a, (_sz, mn, ops, _raw) in self.insns_after(ref, 6):
+                    if mn == "push" and ops.startswith("0x"):
+                        cls = self.cstr_ident(int(ops, 16))
+                        if cls:
+                            self.auto_names.setdefault(self.func_containing(ref), f"LuaClass_{cls}__thunk")
+                            break
+                if cls:
+                    break
+            cls = cls or f"class_{start:08X}"
+            self.lua_classes[start] = (cls, [(n, f) for _e, n, f in t])
+            self.auto_names[start] = f"LuaMethods_{cls}"
+            for ref in refs:
+                fn = self.func_containing(ref)
+                if fn is not None:
+                    self.auto_names.setdefault(fn, f"LuaClass_{cls}__Register")
+        users = collections.Counter(f for _c, ms in self.lua_classes.values() for _n, f in ms)
+        for cls, methods in self.lua_classes.values():
+            for n, f in methods:
+                owner = "ObjectProxy" if users[f] > 1 else cls
+                self.auto_names.setdefault(f, f"Lua_{owner}_{n}")
+
     DTOR_TEST = re.compile(r"^byte ptr \[esp \+ (?:4|8|0xc|0x10)\], 1$")
 
     def find_destructors(self):
@@ -599,6 +670,8 @@ class Disassembler:
 
     # -- output ----------------------------------------------------------
     def sym(self, v):
+        if v is None or v < self.x.base:
+            return None  # small constants are never symbolized
         return self.names.get(v)
 
     HEX = re.compile(r"0x[0-9a-f]+")
@@ -729,11 +802,15 @@ class Disassembler:
                 bases = self.hierarchy[cls]
                 f.write(cls + (" : " + ", ".join(bases) if bases else "") + "\n")
         with open(os.path.join(outdir, "lua_bindings.csv"), "w") as f:
-            f.write("table,library,function,address,symbol\n")
+            f.write("table,library,function,address,symbol,kind\n")
             for tbl in sorted(self.lua_libs):
                 lib, entries = self.lua_libs[tbl]
                 for nm, fa in entries:
-                    f.write(f"{tbl:08X},{lib},{nm},{fa:08X},{self.names[fa]}\n")
+                    f.write(f"{tbl:08X},{lib},{nm},{fa:08X},{self.names[fa]},function\n")
+            for tbl in sorted(self.lua_classes):
+                cls, methods = self.lua_classes[tbl]
+                for nm, fa in methods:
+                    f.write(f"{tbl:08X},{cls},{nm},{fa:08X},{self.names[fa]},method\n")
         with open(os.path.join(outdir, "kernel_imports.csv"), "w") as f:
             f.write("thunk,ordinal,name\n")
             for t, o in self.x.kernel_imports:

@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cmake -S build/XbSymbolDatabase -B build/XbSymbolDatabase/build *)",
+      "Bash(cmake --build build/XbSymbolDatabase/build *)",
+      "Bash(build/XbSymbolDatabase/build/projects/cli/XbSymbolDatabaseCLI *)",
+      "Bash(make xdk-cli*)"
+    ]
+  }
+}

@@ -36,3 +36,11 @@
 # --- C runtime ----------------------------------------------------------------
 00214290 _ftol func
 002154A3 floor func
+
+# --- Environments / level loading -------------------------------------------
+00027010 cEnumTable_ValueToName func   # ecx = {pairs*, count}; returns name for value
+0031CFF8 EnvironmentNameTable          # {id, "TestLevel"} ... {13, "MadMax"}
+0031D068 EnvironmentArchiveNameTable   # {id, "test"} ... {13, "madmax"} (archive prefixes)
+0031D0E8 g_EnvironmentNames            # cEnumTable {EnvironmentNameTable, 14}
+0031D0F4 g_EnvironmentArchiveNames     # cEnumTable {EnvironmentArchiveNameTable, 15}
+00080D70 InitEnvironmentArchive func   # opens <archive name of config+0x43C> as "EnvironmentArchive"

@@ -4,7 +4,9 @@ DDK    ?= ddk
 XBSDB  := build/XbSymbolDatabase
 XBSDB_URL := https://github.com/Cxbx-Reloaded/XbSymbolDatabase.git
 
-.PHONY: all check info xdk disasm verify progress extract luadoc clean
+XBSDB_CLI := $(XBSDB)/build/projects/cli/XbSymbolDatabaseCLI
+
+.PHONY: all check info xdk xdk-cli disasm verify progress extract luadoc clean
 
 ifdef NOXDK
 all: check disasm verify progress
@@ -23,7 +25,18 @@ $(XBSDB):
 
 # Signature files are parsed as data only; nothing from the clone is built or run.
 xdk: $(XBSDB)
-	$(PYTHON) -I tools/xdksig.py $(XBE) $(XBSDB) -o build/xdk_symbols.txt
+	$(PYTHON) -I tools/xdksig.py $(XBE) $(XBSDB) -o build/xdk_symbols.txt \
+		$(if $(wildcard build/xbsdb_cli.txt),--cli-output build/xbsdb_cli.txt)
+
+# Optional: build and run XbSymbolDatabase's own scanner for extra names
+# (globals and cross-referenced functions), then merge them.
+$(XBSDB_CLI): $(XBSDB)
+	cmake -S $(XBSDB) -B $(XBSDB)/build -DCMAKE_BUILD_TYPE=Release
+	cmake --build $(XBSDB)/build --target XbSymbolDatabaseCLI -j8
+
+xdk-cli: $(XBSDB_CLI)
+	$(XBSDB_CLI) $(XBE) > build/xbsdb_cli.txt
+	$(MAKE) xdk
 
 disasm: check
 	$(PYTHON) tools/disasm.py $(XBE) -o asm

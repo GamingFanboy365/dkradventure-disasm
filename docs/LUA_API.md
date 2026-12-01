@@ -12,11 +12,16 @@ index and calls the handler from the table.
 
 ✔ = called by at least one script shipped on the disc. Unmarked bindings are never used by the demo.
 
-Scripts on the disc use **22 of 85** engine bindings.
+Scripts on the disc use **28 of 165** engine bindings (library functions and object methods).
 
-Object methods such as `Player:Ride`, `Player:SwapCharacter`,
-`Vehicle:Create` and `Agent:Create` go through a separate class-binding
-mechanism that hasn't been traced yet.
+Script objects (`Vehicle`, `Agent`, `Trigger`) use a second mechanism.
+Each class has a table of 16-byte entries (name, member-function
+pointer), which C++ static initialisers fill in at startup.
+`LuaClass_<Class>__thunk` checks that a method was called with `self`
+(`obj:Method()`, not `obj.Method()`), then calls through the table.
+Methods shared by all three classes (radar and position helpers) live
+in the common proxy base and are named `Lua_ObjectProxy_*`. The
+`Player` object in scripts is an `Agent`. Method usage is matched by `:Method`, so a ✔ means some script calls a method of that name on some object.
 
 ## Debug  (5 functions)
 
@@ -147,6 +152,101 @@ mechanism that hasn't been traced yet.
 | `Camera.SetClip` | `Lua_Camera_SetClip` | `000AFC20` |  |
 | `Camera.SetHumanise` | `Lua_Camera_SetHumanise` | `000AFA80` |  |
 | `Camera.SetJitter` | `Lua_Camera_SetJitter` | `000AFD40` |  |
+
+## Vehicle  (28 methods)
+
+| Function | Handler | Address | Used |
+|---|---|---|---|
+| `Vehicle:FlashFor` | `Lua_ObjectProxy_FlashFor` | `000A0550` |  |
+| `Vehicle:GetPos` | `Lua_ObjectProxy_GetPos` | `000A0590` |  |
+| `Vehicle:GetRadius` | `Lua_ObjectProxy_GetRadius` | `000A05D0` |  |
+| `Vehicle:HideOnRadar` | `Lua_ObjectProxy_HideOnRadar` | `000A05F0` |  |
+| `Vehicle:SetFlashing` | `Lua_ObjectProxy_SetFlashing` | `000A0610` |  |
+| `Vehicle:SetRadarColour` | `Lua_ObjectProxy_SetRadarColour` | `000A0650` |  |
+| `Vehicle:ShowOnRadar` | `Lua_ObjectProxy_ShowOnRadar` | `000A0600` |  |
+| `Vehicle:Break` | `Lua_Vehicle_Break` | `000A4D60` |  |
+| `Vehicle:Destroyed` | `Lua_Vehicle_Destroyed` | `000A06D0` |  |
+| `Vehicle:DestroyVehicle` | `Lua_Vehicle_DestroyVehicle` | `000A2DD0` |  |
+| `Vehicle:GetArmourLevel` | `Lua_Vehicle_GetArmourLevel` | `000A0710` |  |
+| `Vehicle:GetHealth` | `Lua_Vehicle_GetHealth` | `000A0740` |  |
+| `Vehicle:FireWeapon` | `Lua_Vehicle_FireWeapon` | `000A2E40` |  |
+| `Vehicle:GetFrontHealth` | `Lua_Vehicle_GetFrontHealth` | `000A0760` |  |
+| `Vehicle:GetLeftHealth` | `Lua_Vehicle_GetLeftHealth` | `000A0780` |  |
+| `Vehicle:GetBackHealth` | `Lua_Vehicle_GetBackHealth` | `000A07A0` |  |
+| `Vehicle:GetRightHealth` | `Lua_Vehicle_GetRightHealth` | `000A07C0` |  |
+| `Vehicle:GetSpeed` | `Lua_Vehicle_GetSpeed` | `000A2E90` |  |
+| `Vehicle:HideDebugPanel` | `Lua_Vehicle_HideDebugPanel` | `000A6460` |  |
+| `Vehicle:MoveTo` | `Lua_Vehicle_MoveTo` | `000A4D70` |  |
+| `Vehicle:SetArmourLevel` | `Lua_Vehicle_SetArmourLevel` | `000A07E0` |  |
+| `Vehicle:SetFrontHealth` | `Lua_Vehicle_SetFrontHealth` | `000A08B0` |  |
+| `Vehicle:SetHealth` | `Lua_Vehicle_SetHealth` | `000A0860` |  |
+| `Vehicle:SetLeftHealth` | `Lua_Vehicle_SetLeftHealth` | `000A0900` |  |
+| `Vehicle:SetBackHealth` | `Lua_Vehicle_SetBackHealth` | `000A0950` |  |
+| `Vehicle:SetRightHealth` | `Lua_Vehicle_SetRightHealth` | `000A09A0` |  |
+| `Vehicle:ShowDebugPanel` | `Lua_Vehicle_ShowDebugPanel` | `000A64A0` |  |
+| `Vehicle:TurnTo` | `Lua_Vehicle_TurnTo` | `000A4F00` |  |
+
+## Agent  (41 methods)
+
+| Function | Handler | Address | Used |
+|---|---|---|---|
+| `Agent:FlashFor` | `Lua_ObjectProxy_FlashFor` | `000A0550` |  |
+| `Agent:GetPos` | `Lua_ObjectProxy_GetPos` | `000A0590` |  |
+| `Agent:GetRadius` | `Lua_ObjectProxy_GetRadius` | `000A05D0` |  |
+| `Agent:HideOnRadar` | `Lua_ObjectProxy_HideOnRadar` | `000A05F0` |  |
+| `Agent:SetFlashing` | `Lua_ObjectProxy_SetFlashing` | `000A0610` |  |
+| `Agent:SetRadarColour` | `Lua_ObjectProxy_SetRadarColour` | `000A0650` |  |
+| `Agent:ShowOnRadar` | `Lua_ObjectProxy_ShowOnRadar` | `000A0600` |  |
+| `Agent:AddWeapon` | `Lua_Agent_AddWeapon` | `000B5840` |  |
+| `Agent:AnimateUnderScriptControl` | `Lua_Agent_AnimateUnderScriptControl` | `000AE600` |  |
+| `Agent:AnimateNormally` | `Lua_Agent_AnimateNormally` | `000AE630` |  |
+| `Agent:AnimFinished` | `Lua_Agent_AnimFinished` | `000B0060` | ✔ |
+| `Agent:AttachToVehicle` | `Lua_Agent_AttachToVehicle` | `000B01C0` |  |
+| `Agent:Break` | `Lua_Agent_Break` | `000B0280` |  |
+| `Agent:ClearAllBehaviours` | `Lua_Agent_ClearAllBehaviours` | `000AE720` |  |
+| `Agent:ClearBehaviour` | `Lua_Agent_ClearBehaviour` | `000AE770` |  |
+| `Agent:DriveVehicle` | `Lua_Agent_DriveVehicle` | `000AE7C0` |  |
+| `Agent:EquipWeapon` | `Lua_Agent_EquipWeapon` | `000B6180` |  |
+| `Agent:FreezeControls` | `Lua_Agent_FreezeControls` | `000AE830` | ✔ |
+| `Agent:GetHealth` | `Lua_Agent_GetHealth` | `000AE9C0` |  |
+| `Agent:GetHeadOri` | `Lua_Agent_GetHeadOri` | `000AE860` |  |
+| `Agent:GetHeadPos` | `Lua_Agent_GetHeadPos` | `000AE940` |  |
+| `Agent:GetSpeed` | `Lua_Agent_GetSpeed` | `000AEA00` |  |
+| `Agent:GetVehicle` | `Lua_Agent_GetVehicle` | `000AEA50` |  |
+| `Agent:HideDebugPanel` | `Lua_Agent_HideDebugPanel` | `000B02F0` |  |
+| `Agent:IsDead` | `Lua_Agent_IsDead` | `000AEAC0` |  |
+| `Agent:IsDriving` | `Lua_Agent_IsDriving` | `000AEB20` | ✔ |
+| `Agent:Message` | `Lua_Agent_Message` | `000B2E10` |  |
+| `Agent:MoveTo` | `Lua_Agent_MoveTo` | `000B0620` |  |
+| `Agent:PlayAnim` | `Lua_Agent_PlayAnim` | `000B0750` |  |
+| `Agent:Recreate` | `Lua_Agent_Recreate` | `000B0960` |  |
+| `Agent:RestoreControls` | `Lua_Agent_RestoreControls` | `000AEBE0` | ✔ |
+| `Agent:Ride` | `Lua_Agent_Ride` | `000AEC50` | ✔ |
+| `Agent:SetBehaviour` | `Lua_Agent_SetBehaviour` | `000B3100` |  |
+| `Agent:SetHealth` | `Lua_Agent_SetHealth` | `000AEB70` |  |
+| `Agent:SetStartNode` | `Lua_Agent_SetStartNode` | `000B0840` |  |
+| `Agent:ShowDebugPanel` | `Lua_Agent_ShowDebugPanel` | `000B08C0` |  |
+| `Agent:StopVehicle` | `Lua_Agent_StopVehicle` | `000AEBB0` |  |
+| `Agent:StoreStartPos` | `Lua_Agent_StoreStartPos` | `000B0900` |  |
+| `Agent:SwapCharacter` | `Lua_Agent_SwapCharacter` | `000B33D0` | ✔ |
+| `Agent:TurnTo` | `Lua_Agent_TurnTo` | `000B32C0` |  |
+| `Agent:UseTrack` | `Lua_Agent_UseTrack` | `000AECE0` |  |
+
+## Trigger  (11 methods)
+
+| Function | Handler | Address | Used |
+|---|---|---|---|
+| `Trigger:FlashFor` | `Lua_ObjectProxy_FlashFor` | `000A0550` |  |
+| `Trigger:GetPos` | `Lua_ObjectProxy_GetPos` | `000A0590` |  |
+| `Trigger:GetRadius` | `Lua_ObjectProxy_GetRadius` | `000A05D0` |  |
+| `Trigger:HideOnRadar` | `Lua_ObjectProxy_HideOnRadar` | `000A05F0` |  |
+| `Trigger:SetFlashing` | `Lua_ObjectProxy_SetFlashing` | `000A0610` |  |
+| `Trigger:SetRadarColour` | `Lua_ObjectProxy_SetRadarColour` | `000A0650` |  |
+| `Trigger:ShowOnRadar` | `Lua_ObjectProxy_ShowOnRadar` | `000A0600` |  |
+| `Trigger:Disable` | `Lua_Trigger_Disable` | `000B0A00` |  |
+| `Trigger:Enable` | `Lua_Trigger_Enable` | `000B0A20` |  |
+| `Trigger:IsDisabled` | `Lua_Trigger_IsDisabled` | `000AED80` |  |
+| `Trigger:IsEnabled` | `Lua_Trigger_IsEnabled` | `000AEDE0` |  |
 
 ## Standard libraries
 

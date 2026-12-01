@@ -34,11 +34,15 @@ def main():
     for r in rows:
         libs.setdefault(r["library"], []).append(r)
 
+    methods = {r["library"] for r in rows if r.get("kind") == "method"}
+
     def used(lib, fn):
         if not src:
             return None
-        pat = r"[:.]\s*%s\b" % re.escape(fn) if lib == "Camera" else \
-            r"\b%s\s*[.:]\s*%s\b" % (re.escape(lib), re.escape(fn))
+        if lib == "Camera" or lib in methods:
+            pat = r":\s*%s\b" % re.escape(fn) if lib in methods else r"[:.]\s*%s\b" % re.escape(fn)
+        else:
+            pat = r"\b%s\s*[.:]\s*%s\b" % (re.escape(lib), re.escape(fn))
         return bool(re.search(pat, src))
 
     out = ["# Lua scripting API", "",
@@ -53,15 +57,24 @@ def main():
     if src:
         out += ["✔ = called by at least one script shipped on the disc. "
                 "Unmarked bindings are never used by the demo.", ""]
-    out += ["Object methods such as `Player:Ride`, `Player:SwapCharacter`,",
-            "`Vehicle:Create` and `Agent:Create` go through a separate class-binding",
-            "mechanism that hasn't been traced yet.", ""]
+    out += ["Script objects (`Vehicle`, `Agent`, `Trigger`) use a second mechanism.",
+            "Each class has a table of 16-byte entries (name, member-function",
+            "pointer), which C++ static initialisers fill in at startup.",
+            "`LuaClass_<Class>__thunk` checks that a method was called with `self`",
+            "(`obj:Method()`, not `obj.Method()`), then calls through the table.",
+            "Methods shared by all three classes (radar and position helpers) live",
+            "in the common proxy base and are named `Lua_ObjectProxy_*`. The",
+            "`Player` object in scripts is an `Agent`. "
+            "Method usage is matched by `:Method`, so a ✔ means some script calls a "
+            "method of that name on some object.", ""]
 
-    eng = [l for l in libs if l not in STD]
+    eng = [l for l in libs if l not in STD and l not in methods]
+    eng += [l for l in libs if l in methods]
     summary = []
     for lib in eng:
         fs = libs[lib]
-        out.append(f"## {lib}  ({len(fs)} functions)")
+        kind = "methods" if lib in methods else "functions"
+        out.append(f"## {lib}  ({len(fs)} {kind})")
         out.append("")
         out.append("| Function | Handler | Address | Used |" if src else "| Function | Handler | Address |")
         out.append("|---|---|---|---|" if src else "|---|---|---|")
@@ -70,13 +83,15 @@ def main():
             u = used(lib, r["function"])
             n_used += bool(u)
             mark = (" ✔ |" if u else "  |") if src else ""
-            out.append(f"| `{lib}.{r['function']}` | `{r['symbol']}` | `{r['address']}` |{mark}")
+            sep = ":" if lib in methods else "."
+            out.append(f"| `{lib}{sep}{r['function']}` | `{r['symbol']}` | `{r['address']}` |{mark}")
         out.append("")
         summary.append((lib, n_used, len(fs)))
     if src:
         tot_u = sum(u for _, u, _ in summary)
         tot = sum(t for _, _, t in summary)
-        out.insert(14, f"Scripts on the disc use **{tot_u} of {tot}** engine bindings.")
+        out.insert(14, f"Scripts on the disc use **{tot_u} of {tot}** engine bindings "
+                       "(library functions and object methods).")
         out.insert(15, "")
     out.append("## Standard libraries")
     out.append("")

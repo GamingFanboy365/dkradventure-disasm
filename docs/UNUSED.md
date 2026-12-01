@@ -101,22 +101,51 @@ The XBE still contains working state classes and UI layouts for:
 
 ---
 
-## 2. Unused levels (single-player level select)
+## 2. Unused levels and environments
 
-`Frontend/SinglePlayer.fex` and the XBE define a level-select menu with nine
-entries. Only the two Rhino worlds exist on the disc.
+### The environment list in the code
 
-| Menu ID | On-screen label | Loads | Present? |
-|---|---|---|---|
-| `ID_NEVADA` | Nevada | `Desert` | **no world data** |
-| `ID_COLORADO` | Colorado | `Colorado` | **no world data** |
-| `ID_SANFRAN` | San Fransico *(sic)* | `SanFran` | **no world data** |
-| `ID_TEST` | Test Level | `TestLevel` | **no world data** |
-| `ID_ATVX` | ATVX | ATV extreme mode (`ID_ATVX_SETTINGS`) | **no world data** |
-| `ID_MADMAX` | Mad Max | `MadMax` | **no world data** |
-| `ID_RHINO` | Rhino | — | *(unverified)* |
-| `ID_SONY_RHINO` | Sony | `srhino.bin/.imp` | yes |
-| `ID_NINTENDO_RHINO` | Nintendo | `nrhino.bin/.imp` | yes |
+The executable has a 14-entry environment enum, stored as two lookup tables
+(`g_EnvironmentNames` and `g_EnvironmentArchiveNames` in `config/symbols.txt`).
+At level start, `InitEnvironmentArchive` takes the environment ID from the
+race config and opens `<archive name>.bin/.imp`. Only `nrhino` and `srhino`
+exist on the disc.
+
+| ID | Name | Archive | On disc? | In the menu? |
+|---|---|---|---|---|
+| 0 | TestLevel | `test` | no | yes ("Test Level") |
+| 1 | Vehicle | `vehicle` | no | **no**: vehicle test environment |
+| 2 | Character | `char` | no | **no**: character test environment |
+| 3 | SanFran | `sanfran` | no | yes ("San Fransico" *sic*) |
+| 4 | Desert | `desert` | no | yes ("Nevada") |
+| 5 | Colorado | `colorado` | no | yes |
+| 6 | **Louisiana** | `louis` | no | **no** |
+| 7 | **Washington** | `wash` | no | **no** |
+| 8 | **NewYork** | `newyork` | no | **no** |
+| 9 | Rhino | `rhino` | no | yes ("Rhino") |
+| 10 | NRhino | `nrhino` | **yes** | yes ("Nintendo") |
+| 11 | SRhino | `srhino` | **yes** | yes ("Sony") |
+| 12 | ATVX | `atvx` | no | yes ("ATVX", with its own settings screen) |
+| 13 | MadMax | `madmax` | no | yes ("Mad Max") |
+
+**Louisiana, Washington and New York** are mentioned nowhere else: not in
+the menus, the scripts or the archives. They are only in this table, which
+suggests they were planned locations for the car-combat game. `rhino`
+appears twice in the archive table (an alias for ID 9).
+
+### The single-player level select
+
+`Frontend/SinglePlayer.fex` builds a nine-entry menu from that list (IDs
+`ID_NEVADA`, `ID_COLORADO`, `ID_SANFRAN`, `ID_TEST`, `ID_RHINO`,
+`ID_SONY_RHINO`, `ID_NINTENDO_RHINO`, `ID_ATVX` and `ID_MADMAX`). Picking
+anything other than Sony or Nintendo would ask for an archive the disc doesn't
+have. *(Unverified in-game: whether the engine fails cleanly or crashes.)*
+
+**Open question:** `Debug.xml` is read by the executable (its keys are
+referenced in code), and it says `Environment="Desert"`, which maps to the
+missing `desert` archive. Yet the demo runs in a Rhino world. Either the
+release path ignores this key, or something overrides it; this still needs
+tracing from the `Debug.xml` parser.
 
 The "Sony" and "Nintendo" labels suggest Climax prepared the Rhino demo for
 two different publishers. The **SRhino** world is much larger (2,446 world
@@ -189,6 +218,19 @@ is in [LUA_API.md](LUA_API.md). The notable unused ones:
 | `Ruler.*` (all 9) | distance and facing tests between objects (`IsBehind`, `IsLeftOf`, ...) |
 | `Debug.BreakPoint`, `DrawSphere`, `DumpObjectTable`, `TestCreation` | script debugging aids |
 | `Camera:` 17 of 20 methods | subject tracking, framing zoom, depth of field, camera shake (`SetJitter`), "humanise" |
+
+The script **object** classes tell the same story (full list in
+[LUA_API.md](LUA_API.md)):
+
+| Class | Methods | Used by the demo | Notable unused methods |
+|---|---|---|---|
+| `Vehicle` | 28 | 0 (vehicles are only created) | `FireWeapon`, `DestroyVehicle`, `Get/SetArmourLevel`, separate front/back/left/right health, `MoveTo`, `TurnTo` |
+| `Agent` (the player and NPCs) | 41 | 6 (`Ride`, `SwapCharacter`, `IsDriving`, `FreezeControls`, `RestoreControls`, `AnimFinished`) | `AddWeapon`, `EquipWeapon`, `DriveVehicle`, `AttachToVehicle`, `SetBehaviour`, `UseTrack`, `PlayAnim`, `IsDead` |
+| `Trigger` | 11 | 0 | `Enable`, `Disable`, plus radar helpers |
+
+All three share radar methods (`ShowOnRadar`, `SetRadarColour`, `FlashFor`,
+...) for a minimap the demo doesn't have. The weapon and per-side armour
+methods belong to the car-combat game.
 
 ---
 
@@ -268,4 +310,5 @@ asset fails to load), `clip.bog`, `Seethru.bog`, `white.bog`, and
 - [ ] Check the veggie/foliage tables for the NRhino plants listed as unplaced.
 - [ ] Work out the `.bac`, `.bog`, `.rom` and `.pingu` formats so the unused
       models and animations can be previewed.
-- [ ] Trace `ID_RHINO` (the third rhino entry with no matching archive).
+- [ ] Trace how the boot environment is chosen despite `Environment="Desert"`
+      in `Debug.xml`.
