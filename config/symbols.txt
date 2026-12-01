@@ -121,3 +121,10 @@
 000B5260 Lua_Camera_Create func          # Camera:Create
 000B6A90 Lua_Agent_Create func           # Agent:Create
 000B0330 Lua_Agent_Message_helper func   # also tags itself "Agent:Message()"
+
+# --- agents, characters, riding (see docs/STRUCTS.md) -------------------------
+000A01D0 LuaArg_GetAgentProxy func       # (L, field, ..., out) -> table field whose Class == "cAgentProxy"
+000A0A60 cObjectAgent__SetControlledObject func  # agent+0x140 = obj; obj+0x48 = agent
+000AB170 cObjectAgent__GetControlledObject func  # vtable slot 0C (base cObject returns this)
+000AB180 cObjectAgent__GetControlledObject_c func # slot 0B, const twin
+0007A350 cGameWorldViewport__SetAgent func  # this+0xF4 = agent; retargets camera at this+0xF8 (called by SwapCharacter)

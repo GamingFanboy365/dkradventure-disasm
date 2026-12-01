@@ -10,17 +10,19 @@ Adventure**, a GameCube Diddy Kong Racing sequel that was never made.
   parts the demo uses
 - [docs/FORMATS.md](docs/FORMATS.md): XBE layout, archive formats, engine
   modules
+- [docs/STRUCTS.md](docs/STRUCTS.md): structure layouts recovered so far
+  (agents, characters, riding, configs)
 
 ## Progress
 
 <!-- progress:start -->
-**Overall completion: 15.03%** `███░░░░░░░░░░░░░░░░░`
+**Overall completion: 15.05%** `███░░░░░░░░░░░░░░░░░`
 
 | Area | Classified | Named | Class known | Completion | Functions named |
 |---|---|---|---|---|---|
-| Game code (.text) | 99.82% | 8.67% | 15.56% | **16.45%** | 2,173 / 24,880 |
+| Game code (.text) | 99.82% | 8.69% | 15.55% | **16.47%** | 2,180 / 24,880 |
 | XDK libraries | 83.24% | 10.30% | 0.00% | **10.30%** | 533 / 3,983 |
-| **All code** | 95.76% | 9.05% | 11.97% | **15.03%** | 2,706 / 28,863 |
+| **All code** | 95.76% | 9.06% | 11.97% | **15.05%** | 2,713 / 28,863 |
 
 *Classified* = code-section bytes that are either decoded instructions or data the code refers to (padding excluded); the rest is still unknown. *Named* = function bytes with a real name. *Class known* = RTTI says which class the virtual function belongs to, but not what it does. *Completion* = named + ½ class-known, by bytes. Regenerate with `make progress`.
 <!-- progress:end -->
