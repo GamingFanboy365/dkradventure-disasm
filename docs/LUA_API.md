@@ -23,6 +23,19 @@ Methods shared by all three classes (radar and position helpers) live
 in the common proxy base and are named `Lua_ObjectProxy_*`. The
 `Player` object in scripts is an `Agent`. Method usage is matched by `:Method`, so a ✔ means some script calls a method of that name on some object.
 
+Behind each script name is a C++ class, named by the handlers' own error strings (`Class::Method: ...`):
+
+| Script name | C++ class |
+|---|---|
+| `Game` | `cGameModule` |
+| `HUD` | `cHUDModule` |
+| `Mission` | `cMissionModule` |
+| `Ruler` | `cRulerModule` |
+| `Cutscene` | `cCutsceneModule` |
+| `Agent` | `cAgentProxy` |
+| `Vehicle` | `cVehicleProxy` |
+| `Trigger` | `cTriggerProxy` |
+
 ## Debug  (5 functions)
 
 | Function | Handler | Address | Used |

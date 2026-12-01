@@ -38,10 +38,28 @@ def tier(name):
     return "named"
 
 
+LABEL = re.compile(r"^(?:glabel )?([A-Za-z_][A-Za-z0-9_]*):?$")
+
+
 def coverage(asmdir, section):
+    """Return (code, referenced data, unknown) byte counts for a section.
+
+    Non-instruction bytes count as referenced data when the nearest label
+    above them is a data label (dat_/jtbl_/str_ or any named non-function
+    symbol that code refers to); bytes after a function body with no label of
+    their own are unknown."""
     fn = os.path.join(asmdir, section.lstrip(".").lower() + ".s")
-    code = data = 0
+    code = data = unknown = 0
+    in_data = False
     for line in open(fn):
+        line = line.rstrip("\n")
+        if line.startswith("glabel "):
+            in_data = False
+            continue
+        lm = LABEL.match(line)
+        if lm:
+            in_data = not lm.group(1).startswith("loc_")
+            continue
         m = LINE.match(line)
         if not m:
             continue
@@ -50,10 +68,14 @@ def coverage(asmdir, section):
         if op in (".byte", ".long", ".asciz"):
             if op == ".byte" and set(raw) <= {"cc", "90"}:
                 continue  # alignment padding
-            data += len(raw)
+            if in_data or op != ".byte":
+                data += len(raw)
+            else:
+                unknown += len(raw)
         else:
             code += len(raw)
-    return code, data
+            in_data = False
+    return code, data, unknown
 
 
 def bar(pct, width=20):
@@ -69,7 +91,7 @@ def main():
     groups = {"Game code (.text)": [".text"], "XDK libraries": LIB_SECTIONS}
     rows = []
     totals = {"named": 0, "class": 0, "unnamed": 0, "count_named": 0, "count": 0,
-              "code": 0, "data": 0}
+              "code": 0, "data": 0, "unknown": 0}
     for label, secs in groups.items():
         t = {"named": 0, "class": 0, "unnamed": 0, "count_named": 0, "count": 0}
         for f in funcs:
@@ -80,17 +102,19 @@ def main():
             t["count"] += 1
             if k == "named":
                 t["count_named"] += 1
-        code = data = 0
+        code = data = unknown = 0
         for s in secs:
-            c, d = coverage(asmdir, s)
+            c, d, u = coverage(asmdir, s)
             code += c
             data += d
+            unknown += u
         total = t["named"] + t["class"] + t["unnamed"]
-        rows.append((label, t, total, code, data))
+        rows.append((label, t, total, code, data, unknown))
         for k in ("named", "class", "unnamed", "count_named", "count"):
             totals[k] += t[k]
         totals["code"] += code
         totals["data"] += data
+        totals["unknown"] += unknown
 
     def pcts(t, total):
         named = 100 * t["named"] / total
@@ -99,23 +123,26 @@ def main():
 
     all_total = totals["named"] + totals["class"] + totals["unnamed"]
     _n, _c, headline = pcts(totals, all_total)
-    cov_all = 100 * totals["code"] / (totals["code"] + totals["data"])
+    cov_all = 100 * (totals["code"] + totals["data"]) / \
+        (totals["code"] + totals["data"] + totals["unknown"])
 
     out = []
     out.append(f"**Overall completion: {headline:.2f}%** `{bar(headline)}`")
     out.append("")
-    out.append("| Area | Disassembled | Named | Class known | Completion | Functions named |")
+    out.append("| Area | Classified | Named | Class known | Completion | Functions named |")
     out.append("|---|---|---|---|---|---|")
-    for label, t, total, code, data in rows:
+    for label, t, total, code, data, unknown in rows:
         named, cls, comp = pcts(t, total)
-        cov = 100 * code / (code + data)
+        cov = 100 * (code + data) / (code + data + unknown)
         out.append(f"| {label} | {cov:.2f}% | {named:.2f}% | {cls:.2f}% | **{comp:.2f}%** "
                    f"| {t['count_named']:,} / {t['count']:,} |")
     n, c, comp = pcts(totals, all_total)
     out.append(f"| **All code** | {cov_all:.2f}% | {n:.2f}% | {c:.2f}% | **{comp:.2f}%** "
                f"| {totals['count_named']:,} / {totals['count']:,} |")
     out.append("")
-    out.append("*Disassembled* = bytes decoded as instructions (padding excluded). "
+    out.append("*Classified* = code-section bytes that are either decoded "
+               "instructions or data the code refers to (padding excluded); the "
+               "rest is still unknown. "
                "*Named* = function bytes with a real name. *Class known* = "
                "RTTI says which class the virtual function belongs to, but not "
                "what it does. *Completion* = named + ½ class-known, by bytes. "

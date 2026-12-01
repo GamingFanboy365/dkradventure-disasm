@@ -14,15 +14,15 @@ Adventure**, a GameCube Diddy Kong Racing sequel that was never made.
 ## Progress
 
 <!-- progress:start -->
-**Overall completion: 11.99%** `██░░░░░░░░░░░░░░░░░░`
+**Overall completion: 12.25%** `██░░░░░░░░░░░░░░░░░░`
 
-| Area | Disassembled | Named | Class known | Completion | Functions named |
+| Area | Classified | Named | Class known | Completion | Functions named |
 |---|---|---|---|---|---|
-| Game code (.text) | 99.29% | 4.46% | 16.08% | **12.50%** | 1,266 / 25,147 |
-| XDK libraries | 70.58% | 10.30% | 0.00% | **10.30%** | 533 / 4,012 |
-| **All code** | 92.27% | 5.81% | 12.37% | **11.99%** | 1,799 / 29,159 |
+| Game code (.text) | 99.82% | 4.80% | 16.08% | **12.84%** | 1,310 / 25,143 |
+| XDK libraries | 83.24% | 10.30% | 0.00% | **10.30%** | 533 / 4,012 |
+| **All code** | 95.76% | 6.07% | 12.37% | **12.25%** | 1,843 / 29,155 |
 
-*Disassembled* = bytes decoded as instructions (padding excluded). *Named* = function bytes with a real name. *Class known* = RTTI says which class the virtual function belongs to, but not what it does. *Completion* = named + ½ class-known, by bytes. Regenerate with `make progress`.
+*Classified* = code-section bytes that are either decoded instructions or data the code refers to (padding excluded); the rest is still unknown. *Named* = function bytes with a real name. *Class known* = RTTI says which class the virtual function belongs to, but not what it does. *Completion* = named + ½ class-known, by bytes. Regenerate with `make progress`.
 <!-- progress:end -->
 
 | | |
@@ -109,14 +109,14 @@ Names are applied in this priority order:
 | `tools/xdksig.py` | XDK library signature matcher (reads XbSymbolDatabase as data) |
 | `tools/progress.py` | Progress metrics; updates the table above |
 | `tools/luadoc.py` | Generates `docs/LUA_API.md` |
-| `tools/archive.py` | List/extract the `.bin`/`.imp` archives (with LZSS) |
+| `tools/archive.py` | List/extract the `.bin`/`.imp` archives (with LZSS); raw files only, no format conversion yet |
 | `tools/xboxkrnl.py` | Kernel export ordinal table (from nxdk, CC0) |
 
 ## Next steps
 
-- Trace the `Debug.xml` parser to find out how the boot environment is
-  chosen (it says `Desert`, but the demo loads a Rhino world).
 - Name the remaining LIBCMT and Lua core functions (most of the unnamed
   `.text` code between `0x157000` and `0x172000` is Lua 5.0).
 - Name the 80 object-method handlers' callees: the Agent/Vehicle classes
   behind them are the core of the gameplay code.
+- Later: an asset converter (`.bog` textures → PNG, models → OBJ/glTF,
+  `.bac` animations, `.xwb` audio banks) on top of `tools/archive.py`.

@@ -135,17 +135,42 @@ appears twice in the archive table (an alias for ID 9).
 
 ### The single-player level select
 
-`Frontend/SinglePlayer.fex` builds a nine-entry menu from that list (IDs
-`ID_NEVADA`, `ID_COLORADO`, `ID_SANFRAN`, `ID_TEST`, `ID_RHINO`,
-`ID_SONY_RHINO`, `ID_NINTENDO_RHINO`, `ID_ATVX` and `ID_MADMAX`). Picking
-anything other than Sony or Nintendo would ask for an archive the disc doesn't
-have. *(Unverified in-game: whether the engine fails cleanly or crashes.)*
+`Frontend/SinglePlayer.fex` has **two** level-select layers, and the
+`SalesPitch` switch decides which one the game shows:
 
-**Open question:** `Debug.xml` is read by the executable (its keys are
-referenced in code), and it says `Environment="Desert"`, which maps to the
-missing `desert` archive. Yet the demo runs in a Rhino world. Either the
-release path ignores this key, or something overrides it; this still needs
-tracing from the `Debug.xml` parser.
+| Layer | Buttons → environment ID | Shown when |
+|---|---|---|
+| `LAYER_SINGLE_SALES` | Rhino → 9, ATVX → 12, Mad Max → 13, Nintendo → 10, Sony → 11 | `SalesPitch` on: **the default, and what a disc boot gets** |
+| `LAYER_SINGLE_MAIN` | Nevada → `Desert`, Colorado, San Fransico → `SanFran`, Test Level | `SalesPitch` off, which needs a dev-kit boot with `Debug.xml` (see below) |
+
+The sales-pitch buttons are handled in `cStateSinglePlayerMain__vfunc_07`,
+which passes the ID to `cGameSetup_SetEnvironment`. Only **Nintendo** and
+**Sony** have archives on the disc; Rhino, ATVX and Mad Max ask for `rhino`,
+`atvx` and `madmax`, which are missing. The whole developer layer (Nevada,
+Colorado, San Francisco, Test Level) is hidden on a normal boot.
+*(Unverified in-game: what happens when a missing archive is requested.)*
+
+### How the boot settings are chosen (resolved)
+
+`Debug.xml` is **not read on a normal disc boot**. At startup,
+`ParseHostCommandLine` looks for `-host devkit|cd|testkit|proview` and stores
+the result in `g_HostType`. With no arguments it stays `cd`, and
+`LoadDebugXml` returns immediately when `IsCDHost()` is true. The game then
+uses the defaults from `cDebugConfig_ctor`:
+
+| Setting | Default on disc boot | Value in the `Debug.xml` on the disc |
+|---|---|---|
+| `TryArchiveFirst` | yes | No |
+| `EnableTweakVars` | no | Yes |
+| `SkipFrontend` | no | Yes |
+| `SalesPitch` | **yes** | No |
+| `Environment` | 4 (Desert) | Desert |
+
+So the `Debug.xml` shipped on the disc describes a developer setup (skip the
+menus, boot straight into the desert test level, tweak vars on). A retail-style
+boot never applies it. That is why the demo reaches the Rhino worlds through
+the sales-pitch menu instead. The level actually loaded comes from the race
+setup (`g_pGameSetup + 0x43C`), not from the debug config's `Environment`.
 
 The "Sony" and "Nintendo" labels suggest Climax prepared the Rhino demo for
 two different publishers. The **SRhino** world is much larger (2,446 world
@@ -159,8 +184,6 @@ Leftover skydomes for missing levels sit in `archive.imp:/Worlds/SkyDomes/`:
 Both Rhino worlds still say `mTrackName="Desert"` in their `settings.xml`,
 copied from the Nevada desert level.
 
-There is also a separate sales-pitch menu layer, `LAYER_SINGLE_SALES`,
-controlled by the `SalesPitch` switch in `Debug.xml` (off by default).
 
 ---
 
@@ -237,8 +260,10 @@ methods belong to the car-combat game.
 ## 5. Debug and development features
 
 ### `Debug.xml` (loose on disc)
-The demo boots with **`SkipFrontend="Yes"`**, so the whole front end (main
-menu, level select, options) is skipped by default. Other switches:
+This file is **only read when the game is started with a
+`-host devkit|testkit|proview` argument**. A normal disc boot ignores it and
+uses built-in defaults (see "How the boot settings are chosen" above). The
+switches it sets for a dev-kit boot:
 
 | Switch | Default |
 |---|---|
@@ -310,5 +335,5 @@ asset fails to load), `clip.bog`, `Seethru.bog`, `white.bog`, and
 - [ ] Check the veggie/foliage tables for the NRhino plants listed as unplaced.
 - [ ] Work out the `.bac`, `.bog`, `.rom` and `.pingu` formats so the unused
       models and animations can be previewed.
-- [ ] Trace how the boot environment is chosen despite `Environment="Desert"`
-      in `Debug.xml`.
+- [ ] Test on hardware or an emulator what a missing environment archive does
+      (Rhino / ATVX / Mad Max buttons).

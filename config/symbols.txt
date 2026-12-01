@@ -22,19 +22,52 @@
 0015FEA0 lua_pushfstring func
 001621A0 lua_pushcclosure func
 
+# identified from the Lua 5.0 standard-library handlers' call sequences
+00157DE0 lua_xmove func
+00157E50 lua_gettop func
+00158020 lua_iscfunction func
+00158060 lua_isstring func
+001580E0 lua_toboolean func
+00158260 lua_pushnil func
+001582A0 lua_pushboolean func
+001582F0 lua_getmetatable func
+001583B0 lua_setmetatable func
+00158480 lua_getgcthreshold func
+00158490 lua_getgccount func
+0015B8D0 lua_checkstack func
+0015B930 lua_isnumber func
+0015B980 lua_rawequal func
+0015BB90 lua_rawget func
+0015BBE0 lua_rawgeti func
+0015D790 lua_rawseti func
+0015F250 lua_tostring func
+0015F2C0 lua_pushlstring func
+0015F3F0 lua_setgcthreshold func
+0015F900 lua_call func
+0015F950 lua_pcall func
+0015F9C0 lua_concat func
+0015FF00 lua_error func
+00160FB0 lua_newthread func
+00161020 lua_next func
+
 # --- Lua internals ---------------------------------------------------------
 0015B020 luaH_set func
 0015D2A0 luaV_settable func
 
 # --- Lua auxiliary library (lauxlib.c) --------------------------------------
 00168D50 luaL_callmeta func
+00168B30 luaL_where func
+00168BA0 luaL_error func
 00168E10 luaL_openlib func
+00168FC0 luaL_setn func
+00169090 luaL_getn func
 0016B3C0 luaL_argerror func
 0016B550 luaL_checklstring func
 0016B620 luaL_checknumber func
 
 # --- C runtime ----------------------------------------------------------------
 00214290 _ftol func
+0021580D strtoul func
 002154A3 floor func
 
 # --- Environments / level loading -------------------------------------------
@@ -44,3 +77,25 @@
 0031D0E8 g_EnvironmentNames            # cEnumTable {EnvironmentNameTable, 14}
 0031D0F4 g_EnvironmentArchiveNames     # cEnumTable {EnvironmentArchiveNameTable, 15}
 00080D70 InitEnvironmentArchive func   # opens <archive name of config+0x43C> as "EnvironmentArchive"
+0006D710 cGameSetup_SetEnvironment func  # this+0x43C = id, this+0x440 = display name
+0032D208 g_pGameSetup                     # holds the chosen environment (+0x43C)
+
+# --- Host / boot configuration ----------------------------------------------
+00322264 g_HostType                      # -1 devkit, 0 cd (default), 1 testkit, 2 proview
+00125960 GetHostType func
+00125970 SetHostType func
+00125980 IsDevkitHost func
+00125990 IsTestkitOrProviewHost func
+001259B0 IsCDHost func                   # true on a normal disc boot
+00125B00 ParseHostCommandLine func       # "-host devkit|cd|testkit|proview"
+
+# --- Debug.xml -----------------------------------------------------------------
+0032D200 g_pDebugConfig
+0004B430 cDebugConfig_ctor func          # defaults used on disc boots (see docs/UNUSED.md)
+0004B500 cDebugConfig_Serialise func     # reads the Debug.xml keys
+0004DA70 LoadDebugXml func               # skipped entirely when IsCDHost()
+
+# --- named by their own error strings ("Class::Method: ...") -------------------
+00098F90 B1Model__Create func
+000A7CB0 cVehicleProxy__LuaCreate func   # Vehicle:Create
+000B63D0 cTriggerProxy__LuaCreate func   # Trigger:Create

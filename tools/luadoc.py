@@ -14,6 +14,13 @@ from collections import OrderedDict
 
 STD = {"base", "coroutine", "debug", "math", "string", "table"}
 
+# from the handlers' "Class::Method:" error strings
+CPP_CLASSES = {
+    "Game": "cGameModule", "HUD": "cHUDModule", "Mission": "cMissionModule",
+    "Ruler": "cRulerModule", "Cutscene": "cCutsceneModule",
+    "Agent": "cAgentProxy", "Vehicle": "cVehicleProxy", "Trigger": "cTriggerProxy",
+}
+
 
 def main():
     ap = argparse.ArgumentParser()
@@ -67,6 +74,12 @@ def main():
             "`Player` object in scripts is an `Agent`. "
             "Method usage is matched by `:Method`, so a ✔ means some script calls a "
             "method of that name on some object.", ""]
+
+    out += ["Behind each script name is a C++ class, named by the handlers' own "
+            "error strings (`Class::Method: ...`):", "",
+            "| Script name | C++ class |", "|---|---|"]
+    out += [f"| `{k}` | `{v}` |" for k, v in CPP_CLASSES.items()]
+    out.append("")
 
     eng = [l for l in libs if l not in STD and l not in methods]
     eng += [l for l in libs if l in methods]
