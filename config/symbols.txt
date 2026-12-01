@@ -133,3 +133,18 @@
 0032D1FC g_pMemProfiler
 001F6BE0 cMemProfiler__Push func         # (label) open a named scope
 001F6C80 cMemProfiler__Pop func          # (label) record memory used inside the scope
+
+# --- game state machine (cGameState; 30 states). One implementation per slot is
+# named here; name_virtuals() spreads the names to every state.
+#   02 Enter       cStateLoadGameWorld does all its loading here; layers fetch their UI layer
+#   03 Exit        every override frees memory
+#   04 Activate    layers ask the layer manager to show their UI layer   (moderate confidence)
+#   05 Deactivate  layers ask it to hide it                              (moderate confidence)
+#   06 Update      cStateGameWorld's per-frame physics/network update
+#   07 HandleMessage  menu states switch on message type / button IDs; base returns 1
+00072C20 cStateLayer__Enter func
+00072C40 cStateLayer__Activate func
+00072C60 cStateLayer__Deactivate func
+000725D0 cStateLayer__HandleMessage func
+000912C0 cStateGameWorld__Update func
+000707A0 cStateFrontEnd__Exit func

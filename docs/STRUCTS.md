@@ -54,6 +54,27 @@ Derives from `cObjectDrivable`, which is why animals can be ridden.
 `SetControlledObject`, then calls `SetAgent` on every game viewport so the
 camera follows the new body.
 
+## `cGameState` (game and front-end state machine)
+
+30 states derive from `cGameState`; menu screens also derive from
+`cStateLayer`, which owns one front-end UI layer.
+
+| Slot | Method | Evidence |
+|---|---|---|
+| `00` | scalar deleting destructor | |
+| `01` | returns `"Not known"` (debug name?), never overridden | |
+| `02` | `Enter` | `cStateLoadGameWorld` loads the level here; layers look up their UI layer |
+| `03` | `Exit` | every override frees memory |
+| `04` | `Activate` | layers show their UI layer *(moderate confidence)* |
+| `05` | `Deactivate` | layers hide their UI layer *(moderate confidence)* |
+| `06` | `Update` | `cStateGameWorld`'s per-frame physics and network update |
+| `07` | `HandleMessage` | menu states switch on the message type and button IDs |
+
+| `cStateLayer` offset | Meaning |
+|---|---|
+| `+0x0C` | the UI layer, looked up in `Enter` |
+| `+0x10` | layer name (`cString`) |
+
 ## Game setup (`g_pGameSetup`)
 
 | Offset | Type | Meaning | Evidence |
