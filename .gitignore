@@ -1,0 +1,12 @@
+# Game files are copyrighted: supply your own copy, never commit them.
+baserom/*
+!baserom/README.md
+!baserom/default.xbe.sha1
+ddk/
+extracted/
+
+# Generated output (rebuild with `make`)
+asm/
+build/
+__pycache__/
+*.pyc

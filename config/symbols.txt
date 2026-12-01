@@ -1,0 +1,5 @@
+# Hand-named symbols. Format:  ADDRESS  NAME  [func]   # comment
+# These override every automatically generated name in asm/.
+# Add `func` to force an address to be treated as a function entry.
+
+00209677 _mainXapiStartup func   # XBE entry point (XAPI CRT startup)

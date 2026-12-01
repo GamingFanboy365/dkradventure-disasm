@@ -1,0 +1,113 @@
+# File formats
+
+## Disc layout (`ddk/`)
+
+| File | What |
+|---|---|
+| `default.xbe` | The executable (see below) |
+| `Game.xml` | Platform render/input settings (PC values; Xbox/PS2 sections empty) |
+| `Debug.xml` | Boot-time debug switches (see [UNUSED.md](UNUSED.md#4-debug-and-development-features)) |
+| `archive.bin` / `archive.imp` | Shared archive: setup XML, characters, vehicles, weapons, front end, HUD, fonts, shaders, generic world models, skydomes |
+| `nrhino.bin` / `nrhino.imp` | "Nintendo Rhino" world |
+| `srhino.bin` / `srhino.imp` | "Sony Rhino" world |
+| `Sound/Characters/Character.xwb`, `Sound/Environments/Env.xwb`, `Sound/Vehicles/Vehicle.xwb` | XACT wave banks |
+| `Sound/Music/*.wma` | Streamed music (WMA v8, 128 kbps) |
+| `Sound/dsstdfx.bin` | Standard DirectSound DSP effects image from the XDK |
+
+## XBE (`default.xbe`)
+
+`python3 tools/xbe.py baserom/default.xbe`
+
+| Section | VAddr | Size | Contents |
+|---|---|---|---|
+| `.text` | 00011000 | 0x21C464 | Game, engine, Lua 5.0 and C runtime |
+| `D3D` | 0022D480 | 0x20504 | XDK Direct3D 8 |
+| `D3DX` | 00251480 | 0x504C | XDK D3DX |
+| `XGRPH` | 002564E0 | 0x235C4 | XDK XGraphics |
+| `DSOUND` | 0027A720 | 0x260FC | XDK DirectSound |
+| `WMADEC` | 002A0AA0 | 0x1B2D4 | XDK WMA decoder |
+| `XNET` | 002BBD80 | 0x11980 | XDK networking |
+| `XPP` | 002CD700 | 0x65E4 | XDK peripheral (controller) port |
+| `.rdata` | 002D3D00 | 0x45C6C | Constants, strings, vtables, RTTI; **kernel thunk table at the start** |
+| `.data` | 00319980 | 0x1380C | Initialised globals (+0xD774 bss) |
+| `DOLBY` | 0033A900 | 0x716C | Dolby Digital encoder DSP image |
+| `.XTLID` | 00341A80 | 0x11A8 | XDK title-ID / library-ID table |
+
+Entry point: `0x00209677` (`_mainXapiStartup`). The image is signed with dev
+keys, and the entry point is XOR'd with the debug key `0x94859D4B`.
+
+### Engine namespaces (from RTTI)
+These are the codenames of Climax's engine modules. The number is how many
+classes with vtables each namespace has.
+
+`Plancake` 99 · `Wittgenstein` 35 (AI behaviours) · `Quark` 34 (particles) ·
+`MetallicaFX` 32 · `Net` 27 · `Crayon` 20 (lighting) · `Store` 19 · `Smash` 18 ·
+`B1Model` 18 · `Tooter` 17 (audio?) · `Terrain` 17 · `Oats` 15 (serialisation) ·
+`Gabe` 15 · `Savage` 14 (geometry) · `Wahoo` 10 (streamed terrain objects) ·
+`TweakVar` 10 · `Pingu` 10 (`.pingu` models) · `Odeon` 10 · `Lego` 10 ·
+`Dyne1` 8 (physics) · `Coffee` 8 · `NServer` 6 · `LumberJack` 6 (profiling) ·
+`Bass` 6 (resource manager) · `Core` 4 · `Boom` 4 · `Bantam` 3 · `NIP` 3 ·
+`OddJob` 2 (job system) · `NFile` 2
+
+Source paths embedded in assert strings look like `../Metallica\<dir>/<file>.cpp`
+and `../libs/Lua/Lua5Core\<file>.cpp`.
+
+## Archive index (`*.bin`)
+
+`python3 tools/archive.py list ddk/archive.bin`
+
+The index is a serialised object tree:
+
+```
+u32 header                  0x00020040
+object := F0 0D AB CD  u32 type_hash  field*  object*  DE AD DC BA
+field  := u32 field_hash  value
+```
+
+| Type hash | Object |
+|---|---|
+| `4939A99A` | root (field `version` f32 = 1.0) |
+| `883F44F4` | archive (fields `imp_name`, `flag`) |
+| `3B763986` | directory (`name`, `path`) |
+| `D35266D1` | file (`name`, `offset`, `size`, `compression`) |
+
+| Field hash | Name | Encoding |
+|---|---|---|
+| `48E65B4B` | version | f32 |
+| `3A8274CC` | imp file name | u16 len + chars |
+| `B3CD22BE` | flag ("false") | u16 len + chars |
+| `01EE2EC7` | name | u16 len + chars |
+| `5499DBCE` | path | u16 len + chars |
+| `A1593019` | offset in `.imp` | u64 |
+| `2BEAB2CB` | stored size | u64 |
+| `111D987D` | compression (`lzss` / `none`) | u16 len + chars |
+
+Once the root object closes, the rest of the file is uninitialised sector
+slack: random leftover memory, which the parser ignores.
+
+## Archive data (`*.imp`)
+
+Starts with `iMp0 FF FF FF FF`. Each file is stored at its `offset`:
+
+- `none`: raw bytes.
+- `lzss`: a 12-byte header `{u32 checksum?, u32 method = 1, u32 uncompressed_size}`
+  followed by standard LZSS: 4 KiB ring buffer zero-filled, first write
+  position 0xFEE, flag byte read LSB first (1 = literal), and a 2-byte match
+  `offset = b0 | (b1 & 0xF0) << 4`, `length = (b1 & 0x0F) + 3`.
+
+## Asset extensions seen
+
+| Ext | Guess |
+|---|---|
+| `.bac` | skeletal animation clip (`BAC 2.05` magic) |
+| `.skel` / `.bas` | skeleton / skeleton binding |
+| `.pingu` | model (the `Pingu` namespace) |
+| `.rom` | render object / mesh |
+| `.bog` | texture |
+| `.bed` | sprite/font atlas descriptor |
+| `.ker` | font kerning |
+| `.hsc` / `.kdt` / `.clm` | physics shape / collision kd-tree / collision model |
+| `.bum` | ? (burning barrel FX) |
+| `.fex` / `.feb` / `.fpj` | front-end layout (XML) / its binary form / front-end project |
+| `.aid` / `.spl` / `.heat` | AI data / splines / heat-haze map |
+| `.lua` | Lua 5.0 scripts (plain text) |

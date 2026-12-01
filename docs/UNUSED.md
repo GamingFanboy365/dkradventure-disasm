@@ -1,0 +1,246 @@
+# Unused and leftover content
+
+This demo is unusual. It was built quickly on top of the engine and data of
+another Climax project, so most of what's on the disc has nothing to do with
+Diddy Kong. Below is everything found so far that the demo never uses, or only
+uses through debug options.
+
+"Unused" here means no reference was found in the demo's Lua scripts, world
+XML, or the XBE's string table. Entries marked *(unverified)* are still
+suspected; tracing the code paths in the disassembly should settle them.
+
+Use `tools/archive.py` to look at any of these files yourself (see
+[FORMATS.md](FORMATS.md)).
+
+---
+
+## 1. Leftovers from a vehicular-combat game ("Damage Inc.")
+
+The engine is codenamed **Metallica**, and the archive is full of assets for
+a car-combat game. Several names point to it: the music files
+`damageincintro.wma`, `dinc.wma` and `dinc_int.wma` ("Damage Inc."); the fonts
+`DamageMed` and `DamageSmall`; the `MetallicaFX` effect classes; and the
+characters below. The most likely explanation is that this is the cancelled
+Metallica-licensed vehicular combat game Climax was working on at the same
+time, and that the Diddy demo was built inside its codebase.
+
+### Vehicles (`archive.imp:/Vehicles/`)
+All have complete models, damage stages and setup data. None can be driven in
+the demo:
+
+`Armtruck`, `ATVXT`, `Beetle`, `Buggy`, `BuggyXT`, `Compact`, `DirtBikeXT`,
+`Hearse`, `Humvee`, `HumveeXT`, `Monster` (monster truck), `Mustang`,
+`Pickup`, `Ricer`, `Rig` (semi truck), `SUV`, `Van`, plus `Debris` and
+`Generic` part sets.
+
+`VehicleLists.xml` gives each vehicle armour levels (0–4) and per-level
+swappable body parts (doors, wings, bonnet, ...) that get knocked off as it
+takes damage. `HaloBlueprints.xml` and `MuzzleFlash.xml` set up headlight
+halos and vehicle-mounted guns.
+
+### Weapons (`archive.imp:/Weapons/`)
+50 weapon models (`.pingu`) plus blueprint and FX XML, all unused:
+
+- Hand weapons: AK-47, AUG, Desert Eagle, generic handgun, MP5, Uzi, sawn-off,
+  shotgun, M60, grenade, molotov, C4, flamethrower, rocket launcher
+- Vehicle mounts: M2HB machine gun, light machine gun, minigun (base + barrel,
+  plus `NV`-prefixed variants), missile launchers and boxes, mortar, mini
+  howitzer, mines, autogun turret
+- Placeholder "temp" weapons: `tempcannon`, `tempflamer`, `tempheavymachgun`,
+  `templightmachgun`, `tempmissilelaunch`, `tempmortor`, `temprocketcar`
+- `turretbase_test` / `turretmplate_test`
+- `Copy of WeaponBlueprints.xml`: an accidentally shipped Windows Explorer
+  "Copy of" duplicate of the weapon definitions.
+
+### Pick-up items (`archive.imp:/Items/`)
+`Binoculars`, `Medikit` (`HealthPack`) and `Wrench` (repair), each with a
+model and collision.
+
+### Human characters (`archive.imp:/Characters/newCharacters/`)
+`beckett`, `boctor`, `cyclops`, `drfeelgood`, `guard`, `horsemen`, `madam`,
+`sandman`, a `Mechanic`, and four biker colour variants (`BikerBlue`/`Green`/
+`Grey`/`Orange`, each in two naming styles). Several names match Metallica
+song titles ("The Four Horsemen", "Enter Sandman", ...).
+
+Each level's `CharacterPool.xml` still reserves **three `Beckett` characters**
+and allocates zero of the others. The same file also lists `nVidiaCyclops`
+and `nVidiaBeckett` skeletons, which suggests Nvidia-branded demo versions of
+those models.
+
+### Animations (`archive.imp:/Animations/`)
+- `GogglesAnims` (38 clips): getting into and out of a car through either
+  door, bailing out, being run over, and idle/walk/run sets for handgun,
+  shotgun and AK.
+- `newAnims` (158 clips): an AK reload and more of the same.
+- `TestAnims`: `dan_idle01/02`, `dan_run01`, `dan_walk01`, `dan_spotturn01`,
+  `lean_back`, `lean_left`, `testanim`, all for a test skeleton called
+  **Dan** (`Characters/Skeletons/Dan.skel`).
+- `ATVbloke.skel`: a rider skeleton for the ATV.
+
+### Music (`archive.imp:/Sound/Music/`)
+| File | Notes |
+|---|---|
+| `damageincintro.wma` | Intro track. Same length as `dinc_int.wma`; only 11 bytes in the WMA header differ |
+| `dinc.wma` | Main "Damage Inc." track |
+| `dinc_int.wma` | Duplicate of the intro |
+| `music.wma` | The track that `Setup/SoundDatabase.xml` names as the default music section |
+
+These four exist only inside `archive.imp`, not as loose files on the disc.
+
+### Front-end screens in the code
+The XBE still contains working state classes and UI layouts for:
+
+- **Weapon dealer**: buy/sell transactions, "left trunk"/"right trunk" weapon
+  slots, ammo. The prompts tell you to press *triangle* to cancel, which is
+  PlayStation wording (`LAYER_WEAPON_DEALER_SCREEN`).
+- **Garage**: vehicle list, current vehicle, selected vehicle specs
+  (`cStateGarageScreen`, `LAYER_GARAGE_SCREEN`).
+- **LAN search/join** for network play (`Frontend/LanSearchJoin.fex`, the
+  `Net` and `NServer` classes).
+- **Race config screen** (`cStateRaceConfigScreen`).
+
+---
+
+## 2. Unused levels (single-player level select)
+
+`Frontend/SinglePlayer.fex` and the XBE define a level-select menu with nine
+entries. Only the two Rhino worlds exist on the disc.
+
+| Menu ID | On-screen label | Loads | Present? |
+|---|---|---|---|
+| `ID_NEVADA` | Nevada | `Desert` | **no world data** |
+| `ID_COLORADO` | Colorado | `Colorado` | **no world data** |
+| `ID_SANFRAN` | San Fransico *(sic)* | `SanFran` | **no world data** |
+| `ID_TEST` | Test Level | `TestLevel` | **no world data** |
+| `ID_ATVX` | ATVX | ATV extreme mode (`ID_ATVX_SETTINGS`) | **no world data** |
+| `ID_MADMAX` | Mad Max | `MadMax` | **no world data** |
+| `ID_RHINO` | Rhino | — | *(unverified)* |
+| `ID_SONY_RHINO` | Sony | `srhino.bin/.imp` | yes |
+| `ID_NINTENDO_RHINO` | Nintendo | `nrhino.bin/.imp` | yes |
+
+The "Sony" and "Nintendo" labels suggest Climax prepared the Rhino demo for
+two different publishers. The **SRhino** world is much larger (2,446 world
+files against 325 for NRhino).
+
+Leftover skydomes for missing levels sit in `archive.imp:/Worlds/SkyDomes/`:
+`colorado_mountains`, `colorado-hills`, `desert_*`, `xtream` (ATV Xtreme?),
+`Nvidia_Skydome` / `nvidia_001_2048x256`, and `Skydome_Day_harv` /
+`Skydome_Day_henry` (artist initials?).
+
+Both Rhino worlds still say `mTrackName="Desert"` in their `settings.xml`,
+copied from the Nevada desert level.
+
+There is also a separate sales-pitch menu layer, `LAYER_SINGLE_SALES`,
+controlled by the `SalesPitch` switch in `Debug.xml` (off by default).
+
+---
+
+## 3. Unused Diddy Kong Racing Adventure content
+
+- **Rideable animals besides the rhino**: `Bison`, `Squaw` and `RealRhino`
+  each have a skeleton, a model and walk/trot/gallop/idle animations. The
+  NRhino script starts the player on the **Bison**
+  (`Player:Ride{Animal = Bison}`). The SRhino script has that line commented
+  out. Instead, clicking the right stick swaps you to the `rhino` agent.
+- **`old idle.bac`**: older idle animations kept beside the current ones for
+  the Bison and Squaw.
+- **NRhino models not placed in the level**: the world's `Models/` folder
+  holds `TeePee`, `Tree_BigCherry`, `Tree_BigOak`, `StartSign`, `Grass_tuft`,
+  `Grassy_Ring`, `Palms_pair`, `Weeds`, `Dandelion_flower`, `Dandelion_seed`
+  and `GEN_Crate_Collision`. None of them appear in the level's instance model
+  table (`Mission1/Instances/models.xml`). A **start sign** model existing at
+  all points to a planned race start line. *(Veggie/foliage placement uses a
+  separate table, so some of the plants may still be scattered through it;
+  unverified.)*
+- Models that *are* placed in NRhino, for reference: palms, coconut, treasure
+  `chest`, prickly pear, aloe, `ENV03_Arch`, canyon rock, `Stone_Head`,
+  `Jungle_Gates`, `clam`, `Hut`, a pirate `Galleon`, and `Barrel_Diddy` (a
+  DK-branded barrel). These fit the pirate-lagoon and jungle-ruins areas from
+  the pitch.
+- **`ddkr3.wma` and `d.wma`**: loose music files on the disc (duplicated
+  inside `archive.imp`). Only `ddkr2.wma` is referenced, by the level scripts
+  and the XBE (`d:\Sound\music\ddkr2.wma`). The other two have no reference
+  found *(unverified; they may be picked by a hash or ID)*.
+- Diddy-specific code states: `cStateDiddySplash`, `cStateDiddyOverlays` and
+  `cStatePauseMenuDiddyMain`, which back `Game.SetupDiddySplash()` and
+  `Game.SetupDiddyOverlays()` in the scripts.
+
+---
+
+## 4. Debug and development features
+
+### `Debug.xml` (loose on disc)
+The demo boots with **`SkipFrontend="Yes"`**, so the whole front end (main
+menu, level select, options) is skipped by default. Other switches:
+
+| Switch | Default |
+|---|---|
+| `TryArchiveFirst` | No |
+| `LoadThreaded` | Yes |
+| `Environment` | Desert |
+| `EnableDebugLines` | Yes (only `Vehicles` lines on) |
+| `EnableTweakVars` | Yes |
+| `SalesPitch` | No |
+| HUD `DrawFPS` / `DrawDebugPanels` | Yes |
+| HUD `DrawProfiler`, `TerrainStats`, `DrawSafeArea`, `DrawWorldTime`, `DrawLuaInfo`, `DrawProxyPoolUtilisation`, `VehicleParamGraphs` | No |
+| Debug lines for Agents, Characters, Wahoos, Splines, StaticInstances, PhysicalInstances, Inventory, Veggies, Triggers, Cameras | No |
+| Tweak groups `TweakCameras`, `TweakEffects` | Yes |
+| Tweak groups `TweakSound`, `TweakAnimation`, `TweakLighting`, `TweakObjectComponents`, `TweakWheelParams`, `TweakProjectiles` | No |
+
+There are also debug pad bindings on controller 2 / F-keys:
+`PickupVehicle`, `HitVehicle`, `ExplodeVehicle`. All three only make sense in
+the car-combat game.
+
+### `Game.xml` (loose on disc)
+Holds PC renderer settings (1024×768 windowed, VSync and anti-aliasing notes)
+and empty `<Xbox/>` and `<PS2/>` sections, showing that the engine was
+multi-platform.
+
+### In the executable
+- **Tweak-variable system** (`TweakVar::*`, `NServer::TweakInterface`): live
+  editing of values, probably from a PC over the network.
+- **Profilers**: `LumberJack::cCPUProfiler`, `cGPUProfiler`,
+  `cHUDDebugProfiler`.
+- **Debug options menu**: `LAYER_OPTIONS_DEBUG` / `ID_DEBUG_OPTIONS`.
+- **XML memory log**, with a message saying it can't be written on CD builds.
+- **Build version string**: `Build version v%d.%02d`.
+
+### Init placeholders (`/Init/`, in every archive)
+`DebugPage`, `missing.bog` / `Missing.rom` / `Missing.pingu` (shown when an
+asset fails to load), `clip.bog`, `Seethru.bog`, `white.bog`, and
+**`goat.bog`**, an engine placeholder texture.
+
+### Source and Lua leftovers
+- `archive.imp:/Strings/Strings.cpp` and `Strings.h`: C++ source files
+  shipped by mistake in the archive. The six language string tables beside
+  them (`text_en_GB/en_US/de/fr/it/es.txt`) each contain only a single `NONE`
+  entry; localisation was never started.
+- `Worlds/Generic/GameLib.lua`: the shared Lua library, including helpers
+  for random characters, vehicles and vehicle weapons.
+- `Mission1/Agents.xml` in both worlds defines `Player1`, `Guard1`, `Guard2`
+  and a `Driver`, all with the AI thought `Guard`. These are combat-game agents
+  that come along with every level.
+
+---
+
+## 5. PlayStation 2 and PC leftovers in the XBE
+
+- Strings that mention PS2 memory-card IOP modules (`MCSERV.IRX`,
+  `MCMAN.IRX`).
+- A Winsock version check message, from the PC build of the networking code.
+- `SoundDatabase.xml` has separate `<PS2>`, `<PC>` and `<Xbox>` volume
+  tables.
+- Weapon-dealer prompts use PlayStation button names (see above).
+
+---
+
+## To investigate
+
+- [ ] Find the level-select dispatch in the disassembly and see whether the
+      missing levels can be reached (and what happens when you pick one).
+- [ ] Check whether `SalesPitch="Yes"` changes anything besides the menu
+      layer.
+- [ ] Check the veggie/foliage tables for the NRhino plants listed as unplaced.
+- [ ] Work out the `.bac`, `.bog`, `.rom` and `.pingu` formats so the unused
+      models and animations can be previewed.
+- [ ] Trace `ID_RHINO` (the third rhino entry with no matching archive).
