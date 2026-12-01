@@ -14,13 +14,13 @@ Adventure**, a GameCube Diddy Kong Racing sequel that was never made.
 ## Progress
 
 <!-- progress:start -->
-**Overall completion: 14.88%** `███░░░░░░░░░░░░░░░░░`
+**Overall completion: 14.93%** `███░░░░░░░░░░░░░░░░░`
 
 | Area | Classified | Named | Class known | Completion | Functions named |
 |---|---|---|---|---|---|
-| Game code (.text) | 99.82% | 8.43% | 15.64% | **16.25%** | 2,139 / 25,143 |
+| Game code (.text) | 99.82% | 8.53% | 15.57% | **16.31%** | 2,165 / 25,143 |
 | XDK libraries | 83.24% | 10.30% | 0.00% | **10.30%** | 533 / 4,012 |
-| **All code** | 95.76% | 8.86% | 12.04% | **14.88%** | 2,672 / 29,155 |
+| **All code** | 95.76% | 8.94% | 11.98% | **14.93%** | 2,698 / 29,155 |
 
 *Classified* = code-section bytes that are either decoded instructions or data the code refers to (padding excluded); the rest is still unknown. *Named* = function bytes with a real name. *Class known* = RTTI says which class the virtual function belongs to, but not what it does. *Completion* = named + ½ class-known, by bytes. Regenerate with `make progress`.
 <!-- progress:end -->
@@ -98,7 +98,11 @@ Names are applied in this priority order:
    vtable into `this` and return it: `Class__ctor`) and factories (vtable
    stored into a fresh `operator_new` block: `Class__new`).
 4. xboxkrnl imports: `__imp__KeQueryPerformanceCounter` etc.
-5. RTTI: `Namespace__Class__vftable`, `Namespace__Class__vfunc_NN`.
+5. RTTI: `Namespace__Class__vftable`, `Namespace__Class__vfunc_NN`. A virtual
+   function is named after the most-base class that introduced it, and
+   method names spread along vtable slots: name one implementation in
+   `config/symbols.txt` (e.g. `0x... cObject__Update`) and every override in
+   that slot family becomes `Owner__Update`.
 6. Automatic: `func_`, `loc_`, `jtbl_` (switch tables), `str_`, `dat_`.
 
 ## Tools

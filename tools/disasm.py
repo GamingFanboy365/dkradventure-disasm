@@ -466,6 +466,7 @@ class Disassembler:
         self.find_lua_method_tables()
         self.find_destructors()
         self.find_constructors()
+        self.name_virtuals()
         self.assign_names()
 
     # -- higher level naming passes ---------------------------------------
@@ -695,6 +696,67 @@ class Disassembler:
             base = ident(cls)
             for k, f in enumerate(sorted(fs)):
                 an.setdefault(f, f"{base}__ctor" if k == 0 else f"{base}__ctor_{k + 1}")
+
+    def name_virtuals(self):
+        """Give every virtual function its owning class, and spread known
+        method names along each vtable slot family.
+
+        owner(f at slot i of C) = the most-base class on C's primary-base
+        chain whose vtable still holds f at slot i.  A slot family is all
+        classes that inherit slot i from the same root; if exactly one method
+        name is known anywhere in a family (hand, library or analysis name of
+        the form Something__Method), all its implementations get
+        Owner__Method."""
+        by_class = {}
+        for vt, (cls, off, entries) in self.vtables.items():
+            if off == 0:
+                by_class[cls] = entries
+        def primary_base(c):
+            bases = self.hierarchy.get(c) or []
+            return bases[0] if bases and bases[0] in by_class else None
+        # functions used by several unrelated roots (e.g. _purecall) are skipped
+        fam_of = {}
+        owner = {}
+        roots_using = collections.defaultdict(set)
+        for c, ents in by_class.items():
+            for i, f in enumerate(ents):
+                root, o, b = c, c, primary_base(c)
+                while b and i < len(by_class[b]):
+                    if by_class[b][i] == f:
+                        o = b
+                    root, b = b, primary_base(b)
+                fam_of[(c, i)] = (root, i)
+                owner[(c, i)] = o
+                roots_using[f].add((root, i))
+        shared = {f for f, r in roots_using.items() if len(r) > 1}
+        known = {}
+        known.update(self.auto_names)
+        known.update(self.lib_names)
+        known.update(self.user_names)
+        fam_names = collections.defaultdict(set)
+        for (c, i), fam in fam_of.items():
+            f = by_class[c][i]
+            n = known.get(f, "")
+            if f in shared or "__" not in n or "__vfunc_" in n or n.endswith("__new"):
+                continue
+            meth = n.split("__")[-1]
+            if meth.startswith("ctor"):
+                continue
+            fam_names[fam].add(meth)
+        an = self.auto_names
+        for (c, i), fam in fam_of.items():
+            f = by_class[c][i]
+            if f in shared or f in self.user_names or f in self.lib_names:
+                continue
+            o = ident(owner[(c, i)])
+            names = fam_names.get(fam)
+            if names and len(names) == 1:
+                meth = next(iter(names))
+                if f not in an or "__vfunc_" in an.get(f, ""):
+                    an[f] = f"{o}__{meth}"
+            elif f not in an:
+                an[f] = f"{o}__vfunc_{i:02X}"
+        self.vfunc_shared = shared
 
     DTOR_TEST = re.compile(r"^byte ptr \[esp \+ (?:4|8|0xc|0x10)\], 1$")
 

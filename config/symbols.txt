@@ -102,3 +102,13 @@
 
 # --- memory --------------------------------------------------------------------
 001321B0 operator_new func              # (size); routes through the engine allocator
+001321F0 operator_new_array func        # same body; called with computed sizes
+00132230 operator_delete func           # identical bodies; delete vs delete[] by layout order (guess)
+00132270 operator_delete_array func
+
+# --- engine string class (ptr @0, length @4 (-1 = unknown), flags @8; bit0 = owns buffer)
+00132030 cString__ctor_cstr func        # wraps a C string without copying
+00132070 cString__ctor_buf func         # (ptr, len, owned)
+00133230 cString__ctor func             # empty string
+00132F00 cString__dtor func             # frees the buffer if owned
+001336A0 cString_ICompare func          # case-insensitive compare (used by the -host parser)
