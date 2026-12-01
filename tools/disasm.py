@@ -492,6 +492,7 @@ class Disassembler:
         self.find_destructors()
         self.find_constructors()
         self.find_profiled_allocations()
+        self.find_class_name_getters()
         self.name_virtuals()
         self.assign_names()
 
@@ -722,6 +723,22 @@ class Disassembler:
             base = ident(cls)
             for k, f in enumerate(sorted(fs)):
                 an.setdefault(f, f"{base}__ctor" if k == 0 else f"{base}__ctor_{k + 1}")
+
+    def find_class_name_getters(self):
+        """Virtual functions whose whole body is `mov eax, "<own class name>"; ret`
+        are GetClassName; name_virtuals() then spreads the name to the slot."""
+        an = self.auto_names
+        for vt, (cls, off, entries) in self.vtables.items():
+            if off:
+                continue
+            short = cls.split("::")[-1]
+            for f in entries:
+                body = self.insns_after(f, 2)
+                if len(body) == 2 and body[0][1][1] == "mov" and body[1][1][1] == "ret":
+                    m = re.fullmatch(r"eax, (0x[0-9a-f]+)", body[0][1][2])
+                    if m and self.in_image(int(m.group(1), 16)):
+                        if self.x.cstr(int(m.group(1), 16)) in (cls, short):
+                            an.setdefault(f, f"{ident(cls)}__GetClassName")
 
     MEMPROF_PUSH = 0x001F6BE0
 

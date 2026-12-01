@@ -148,3 +148,8 @@
 000725D0 cStateLayer__HandleMessage func
 000912C0 cStateGameWorld__Update func
 000707A0 cStateFrontEnd__Exit func
+
+# --- camera properties (cCameraPropertyBase; 37 classes) ---------------------
+# slot 06 GetClassName is found automatically; slot 04 is pure virtual in the
+# base, large in every subclass and takes a float time step (moderate confidence)
+00013D50 cCameraPropertyCharacter__Update func
