@@ -491,6 +491,7 @@ class Disassembler:
         self.find_lua_method_tables()
         self.find_destructors()
         self.find_constructors()
+        self.find_profiled_allocations()
         self.name_virtuals()
         self.assign_names()
 
@@ -721,6 +722,74 @@ class Disassembler:
             base = ident(cls)
             for k, f in enumerate(sorted(fs)):
                 an.setdefault(f, f"{base}__ctor" if k == 0 else f"{base}__ctor_{k + 1}")
+
+    MEMPROF_PUSH = 0x001F6BE0
+
+    def find_profiled_allocations(self):
+        """The game wraps subsystem creation in memory-profiler scopes:
+            Push("cFooManager"); p = operator_new(size); p->cFooManager(); Pop(...)
+        The label names the constructor and the allocation gives sizeof."""
+        an = self.auto_names
+        self.class_sizes = {}
+        self.profiled_ctors = []
+        ins = self.sorted_insns
+        for i, a in enumerate(ins):
+            _sz, mn, ops, _raw = self.insns[a]
+            if mn != "call" or not ops.startswith("0x") or int(ops, 16) != self.MEMPROF_PUSH:
+                continue
+            label = None
+            for b in reversed(ins[max(0, i - 4):i]):
+                m2, o2 = self.insns[b][1], self.insns[b][2]
+                if m2 == "push" and o2.startswith("0x"):
+                    t = self.x.cstr(int(o2, 16)) if self.in_image(int(o2, 16)) else ""
+                    if re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*(::[A-Za-z_][A-Za-z0-9_]*)*", t or ""):
+                        label = t
+                    break
+            if not label:
+                continue
+            size = None
+            for j in range(i + 1, min(i + 25, len(ins))):
+                m2, o2 = self.insns[ins[j]][1], self.insns[ins[j]][2]
+                if m2 == "push" and re.fullmatch(r"0x[0-9a-f]+|\d+", o2):
+                    size = int(o2, 0)
+                if m2 == "call" and o2.startswith("0x"):
+                    tgt = int(o2, 16)
+                    if tgt in (0x001321B0, 0x001321F0) and size:
+                        # the constructor is the next call made with ecx = eax
+                        for k in range(j + 1, min(j + 8, len(ins))):
+                            m3, o3 = self.insns[ins[k]][1], self.insns[ins[k]][2]
+                            if m3 == "call" and o3.startswith("0x"):
+                                ctor = int(o3, 16)
+                                prev = self.insns[ins[k - 1]]
+                                if prev[1] == "mov" and prev[2] == "ecx, eax" and ctor in self.funcs:
+                                    self.class_sizes[label] = size
+                                    self.profiled_ctors.append((ctor, label, size))
+                                    self.name_profiled_ctor(ctor, label)
+                                break
+                        break
+                    if tgt == self.MEMPROF_PUSH:
+                        break
+
+    CLASS_LABEL = re.compile(r"^(?:[A-Za-z_]\w*::)*c[A-Z]\w*$")
+
+    def name_profiled_ctor(self, ctor, label):
+        """Labels shaped like a class (cFoo, Ns::cFoo) name the constructor.
+        An RTTI name that ends with the label (Goblin::cSpriteRenderer for
+        cSpriteRenderer) is kept; a constructor the vtable pass attributed to
+        a different class is corrected (a class without a vtable whose first
+        member is polymorphic looks like that member's constructor)."""
+        if not self.CLASS_LABEL.match(label):
+            return
+        an = self.auto_names
+        want = ident(label)
+        old = an.get(ctor, "")
+        if old.endswith("__ctor") or "__ctor_" in old:
+            owner = old.rsplit("__ctor", 1)[0]
+            if owner == want or owner.endswith("__" + want):
+                return
+        if old and not (old.endswith("__new") or "__vfunc_" in old or "__ctor" in old):
+            return
+        an[ctor] = f"{want}__ctor"
 
     def name_virtuals(self):
         """Give every virtual function its owning class, and spread known
@@ -979,6 +1048,10 @@ class Disassembler:
             for cls in sorted(self.hierarchy):
                 bases = self.hierarchy[cls]
                 f.write(cls + (" : " + ", ".join(bases) if bases else "") + "\n")
+        with open(os.path.join(outdir, "class_sizes.csv"), "w") as f:
+            f.write("class,size,ctor\n")
+            for ctor, label, size in sorted(self.profiled_ctors, key=lambda t: t[1]):
+                f.write(f"{label},{size:#x},{self.names.get(ctor, hex(ctor))}\n")
         with open(os.path.join(outdir, "lua_bindings.csv"), "w") as f:
             f.write("table,library,function,address,symbol,kind\n")
             for tbl in sorted(self.lua_libs):

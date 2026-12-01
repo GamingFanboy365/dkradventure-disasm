@@ -84,3 +84,58 @@ Defaults come from `cDebugConfig_ctor`.
 | `+0x00` | `char*` | characters |
 | `+0x04` | int | length, or -1 if not measured yet |
 | `+0x08` | flags | bit 0: owns the buffer (freed by `cString__dtor`) |
+
+## Class sizes
+
+Subsystem objects are created inside memory-profiler scopes (`cMemProfiler__Push("cFoo")`,
+`operator_new(size)`, constructor, `cMemProfiler__Pop`), which gives `sizeof` for each.
+The full list, including non-class labels, is generated as `asm/class_sizes.csv`.
+
+| Class | Size | Constructor |
+|---|---|---|
+| `Decal::cDecalManager` | 0x14 | `Decal__cDecalManager__ctor` |
+| `Lego::cComplexObjectManager` | 0xc | `Lego__cComplexObjectManager__ctor` |
+| `MetallicaFX::cCritterManager` | 0x30 | `MetallicaFX__cCritterManager__ctor` |
+| `MetallicaFX::cSkidmarkManager` | 0x28 | `MetallicaFX__cSkidmarkManager__ctor` |
+| `MetallicaFX::cSmokeStackViewManager` | 0x7884 | `MetallicaFX__cSmokeStackViewManager__ctor` |
+| `MetallicaFX::cTrailManager` | 0x54 | `MetallicaFX__cTrailManager__ctor` |
+| `Pingu::cPinguRenderer` | 0xb4 | `Pingu__cPinguRenderer__ctor` |
+| `Wahoo::cWahooRenderer` | 0xdc | `Wahoo__cWahooRenderer__ctor` |
+| `Wittgenstein::cDrivableAreas` | 0x4 | `Wittgenstein__cDrivableAreas__ctor` |
+| `Wittgenstein::cMaker` | 0x58 | `Wittgenstein__cMaker__ctor` |
+| `Wittgenstein::cTrackNet` | 0x14 | `Wittgenstein__cTrackNet__ctor` |
+| `cAppResources` | 0x30 | `cAppResources__ctor` |
+| `cCameraNodeManager` | 0x8 | `cCameraNodeManager__ctor` |
+| `cCharacterAnimation` | 0x28 | `cCharacterAnimation__ctor` |
+| `cCharacterCollSkin` | 0x214 | `cCharacterCollSkin__ctor` |
+| `cCharacterDatabase` | 0x788 | `cCharacterDatabase__ctor` |
+| `cChavManager` | 0x44 | `cChavManager__ctor` |
+| `cDeviceManager` | 0x1b0 | `cDeviceManager__ctor` |
+| `cEnvironment` | 0xd8 | `cEnvironment__ctor` |
+| `cEnvironmentDatabase` | 0x58 | `cEnvironmentDatabase__ctor` |
+| `cFloaterManager` | 0x44 | `cFloaterManager__ctor` |
+| `cFontManager` | 0x10 | `cFontManager__ctor` |
+| `cFontRenderer` | 0x7c | `cFontRenderer__ctor` |
+| `cGameWorldResources` | 0xc | `InitEnvironmentArchive` |
+| `cLandscape` | 0x98 | `cLandscape__ctor` |
+| `cLightingSequencer` | 0x288 | `cLightingSequencer__ctor` |
+| `cMessageHandler` | 0x1 | `cMessageHandler__ctor` |
+| `cMissionManager` | 0x70 | `cMissionManager__ctor` |
+| `cMissionResources` | 0x10c | `cMissionResources__ctor` |
+| `cMouseTrap` | 0x98 | `cMouseTrap__ctor` |
+| `cNetInterface` | 0x28 | `cNetInterface__ctor` |
+| `cPhysicsLoop` | 0x20 | `cPhysicsLoop__ctor` |
+| `cPointsOfInterest` | 0x18 | `cPointsOfInterest__ctor` |
+| `cRenderCharacter` | 0x14 | `cRenderCharacter__ctor` |
+| `cSky` | 0x28 | `cSky__ctor` |
+| `cSkyDome` | 0xa0 | `cSkyDome__ctor` |
+| `cSmokeStackConfig` | 0x278 | `cSmokeStackConfig__ctor` |
+| `cSpriteRenderer` | 0x60 | `Goblin__cSpriteRenderer__ctor` |
+| `cTerrainRenderer` | 0xa8 | `cTerrainRenderer__ctor` |
+| `cTriggerManager` | 0x14 | `cTriggerManager__ctor` |
+| `cVeggieRenderer` | 0x54 | `cVeggieRenderer__ctor` |
+| `cVehicleManager` | 0x7c | `cVehicleManager__ctor` |
+| `cWahooManager` | 0x24 | `cWahooManager__ctor` |
+| `cWindManager` | 0x30 | `cWindManager__ctor` |
+| `cWorldEffectManager` | 0x54 | `cWorldEffectManager__ctor` |
+| `cWorldMarkerManager` | 0x28c | `cWorldMarkerManager__ctor` |

@@ -128,3 +128,8 @@
 000AB170 cObjectAgent__GetControlledObject func  # vtable slot 0C (base cObject returns this)
 000AB180 cObjectAgent__GetControlledObject_c func # slot 0B, const twin
 0007A350 cGameWorldViewport__SetAgent func  # this+0xF4 = agent; retargets camera at this+0xF8 (called by SwapCharacter)
+
+# --- memory profiler (labelled scopes around subsystem allocations) -----------
+0032D1FC g_pMemProfiler
+001F6BE0 cMemProfiler__Push func         # (label) open a named scope
+001F6C80 cMemProfiler__Pop func          # (label) record memory used inside the scope

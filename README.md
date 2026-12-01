@@ -16,13 +16,13 @@ Adventure**, a GameCube Diddy Kong Racing sequel that was never made.
 ## Progress
 
 <!-- progress:start -->
-**Overall completion: 15.05%** `███░░░░░░░░░░░░░░░░░`
+**Overall completion: 15.26%** `███░░░░░░░░░░░░░░░░░`
 
 | Area | Classified | Named | Class known | Completion | Functions named |
 |---|---|---|---|---|---|
-| Game code (.text) | 99.82% | 8.69% | 15.55% | **16.47%** | 2,180 / 24,880 |
+| Game code (.text) | 99.82% | 8.96% | 15.55% | **16.74%** | 2,216 / 24,880 |
 | XDK libraries | 83.24% | 10.30% | 0.00% | **10.30%** | 533 / 3,983 |
-| **All code** | 95.76% | 9.06% | 11.97% | **15.05%** | 2,713 / 28,863 |
+| **All code** | 95.76% | 9.27% | 11.97% | **15.26%** | 2,749 / 28,863 |
 
 *Classified* = code-section bytes that are either decoded instructions or data the code refers to (padding excluded); the rest is still unknown. *Named* = function bytes with a real name. *Class known* = RTTI says which class the virtual function belongs to, but not what it does. *Completion* = named + ½ class-known, by bytes. Regenerate with `make progress`.
 <!-- progress:end -->
@@ -72,6 +72,7 @@ commands without a permission prompt.
 | `functions.csv` | Every detected function: address, section, size, name, xref count |
 | `vtables.csv` | Vtables recovered through RTTI, with class name and slot count |
 | `classes.txt` | RTTI class hierarchy (`Class : bases...`) |
+| `class_sizes.csv` | `sizeof` of subsystem classes, from memory-profiler scopes |
 | `lua_bindings.csv` | Every Lua C function: library, name, handler |
 | `kernel_imports.csv` | Kernel thunk table → xboxkrnl export names |
 | `symbols.txt` | Every name used in the listings |
@@ -98,7 +99,8 @@ Names are applied in this priority order:
    `LuaClass_*__thunk`), RTTI destructors
    (`Class__scalar_deleting_dtor`, `Class__dtor`), constructors (store the
    vtable into `this` and return it: `Class__ctor`) and factories (vtable
-   stored into a fresh `operator_new` block: `Class__new`).
+   stored into a fresh `operator_new` block: `Class__new`), and constructors
+   named by the memory-profiler label they are allocated under.
 4. xboxkrnl imports: `__imp__KeQueryPerformanceCounter` etc.
 5. RTTI: `Namespace__Class__vftable`, `Namespace__Class__vfunc_NN`. A virtual
    function is named after the most-base class that introduced it, and
