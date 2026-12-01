@@ -243,6 +243,7 @@ class Disassembler:
                     if op.type == x86.X86_OP_IMM:
                         tgt = op.imm & 0xFFFFFFFF
                         if self.code_sec(tgt):
+                            self.call_targets.add(tgt)
                             self.funcs.add(tgt)
                             self.xrefs[tgt].add(va)
                             work.append(tgt)
@@ -423,6 +424,28 @@ class Disassembler:
             return False
         return True
 
+    def drop_fallthrough_starts(self):
+        """A function never begins where the previous instruction falls
+        through (MSVC does not share tails across functions).  Starts like
+        that came from coincidental values in the data-pointer scan; drop
+        them unless something else vouches for them."""
+        vt_entries = {f for (_c, _o, ents) in self.vtables.values() for f in ents}
+        keep = self.call_targets | vt_entries | set(self.user_names) | \
+            set(self.lib_names) | {self.x.entry} | {s.vaddr for s in self.code_secs}
+        ends = {}
+        for a, (sz, mn, _ops, _raw) in self.insns.items():
+            ends[a + sz] = mn
+        dropped = 0
+        for f in list(self.funcs):
+            mn = ends.get(f)
+            if mn is None or f in keep:
+                continue
+            if mn not in ("ret", "jmp", "int3") and not mn.startswith("ret"):
+                self.funcs.discard(f)
+                self.labels.add(f)
+                dropped += 1
+        log(f"  dropped {dropped} fall-through function starts")
+
     def find_strings(self):
         for s in self.x.sections:
             if s.name not in (".rdata", ".data"):
@@ -436,6 +459,7 @@ class Disassembler:
     def run(self, extra_seeds=()):
         t0 = time.time()
         self.claimed_data = set()
+        self.call_targets = set()
         self.find_rtti()
         seeds = [self.x.entry] + list(extra_seeds)
         for vt, (cls, off, entries) in self.vtables.items():
@@ -458,6 +482,7 @@ class Disassembler:
         # (names that land on data, e.g. D3D render-state globals, stay labels)
         self.funcs.update(a for a in self.lib_names if a in self.insns)
         self.funcs = {f for f in self.funcs if f in self.insns}
+        self.drop_fallthrough_starts()
         self.find_strings()
         self.sorted_insns = sorted(self.insns)
         self.sorted_funcs = sorted(self.funcs)
@@ -711,24 +736,33 @@ class Disassembler:
         for vt, (cls, off, entries) in self.vtables.items():
             if off == 0:
                 by_class[cls] = entries
-        def primary_base(c):
-            bases = self.hierarchy.get(c) or []
-            return bases[0] if bases and bases[0] in by_class else None
+        def base_chain(c):
+            # RTTI lists every base depth-first; classes without a vtable of
+            # their own (abstract, optimised away) are skipped, not fatal
+            return [b for b in (self.hierarchy.get(c) or []) if b in by_class]
         # functions used by several unrelated roots (e.g. _purecall) are skipped
         fam_of = {}
         owner = {}
         roots_using = collections.defaultdict(set)
         for c, ents in by_class.items():
+            chain = base_chain(c)
             for i, f in enumerate(ents):
-                root, o, b = c, c, primary_base(c)
-                while b and i < len(by_class[b]):
+                root, o = c, c
+                for b in chain:
+                    if i >= len(by_class[b]):
+                        break
+                    root = b
                     if by_class[b][i] == f:
                         o = b
-                    root, b = b, primary_base(b)
                 fam_of[(c, i)] = (root, i)
                 owner[(c, i)] = o
                 roots_using[f].add((root, i))
+        # identical-code-folded stubs (return 0, empty bodies, _purecall)
+        # are shared by unrelated classes: name them neutrally
         shared = {f for f, r in roots_using.items() if len(r) > 1}
+        for f in shared:
+            if f not in self.user_names and f not in self.lib_names:
+                self.auto_names.setdefault(f, f"shared_vfunc_{f:08X}")
         known = {}
         known.update(self.auto_names)
         known.update(self.lib_names)

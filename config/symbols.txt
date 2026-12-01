@@ -66,6 +66,8 @@
 0016B620 luaL_checknumber func
 
 # --- C runtime ----------------------------------------------------------------
+00213EAD _purecall func                 # abstract vtable slots; calls handler or _amsg_exit(25)
+00217716 _amsg_exit func
 00214290 _ftol func
 0021580D strtoul func
 002154A3 floor func
@@ -112,3 +114,10 @@
 00133230 cString__ctor func             # empty string
 00132F00 cString__dtor func             # frees the buffer if owned
 001336A0 cString_ICompare func          # case-insensitive compare (used by the -host parser)
+
+# --- script handlers named by the call name they store in g_CurrentScriptCall
+00331158 g_CurrentScriptCall            # const char*, e.g. "Agent:IsDriving()"; for error reports
+00331154 g_InScriptCall
+000B5260 Lua_Camera_Create func          # Camera:Create
+000B6A90 Lua_Agent_Create func           # Agent:Create
+000B0330 Lua_Agent_Message_helper func   # also tags itself "Agent:Message()"

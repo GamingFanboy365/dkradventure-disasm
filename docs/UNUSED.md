@@ -251,6 +251,12 @@ The script **object** classes tell the same story (full list in
 | `Agent` (the player and NPCs) | 41 | 6 (`Ride`, `SwapCharacter`, `IsDriving`, `FreezeControls`, `RestoreControls`, `AnimFinished`) | `AddWeapon`, `EquipWeapon`, `DriveVehicle`, `AttachToVehicle`, `SetBehaviour`, `UseTrack`, `PlayAnim`, `IsDead` |
 | `Trigger` | 11 | 0 | `Enable`, `Disable`, plus radar helpers |
 
+Each script handler records its own name in `g_CurrentScriptCall` for error
+messages. Three of them carry copy-pasted names from a neighbouring function:
+`Agent:AttachToVehicle` reports itself as `Agent:Break()`, `Camera:SetClip` as
+`Camera:SetHumanise()`, and `Viewport.IsViewportBlending` as
+`cGameModule::GetTimeUpdateRate()`.
+
 All three share radar methods (`ShowOnRadar`, `SetRadarColour`, `FlashFor`,
 ...) for a minimap the demo doesn't have. The weapon and per-side armour
 methods belong to the car-combat game.
