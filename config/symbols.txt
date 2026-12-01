@@ -70,6 +70,28 @@
 00217716 _amsg_exit func
 00214290 _ftol func
 0021580D strtoul func
+
+# --- LIBCMT (Visual C++ 7 runtime), identified by structure ---------------------
+00214575 atoi func                       # jmp atol
+0021451D atol func                       # sign, then digit * 10 accumulation
+002145F3 atof func                       # skip spaces, inline strlen, _fltin2
+0021816A _fltin2 func                    # (moderate) float parse core used by atof
+002171FB malloc func
+00217150 free func                       # NULL check, __active_heap == 3, _lock(4)
+00217C44 realloc func                    # NULL -> malloc, size 0 -> free
+0021786A _lock func
+0033A7C0 __active_heap
+00215E54 __SEH_prolog func
+00215E8F __SEH_epilog func
+00216DF0 _EH_prolog func
+00219E95 _getptd func                    # per-thread CRT data
+00219DE0 _errno func                     # &_getptd()->errno (+8)
+00219DE9 __doserrno func                 # +0xC
+00219DF2 _dosmaperr func                 # OS error -> errno via 45-entry table
+0021820E _isctype func
+0032C278 _pctype
+0032C280 __mb_cur_max
+00218EB2 _control87 func                 # FPU control word
 002154A3 floor func
 
 # --- Environments / level loading -------------------------------------------
