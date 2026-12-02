@@ -81,3 +81,34 @@ second-stage loader is encrypted with a key that only the boot ROM holds.
 `tools/make_xiso.py` writes a standard XDVDFS image (volume descriptor at
 sector 32, one directory table per folder, sector-aligned files); its output
 has been read back and compared file by file against the source folder.
+
+## Tested in xemu
+
+With xemu 0.8.139, the MCPX 1.0 boot ROM, a **debug** 4627 BIOS, 128 MiB and
+a disc image from `tools/make_xiso.py`, the **unmodified** game boots: the
+Climax main menu (Single Player / Multiplayer / Options / Exit Game), then
+the in-game title screen and Diddy riding the rhino through the desert, with
+the Climax and Diddy Kong Racing logos overlaid (`cStateDiddyOverlays`).
+This matches the disc-boot behaviour worked out from the code (front end
+shown, `Debug.xml` ignored).
+
+xemu notes for this setup: bind the keyboard to controller port 1
+(`[input.bindings] port1_driver = 'usb-xbox-gamepad'`, `port1 = 'keyboard'`);
+`A` is the A button and Return is Start. Pass the BIOS with `-bios <file>`
+on the command line; `-s` starts the GDB stub on port 1234.
+
+## Retail patch (`tools/make_retail.py`)
+
+The executable is encoded and signed for development kits: its entry point
+and kernel-import table address are XOR-encoded with the debug keys, so a
+retail kernel would decode them into garbage addresses.
+`make_retail.py` re-encodes both with the retail keys (optionally together
+with the read-`Debug.xml` patch) and writes a `.bps` patch of about 100
+bytes, which can be shared without any game data. The game imports no
+debug-only kernel functions.
+
+It cannot re-sign the file, so it still needs a kernel that skips the
+signature check (a modified console or BIOS). **Status: unverified.** With
+a stock retail 4627 BIOS in xemu the kernel halts before starting the game
+(`cli; hlt` at `0x800151EE`), as expected for an unsigned executable on a
+stock kernel. Confirming the patch needs a signature-patched BIOS.

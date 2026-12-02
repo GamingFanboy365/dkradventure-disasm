@@ -6,7 +6,7 @@ XBSDB_URL := https://github.com/Cxbx-Reloaded/XbSymbolDatabase.git
 
 XBSDB_CLI := $(XBSDB)/build/projects/cli/XbSymbolDatabaseCLI
 
-.PHONY: all check info xdk xdk-cli disasm verify progress extract luadoc debug-xbe clean
+.PHONY: all check info xdk xdk-cli disasm verify progress extract luadoc debug-xbe retail clean
 
 ifdef NOXDK
 all: check disasm verify progress
@@ -57,6 +57,10 @@ luadoc:
 # Developer-mode copy of the executable (see docs/DEBUG.md); DEVKIT=1 for the experimental devkit patch
 debug-xbe: check
 	$(PYTHON) tools/patch_debug.py $(XBE) $(if $(DEVKIT),--devkit) -o build/default_debug.xbe
+
+# Retail-kernel conversion + shareable .bps (DEBUGXML=1 also reads Debug.xml); see docs/DEBUG.md
+retail: check
+	$(PYTHON) tools/make_retail.py $(XBE) $(if $(DEBUGXML),--debug-xml) -o build/default_retail.xbe --bps build/dkra_retail.bps
 
 clean:
 	rm -rf asm build/xdk_symbols.txt
