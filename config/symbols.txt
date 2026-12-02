@@ -107,8 +107,8 @@
 0031D0E8 g_EnvironmentNames            # cEnumTable {EnvironmentNameTable, 14}
 0031D0F4 g_EnvironmentArchiveNames     # cEnumTable {EnvironmentArchiveNameTable, 15}
 00080D70 InitEnvironmentArchive func   # opens <archive name of config+0x43C> as "EnvironmentArchive"
-0006D710 cGameSetup_SetEnvironment func  # this+0x43C = id, this+0x440 = display name
-0032D208 g_pGameSetup                     # holds the chosen environment (+0x43C)
+0006D710 cPlayerProfile__SetEnvironment func  # this+0x43C = id, this+0x440 = display name
+0032D208 g_pPlayerProfile                 # cPlayerProfile (0x44C bytes, memory tag in B1Model::Create); holds the chosen environment (+0x43C)
 # --- Host / boot configuration ----------------------------------------------
 00322264 g_HostType                      # -1 devkit, 0 cd (default), 1 testkit, 2 proview
 00125960 GetHostType func
@@ -726,7 +726,7 @@
 0007A100 Serialise_LightingAmbient func     # DesiredAmbientARGB, ExtinctionAmbient, LightScattering
 0004DC40 Serialise_UserXml func             # User.xml: HostIP, UserName, UserType
 00095080 CreateTargetHUD func               # Target: CROSSHAIR_1, TARGET_CROSSHAIR, TARGET_HEALTH
-0006D5E0 Serialise_GameSetup func           # Environment, NumPlayers, POIStatus, PlayerSetup, PlayerVehicleSetup
+0006D5E0 Serialise_PlayerProfile func           # Environment, NumPlayers, POIStatus, PlayerSetup, PlayerVehicleSetup
 00078780 ShowMemcardConfigError func        # 'Error - memcard, no config file'
 00201690 TweakVar_ParseValue func          # 'true' / 'false', atoi / atof
 0016E850 addquoted func                    # lstrlib.c: %q, escapes '\000'
@@ -803,7 +803,7 @@
 00054540 RegisterSkidmarkTweaks func  # SerialiseTweakVar group "Effects", bool "Render Skidmarks"
 00047DF0 CreateExplosionEffect func  # looks up Explosion01_Fire and Explosion01_Smoke particle systems
 001554A0 LoadHaloMaterial func  # serialises group "B1Halo": Texture, ZedBias (float range) and creates the texture
-0006D520 Serialise_PointOfInterest func  # from Serialise_GameSetup: field "POI%s"
+0006D520 Serialise_PointOfInterest func  # from Serialise_PlayerProfile: field "POI%s"
 00110CD0 cVisualMotionSmooth__Reset func  # slot 1: clears timers, copies the owner's current position (+0x10) and rotation (+0x34)
 00110E10 cVisualMotionSmooth__Update func  # slot 2: blends position/rotation; tweaks Smooth/SmoothPosOn, Smooth/SmoothRotOn
 001110F0 cVisualMotionSmooth__StartSmoothing func  # slot 3: sets the smoothing time from tweak Smooth/TimeToSmooth (default 0.5)
@@ -1139,3 +1139,9 @@
 0006E8D0 CharacterProjectable_DrawCaster func  # moderate: draws the character into the projection texture (cCharacterProjectable::Project)
 0011A5A0 cSky__RenderDome func           # sky-dome pass of cSky::Render (g_pSkyDome, vertex shader constants)
 0007C2C0 cEnvironment__ProbeSurface func # moderate: (point, out surface, out hit, ..., flags) over terrain and objects; used by cameras and projectiles
+0006FEA0 cPlayerProfile__ctor func       # tag 'cPlayerProfile', 0x44C bytes; default environment 4
+0032E35C g_pGameDescription              # tag 'cGameDescription', 0x35CC bytes
+0006D740 cGameDescription__ctor func
+0032E24C g_pHandleTable                  # set by cHandleTable::ctor
+001373F0 cHandleTable__ctor func         # tag 'cHandleTable( MAX_HANDLES )', MAX_HANDLES = 0x400
+001F35F0 cDebugLines__ctor func          # tag 'DebugPrimitive'; sets g_pDebugLines

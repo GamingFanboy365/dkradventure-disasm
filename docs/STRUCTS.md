@@ -75,13 +75,13 @@ camera follows the new body.
 | `+0x0C` | the UI layer, looked up in `Enter` |
 | `+0x10` | layer name (`cString`) |
 
-## Game setup (`g_pGameSetup`)
+## Player profile (`g_pPlayerProfile`)
 
 | Offset | Type | Meaning | Evidence |
 |---|---|---|---|
 | `+0x434` .. `+0x438` | | copied together with the environment in race-config copies | `func_000BCD..`, `func_000D12..` |
-| `+0x43C` | int | environment ID (see the table in UNUSED.md) | `cGameSetup_SetEnvironment` |
-| `+0x440` | `const char*` | environment display name | `cGameSetup_SetEnvironment` |
+| `+0x43C` | int | environment ID (see the table in UNUSED.md) | `cPlayerProfile__SetEnvironment` |
+| `+0x440` | `const char*` | environment display name | `cPlayerProfile__SetEnvironment` |
 
 ## Debug configuration (`g_pDebugConfig`, 0x64 bytes)
 

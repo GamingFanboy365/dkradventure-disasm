@@ -229,7 +229,7 @@ appears twice in the archive table (an alias for ID 9).
 | `LAYER_SINGLE_MAIN` | Nevada → `Desert`, Colorado, San Fransico → `SanFran`, Test Level |
 
 **Neither is ever shown.** The main menu's Single Player button
-(`cStateMainMenu__HandleMessage`) calls `cGameSetup_SetEnvironment(10)` and
+(`cStateMainMenu__HandleMessage`) calls `cPlayerProfile__SetEnvironment(10)` and
 goes straight on, so Single Player always loads **NRhino**, the "Nintendo"
 world. The state that owns the level-select layers,
 `cStateSinglePlayerMain`, is constructed by the front end but never entered:
