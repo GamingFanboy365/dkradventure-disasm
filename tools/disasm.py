@@ -994,6 +994,32 @@ class Disassembler:
             known.update(self.lib_names)
             known.update(self.user_names)
             seen = collections.defaultdict(set)
+            # infer the class of other globals from the known methods called
+            # through them (every such callee must agree on one class chain)
+            gl_calls = collections.defaultdict(set)
+            for f in self.sorted_funcs:
+                g = None
+                for _a, _sz, mn, ops, _raw in self.function_body(f):
+                    if mn == "mov" and ops.startswith("ecx, dword ptr [0x"):
+                        g = ops[5:]
+                    elif mn == "call":
+                        if g and re.fullmatch(r"0x[0-9a-f]+", ops):
+                            gl_calls[g].add(int(ops, 16))
+                        g = None
+                    elif mn != "push" and ops.split(",")[0].strip() == "ecx":
+                        g = None
+            for g, callees in gl_calls.items():
+                if g in global_this:
+                    continue
+                cls_seen = {class_of(known[c]) for c in callees if c in known}
+                cls_seen.discard(None)
+                if not cls_seen:
+                    continue
+                chains = [chain(c) for c in cls_seen]
+                # the object is of the most-derived class among them; all must lie on one chain
+                deepest = max(chains, key=len)
+                if all(c in deepest for c in cls_seen):
+                    global_this[g] = deepest[0]
             for f in self.sorted_funcs:
                 ecx_global = None
                 for _a, _sz, mn, ops, _raw in self.function_body(f):
