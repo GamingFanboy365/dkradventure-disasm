@@ -112,29 +112,40 @@ All 1,349 textures in the three archives are DXT1 (1,138) or DXT5 (211), none
 are cube maps. DXT data is not swizzled on the Xbox, so the embedded DDS is
 usable directly: `python3 tools/assets.py textures extracted/ out/ --png`.
 
-## Models (`.pingu`, "PINGU 1.03"): work in progress
+## Models (`.pingu`, "PINGU 1.03")
 
 Static models, handled by the `Pingu` namespace (`cPinguData`,
-`cPinguResourceManager`, opaque/alpha renderables). What is known from the
-files themselves (not yet confirmed against the loader):
+`cPinguResourceManager`, opaque/alpha renderables). The layout below parses
+**all 691 model files exactly to their last byte**, and every vertex lies
+inside the bounding box stored in its file.
 
-| Offset | Type | Meaning |
-|---|---|---|
-| `0x00` | char[12] | `PINGU 1.03` |
-| `0x0C` | u32 | 1 |
-| `0x14` | u32 | 1 (material/mesh count?) |
-| `0x18` | f32 | bounding-sphere radius |
-| `0x1C` | f32[3] | bounding-box minimum |
-| `0x28` | f32[3] | bounding-box maximum |
-| `0x34` | char[128] | texture name (without extension) |
-| `0xB4` | u32[...] | mesh header; its length varies between models |
-| then | 84-byte vertices | position f32[3], normal f32[3], UV f32[2], 16 bytes 0, 20 bytes `0xFF`, f32[4] NaN (unused slots) |
+```
+0x00  char[12]   "PINGU 1.03"
+0x0C  u32        texture count  T
+0x10  u32        0
+0x14  u32        mesh count     M
+0x18  f32        bounding-sphere radius
+0x1C  f32[3]     bounding-box minimum
+0x28  f32[3]     bounding-box maximum
+0x34  T x 140    texture entries: char[128] name (no extension) + 3 u32 (usually 1, 1, x)
+      M x mesh:
+        +0x00 u32[11] header: [1] texture index (moderate confidence),
+                      [5] strip count S, [6] vertex count V, [7..10] 0xFFFFFFFF
+        +0x2C u32[S]  vertices per strip
+        then  V x 84  vertices: position f32[3], normal f32[3], UV f32[2],
+                      16 bytes 0, 20 bytes 0xFF, f32[4] NaN (unused slots)
+```
 
-Simple props are drawn as **quads** (4 vertices per face, no index list; the
-Xbox GPU draws quad lists natively): a crate is 6 faces, 24 vertices. The
-variable-length mesh header still has to be read from the loader before
-models can be converted reliably. `.rom` ("ROM 1.32") is a second model
-format used for skydomes and some items.
+Geometry is a set of **triangle strips** (alternating winding); simple props
+use 4-vertex strips, i.e. one quad each. The loader's debug messages (compiled
+out, strings left behind) list what a model holds: textures, texture
+animations, meshes, radius.
+
+`python3 tools/assets.py models extracted/ out/` writes `.obj` + `.mtl`
+(textures referenced as `<name>.png`, so run `textures --png` into the same
+folder first). Still unknown: the meaning of most mesh-header words and of
+the unused vertex slots. `.rom` ("ROM 1.32", skydomes and some items) is a
+second model format, not converted yet.
 
 ## Asset extensions seen
 

@@ -11,8 +11,11 @@ textures   every .bog (BOG 1.01) becomes a .dds; with --png also a .png
            complete DDS file; all textures in this game are DXT1 or DXT5,
            which the Xbox stores unswizzled, so the DDS is usable as is.
 
-Models (.pingu / .rom) are not converted yet; see docs/FORMATS.md for what is
-known about them so far.
+models     every .pingu (PINGU 1.03) becomes an .obj + .mtl.  Textures are
+           referenced as <name>.png, so run `textures --png` into the same
+           output folder first.  .rom models are not converted yet.
+
+See docs/FORMATS.md for both formats.
 """
 import argparse
 import os
@@ -67,6 +70,117 @@ def textures(src, dst, png):
     return 0
 
 
+PINGU_MAGIC = b"PINGU 1.03"
+TEX_ENTRY = 0x8C      # 128-byte name + 3 u32
+MESH_HDR = 0x2C
+VERTEX = 84           # pos f32[3], normal f32[3], uv f32[2], 44 bytes unused
+
+
+def parse_pingu(data):
+    """Return {'radius', 'bbox', 'textures': [names], 'meshes': [...]}.
+
+    Each mesh: {'texture': index, 'strips': [lengths], 'verts': [(pos, nrm, uv)]}.
+    Raises ValueError if the file does not parse exactly to its end."""
+    if not data.startswith(PINGU_MAGIC):
+        raise ValueError("not a PINGU 1.03 file")
+    u = lambda o: struct.unpack_from("<I", data, o)[0]
+    radius = struct.unpack_from("<f", data, 0x18)[0]
+    bbox = (struct.unpack_from("<3f", data, 0x1C), struct.unpack_from("<3f", data, 0x28))
+    if len(data) < 0x34:
+        raise ValueError("truncated")
+    ntex, nmesh = u(0x0C), u(0x14)
+    textures = []
+    for t in range(ntex):
+        e = 0x34 + TEX_ENTRY * t
+        textures.append(data[e:e + 128].split(b"\0")[0].decode("latin-1"))
+    o = 0x34 + TEX_ENTRY * ntex
+    meshes = []
+    for _ in range(nmesh):
+        hdr = struct.unpack_from("<11I", data, o)
+        nstrips, nverts = hdr[5], hdr[6]
+        tex = hdr[1] if hdr[1] < ntex else 0          # moderate confidence
+        o += MESH_HDR
+        strips = list(struct.unpack_from(f"<{nstrips}I", data, o))
+        o += 4 * nstrips
+        verts = []
+        for _v in range(nverts):
+            p = struct.unpack_from("<3f", data, o)
+            n = struct.unpack_from("<3f", data, o + 12)
+            t = struct.unpack_from("<2f", data, o + 24)
+            verts.append((p, n, t))
+            o += VERTEX
+        meshes.append({"texture": tex, "strips": strips, "verts": verts})
+    if o != len(data):
+        raise ValueError(f"parse ended at {o:#x}, file is {len(data):#x}")
+    return {"radius": radius, "bbox": bbox, "textures": textures, "meshes": meshes}
+
+
+def strip_triangles(start, length):
+    """Triangle-strip indices -> triangles, alternating winding, no degenerates."""
+    tris = []
+    for i in range(2, length):
+        a, b, c = start + i - 2, start + i - 1, start + i
+        if i % 2:
+            a, b = b, a
+        if a != b and b != c and a != c:
+            tris.append((a, b, c))
+    return tris
+
+
+def write_obj(model, obj_path, name):
+    mtl_name = os.path.basename(obj_path)[:-4] + ".mtl"
+    with open(obj_path[:-4] + ".mtl", "w") as m:
+        for t in model["textures"]:
+            m.write(f"newmtl {t}\nKd 1 1 1\nmap_Kd {t}.png\n\n")
+    with open(obj_path, "w") as f:
+        f.write(f"# {name}: converted from PINGU 1.03 by tools/assets.py\nmtllib {mtl_name}\n")
+        base = 1
+        tri_count = 0
+        for mi, mesh in enumerate(model["meshes"]):
+            f.write(f"o mesh{mi}\n")
+            for p, n, t in mesh["verts"]:
+                f.write("v %.6f %.6f %.6f\n" % p)
+            for p, n, t in mesh["verts"]:
+                f.write("vn %.6f %.6f %.6f\n" % n)
+            for p, n, t in mesh["verts"]:
+                f.write("vt %.6f %.6f\n" % (t[0], 1.0 - t[1]))
+            if model["textures"]:
+                f.write(f"usemtl {model['textures'][mesh['texture']]}\n")
+            start = 0
+            for length in mesh["strips"]:
+                for a, b, c in strip_triangles(start, length):
+                    ia, ib, ic = a + base, b + base, c + base
+                    f.write(f"f {ia}/{ia}/{ia} {ib}/{ib}/{ib} {ic}/{ic}/{ic}\n")
+                    tri_count += 1
+                start += length
+            base += len(mesh["verts"])
+    return tri_count
+
+
+def models(src, dst):
+    n = bad = 0
+    for d, _, files in os.walk(src):
+        for fn in files:
+            if not fn.lower().endswith(".pingu"):
+                continue
+            path = os.path.join(d, fn)
+            rel = os.path.relpath(path, src)
+            try:
+                model = parse_pingu(open(path, "rb").read())
+            except (ValueError, struct.error) as e:
+                print(f"skip {rel}: {e}", file=sys.stderr)
+                bad += 1
+                continue
+            if not model["meshes"]:
+                continue
+            out = os.path.join(dst, os.path.splitext(rel)[0] + ".obj")
+            os.makedirs(os.path.dirname(out), exist_ok=True)
+            write_obj(model, out, fn)
+            n += 1
+    print(f"{n} models written to {dst}" + (f", {bad} skipped" if bad else ""))
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -74,9 +188,14 @@ def main():
     t.add_argument("src")
     t.add_argument("dst")
     t.add_argument("--png", action="store_true")
+    m = sub.add_parser("models")
+    m.add_argument("src")
+    m.add_argument("dst")
     a = ap.parse_args()
     if a.cmd == "textures":
         return textures(a.src, a.dst, a.png)
+    if a.cmd == "models":
+        return models(a.src, a.dst)
     return 1
 
 
