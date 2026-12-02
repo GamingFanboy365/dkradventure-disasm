@@ -1093,3 +1093,18 @@
 0010CA00 cTriggerManager__SetMissionEnabled func  # (index, enable): Enable/DisableMission
 00089E20 HUD_ToggleLuaInfo func  # DrawLuaInfo: flips the visibility of two debug panels (slot 0x0C)
 00089E70 HUD_ToggleProxyPoolUtilisation func  # DrawProxyPoolUtilisation: flips one debug panel
+# File-type search paths: a table keyed by file extension ("bog", "rom", "pingu", "bed") -> directory
+0032D1AC g_pExtensionPaths               # created in InitFileSystems ("/Init" for bog/rom/pingu/bed, "/Sprites" for bog/bed); passed to the HOST file system
+001CCCE0 cExtensionPaths__ctor func      # path separator '/'
+001CE650 cExtensionPaths__Set func       # (extension, directory): normalises separators, inserts or replaces under a lock
+001CE120 cExtensionPaths__Remove func    # (extension)
+0001B250 LoadCharacterAnimHeader func    # points "bog" at /Characters/newCharacters/<name>, reads the animation header (animal flag for Bison, Rhino, RealRhino), then removes the alias
+000C4770 VehicleModel_LoadComponents func  # (bool load): ref-counted; loads or releases every LOD's object components ('ObjectComps') and render components ('RenderComps')
+000BA5B0 VehicleObjectComp_Load func     # Vehicles/<dir>/<name>.pingu -> cPingu::Load
+000BA760 VehicleObjectComp_Release func
+000BDE40 VehicleRenderComp_Load func     # Vehicles/<dir>/<name>.pingu -> cPingu::Load
+000BDFC0 VehicleRenderComp_Release func
+000C06A0 WheelTurretModel_Load func      # <dir><name>.pingu (CreateWheelAndTurretModels)
+00182240 Pingu__cPingu__Load func        # (path) -> resource manager
+001B4960 Quark__cRendererSparkStreak__BindFields func  # adds/binds Position and ScreenPosition0..3 particle fields (from Serialise)
+00036D90 CharacterAnim_PlayByIndex func  # (index, clamped to the count): prints 'playing %s'; used by every cCharacterAnimState* slot 4
