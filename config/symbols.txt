@@ -436,3 +436,17 @@
 00127F80 Boom__cBloomFilter__Apply func  # post-process filter pass (render states)
 0019EB30 Plancake__cDSSetFocus__Initialise func  # resolves targets after load: "No target object specified"
 00182C50 Pingu__cPinguOpaqueRenderable__Render func  # Coffee::cRenderable slot 2
+00154AB0 Gabe__cB1HaloGroupRenderable__GetDebugName func  # Coffee::cRenderable slot 1: returns a label ("Halo Group", "%s (%d - %d)")
+000A16F0 cObjectAgentLocal__GetDebugInfo func  # cObject slot 0x17: debug text ("Name:%s, ID: %d", "No collision")
+0017C150 Oats__cSerialiseBIN__Open func  # reads Root / FileVersion
+0017B290 Oats__cSerialiseXML__Close func  # called last by every XML loader
+00176640 Oats__cSerialiseXML__BeginGroup func  # called with element names (WorldInfo, Settings, Fields)
+00170F00 Oats__cSerialiseXML__EndGroup func  # closes BeginGroup
+00036650 cCharacterAnimStateRoaming__Update func  # moderate: animation state per-frame update
+0003CAA0 ikJointHead__Process func  # moderate: IK joint solve
+00045490 ikMainArm__Process func  # moderate: IK chain solve
+0003E510 ikComWalking__Process func  # moderate: centre-of-mass IK
+000E81B0 cEngineSFX__Update func  # moderate: sound object per-frame update (chains to collection)
+000FCDB0 cCharacterProjectable__Project func  # moderate: Odeon projectable (shadows, impostors)
+001BD5C0 Savage__cPlaneProjectionTarget__ProjectOnto func  # moderate: projection target
+00054D10 cWorldMarkerView__Render func  # moderate: Coffee::cInstanceView slot 3 builds tri strips
