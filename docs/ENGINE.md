@@ -66,7 +66,7 @@ Scene                                   cGameWorldViewport__Draw
 UpdateNippleServer                      network debug server (devkit hosts)
 Physics Frame Execute                   PhysicsFrameExecute (g_pObjectLists)
   DetectAllCollisions                   PrepareCollisions on each object, then pair tests
-  PhysicsExecuteCollisions              ExecuteCollisions, ApplyGravity, ResolveContacts
+  PhysicsExecuteCollisions              ExecuteCollisions, ApplyForces, ResolveContacts
   PhysicsExecuteMoves                   ExecuteMove (cBody::Integrate), PostMove
 Game Update                             object lists, AI, missions, effects
 PreRender
