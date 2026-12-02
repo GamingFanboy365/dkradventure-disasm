@@ -839,3 +839,33 @@
 00110E10 cVisualMotionSmooth__Update func  # slot 2: blends position/rotation; tweaks Smooth/SmoothPosOn, Smooth/SmoothRotOn
 001110F0 cVisualMotionSmooth__StartSmoothing func  # slot 3: sets the smoothing time from tweak Smooth/TimeToSmooth (default 0.5)
 001F4600 LumberJack__cMemoryLogNode__WriteReport func  # "Memory already used at log start", "%s -WARNING: %s EXCEEDED"
+001368F0 operator_new_placement func  # operator new(size, void* p): returns p; 358 callers
+001369A0 Quark__cParticleField__ctor func  # field handle = -1 (not bound); member of particle emitters, renderers, behaviours
+001378C0 Quark__cParticleField__ctor_bind func  # (layout, name, size, align): handle = offset of the named field from GetField
+001375C0 Quark__cParticleLayout__HasField func  # (name, size, align): map lookup at layout+4, true if found
+001377F0 Quark__cParticleLayout__AddField func  # (name, size, align): aligns the running size up, stores the field offset, tracks the largest alignment
+00137760 Quark__cParticleLayout__GetField func  # (name): returns a pointer to the field's offset; particle data "Position", "Velocity", "Colour", ...
+00039210 Crc32_String func  # (str, terminator, seed): table-driven CRC-32 (table at 0x2F0E50); names use seed 0xDEAFD00D
+0003A280 cHashedString__Equals func  # (a, b): lazily caches each string's CRC (+0x24, seed 0xDEAFD00D) and compares the hashes
+00146510 Dyne1_ParseFloatParam func  # (name, &out): finds the parameter text, atof; used by the car, drive and wheel parameter parsers
+0013D930 RenderState_Set func  # (state, value): caches the value, then D3DDevice_SetRenderState_Simple / deferred states by range
+001412B0 ShaderCache_GetPixelShader func  # (name): cached lookup, else LoadPixelShader and insert; bloom, fonts, sprites, models
+001419B0 ShaderCache_GetVertexShader func  # (name, declaration): cached lookup, else LoadVertexShader and insert
+00020BF0 cMatrix33__Assign func  # copies 9 floats, skips self-assignment
+00038340 cMatrix44__Copy func  # copies 16 floats (identical code also at 0x45D70)
+00045D70 cMatrix44__Copy_2 func  # identical to cMatrix44__Copy
+00170580 Oats__cSerialise__IsLoading func  # returns +0x5C (saving flag) == 0; ~66 callers
+0013F980 SetVertexShaderConstants func  # (register, data, count): register + 0x60 (D3D's -96 bias), 1 / 4 / n-vector variants
+00135880 DebugPrintf func  # if enabled (0x3225E8): formats into a buffer, optional filter callback, OutputDebugStringA (prefix + text)
+0020F01D ReleaseMutex func  # XAPI: NtReleaseMutant, XapiSetLastNTError on failure
+0020F03D WaitForSingleObjectEx func  # XAPI: NtWaitForSingleObjectEx with a timeout from XapiFormatTimeOut
+0020F2BA WaitForSingleObject func  # XAPI: WaitForSingleObjectEx(h, ms, FALSE)
+0021094C XapiFormatTimeOut func  # ms -> negative 100 ns LARGE_INTEGER, INFINITE -> NULL
+0021490F modf func  # CRT: _control87 save/restore, splits a double into fraction and integer part
+001D20A0 cMutex__Unlock func  # ReleaseMutex(*this); job manager and thread-safe pools
+001D2080 cMutex__Lock func  # (this, wait): WaitForSingleObject(*this, wait ? INFINITE : 0)
+00120030 FastSin func  # 4,096-entry table (step 2*pi/4096, scale 0x4422F983 = 4096/2pi) with linear interpolation, odd symmetry
+001200C0 FastCos func  # FastSin of |x| + pi/2; returns 1 for x == 0
+0011DA20 FastSin_InitTable func  # allocates and fills the table used by FastSin/FastCos
+0011DA80 FastSin_FreeTable func
+0022A980 FastSin_InitScale func  # static initialiser: table scale = 4096 / 2pi
