@@ -994,7 +994,7 @@ class Disassembler:
                     if mn == "ret":
                         break
                     if mn == "call":
-                        if last_ecx_from_this and re.fullmatch(r"0x[0-9a-f]+", ops):
+                        if (last_ecx_from_this or "ecx" in this_regs) and re.fullmatch(r"0x[0-9a-f]+", ops):
                             seen[int(ops, 16)].add(cls)
                         this_regs -= {"ecx", "eax", "edx"}
                         last_ecx_from_this = False
