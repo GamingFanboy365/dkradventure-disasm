@@ -139,6 +139,6 @@ Names are applied in this priority order:
   behind them are the core of the gameplay code.
 - Asset converter (`tools/assets.py`): textures, both model formats,
   skinned characters with animations (glTF) and the sound banks (WAV) are
-  done, and so is the terrain (OBJ per field, heightmaps); still open:
-  collision (`.hsc`/`.kdt`/`.clm`), AI/spline data (`.aid`/`.spl`) and
-  placing the instance models in the terrain export.
+  done, and so is the terrain with its placed objects (OBJ per field,
+  heightmaps); still open: collision (`.hsc`/`.kdt`/`.clm`), AI/spline data
+  (`.aid`/`.spl`) and vegetation billboards.

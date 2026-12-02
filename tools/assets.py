@@ -27,7 +27,10 @@ terrain    every world (a folder with a .heat file and Fields/) becomes one
            .obj per terrain field, placed in world coordinates and textured
            with the field's colour map (.png written next to it, needs
            Pillow), plus <World>_heightmap.png (16-bit, 2 units per pixel)
-           and <World>_heightmap.txt with its scale.
+           and <World>_heightmap.txt with its scale.  --objects also writes
+           <field>_objects.obj: the static and dynamic models placed on that
+           field (Instances/<field>.bin + Instances/models.xml), with their
+           textures; vegetation and the complex objects are not included.
 
 audio      every XACT wave bank (.xwb, "WBND" version 3) becomes one .wav per
            entry (Xbox ADPCM decoded to 16-bit PCM).  The banks carry no
@@ -643,7 +646,84 @@ def parse_heat(path):
     return size, extent, fields
 
 
-def terrain(src, dst):
+def read_instances(path):
+    """Parse Instances/<field>.bin: {'static': [...], 'dynamic': [...],
+    'veg': [(type, x, y, z, w)]}; placed objects are (model index,
+    position, 3x3 rotation in row-vector form: world = local * R + pos)."""
+    b = open(path, "rb").read()
+    c = struct.unpack_from("<7I", b, 0)
+    o = 28
+    out = {"static": [], "dynamic": [], "veg": []}
+    for i in range(c[0] + c[1]):
+        r = struct.unpack_from("<I3f9f", b, o)
+        out["static" if i < c[0] else "dynamic"].append((r[0], r[1:4], r[4:13]))
+        o += 108
+    o += 112 * c[4]
+    for _ in range(c[2]):
+        kind, n = struct.unpack_from("<2I", b, o)
+        o += 8
+        for _ in range(n):
+            out["veg"].append((kind,) + struct.unpack_from("<4f", b, o))
+            o += 16
+    o += 8 * c[5] + 64 * c[6]
+    if o != len(b):
+        raise ValueError(f"{path}: instance layout not recognised")
+    return out
+
+
+def _world_objects(wdir, src):
+    """(static names, dynamic names, {basename: .pingu path}) for a world."""
+    import re
+    xml = os.path.join(wdir, "Instances", "models.xml")
+    if not os.path.exists(xml):
+        return None
+    t = open(xml, "rb").read().decode("latin-1")
+    def section(tag):
+        a, b = t.find(f"<{tag}>"), t.find(f"</{tag}>")
+        body = t[a:b] if a >= 0 else ""
+        return {int(i): os.path.splitext(os.path.basename(f.replace("\\", "/")))[0].lower()
+                for i, f in re.findall(r'<Model(\d+) Filename="([^"]+)"', body)}
+    pingus = {}
+    for d, _, fs in os.walk(src):
+        for f in fs:
+            if f.lower().endswith(".pingu"):
+                pingus.setdefault(f.lower()[:-6], os.path.join(d, f))
+    return section("StaticModels"), section("DynamicModels"), pingus
+
+
+def _write_objects(path, placed, world, pingus, cache, out_dir, Image):
+    """Write placed .pingu models as one OBJ; textures become PNGs in out_dir."""
+    import io
+    lines = [f"# placed objects (tools/assets.py)\nmtllib objects.mtl\n"]
+    base = 1
+    for name, pos, R in placed:
+        if name not in cache:
+            p = pingus.get(name)
+            cache[name] = parse_pingu(open(p, "rb").read()) if p else None
+        m = cache[name]
+        if not m:
+            continue
+        lines.append(f"o {name}\n")
+        for mesh in m["meshes"]:
+            for (x, y, z), _n, (u, v) in mesh["verts"]:
+                wx = x * R[0] + y * R[3] + z * R[6] + pos[0]
+                wy = x * R[1] + y * R[4] + z * R[7] + pos[1]
+                wz = x * R[2] + y * R[5] + z * R[8] + pos[2]
+                lines.append("v %.3f %.3f %.3f\nvt %.5f %.5f\n" % (wx, wy, wz, u, 1.0 - v))
+            if mesh["texture"] is not None:
+                world["materials"].add(m["textures"][mesh["texture"]])
+                lines.append(f"usemtl {m['textures'][mesh['texture']]}\n")
+            start = 0
+            for length in mesh["strips"]:
+                for a, b, c in strip_triangles(start, length):
+                    lines.append(f"f {a + base}/{a + base} {b + base}/{b + base} {c + base}/{c + base}\n")
+                start += length
+            base += len(mesh["verts"])
+    with open(path, "w") as f:
+        f.writelines(lines)
+
+
+def terrain(src, dst, objects=False):
     worlds = []
     for d, _, fs in os.walk(src):
         for f in fs:
@@ -667,6 +747,9 @@ def terrain(src, dst):
         gw = int((ext["mMapMaxXUnits"] - ext["mMapMinXUnits"]) / cell) + 1
         gd = int((ext["mMapMaxZUnits"] - ext["mMapMinZUnits"]) / cell) + 1
         hmap = [[None] * gw for _ in range(gd)]
+        objinfo = _world_objects(wdir, src) if objects else None
+        world_state = {"materials": set()}
+        model_cache = {}
         for fd in fields:
             tq, td = files.get(fd["name"] + ".tqt"), files.get(fd["name"] + ".tdt")
             if not (tq and td):
@@ -712,7 +795,30 @@ def terrain(src, dst):
                             gx = int(round((fd["x"] + x0 - ext["mMapMinXUnits"]) / cell)) + i
                             if 0 <= gz < gd and 0 <= gx < gw:
                                 hmap[gz][gx] = h
+            if objects and objinfo:
+                ipath = os.path.join(wdir, "Instances", fd["name"] + ".bin")
+                if os.path.exists(ipath):
+                    inst = read_instances(ipath)
+                    placed = [(objinfo[0].get(i), p, R) for i, p, R in inst["static"]] + \
+                             [(objinfo[1].get(i), p, R) for i, p, R in inst["dynamic"]]
+                    placed = [x for x in placed if x[0]]
+                    if placed:
+                        _write_objects(os.path.join(out, fd["name"] + "_objects.obj"), placed,
+                                       world_state, objinfo[2], model_cache, out, Image)
             total += 1
+        if objects and objinfo and world_state["materials"]:
+            texfiles = {}
+            for d, _, fs in os.walk(src):
+                for f in fs:
+                    if f.lower().endswith(".bog"):
+                        texfiles.setdefault(f.lower()[:-4], os.path.join(d, f))
+            with open(os.path.join(out, "objects.mtl"), "w") as m:
+                for t in sorted(world_state["materials"]):
+                    m.write(f"newmtl {t}\nKd 1 1 1\nmap_Kd tex_{t}.png\n\n")
+                    p = texfiles.get(t.lower())
+                    if p and Image:
+                        _, _, dds = bog_info(open(p, "rb").read())
+                        Image.open(io.BytesIO(dds)).save(os.path.join(out, f"tex_{t}.png"))
         vals = [h for row in hmap for h in row if h is not None]
         if vals and Image:
             lo, hi = min(vals), max(vals)
@@ -882,12 +988,13 @@ def main():
     tr = sub.add_parser("terrain")
     tr.add_argument("src")
     tr.add_argument("dst")
+    tr.add_argument("--objects", action="store_true", help="also export the placed models")
     w = sub.add_parser("audio")
     w.add_argument("src")
     w.add_argument("dst")
     a = ap.parse_args()
     if a.cmd == "terrain":
-        return terrain(a.src, a.dst)
+        return terrain(a.src, a.dst, a.objects)
     if a.cmd == "audio":
         return audio(a.src, a.dst)
     if a.cmd == "textures":

@@ -364,6 +364,7 @@ SRhino). The 9 x 9 grid spans the node, so a 16-unit leaf has 2-unit spacing.
 `python3 tools/assets.py terrain extracted/ out/` writes every field as an
 `.obj` in world coordinates with its colour map, plus a 16-bit heightmap of
 each world (`<World>_heightmap.png`, 2 units per pixel, scale in the `.txt`).
+With `--objects` the placed models are written too (`<field>_objects.obj`).
 
 ### Instances (`Instances/<field>.bin`)
 Objects placed on each field. All 544 files (both worlds, base and mission
@@ -373,13 +374,23 @@ copies) parse exactly:
 u32[7]  counts: static, dynamic, vegetation groups, vegetation total,
         "112-byte" objects, mission groups, mission items
 (static + dynamic) x 108 bytes: u32 model (index into Instances/models.xml
-        StaticModels / DynamicModels), f32 position[3], f32 rotation[9],
-        f32[9] (the rotation again, as a second matrix), f32 tint RGBA, u32 0
+        StaticModels / DynamicModels), f32 position[3], f32 rotation[9]
+        (row-vector form: world = local x R + position), f32[9] (a second
+        matrix, usually the same rotation), f32 tint RGBA, u32 0
 count[4] x 112 bytes: same as above with one more u32
 vegetation groups: u32 type, u32 n, then n x (f32 position[3], f32 value)
 mission groups x 8 bytes, then mission items x 64 bytes (only in
         Mission1/Instances/)
 ```
+
+`models.xml` names collision files (`.\SmallModels\Watertower.clm`); the
+visible model is the `.pingu` with the same base name (all but
+`ComplexModels\Turbine.clm` resolve). The rotation convention was settled
+by fence panels, rail cars and track pieces: with row vectors their long axis
+points at the next piece of the same kind (mean |cos| 0.85, against 0.66 for
+the transpose and about 0.64 for random). `terrain --objects` places them:
+their lowest point ends a median 0.3 m below the ground, i.e. slightly sunk in,
+as props usually are.
 
 ## Asset extensions seen
 
