@@ -162,6 +162,17 @@ window: `Close`, `Minimise`, `Maximise`, `More`, `Pointer`, `Pickup`,
 `Follow`, `Play`, `Pause`, `Reset`. These are the buttons of the debug
 panels (`cDebugPanelTarget`) that developer mode can open.
 
+### The "Chav manager" car scene
+Every level creates a `cChavManager` (`InitEnvironmentArchive`, memory label
+`cChavManager`), and the environment tweak variables have a `ChavManager`
+group (`Serialise_ChavManager`) with: `mBeckettSeat`, `mBadGuySeat`,
+`mCarOpenFrame`, `mCarCloseFrame`, `mCarPosition`, `mCarYaw`,
+`mCarRockStartFrame`, `mCarRockEndFrame`, `mCarRockStrength`, `mIKYaxis` and
+`mTimeMult`. That describes a scripted car sequence from the car game, with
+Beckett (the Damage Inc. hero) and a "bad guy" seated in a car whose doors
+open and close and which rocks for a while, a *chav* being British slang for a
+young thug. Nothing in the Rhino demo triggers it.
+
 ### Front-end screens in the code
 The XBE still contains working state classes and UI layouts for:
 

@@ -704,7 +704,10 @@
 00113D60 LoadBehaviourTemplates func         # BehaviourTemplates: Rotation, Effect, ActivateDynamicBody, TankWaterEmitter
 0010CF40 Serialise_Trigger func              # Name, Centre, Orientation, Activation, Enter/ExitFace, ResetCount, Enabled
 001F3D70 Profiler_DrawRow func               # '%.2f%%', '>999%' (the on-screen profiler)
-00051670 Serialise_CarEntrySequence func     # mBeckettSeat, mBadGuySeat, mCarOpen/CloseFrame, mCarRock*: car-game cut-scene setup
+00051670 Serialise_ChavManager func      # tweak group ChavManager: mBeckettSeat, mBadGuySeat, mCarOpen/CloseFrame, mCarPosition, mCarYaw, mCarRock*, mIKYaxis, mTimeMult
 001E5DE0 Serialise_ComplexObjectComponents func  # Components: Component, Name, Type
 00047250 Serialise_RidingDebug func          # mActive, mDrawMesh, mNumIts, mReinLength, mSlowMo, mSaveAnimalSetup/Animation/Movement
 0001B0F0 cObjectCharacter__BuildSkeleton func  # 'BuildSkeleton', 'mikProcessor'
+00051410 Serialise_WindSettings func     # tweak group Wind: Direction, Gustyness, MinSpeed, MaxSpeed, ChangeDirectionProbability
+0007A190 Serialise_TimeSettings func     # tweak group Time: UpdateRate
+00051600 cChavManager__SetDefaults func  # only caller is the constructor; fills the settings
