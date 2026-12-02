@@ -544,3 +544,7 @@
 0015B520 luaV_lessthan func             # luaG_ordererror, l_strcmp
 0015B5B0 luaV_lessequal func
 0015B650 luaV_equalval func
+00090940 LoadGameWorld func              # from cStateGameWorld::Update: weapons, world, '*** Memory used', 'You must set LoadThreaded to No in Debug.xml'
+00168540 statement func                  # lparser.c, called by chunk
+001EB400 B1Model_LoadAnimModelData func  # from cB1AnimModel slot 1: cB1ModelDataBase, cB1ModelMorphData
+001EC750 B1Model_LoadModelData func      # from cB1Model slot 1
