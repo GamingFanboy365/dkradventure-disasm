@@ -1108,3 +1108,20 @@
 00182240 Pingu__cPingu__Load func        # (path) -> resource manager
 001B4960 Quark__cRendererSparkStreak__BindFields func  # adds/binds Position and ScreenPosition0..3 particle fields (from Serialise)
 00036D90 CharacterAnim_PlayByIndex func  # (index, clamped to the count): prints 'playing %s'; used by every cCharacterAnimState* slot 4
+# Vehicle blueprints (/Vehicles/VehicleBlueprints.xml)
+000CAD00 cVehicleManager__LoadBlueprints func  # opens /Vehicles/VehicleBlueprints.xml (from LoadGameWorld)
+000C8560 Serialise_VehicleBlueprint func  # Chassis, Engine, Wheel, ObjComp, RenComp, HardPoint, Turret arrays, then Dyne1_CarParams_SetDefaults
+000B64A0 Serialise_VehicleChassis func   # Health, IntegralArmour, COM_Height, SteerRadius, Wishbone*, Camera; Vehicles/<name>/chassis.pts, shadow.pingu
+000B4F00 Serialise_VehicleEngine func    # BoostPercent
+000C09D0 Serialise_VehicleObjComp func
+000C42D0 Serialise_VehicleRenComp func   # FileName, RestPosition, MotionScale, ExtraAdjust
+000C0930 Serialise_VehicleHardPoint func # Class
+# Sound database pieces
+000EA570 Serialise_SoundSampleParams func  # sample ref, Pitch(Randomise), Volume(Randomise), AttackTime, DecayTime, MinDist, MaxDist
+000DD250 Serialise_SampleRef func        # Bank, FirstSample, NumSamples
+000F7B70 Serialise_ExplosionSoundPatches func  # SoundDatabase 'Explosions'/'Patches'
+000E6FB0 Serialise_ExplosionSoundPatch_Entry func  # Explosion + Delay, Echo + Delay
+# Misc loaders
+0006CEE0 Serialise_BeamType func         # TextureBox, Radius, Colour (CreateBeamHeap)
+000F2150 CreateProjectileObjectLists func  # ProjectilesOpaque / ProjectilesAlpha pools (InitEnvironmentArchive)
+00112F10 LoadTriggerMarker func          # Marker texture and Screen (LoadTriggersXml)
