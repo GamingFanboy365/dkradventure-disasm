@@ -23,6 +23,11 @@ characters every character in Setup/Characters.xml becomes a skinned .glb
            --anims to add the character's animation clips (.bac) as glTF
            animations (Animations/<Skeleton>Anims; Male also gets newAnims).
 
+audio      every XACT wave bank (.xwb, "WBND" version 3) becomes one .wav per
+           entry (Xbox ADPCM decoded to 16-bit PCM).  The banks carry no
+           names; they are taken from Setup/Samplebanks.xml (the bank build
+           list) when it is found under src.
+
 See docs/FORMATS.md for the formats.
 """
 import argparse
@@ -526,6 +531,141 @@ def characters(src, dst, texture_dir=None, anims=False):
     return 0
 
 
+# --- XACT wave banks (.xwb, "WBND" v3) and Xbox ADPCM -----------------------
+_IMA_STEPS = [
+    7, 8, 9, 10, 11, 12, 13, 14, 16, 17, 19, 21, 23, 25, 28, 31, 34, 37, 41, 45,
+    50, 55, 60, 66, 73, 80, 88, 97, 107, 118, 130, 143, 157, 173, 190, 209, 230,
+    253, 279, 307, 337, 371, 408, 449, 494, 544, 598, 658, 724, 796, 876, 963,
+    1060, 1166, 1282, 1411, 1552, 1707, 1878, 2066, 2272, 2499, 2749, 3024, 3327,
+    3660, 4026, 4428, 4871, 5358, 5894, 6484, 7132, 7845, 8630, 9493, 10442,
+    11487, 12635, 13899, 15289, 16818, 18500, 20350, 22385, 24623, 27086, 29794,
+    32767]
+_IMA_INDEX = [-1, -1, -1, -1, 2, 4, 6, 8]
+
+
+def parse_xwb(data):
+    """Return (bank name, [entry dict]) for an Xbox XACT wave bank."""
+    if data[:4] != b"WBND":
+        raise ValueError("not a wave bank")
+    ver = struct.unpack_from("<I", data, 4)[0]
+    if ver != 3:
+        raise ValueError(f"wave bank version {ver} not supported")
+    regions = [struct.unpack_from("<2I", data, 8 + 8 * i) for i in range(4)]
+    bank_off = regions[0][0]
+    _flags, count = struct.unpack_from("<2I", data, bank_off)
+    name = data[bank_off + 8:bank_off + 24].split(b"\0")[0].decode("latin-1")
+    meta_size = struct.unpack_from("<I", data, bank_off + 24)[0]
+    meta_off, wave_off = regions[1][0], regions[3][0]
+    entries = []
+    for i in range(count):
+        flags, fmt, off, length, loop_start, loop_len = struct.unpack_from("<6I", data, meta_off + i * meta_size)
+        entries.append({
+            "flags": flags,
+            "codec": ("pcm", "xbox_adpcm", "wma")[fmt & 3] if fmt & 3 < 3 else "?",
+            "channels": (fmt >> 2) & 7,
+            "rate": (fmt >> 5) & 0x3FFFF,
+            "bits": 16 if fmt >> 31 else 8,
+            "data": data[wave_off + off:wave_off + off + length],
+            "loop": (loop_start, loop_len),
+        })
+    return name, entries
+
+
+def decode_xbox_adpcm(data, channels):
+    """Xbox ADPCM (IMA ADPCM, 36-byte blocks per channel = 65 samples)."""
+    block = 36 * channels
+    out = []
+    for b0 in range(0, len(data) - block + 1, block):
+        preds, idxs, chans = [], [], []
+        for c in range(channels):
+            p, i = struct.unpack_from("<hB", data, b0 + 4 * c)
+            preds.append(p)
+            idxs.append(min(i, 88))
+            chans.append([p])
+        body = b0 + 4 * channels
+        for chunk in range(8):                        # 8 x 4 bytes per channel
+            for c in range(channels):
+                o = body + (chunk * channels + c) * 4
+                for byte in data[o:o + 4]:
+                    for nib in (byte & 15, byte >> 4):
+                        step = _IMA_STEPS[idxs[c]]
+                        diff = step >> 3
+                        if nib & 1:
+                            diff += step >> 2
+                        if nib & 2:
+                            diff += step >> 1
+                        if nib & 4:
+                            diff += step
+                        p = preds[c] - diff if nib & 8 else preds[c] + diff
+                        preds[c] = max(-32768, min(32767, p))
+                        idxs[c] = max(0, min(88, idxs[c] + _IMA_INDEX[nib & 7]))
+                        chans[c].append(preds[c])
+        for k in range(65):
+            for c in range(channels):
+                out.append(chans[c][k])
+    return struct.pack(f"<{len(out)}h", *out)
+
+
+def write_wav(path, pcm, channels, rate, bits=16):
+    align = channels * bits // 8
+    with open(path, "wb") as f:
+        f.write(b"RIFF" + struct.pack("<I", 36 + len(pcm)) + b"WAVEfmt ")
+        f.write(struct.pack("<IHHIIHH", 16, 1, channels, rate, rate * align, align, bits))
+        f.write(b"data" + struct.pack("<I", len(pcm)) + pcm)
+
+
+def bank_names(src):
+    """{bank name: [(entry name, looping)]} from Setup/Samplebanks.xml."""
+    import xml.etree.ElementTree as ET
+    for d, _, fs in os.walk(src):
+        for f in fs:
+            if f.lower() == "samplebanks.xml":
+                raw = open(os.path.join(d, f), "rb").read()
+                root = ET.fromstring(raw[:raw.rfind(b"</Root>") + 7])
+                return {bank.tag: [(e.tag, e.get("looping") == "Yes") for e in bank] for bank in root}
+    return {}
+
+
+def audio(src, dst):
+    names = bank_names(src)
+    n = 0
+    seen = set()
+    for d, _, fs in os.walk(src):
+        for f in sorted(fs):
+            if not f.lower().endswith(".xwb"):
+                continue
+            data = open(os.path.join(d, f), "rb").read()
+            bank, entries = parse_xwb(data)
+            if bank in seen:              # the archive and the disc hold the same banks
+                continue
+            seen.add(bank)
+            listed = names.get(bank, [])
+            if listed and len(listed) != len(entries):
+                print(f"{bank}: {len(entries)} entries but Samplebanks.xml lists {len(listed)}; "
+                      "names not used", file=sys.stderr)
+                listed = []
+            out = os.path.join(dst, bank)
+            os.makedirs(out, exist_ok=True)
+            used = {}
+            for i, e in enumerate(entries):
+                label = listed[i][0] if listed else f"{i:03d}"
+                used[label] = used.get(label, 0) + 1
+                if used[label] > 1:
+                    label += f"_{used[label]}"
+                if e["codec"] == "xbox_adpcm":
+                    pcm = decode_xbox_adpcm(e["data"], e["channels"])
+                elif e["codec"] == "pcm":
+                    pcm = e["data"]
+                else:
+                    print(f"{bank}/{label}: {e['codec']} not supported", file=sys.stderr)
+                    continue
+                bits = 16 if e["codec"] == "xbox_adpcm" else e["bits"]
+                write_wav(os.path.join(out, f"{i:03d}_{label}.wav"), pcm, e["channels"], e["rate"], bits)
+                n += 1
+    print(f"{n} sounds written to {dst}")
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -541,7 +681,12 @@ def main():
     c.add_argument("dst")
     c.add_argument("--textures", help="folder written by `textures --png`")
     c.add_argument("--anims", action="store_true", help="add animation clips")
+    w = sub.add_parser("audio")
+    w.add_argument("src")
+    w.add_argument("dst")
     a = ap.parse_args()
+    if a.cmd == "audio":
+        return audio(a.src, a.dst)
     if a.cmd == "textures":
         return textures(a.src, a.dst, a.png)
     if a.cmd == "models":

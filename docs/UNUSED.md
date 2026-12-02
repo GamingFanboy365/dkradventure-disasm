@@ -114,6 +114,34 @@ poses shows who they were made for:
 
 These four exist only inside `archive.imp`, not as loose files on the disc.
 
+### Sound effects (`Sound/*.xwb`)
+The three wave banks hold 117 sounds (decoded with `tools/assets.py audio`;
+names from `Setup/Samplebanks.xml`, see
+[FORMATS.md](FORMATS.md#wave-banks-xwb)). The **Vehicle** bank is almost all
+Damage Inc. material: car engines (`Mustang`, `Rig`, `Monster`, `Beetle`,
+`Van`, `Humvee`, `DirtBike`, `Buggy`), turbo whine, air brakes, tyre surfaces,
+collisions, gunfire, rockets, ricochets and explosions.
+
+Never referenced by `Setup/SoundDatabase.xml`, the only place that turns
+bank entries into game sounds:
+
+| Bank | Sounds |
+|---|---|
+| Vehicle | `Boarding01`, `MedColl01`, `MedColl02`, `FootStep02`, `DoorClose01`, `DoorOpen01`, `MachineGun02`, `Misrld1` (missile reload), `Hmgun` |
+| Character | `BisonCall01`-`05`: five bison calls, while every other animal sound (`BeastFoot`, `BeastGrunt`, `BeastSnort`, `BeastBreath`) is wired to the ridden animal |
+| Env | `Wind01`, stored **twice** (identical data, the build list names it twice). The ambient settings point at `Sound\Environments\envsb`, a sound bank that is not on the disc, instead of this wave bank |
+
+`FootStep02` is probably unused by accident: the database plays `Footstep01`
+with a sample count, and the second file's name differs in case.
+
+The Diddy Kong voice clips are all used: `jump_voice1`-`5` (jumping),
+`ya_hoo1`, `yi_haa`, `yi_haa2`, `yi_haahaa`, `yi_hee1` ("giddy up"),
+`woah1`/`woah2` (stopping) and six random monkey noises (`heeheehee1`,
+`heeheeheehaha`, `oohohhahh1`, `wobble1`, `wo_hoo1`, `wooho1`).
+
+The loose `.xwb` and `.wma` files on the disc are byte-identical to the copies
+in `archive.imp`, apart from padding to whole 2,048-byte sectors.
+
 ### Front-end screens in the code
 The XBE still contains working state classes and UI layouts for:
 

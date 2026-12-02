@@ -251,6 +251,39 @@ per joint): 161 clips for each human (`newAnims`), 4-6 for each animal and
 Diddy Kong. A structural check passes for all 1,955 exported animations
 (increasing times, unit quaternions, a channel set per joint).
 
+## Wave banks (`.xwb`, XACT "WBND" version 3)
+
+The Xbox XDK's XACT wave bank layout, version 3:
+
+```
+0x00  "WBND", u32 version 3
+0x08  4 x (u32 offset, u32 length): bank data, entry metadata, (unused),
+      wave data
+bank data:  u32 flags, u32 entry count, char[16] bank name,
+            u32 metadata entry size (24), u32 0x40, u32 alignment (4), u32 0
+metadata:   per entry u32 flags/duration (0 here), u32 format,
+            u32 offset into wave data, u32 length, u32 loop start, u32 loop length
+format:     bits 0-1 codec (0 PCM, 1 Xbox ADPCM, 2 WMA), 2-4 channels,
+            5-22 sample rate, 23-30 block align, 31 16-bit
+```
+
+There is no name table. The names come from `Setup/Samplebanks.xml`, the
+list the banks were built from: one element per wave, in bank order, with
+the requested compression and looping. The game reads the same file at
+startup (`LoadSampleBanksXml`) and `Setup/SoundDatabase.xml` refers to waves
+by those names (`Sample="Mustang"`, or `FirstSample` + `NumSamples` for a
+run of consecutive waves). Entry counts match the list in all three banks.
+
+Although the list asks for ADPCM, every entry is stored as **16-bit PCM**
+(mono 44.1/22.05/16 kHz; the wind is 22.05 kHz stereo). `tools/assets.py`
+still decodes Xbox ADPCM (IMA ADPCM in 36-byte blocks of 65 samples per
+channel) in case other builds use it.
+
+`python3 tools/assets.py audio extracted/archive out/sound` writes
+`<bank>/<index>_<name>.wav`.
+
+The music (`Sound/Music/*.wma`) is ordinary WMA (the `wmav2` codec) that any player handles.
+
 ## Asset extensions seen
 
 | Ext | Guess |
