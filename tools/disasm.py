@@ -661,13 +661,15 @@ class Disassembler:
 
     def find_constructors(self):
         """MSVC constructors store the vtable into `this` and return `this`;
-        functions that store a vtable into a fresh operator_new result are
-        factories.  Only primary (offset 0) vtables are considered."""
+        destructors reset it (own class first, then each base) and return
+        nothing; functions that store a vtable into a fresh operator_new
+        result are factories.  Only primary (offset 0) vtables are considered."""
         vt_entries = {e for _c, _o, ents in self.vtables.values() for e in ents}
         primary = {vt: cls for vt, (cls, off, _e) in self.vtables.items() if off == 0}
         new_fn = 0x001321B0
         an = self.auto_names
         ctor_of = collections.defaultdict(list)
+        dtor_of = collections.defaultdict(list)
         for f in self.sorted_funcs:
             if f in an or f in self.user_names or f in self.lib_names:
                 continue
@@ -712,6 +714,8 @@ class Disassembler:
                     this_regs.discard("ecx")
                     this_regs.discard("edx")
                 elif mn == "ret":
+                    if "eax" in this_regs:
+                        returns_this = True
                     break
             # did the function end by returning this?  (mov eax, <this reg>; ... ret)
             tail = body[-4:]
@@ -721,6 +725,12 @@ class Disassembler:
                     returns_this = True
             if this_store and returns_this:
                 ctor_of[this_store[-1]].append(f)
+            elif this_store and not returns_this and f not in vt_entries:
+                # a destructor resets the vtable to its own class first and to
+                # each base after it; a constructor goes base -> derived and
+                # always returns this, so it never lands here
+                if all(b in (self.hierarchy.get(a) or []) for a, b in zip(this_store, this_store[1:])):
+                    dtor_of[this_store[0]].append(f)
             elif new_store and not this_store and len(set(new_store)) == 1:
                 an.setdefault(f, f"{ident(new_store[-1])}__new")
         for cls, fs in ctor_of.items():
@@ -729,6 +739,19 @@ class Disassembler:
                 if f in vt_entries:
                     continue
                 an.setdefault(f, f"{base}__ctor" if k == 0 else f"{base}__ctor_{k + 1}")
+        taken = set(an.values()) | set(self.user_names.values())
+        for cls, fs in dtor_of.items():
+            base = ident(cls)
+            k = 0
+            for f in sorted(fs):
+                if f in an:
+                    continue
+                name = f"{base}__dtor"
+                while name in taken:
+                    k += 1
+                    name = f"{base}__dtor_{k + 1}"
+                taken.add(name)
+                an[f] = name
 
     def find_class_name_getters(self):
         """Virtual functions whose whole body is `mov eax, "<own class name>"; ret`

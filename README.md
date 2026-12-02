@@ -20,14 +20,14 @@ Adventure**, a GameCube Diddy Kong Racing sequel that was never made.
 ## Progress
 
 <!-- progress:start -->
-**Overall completion: 27.16%** `█████░░░░░░░░░░░░░░░`
+**Overall completion: 29.24%** `██████░░░░░░░░░░░░░░`
 
 | Area | Classified | Named | Class known | Completion | Functions named |
 |---|---|---|---|---|---|
-| Game code (.text) | 99.82% | 25.57% | 13.27% | **32.21%** | 3,649 / 24,825 |
+| Game code (.text) | 99.82% | 28.42% | 12.98% | **34.91%** | 4,519 / 24,825 |
 | XDK libraries | 83.24% | 10.30% | 0.00% | **10.30%** | 533 / 3,983 |
-| **All code** | 95.76% | 22.05% | 10.21% | **27.16%** | 4,182 / 28,808 |
-| **Code that runs** (seen in xemu) | — | 34.57% | 10.29% | **39.71%** | 1,323 / 5,127 |
+| **All code** | 95.76% | 24.25% | 9.99% | **29.24%** | 5,052 / 28,808 |
+| **Code that runs** (seen in xemu) | — | 36.39% | 9.99% | **41.39%** | 1,419 / 5,127 |
 
 *Code that runs* = functions observed executing in xemu (`config/coverage.txt`, from `tools/coverage.py`). 
 *Classified* = code-section bytes that are either decoded instructions or data the code refers to (padding excluded); the rest is still unknown. *Named* = function bytes with a real name. *Class known* = the class a function belongs to is known (virtual functions from RTTI, other methods from `this` calls), but not what it does. *Completion* = named + ½ class-known, by bytes. Regenerate with `make progress`.
@@ -104,7 +104,8 @@ Names are applied in this priority order:
    `Lua_Agent_Ride`, `lua_string_format`, `LuaRegister_*`, `LuaDispatch_*`,
    `LuaClass_*__thunk`), RTTI destructors
    (`Class__scalar_deleting_dtor`, `Class__dtor`), constructors (store the
-   vtable into `this` and return it: `Class__ctor`) and factories (vtable
+   vtable into `this` and return it: `Class__ctor`), destructors found the
+   same way (reset the vtable, own class first, return nothing) and factories (vtable
    stored into a fresh `operator_new` block: `Class__new`), constructors
    named by the memory-profiler label they are allocated under, and the
    static initialisers that register classes for dynamic creation
