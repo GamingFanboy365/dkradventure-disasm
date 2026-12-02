@@ -95,6 +95,47 @@ Starts with `iMp0 FF FF FF FF`. Each file is stored at its `offset`:
   position 0xFEE, flag byte read LSB first (1 = literal), and a 2-byte match
   `offset = b0 | (b1 & 0xF0) << 4`, `length = (b1 & 0x0F) + 3`.
 
+## Textures (`.bog`, "BOG 1.01")
+
+| Offset | Type | Meaning |
+|---|---|---|
+| `0x00` | char[12] | `BOG 1.01` + spaces |
+| `0x0C` | u32 | `0x100` (flags?) |
+| `0x10` | u32 | width |
+| `0x14` | u32 | height |
+| `0x18` | u32 | 1 |
+| `0x1C` | u32 | 1 |
+| `0x20` | u32 | size of the DDS that follows |
+| `0x28` | — | a complete DDS file (`DDS ` magic, standard header, data) |
+
+All 1,349 textures in the three archives are DXT1 (1,138) or DXT5 (211), none
+are cube maps. DXT data is not swizzled on the Xbox, so the embedded DDS is
+usable directly: `python3 tools/assets.py textures extracted/ out/ --png`.
+
+## Models (`.pingu`, "PINGU 1.03"): work in progress
+
+Static models, handled by the `Pingu` namespace (`cPinguData`,
+`cPinguResourceManager`, opaque/alpha renderables). What is known from the
+files themselves (not yet confirmed against the loader):
+
+| Offset | Type | Meaning |
+|---|---|---|
+| `0x00` | char[12] | `PINGU 1.03` |
+| `0x0C` | u32 | 1 |
+| `0x14` | u32 | 1 (material/mesh count?) |
+| `0x18` | f32 | bounding-sphere radius |
+| `0x1C` | f32[3] | bounding-box minimum |
+| `0x28` | f32[3] | bounding-box maximum |
+| `0x34` | char[128] | texture name (without extension) |
+| `0xB4` | u32[...] | mesh header; its length varies between models |
+| then | 84-byte vertices | position f32[3], normal f32[3], UV f32[2], 16 bytes 0, 20 bytes `0xFF`, f32[4] NaN (unused slots) |
+
+Simple props are drawn as **quads** (4 vertices per face, no index list; the
+Xbox GPU draws quad lists natively): a crate is 6 faces, 24 vertices. The
+variable-length mesh header still has to be read from the loader before
+models can be converted reliably. `.rom` ("ROM 1.32") is a second model
+format used for skydomes and some items.
+
 ## Asset extensions seen
 
 | Ext | Guess |

@@ -122,6 +122,7 @@ Names are applied in this priority order:
 | `tools/verify.py` | Byte-exact round-trip check of the listings |
 | `tools/xdksig.py` | XDK library signature matcher (reads XbSymbolDatabase as data) |
 | `tools/make_xiso.py` | Builds an Xbox disc image from the game folder, for xemu |
+| `tools/assets.py` | Converts extracted assets: textures (`.bog`) to DDS/PNG; models are next |
 | `tools/coverage.py` | Turns xemu `-d in_asm` logs into `config/coverage.txt` (which functions ran) |
 | `tools/make_retail.py` | Re-encodes the entry point/import table for retail kernels and writes a shareable `.bps` patch (unverified; needs a signature-skipping BIOS) |
 | `tools/patch_debug.py` | Makes a developer-mode copy of the executable (reads `Debug.xml` on disc boots) |
@@ -136,5 +137,5 @@ Names are applied in this priority order:
   `.text` code between `0x157000` and `0x172000` is Lua 5.0).
 - Name the 80 object-method handlers' callees: the Agent/Vehicle classes
   behind them are the core of the gameplay code.
-- Later: an asset converter (`.bog` textures → PNG, models → OBJ/glTF,
-  `.bac` animations, `.xwb` audio banks) on top of `tools/archive.py`.
+- Asset converter (`tools/assets.py`): textures are done; next are models
+  (`.pingu`/`.rom` → OBJ/glTF), then `.bac` animations and `.xwb` audio banks.
