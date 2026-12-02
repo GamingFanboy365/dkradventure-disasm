@@ -663,6 +663,7 @@ class Disassembler:
         """MSVC constructors store the vtable into `this` and return `this`;
         functions that store a vtable into a fresh operator_new result are
         factories.  Only primary (offset 0) vtables are considered."""
+        vt_entries = {e for _c, _o, ents in self.vtables.values() for e in ents}
         primary = {vt: cls for vt, (cls, off, _e) in self.vtables.items() if off == 0}
         new_fn = 0x001321B0
         an = self.auto_names
@@ -725,6 +726,8 @@ class Disassembler:
         for cls, fs in ctor_of.items():
             base = ident(cls)
             for k, f in enumerate(sorted(fs)):
+                if f in vt_entries:
+                    continue
                 an.setdefault(f, f"{base}__ctor" if k == 0 else f"{base}__ctor_{k + 1}")
 
     def find_class_name_getters(self):
@@ -1091,9 +1094,10 @@ class Disassembler:
         callee_users = collections.defaultdict(set)
         found = []
         for vt, (cls, off, entries) in self.vtables.items():
-            for f in entries[:2]:
+            for slot, f in enumerate(entries[:2]):
                 body = self.insns_after(f, 14)
                 calls = []
+                hit = False
                 for a, (_sz, mn, ops, _raw) in body:
                     if mn == "call" and ops.startswith("0x"):
                         calls.append(int(ops, 16))
@@ -1101,8 +1105,28 @@ class Disassembler:
                         found.append((f, cls, calls[0] if calls else None))
                         if calls:
                             callee_users[calls[0]].add(cls)
+                        hit = True
                         break
                     if mn in ("ret", "jmp"):
+                        break
+                if hit or slot:
+                    continue
+                # slot 0 with the destructor body inlined: the `test [esp+n], 1`
+                # that guards operator delete comes after the whole body, or
+                # the flag is loaded into a register first; a slot-0 entry that
+                # resets a vtable pointer is a destructor in any case (a
+                # constructor is never virtual)
+                vt_addrs = {hex(v) for v in self.vtables}
+                this_regs = {"ecx"}
+                for _a, _sz, mn, ops, _raw in self.function_body(f)[:400]:
+                    if mn == "test" and self.DTOR_TEST.match(ops):
+                        found.append((f, cls, None))
+                        break
+                    if mn == "mov" and ops.endswith(", ecx") and ops.split(",")[0] in self.THIS_REGS:
+                        this_regs.add(ops.split(",")[0])
+                    m = re.fullmatch(r"dword ptr \[(\w+)\], (0x[0-9a-f]+)", ops) if mn == "mov" else None
+                    if m and m.group(1) in this_regs and m.group(2) in vt_addrs:
+                        found.append((f, cls, None))
                         break
         an = self.auto_names
         for f, cls, callee in found:
