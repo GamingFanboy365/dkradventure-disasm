@@ -623,3 +623,7 @@
 00109BF0 Profile_Begin func          # push scope name ('Game Update', 'PreRender', ...)
 00109C10 Profile_End func
 00070D80 cGameState__GetName func    # returns 'Not known'; no state overrides it
+001E0DC0 Input_PollGamepads func     # XGetDeviceChanges, XInputOpen/Close, XInputGetState per port
+00026A50 TicksToSeconds func         # u64 ticks / timer frequency; 45 callers
+001E0B60 Input_ApplyStickDeadzone func  # radial dead zone on a thumbstick pair
+00019490 GetFreeCameraBindings func     # static table of 12 input codes for the debug free camera
