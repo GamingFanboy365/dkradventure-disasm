@@ -652,3 +652,10 @@
 0006B5B0 MetallicaFX__cSnowBox__Update func  # cFloaterBox_Base slot 4: moves the flakes (dt, wind, wrap)
 00053580 MetallicaFX__cFX_ParticleEmitter__Update func  # cFX_EffectBase slot 3: emits and advances particles (moderate)
 0007E6C0 cGameLightManager__Load func  # 'EnvironmentDatabase::Load', 'SoundMan::LoadEnv', LoadWorldSettings, Terrain_CreatePools
+000ED190 cObjectWeapon__ctor func  # cObjectPhysical::ctor, stores cObjectWeapon vftable, Dyne1 body, collision skin
+000EDB10 cObjectProjectile__ctor func  # called by the Alpha/Opaque ctors; cObjectPhysical::ctor, Dyne1 body, collision skin
+00176990 Oats__cSerialiseXML__BeginIndexedGroup func  # element with a running index: Camera, Node, Field0, Trigger...
+0017B090 Oats__cSerialise__ResolveDynamicObjects func  # run by Close: _DYN_HIERARCHY_, DO_NOT_CHANGE
+00102490 Terrain__cField__LoadData func  # field job: .tqt/.tdt, small colour map, collision
+000EEC60 cConsole__AddEntry func  # shared by RegisterCommand / RegisterVariable / RegisterCallback
+0018F2A0 Plancake__cDOSprite__LoadTexture func  # '.tga' -> '.bog', LoadSpriteAtlas
