@@ -981,3 +981,12 @@
 003320F0 g_pB1ModelResourceManager         # B1Model::cB1ModelResourceManager, set by its ctor
 00332108 g_pSession                        # Net::cSession, set by its ctor
 00332154 g_pImpostorManager                # Odeon::cImpostorManager, set by its ctor
+003300D4 g_pSoundCameraEffectManager       # Tooter::cSoundCameraEffectManager, stored after new + ctor
+0032E6A4 g_pFileSystemHost                 # Store::cFileSystemHost (the HOST file system), stored after new + ctor
+00024D00 cObject__Update func  # slot 0x1B: per-frame update (vehicle converts its ticks with TicksToSeconds; turret aims with rotation matrices)
+00024D10 cObject__Render func  # slot 0x1C: frustum test (Frustum_TestSphere) then draw; the vehicle's override is the "Vehicles" profiler scope, the inventory item's draws its B1 model
+00098C90 cObject__DrawDebug func  # slot 0x1D: debug sphere (DebugDraw_Sphere) and the object's debug panel
+001F26F0 DebugDraw_Sphere func  # three circles from FastSin/FastCos segments through cDebugLines__AddLine; Lua Debug.DrawSphere, navigators, landscape
+001F24B0 cDebugLines__AddLine func  # if enabled (+0x3C): appends a 32-byte line (start, end, colour) to the debug line buffer
+001217F0 Frustum_TestSphere func  # (sphere): plane distances against the six planes at +0x60; used by every Render
+001EC3E0 B1Model_DrawMesh func  # sets render states, shaders and textures and draws one B1 model mesh (renderables, shadows, impostors, sky dome)
