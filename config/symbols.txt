@@ -236,3 +236,64 @@
 001192D0 cConsole__HandleInput func       # toggles on input 0x80000800 (engine input code, key not decoded yet)
 000F0F00 cConsole__SetOpen func           # (bool); +0x1B4 = open
 00118D10 cConsole__RegisterCallback func  # (moderate) registered right after the console is created
+
+# --- named from referenced strings (executed in xemu) ---
+0001D5A0 CharacterAnimation_CreateIK func   # cIKProcessor, ikMain{Spine,Leg,AnimalLeg,Rider,RiderLeg,Weapon}, RhinoPrint/BisonPrint
+000624A0 LoadBantamGroups func             # mModelFileName, mPoolSize, mGravity, mDragFactor -> Bantam::cBantamInstanceGroup
+00050C90 Serialise_SurfaceMaterial func    # Materials.xml entry: Friction, Hardness, Damping, DirtSprayProb, Skidmark*
+000CAD70 Serialise_VehicleBlueprint func   # Armour%d, ArmourRegions, ArmourValues, ForceReloadCounter, Fresnel
+0009A020 cAppBase_Load func                # 'cAppBase::Load': console, debug config, render manager, app resources
+001CDBA8 ArchiveIndex_SerialiseEntry func  # Directory / File / Path objects of the .bin index
+000F9930 Serialise_HeatField func          # .heat Field: Geometry, BaseColourMap, DetailTexture%i, Position
+000CD630 CreateVehicleResourcePools func   # ObjVehicles, ObjWheels, ObjectComps, RenderComps, Turrets
+000A6A80 DebugPage_Create func             # DebugPage sprites: Maximise, Minimise, Play, Pause
+00033A90 Serialise_AnimalMovement func     # CharacterMovement.xml: Acceleration, GallopTurnRate, IdleSettleHeight
+001CDE40 OpenArchiveIndex func             # '<name>.bin', HashedNames, 'The archive header failed to open'
+00057440 CreateHarnessAndMountPools func   # Harness, HarnessPool, MountPool, Count
+00054790 LoadSunFlareHalo func             # Setup/SunFlareHalo.xml -> Gabe::cB1SunHaloInstance
+000FBD30 Serialise_VeggiePatches func      # NumVeggiePatches, VeggiePatch%i: Type, Filename, Colour
+000EE060 Serialise_ProjectileBlueprint func  # Guidance, ImpactFX, ImpactRadius, MaxDamage, MaximumFlightTime
+0007D340 CreateHUDAndCameraPresets func    # cHUD ctor, CreateCameraPresets, '/Init'
+0010A700 LoadWahoos func                   # /Instances/Wahoos.xml, WahooCollisionHeap
+0007E330 Environment_LoadPhysicalWorld func  # 'Environment::LoadPhysicalWorld', '.heat', 'TerrainManager::LoadLandscape'
+0010D160 LoadTriggersXml func              # NumTriggers, MissionTrigger, ScreenTrigger, ScriptTrigger, OnEnter/OnExit
+00033D20 Serialise_CharacterAnimation func # CharacterAnimation.xml: FileName, BlendType, foot up/down events
+00064250 Serialise_EnvBox func             # EnvBoxType, ParticleSystem, Min/MaxSpawnRadius/Height
+00194360 Plancake_SerialiseSprite func     # mHotspotX/Y, mRotation, mColourTL/TR/BL/BR
+000B5640 ParseVehicleLightType func        # HEADLIGHT, TAILLIGHT, BRAKELIGHT, REVERSELIGHT
+000905B0 CreateControllerButtonImages func # /Frontend/Textures/FE_ControllerButtons
+000F33E0 LoadProjectileDatabase func       # Blueprints, ModelsAndTextures, Projectiles
+00091B10 LoadHUD func                      # /Setup/HUD.xml, /HUD/Textures, cHUDCarWeapons, cHUDDebug
+000A8560 RunEnvironmentScriptInit func     # '*** Environment Script ... initialise() / envMissionInit()'
+000C5240 Serialise_HingedPart func         # ModelFile, Axis, Mass, MinPos/MaxPos, MaxVel, Damping, LockRate
+0017BAE0 Serialise_DynamicHierarchy func   # _DYN_HIERARCHY_, '%d Objects dynamically created', CLASS_NOT_REGISTERED
+00154D10 Serialise_B1Flare func            # B1Flare: Texture, TextureBox, Colour, Size, Dist, AlphaScale
+00197960 Plancake_SerialiseListBox func    # mEntryHeight, mFont, 'Test Item 1..5'
+000C0AC0 Serialise_DetachablePart func     # ModelFile, Parent, Pivot1HingeDamage, Pivot1DetachDamage, JitterMag
+00165BF0 lua_parser_constructor func       # lparser.c constructor(): 'items in a constructor', checklimit
+0015CDC0 luaV_settable func                # luaH_set inlined: 'table index is nil' / 'table index is NaN', __newindex tag method
+00078BD0 Plancake_SerialiseBar func        # mBackgroundBox/Colour, mForgroundBox/Colour, mTexture
+0013B520 ResolveTextureFilename func       # '.tga' -> '.bog', 'missing'
+00100FB0 Terrain_CreatePools func          # cTreeNode/cRenderChunk/cVeggie/cStatic/cDynamic InstancePoolManager
+00118E10 LoadSkyShader func                # 'shaders\sky'
+000B8FD0 Serialise_B1Halo func             # B1Halo: Texture, TextureBox, Layer, ZedBias
+00036EE0 LoadCharacterSkeleton func        # Characters/Skeletons/<name>.bas, AnimProcessors
+000DD420 Serialise_SampleBankList func     # Samplebanks.xml: BankOutputName, entries
+00079EA0 Serialise_WorldSettings func      # settings.xml: mDrawDistance, sky files, pool sizes, Bloom
+000FD520 TerrainField_LoadQuadtree func    # <field>.tqt and the field's colour map texture
+000EA980 Serialise_EngineSoundPatch func   # MinRevs, MaxRevs, UpRate, DownRate, Pitch, Volume
+0001E950 Serialise_CharacterPool func      # CharacterPool.xml: NumCharactersInPool, Models
+001B5D80 Serialise_ParticleSystemEntry func  # ParticleSystem: Name, MaxParticles
+001A2430 DebugPage_CreateCaption func      # ID_DEBUG_PAGE, ID_DEBUG_MODE, cDODebugPageCaption
+001557F0 Serialise_B1SunHalo func          # B1SunHalo: Texture, TextureBox, Layer, ZedBias
+0006C700 Serialise_BeamType func           # Beams.xml: StartColour/Width, EndColour/Width, LifeTime, MaxBeamLength
+001870E0 Plancake_SerialiseLayer func      # mRect, mVisible, mAlpha, mZedOffset, mAvailable, mFocusTime
+00161470 luaX_read_numeral func            # llex.c: 'malformed number', 'ambiguous syntax (decimal point x string concatenation)'
+000EA7A0 Serialise_TransmissionSoundPatch func  # GearChange, Whine, MinSpeed/MaxSpeed, MinRetriggerTime
+000FA010 TerrainField_LoadCollision func   # <field>.kdt
+0001F090 CreateCharacterComponents func    # cCharacterBody, cCharacterAnimation, cCharacterCollSkin, cRenderCharacter
+0015F6A0 luaV_concat func                  # 'string size overflow', 'concatenate'
+000E6870 Serialise_CharacterSounds func    # SoundDatabase.xml Characters: Footsteps, Grunt, Snort, Breath, Jump, GiddyUp, Woah, MonkeyRandom
+001D7880 Sound_InitDirectSound func        # DirectSoundCreate, Sound\dsstdfx.bin, stream thread + mutex
+00100CD0 TerrainField_LoadFiles func       # <field>.tqt + <field>.tdt
+00096DD0 InitFileSystems func              # HOST / ARCHIVE file systems, OpenArchive, /Init, /Sprites
