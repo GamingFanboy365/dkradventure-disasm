@@ -10,6 +10,8 @@ Adventure**, a GameCube Diddy Kong Racing sequel that was never made.
   parts the demo uses
 - [docs/FORMATS.md](docs/FORMATS.md): XBE layout, archive formats, engine
   modules
+- [docs/DEBUG.md](docs/DEBUG.md): patching the executable to unlock the
+  developer switches (`make debug-xbe`)
 - [docs/STRUCTS.md](docs/STRUCTS.md): structure layouts recovered so far
   (agents, characters, riding, configs)
 
@@ -117,6 +119,7 @@ Names are applied in this priority order:
 | `tools/disasm.py` | Recursive-descent disassembler (capstone) with RTTI, Lua, jump-table and string handling |
 | `tools/verify.py` | Byte-exact round-trip check of the listings |
 | `tools/xdksig.py` | XDK library signature matcher (reads XbSymbolDatabase as data) |
+| `tools/patch_debug.py` | Makes a developer-mode copy of the executable (reads `Debug.xml` on disc boots) |
 | `tools/progress.py` | Progress metrics; updates the table above |
 | `tools/luadoc.py` | Generates `docs/LUA_API.md` |
 | `tools/archive.py` | List/extract the `.bin`/`.imp` archives (with LZSS); raw files only, no format conversion yet |
