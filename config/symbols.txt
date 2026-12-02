@@ -1125,3 +1125,12 @@
 0006CEE0 Serialise_BeamType func         # TextureBox, Radius, Colour (CreateBeamHeap)
 000F2150 CreateProjectileObjectLists func  # ProjectilesOpaque / ProjectilesAlpha pools (InitEnvironmentArchive)
 00112F10 LoadTriggerMarker func          # Marker texture and Screen (LoadTriggersXml)
+00057180 Serialise_AttachedEffectList func  # Name + Effect entries (CreateHarnessAndMountPools)
+00056F20 Serialise_AttachedEffect func   # Effect, Position, Orientation, Trigger -> cFX_Manager
+001541E0 Serialise_HaloShape func        # Width, Height, Angle, SizeScale, AngleScale, Colour (halo / sun halo materials)
+000F3B00 CreateWeaponObjectList func     # 'Weapons' pool (InitEnvironmentArchive)
+0006F050 Serialise_FloaterBox func       # Type -> snow box / blossom box, placement-new into cFloaterManager storage (LoadFloatersXml)
+0008A920 Serialise_NodeLook func         # 'Look' (LoadNodeListXml, LoadSplineFile)
+00112880 Serialise_BehaviourMessage func # Name, Component, FireCount, Messages
+00011600 Serialise_CameraPlacement func  # Name, Centre, Orientation (LoadCamerasXml)
+00012850 Serialise_CameraLook func       # Look, Stiffness (Serialise_CameraSettings)
