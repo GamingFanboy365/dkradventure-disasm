@@ -7,7 +7,7 @@ each hand-written name). Namespaces are Climax's own engine modules; see
 
 ## Start-up
 
-1. `_mainXapiStartup` (XBE entry) → CRT start-up → static initialisers. About
+1. `mainCRTStartup` (the XBE entry point) → static initialisers. About
    200 of them register destructors with `atexit`; 117 register front-end
    classes with `Oats_RegisterDynamicClass` (`Class__RegisterClass`), so that
    `.fex` layouts can create objects by class name (`_DYN_CREATE_`).
