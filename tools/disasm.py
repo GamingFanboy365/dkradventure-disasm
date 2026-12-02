@@ -991,7 +991,7 @@ class Disassembler:
             m = re.fullmatch(r"g_p([A-Z]\w*)", name)
             if m:
                 global_this[f"dword ptr [{hex(addr)}]"] = "c" + m.group(1)
-        for _round in range(3):
+        for _round in range(8):
             known = {}
             known.update(an)
             known.update(self.lib_names)

@@ -622,3 +622,4 @@
 001102D0 NetUpdate func              # profile scope 'Net Update'
 00109BF0 Profile_Begin func          # push scope name ('Game Update', 'PreRender', ...)
 00109C10 Profile_End func
+00070D80 cGameState__GetName func    # returns 'Not known'; no state overrides it
