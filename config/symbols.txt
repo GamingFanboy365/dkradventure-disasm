@@ -869,3 +869,22 @@
 0011DA20 FastSin_InitTable func  # allocates and fills the table used by FastSin/FastCos
 0011DA80 FastSin_FreeTable func
 0022A980 FastSin_InitScale func  # static initialiser: table scale = 4096 / 2pi
+00131B70 MemSet func  # (dst, byte, count): byte stores to a 4-byte boundary, then dword stores of the replicated byte
+000596A0 cColour__SetFromFloats func  # four floats * 255, clamped, _ftol into the ARGB bytes; bloom, fades, HUD
+00025F50 cMatrix33__Multiply func  # (out, a, b): 3x3 product (9 floats); IK joints, cameras, bodies
+0011F380 cMatrix44__Multiply func  # (out, a, b): each row of a through Vector4_TransformMatrix44
+0011C450 Vector4_TransformMatrix44 func  # (out, v, m): 4-component vector times a 4x4 matrix
+0011C540 Vector3_TransformPoint44 func  # (out, v, m): x*row0 + y*row1 + z*row2 + row3 (translation at +0x30)
+000216C0 cVector3__Normalise func  # divides by the length unless it is 0
+001234A0 cMatrix33__SetRotationY func  # (out, angle): [cos 0 -sin; 0 1 0; sin 0 cos] using FastCos/FastSin
+00144600 cNodeList__FindByName func  # (name, occurrence): 0x50-byte entries, cString_ICompare; returns the n-th match or 0 (car wheel bones)
+001259C0 ReadTimeStamp func  # QueryPerformanceCounter, returns the 64-bit count
+0032E15C g_pRenderManager                  # Crayon::cRenderManager, set by its ctor
+0032E150 g_pSpriteRenderer                 # Goblin::cSpriteRenderer, set by its ctor
+0032E244 g_pSavageRenderer                 # Savage::cSavageRenderer, set by its ctor
+0032E354 g_pLayerManager                   # allocated under the memory-profiler tag "cLayerManager"; first member is the Fender project
+0032E154 g_pParticleSystemLibrary          # set by cParticleSystemLibrary::ctor; particle systems looked up by name
+001B6070 cParticleSystemLibrary__ctor func  # stores itself in g_pParticleSystemLibrary, clears three members
+001B60D0 cParticleSystemLibrary__Find func  # (&result, name): particle system blueprint by name (BLEVE explosion, effects)
+0013FA40 Crayon__cRenderManager__BeginDebugDraw func  # empty in this build; brackets the debug/HUD draw helpers (92 callers)
+0013FA50 Crayon__cRenderManager__EndDebugDraw func  # empty in this build; paired with BeginDebugDraw
