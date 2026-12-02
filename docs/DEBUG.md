@@ -63,3 +63,21 @@ probably **not** work as-is with the patched executable:
   run during boot, the menus and a race. That separates live code from the
   car-combat leftovers and gives each function context. xemu needs firmware
   files dumped from a real console, which this repository can't provide.
+
+## Running it in xemu
+
+What xemu needs, and where each piece comes from:
+
+| File | Source |
+|---|---|
+| MCPX boot ROM (512 bytes, `mcpx_1.0.bin`) | dumped from your own console |
+| Flash ROM / BIOS (e.g. `xbox-5713.bin`, 256 KB or 1 MB) | dumped from your own console |
+| Hard-drive image | the copyright-free blank image published by the xemu project (`xemu-hdd-image`) |
+| Disc image | `python3 tools/make_xiso.py /path/to/ddk build/dkra.iso`; for the developer build, replace `default.xbe` in a copy of the folder with `build/default_debug.xbe` first |
+
+xemu checks the boot ROM's size and refuses to start without it; the BIOS's
+second-stage loader is encrypted with a key that only the boot ROM holds.
+
+`tools/make_xiso.py` writes a standard XDVDFS image (volume descriptor at
+sector 32, one directory table per folder, sector-aligned files); its output
+has been read back and compared file by file against the source folder.

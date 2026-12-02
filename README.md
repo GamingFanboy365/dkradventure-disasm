@@ -119,6 +119,7 @@ Names are applied in this priority order:
 | `tools/disasm.py` | Recursive-descent disassembler (capstone) with RTTI, Lua, jump-table and string handling |
 | `tools/verify.py` | Byte-exact round-trip check of the listings |
 | `tools/xdksig.py` | XDK library signature matcher (reads XbSymbolDatabase as data) |
+| `tools/make_xiso.py` | Builds an Xbox disc image from the game folder, for xemu |
 | `tools/patch_debug.py` | Makes a developer-mode copy of the executable (reads `Debug.xml` on disc boots) |
 | `tools/progress.py` | Progress metrics; updates the table above |
 | `tools/luadoc.py` | Generates `docs/LUA_API.md` |
