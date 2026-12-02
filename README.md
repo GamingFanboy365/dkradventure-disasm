@@ -18,13 +18,13 @@ Adventure**, a GameCube Diddy Kong Racing sequel that was never made.
 ## Progress
 
 <!-- progress:start -->
-**Overall completion: 26.52%** `█████░░░░░░░░░░░░░░░`
+**Overall completion: 26.53%** `█████░░░░░░░░░░░░░░░`
 
 | Area | Classified | Named | Class known | Completion | Functions named |
 |---|---|---|---|---|---|
-| Game code (.text) | 99.82% | 24.29% | 14.19% | **31.38%** | 3,537 / 24,825 |
+| Game code (.text) | 99.82% | 24.29% | 14.19% | **31.39%** | 3,537 / 24,825 |
 | XDK libraries | 83.24% | 10.30% | 0.00% | **10.30%** | 533 / 3,983 |
-| **All code** | 95.76% | 21.07% | 10.92% | **26.52%** | 4,070 / 28,808 |
+| **All code** | 95.76% | 21.07% | 10.92% | **26.53%** | 4,070 / 28,808 |
 | **Code that runs** (seen in xemu) | — | 32.53% | 11.69% | **38.38%** | 1,274 / 5,127 |
 
 *Code that runs* = functions observed executing in xemu (`config/coverage.txt`, from `tools/coverage.py`). 
@@ -139,12 +139,17 @@ Names are applied in this priority order:
 
 ## Next steps
 
-- Name the remaining LIBCMT and Lua core functions (most of the unnamed
-  `.text` code between `0x157000` and `0x172000` is Lua 5.0).
-- Name the 80 object-method handlers' callees: the Agent/Vehicle classes
-  behind them are the core of the gameplay code.
-- Asset converter (`tools/assets.py`): textures, both model formats,
-  skinned characters with animations (glTF) and the sound banks (WAV) are
-  done, and so are the terrain with its placed objects (OBJ per field,
-  heightmaps) and the collision meshes; still open: the rest of the `.hsc`
-  hull format and vegetation billboards.
+- Lua 5.0 core (`0x157000`-`0x172000`): the parser, lexer, undump, error
+  paths, API and libraries are named from their error strings and source
+  order; the remaining unnamed parts are mostly `lcode.c`, `lgc.c` and
+  `ltable.c` internals without strings.
+- Gameplay classes: the script-visible methods (Agent, Vehicle, Camera, HUD,
+  Mission) are named after their Lua bindings; next are the `cObject` virtual
+  slots (Update, collision, damage) and the 539 `Class__method_*` functions
+  whose class is known but not their purpose.
+- XDK internals (D3D, DirectSound, WMA decoder, XNet) are only named where
+  XbSymbolDatabase has a signature.
+- Assets (`tools/assets.py`): textures, both model formats, skinned
+  characters with animations (glTF), sound banks (WAV), terrain with placed
+  objects (OBJ, heightmaps), collision meshes and sprite atlases are done;
+  still open: the rest of the `.hsc` hull format and vegetation billboards.

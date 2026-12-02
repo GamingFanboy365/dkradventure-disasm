@@ -1031,35 +1031,39 @@ class Disassembler:
                         ecx_global = None
                     elif mn != "push" and ops.split(",")[0].strip() == "ecx":
                         ecx_global = None
+            ctor_re = re.compile(r"__ctor(?:_\w+)?$")
             for f in self.sorted_funcs:
                 name = known.get(f)
                 cls = class_of(name) if name else None
-                if not cls:
-                    continue
-                this_regs = {"ecx"}
-                last_ecx_from_this = False
+                # register -> class of the object it points to: `this` arrives
+                # in ecx; a constructor returns its object in eax
+                regcls = {"ecx": cls} if cls else {}
                 for _a, _sz, mn, ops, _raw in self.function_body(f):
                     if mn == "ret":
                         break
                     if mn == "call":
-                        if (last_ecx_from_this or "ecx" in this_regs) and re.fullmatch(r"0x[0-9a-f]+", ops):
-                            seen[int(ops, 16)].add(cls)
-                        this_regs -= {"ecx", "eax", "edx"}
-                        last_ecx_from_this = False
+                        target = int(ops, 16) if re.fullmatch(r"0x[0-9a-f]+", ops) else None
+                        c = regcls.get("ecx")
+                        if c and target is not None:
+                            seen[target].add(c)
+                        for r in ("ecx", "eax", "edx"):
+                            regcls.pop(r, None)
+                        tn = known.get(target, "") if target is not None else ""
+                        if ctor_re.search(tn):
+                            tc = class_of(tn)
+                            if tc:
+                                regcls["eax"] = tc
                         continue
                     if mn == "push":
                         continue
                     dest = ops.split(",")[0].strip() if ops else ""
                     if mn == "mov" and "," in ops:
                         src = ops.split(",", 1)[1].strip()
-                        if src in this_regs and dest in self.THIS_REGS + ("ecx",):
-                            this_regs.add(dest)
-                            last_ecx_from_this = dest == "ecx"
+                        if src in regcls and dest in self.THIS_REGS + ("ecx", "eax"):
+                            regcls[dest] = regcls[src]
                             continue
-                    if dest in this_regs and mn not in ("cmp", "test"):
-                        this_regs.discard(dest)
-                    if dest == "ecx" or mn in ("jmp",) or mn.startswith("j"):
-                        last_ecx_from_this = False
+                    if dest in regcls and mn not in ("cmp", "test"):
+                        regcls.pop(dest)
             changed = 0
             for g, users in seen.items():
                 if g not in self.funcs or g in self.user_names or g in self.lib_names:
