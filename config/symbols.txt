@@ -1134,3 +1134,8 @@
 00112880 Serialise_BehaviourMessage func # Name, Component, FireCount, Messages
 00011600 Serialise_CameraPlacement func  # Name, Centre, Orientation (LoadCamerasXml)
 00012850 Serialise_CameraLook func       # Look, Stiffness (Serialise_CameraSettings)
+000A3CB0 InitCollisions func             # tag 'InitCollisions' in B1Model::Create: collision pair tables
+000A0E80 cObjectAgentLocal__UpdateReins func  # riding: drives g_pAnimalReins from the controls (UpdateControl)
+0006E8D0 CharacterProjectable_DrawCaster func  # moderate: draws the character into the projection texture (cCharacterProjectable::Project)
+0011A5A0 cSky__RenderDome func           # sky-dome pass of cSky::Render (g_pSkyDome, vertex shader constants)
+0007C2C0 cEnvironment__ProbeSurface func # moderate: (point, out surface, out hit, ..., flags) over terrain and objects; used by cameras and projectiles
