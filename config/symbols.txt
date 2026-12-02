@@ -635,3 +635,4 @@
 00020C60 VectorConstructorIterator func  # 178 calls; MSVC `vector constructor iterator': fn(ecx = element) for n elements
 001329D0 Utf8_NextChar func          # decodes one UTF-8 sequence and advances the pointer
 00133710 Utf8_Length func            # 139 calls; counts characters with Utf8_NextChar
+0004FE20 ColourToARGBOverbright func   # A*255, RGB*128 (0..2 overbright range) packed as D3DCOLOR; 87 calls
