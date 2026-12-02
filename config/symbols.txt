@@ -559,3 +559,5 @@
 00096710 cObject__GetStatusString func  # '%s at {x, y, z} - ', 'NO GRID ENTRY.', 'Lists: Obj Physical Vehicle'
 000C9EA0 cObjectVehicle__LoadParameters func  # 'Loading parameters...', 'Done.'
 00024DE0 cObjectPhysical__GetPosition func  # GetStatusString calls slot 0x11 for x, y, z
+000F4D90 cObjectProjectile__GetTypeName func  # Coffee::cInstanceBase slot 3: returns 'ObjectProjectile'
+0001F270 cObjectCharacter__Init func  # cObject slot 0x10: post-create setup (character builds its IK, others chain to cObjectPhysical)
