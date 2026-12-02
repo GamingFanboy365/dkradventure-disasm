@@ -659,3 +659,6 @@
 00102490 Terrain__cField__LoadData func  # field job: .tqt/.tdt, small colour map, collision
 000EEC60 cConsole__AddEntry func  # shared by RegisterCommand / RegisterVariable / RegisterCallback
 0018F2A0 Plancake__cDOSprite__LoadTexture func  # '.tga' -> '.bog', LoadSpriteAtlas
+001350A0 Utf8_VFormat func          # walks the format with Utf8_NextChar, handles '%' specifiers
+00135180 Utf8_Format func           # varargs wrapper around Utf8_VFormat (163 calls)
+00134360 Utf8_FormatArgument func   # recursive worker for one specifier
