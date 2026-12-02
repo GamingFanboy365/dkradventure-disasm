@@ -795,3 +795,9 @@
 0010E540 Oats__cSerialiseXML__SerialiseEnum func  # slot 0x30: field + cEnumTable, matches names (cString_ICompare) or numbers (atol)
 00170DC0 Oats__cSerialise__SerialiseColour func   # slot 0xF: group + 4 floats (Colour, FogColour, SunColour ...)
 001707D0 Oats__cSerialise__SerialiseVector3 func  # slot 0x1B: group + 3 floats (Offset, Position, Centre, Look ...)
+00170910 Oats__cSerialise__SerialiseMatrix33 func  # slot 0x19: group + 3 x SerialiseVector3
+00170A30 Oats__cSerialise__SerialiseMatrix43 func  # slot 0x17: group + 4 x SerialiseVector3 (axes + position)
+00170990 Oats__cSerialise__SerialiseMatrix44 func  # slot 0x18: group + 4 x SerialiseVector4
+00170860 Oats__cSerialise__SerialiseVector4 func  # slot 0x1A: group + 4 floats
+00170760 Oats__cSerialise__SerialiseVector2 func  # slot 0x1C: group + 2 floats
+00170BB0 Oats__cSerialise__SerialiseOBBox func  # slot 0x14: group + 2 x Vector3 + Matrix33 (centre, extents, axes; OBBox fields)
