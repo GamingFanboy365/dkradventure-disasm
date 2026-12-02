@@ -662,3 +662,9 @@
 001350A0 Utf8_VFormat func          # walks the format with Utf8_NextChar, handles '%' specifiers
 00135180 Utf8_Format func           # varargs wrapper around Utf8_VFormat (163 calls)
 00134360 Utf8_FormatArgument func   # recursive worker for one specifier
+001683D0 forstat func              # lparser.c: dispatches to fornum / forlist
+0016A2D0 match func                # lstrlib.c: recursive pattern matcher (matchbalance, match_capture)
+00169E10 match_class func          # lstrlib.c: %a %d %s ... via the CRT ctype functions
+0016A990 str_find func             # lstrlib.c: calls match, pushes start/end
+0015FB50 luaO_pushvfstring func    # lobject.c: builds the message piece by piece (luaS_newlstr)
+0016FAB0 Lua_DumpGlobals func      # game helper: 'Globals dump of state 0x%p', 'Table @ 0x%p ...'
