@@ -1145,3 +1145,11 @@
 0032E24C g_pHandleTable                  # set by cHandleTable::ctor
 001373F0 cHandleTable__ctor func         # tag 'cHandleTable( MAX_HANDLES )', MAX_HANDLES = 0x400
 001F35F0 cDebugLines__ctor func          # tag 'DebugPrimitive'; sets g_pDebugLines
+0003E1A0 ikProfile__ctor func            # tag 'ikProfile' (0x1C bytes); sets g_pIkProfile
+0032D1E4 g_pIkProfile                    # set by ikProfile::ctor
+0003B010 ikLine__ctor func               # tag 'ikLine': empty constructor
+001C0C10 Heap_ctor func                  # (memory, size, ...): numbered heap with a Slag::cDerivedHeapInterface at +0x28 (LuaHeap, BeamHeap)
+00331764 g_HeapCount                     # next heap number (Heap_ctor)
+0016F670 Lua_SetHeap func                # stores the LuaHeap in g_pLuaHeap
+00331140 g_pLuaHeap                      # tag 'LuaHeap' in B1Model::Create
+0009FC20 cPhysicsLoop__Reset func        # clears counters; called right after the ctor
