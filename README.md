@@ -18,17 +18,17 @@ Adventure**, a GameCube Diddy Kong Racing sequel that was never made.
 ## Progress
 
 <!-- progress:start -->
-**Overall completion: 24.33%** `█████░░░░░░░░░░░░░░░`
+**Overall completion: 25.98%** `█████░░░░░░░░░░░░░░░`
 
 | Area | Classified | Named | Class known | Completion | Functions named |
 |---|---|---|---|---|---|
-| Game code (.text) | 99.82% | 24.29% | 8.49% | **28.54%** | 3,537 / 24,825 |
+| Game code (.text) | 99.82% | 24.29% | 12.78% | **30.68%** | 3,537 / 24,825 |
 | XDK libraries | 83.24% | 10.30% | 0.00% | **10.30%** | 533 / 3,983 |
-| **All code** | 95.76% | 21.07% | 6.53% | **24.33%** | 4,070 / 28,808 |
-| **Code that runs** (seen in xemu) | — | 32.53% | 6.11% | **35.59%** | 1,274 / 5,127 |
+| **All code** | 95.76% | 21.07% | 9.84% | **25.98%** | 4,070 / 28,808 |
+| **Code that runs** (seen in xemu) | — | 32.53% | 9.88% | **37.47%** | 1,274 / 5,127 |
 
 *Code that runs* = functions observed executing in xemu (`config/coverage.txt`, from `tools/coverage.py`). 
-*Classified* = code-section bytes that are either decoded instructions or data the code refers to (padding excluded); the rest is still unknown. *Named* = function bytes with a real name. *Class known* = RTTI says which class the virtual function belongs to, but not what it does. *Completion* = named + ½ class-known, by bytes. Regenerate with `make progress`.
+*Classified* = code-section bytes that are either decoded instructions or data the code refers to (padding excluded); the rest is still unknown. *Named* = function bytes with a real name. *Class known* = the class a function belongs to is known (virtual functions from RTTI, other methods from `this` calls), but not what it does. *Completion* = named + ½ class-known, by bytes. Regenerate with `make progress`.
 <!-- progress:end -->
 
 | | |
@@ -108,12 +108,16 @@ Names are applied in this priority order:
    static initialisers that register classes for dynamic creation
    (`Class__RegisterClass`, with the factory as `Class__Create`).
 4. xboxkrnl imports: `__imp__KeQueryPerformanceCounter` etc.
-5. RTTI: `Namespace__Class__vftable`, `Namespace__Class__vfunc_NN`. A virtual
+5. Non-virtual methods: a function called with `ecx` = the caller's own
+   `this` (kept in a register, `mov ecx, esi; call F`) and that reads `ecx`
+   before writing it is a method of the caller's class (or of the most-derived
+   base shared by all callers): `Class__method_ADDR`. Class known, method not.
+6. RTTI: `Namespace__Class__vftable`, `Namespace__Class__vfunc_NN`. A virtual
    function is named after the most-base class that introduced it, and
    method names spread along vtable slots: name one implementation in
    `config/symbols.txt` (e.g. `0x... cObject__Update`) and every override in
    that slot family becomes `Owner__Update`.
-6. Automatic: `func_`, `loc_`, `jtbl_` (switch tables), `str_`, `dat_`.
+7. Automatic: `func_`, `loc_`, `jtbl_` (switch tables), `str_`, `dat_`.
 
 ## Tools
 

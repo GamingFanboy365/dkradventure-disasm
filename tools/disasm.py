@@ -496,6 +496,7 @@ class Disassembler:
         self.find_class_registrations()
         self.find_serialisers()
         self.name_virtuals()
+        self.find_this_calls()
         self.assign_names()
 
     # -- higher level naming passes ---------------------------------------
@@ -933,6 +934,103 @@ class Disassembler:
             elif f not in an:
                 an[f] = f"{o}__vfunc_{i:02X}"
         self.vfunc_shared = shared
+
+    THIS_REGS = ("esi", "edi", "ebx", "ebp")
+
+    def reads_ecx_first(self, f):
+        """True if the first instruction touching ecx reads it (a __thiscall
+        receiver), false if ecx is overwritten first or never used."""
+        for _a, _sz, mn, ops, _raw in self.function_body(f)[:60]:
+            if mn in ("ret", "jmp") and "ecx" not in ops:
+                return False
+            if not re.search(r"\becx\b", ops or ""):
+                if mn == "call":
+                    return False
+                continue
+            dest, _, src = (ops or "").partition(",")
+            dest, src = dest.strip(), src.strip()
+            if dest == "ecx" and mn in ("mov", "lea", "pop", "movzx", "movsx") and not re.search(r"\becx\b", src):
+                return False
+            if mn == "xor" and dest == "ecx" and src == "ecx":
+                return False
+            return True
+        return False
+
+    def find_this_calls(self):
+        """Non-virtual methods: inside a function that belongs to class C,
+        `mov <reg>, ecx` keeps `this`; a later `mov ecx, <reg>` followed
+        (after any pushes) by `call F` passes the same object, so F is a
+        method of C or of one of its bases.  F gets the most-derived class
+        shared by every such caller (Class__method_ADDR: class known, method
+        not); unrelated callers leave it alone.  Repeated so that newly
+        classified methods classify their own callees."""
+        classes = {}
+        for c in set(self.hierarchy) | {cls for cls, _o, _e in self.vtables.values()}:
+            classes.setdefault(ident(c), c)
+        def chain(c):
+            return [c] + list(self.hierarchy.get(c) or [])
+        def class_of(name):
+            parts = name.split("__")
+            for k in range(len(parts) - 1, 0, -1):
+                c = classes.get("__".join(parts[:k]))
+                if c:
+                    return c
+            return None
+        an = self.auto_names
+        for _round in range(3):
+            known = {}
+            known.update(an)
+            known.update(self.lib_names)
+            known.update(self.user_names)
+            seen = collections.defaultdict(set)
+            for f in self.sorted_funcs:
+                name = known.get(f)
+                cls = class_of(name) if name else None
+                if not cls:
+                    continue
+                this_regs = {"ecx"}
+                last_ecx_from_this = False
+                for _a, _sz, mn, ops, _raw in self.function_body(f):
+                    if mn == "ret":
+                        break
+                    if mn == "call":
+                        if last_ecx_from_this and re.fullmatch(r"0x[0-9a-f]+", ops):
+                            seen[int(ops, 16)].add(cls)
+                        this_regs -= {"ecx", "eax", "edx"}
+                        last_ecx_from_this = False
+                        continue
+                    if mn == "push":
+                        continue
+                    dest = ops.split(",")[0].strip() if ops else ""
+                    if mn == "mov" and "," in ops:
+                        src = ops.split(",", 1)[1].strip()
+                        if src in this_regs and dest in self.THIS_REGS + ("ecx",):
+                            this_regs.add(dest)
+                            last_ecx_from_this = dest == "ecx"
+                            continue
+                    if dest in this_regs and mn not in ("cmp", "test"):
+                        this_regs.discard(dest)
+                    if dest == "ecx" or mn in ("jmp",) or mn.startswith("j"):
+                        last_ecx_from_this = False
+            changed = 0
+            for g, users in seen.items():
+                if g not in self.funcs or g in self.user_names or g in self.lib_names:
+                    continue
+                if not self.reads_ecx_first(g):
+                    continue
+                cur = an.get(g, "")
+                if cur and not cur.startswith("func_") and "__method_" not in cur:
+                    continue
+                chains = [chain(u) for u in users]
+                common = [c for c in chains[0] if all(c in ch for ch in chains[1:])]
+                if not common:
+                    continue
+                new_name = f"{ident(common[0])}__method_{g:08X}"
+                if an.get(g) != new_name:
+                    an[g] = new_name
+                    changed += 1
+            if not changed:
+                break
 
     DTOR_TEST = re.compile(r"^byte ptr \[esp \+ (?:4|8|0xc|0x10)\], 1$")
 

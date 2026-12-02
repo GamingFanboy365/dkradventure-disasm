@@ -12,8 +12,8 @@ Metrics
   * Function naming - share of function bytes whose name is meaningful:
       named    hand-written (config/symbols.txt) or a confident automatic name
                (kernel import, Lua binding, Lua API, destructor, ...)
-      class    belongs to a known class via RTTI but the method is unknown
-               (Class__vfunc_NN)
+      class    belongs to a known class but the method is unknown
+               (Class__vfunc_NN from RTTI, Class__method_ADDR from this-calls)
       unnamed  func_XXXXXXXX
 The headline completion figure counts named bytes fully and class-only bytes
 as half, over all code.
@@ -33,7 +33,7 @@ END = "<!-- progress:end -->"
 def tier(name):
     if name.startswith("func_"):
         return "unnamed"
-    if "__vfunc_" in name:
+    if "__vfunc_" in name or "__method_" in name:
         return "class"
     return "named"
 
@@ -165,8 +165,9 @@ def main():
                "instructions or data the code refers to (padding excluded); the "
                "rest is still unknown. "
                "*Named* = function bytes with a real name. *Class known* = "
-               "RTTI says which class the virtual function belongs to, but not "
-               "what it does. *Completion* = named + ½ class-known, by bytes. "
+               "the class a function belongs to is known (virtual functions from "
+               "RTTI, other methods from `this` calls), but not what it does. "
+               "*Completion* = named + ½ class-known, by bytes. "
                "Regenerate with `make progress`.")
     report = "\n".join(out)
     print(report)
