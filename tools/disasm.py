@@ -1047,15 +1047,23 @@ class Disassembler:
         classes = {}
         for c in set(self.hierarchy) | {cls for cls, _o, _e in self.vtables.values()}:
             classes.setdefault(ident(c), c)
+        # classes without RTTI are known from their named ctors/dtors
+        # (cString, Decal__cDecalManager)
+        for name in list(self.auto_names.values()) + list(self.user_names.values()):
+            m = re.fullmatch(r"((?:[A-Z][A-Za-z0-9]*__)?c[A-Z]\w*?)__(?:ctor|dtor)(?:_\w+)?", name)
+            if m:
+                classes.setdefault(m.group(1), m.group(1))
+        def global_class(short):
+            # g_pFoo -> cFoo, or the one namespaced class Ns::cFoo
+            if "c" + short in classes:
+                return "c" + short
+            hits = [k for k in classes if k.endswith("__c" + short)]
+            return hits[0] if len(hits) == 1 else "c" + short
         for name in self.user_names.values():
             m = re.fullmatch(r"g_p([A-Z]\w*)", name)
             if m:
-                classes.setdefault("c" + m.group(1), "c" + m.group(1))
-        # classes without RTTI are known from their named ctors/dtors (cString)
-        for name in list(self.auto_names.values()) + list(self.user_names.values()):
-            m = re.fullmatch(r"(c[A-Z]\w*?)__(?:ctor|dtor)(?:_\w+)?", name)
-            if m:
-                classes.setdefault(m.group(1), m.group(1))
+                c = global_class(m.group(1))
+                classes.setdefault(c, c)
         def chain(c):
             return [c] + list(self.hierarchy.get(c) or [])
         def class_of(name):
@@ -1072,7 +1080,7 @@ class Disassembler:
         for addr, name in self.user_names.items():
             m = re.fullmatch(r"g_p([A-Z]\w*)", name)
             if m:
-                global_this[f"dword ptr [{hex(addr)}]"] = "c" + m.group(1)
+                global_this[f"dword ptr [{hex(addr)}]"] = classes[global_class(m.group(1))]
         for _round in range(8):
             known = {}
             known.update(an)
