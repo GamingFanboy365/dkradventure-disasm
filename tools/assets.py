@@ -32,6 +32,10 @@ terrain    every world (a folder with a .heat file and Fields/) becomes one
            field (Instances/<field>.bin + Instances/models.xml), with their
            textures; vegetation and the complex objects are not included.
 
+sprites    every sprite atlas (.bed) is cut into one .png per named sprite
+           (fonts: one per character, glyph_<code>.png), taken from the
+           atlas texture (.bog of the same name).  Needs Pillow.
+
 collision  every collision mesh (.kdt) becomes an .obj.  The file stores
            each triangle as planes (face + 3 edges); the corners are
            rebuilt by intersecting them.
@@ -839,6 +843,90 @@ def terrain(src, dst, objects=False):
     return 0
 
 
+# --- sprite atlases (.bed) ------------------------------------------------------
+def parse_bed(data):
+    """Return (texture names, (width, height), entries).  An entry is
+    (name, points [(u, v) in 1/65536 of the texture], link): link is the index
+    of another entry or None.  Fonts name a one-point entry after the
+    character code and link it to the glyph's four-point rectangle."""
+    ntex = data[1]
+    o = 2
+    texs = []
+    for _ in range(ntex):
+        e = data.index(b"\0", o)
+        texs.append(data[o:e].decode("latin-1"))
+        o = e + 1
+    w, h, n = struct.unpack_from("<3H", data, o)
+    o += 6
+    entries = []
+    for _ in range(n):
+        k = struct.unpack_from("<H", data, o)[0]
+        o += 2
+        pts = [struct.unpack_from("<2I", data, o + 8 * i) for i in range(k)]
+        o += 8 * k
+        e = data.index(b"\0", o)
+        name = data[o:e].decode("latin-1")
+        o = e + 1
+        link = struct.unpack_from("<H", data, o)[0]
+        o += 2
+        entries.append((name, pts, None if link == 0xFFFF else link))
+    if o != len(data):
+        raise ValueError("bed layout not recognised")
+    return texs, (w, h), entries
+
+
+def sprites(src, dst):
+    try:
+        import io
+        from PIL import Image
+    except ImportError:
+        print("sprites needs Pillow", file=sys.stderr)
+        return 1
+    bogs = {}
+    for d, _, fs in os.walk(src):
+        for f in fs:
+            if f.lower().endswith(".bog"):
+                bogs.setdefault(f.lower()[:-4], os.path.join(d, f))
+    n = 0
+    for d, _, fs in os.walk(src):
+        for f in sorted(fs):
+            if not f.lower().endswith(".bed"):
+                continue
+            texs, _size, entries = parse_bed(open(os.path.join(d, f), "rb").read())
+            bog = bogs.get(os.path.splitext(texs[0])[0].lower()) if texs else None
+            if not bog:
+                print(f"{f}: texture {texs} not found", file=sys.stderr)
+                continue
+            _, _, dds = bog_info(open(bog, "rb").read())
+            atlas = Image.open(io.BytesIO(dds)).convert("RGBA")
+            W, H = atlas.size
+            out = os.path.join(dst, os.path.relpath(d, src), f[:-4])
+            os.makedirs(out, exist_ok=True)
+            used = set()
+            for name, pts, link in entries:
+                if not name:
+                    continue
+                rect = pts
+                if len(pts) < 3 and link is not None and link < len(entries):
+                    rect = entries[link][1]        # font glyph -> its rectangle
+                if len(rect) < 3:
+                    continue
+                us = [u * W / 65536 for u, _ in rect]
+                vs = [v * H / 65536 for _, v in rect]
+                box = (int(min(us)), int(min(vs)), int(round(max(us))), int(round(max(vs))))
+                if box[2] <= box[0] or box[3] <= box[1]:
+                    continue
+                label = f"glyph_{name}" if name.isdigit() and len(pts) < 3 else name
+                label = "".join(c if c.isalnum() or c in "-_." else "_" for c in label)
+                if label in used:
+                    continue
+                used.add(label)
+                atlas.crop(box).save(os.path.join(out, label + ".png"))
+                n += 1
+    print(f"{n} sprites written to {dst}")
+    return 0
+
+
 # --- collision meshes (.kdt) --------------------------------------------------
 def parse_kdt(data):
     """Return (triangles, nodes).  Triangle: (planes[4] as (nx, ny, nz, d)
@@ -1062,6 +1150,9 @@ def main():
     tr.add_argument("src")
     tr.add_argument("dst")
     tr.add_argument("--objects", action="store_true", help="also export the placed models")
+    sp = sub.add_parser("sprites")
+    sp.add_argument("src")
+    sp.add_argument("dst")
     k = sub.add_parser("collision")
     k.add_argument("src")
     k.add_argument("dst")
@@ -1071,6 +1162,8 @@ def main():
     a = ap.parse_args()
     if a.cmd == "terrain":
         return terrain(a.src, a.dst, a.objects)
+    if a.cmd == "sprites":
+        return sprites(a.src, a.dst)
     if a.cmd == "collision":
         return collision(a.src, a.dst)
     if a.cmd == "audio":

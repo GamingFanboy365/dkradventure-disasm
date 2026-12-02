@@ -142,6 +142,26 @@ The Diddy Kong voice clips are all used: `jump_voice1`-`5` (jumping),
 The loose `.xwb` and `.wma` files on the disc are byte-identical to the copies
 in `archive.imp`, apart from padding to whole 2,048-byte sectors.
 
+### HUD radar maps (`archive.imp:/HUD/Textures/`)
+The radar loads its background from `/HUD/Textures/Map<environment name>`
+(`Radar_LoadTextures`, which runs at level start). The disc has maps for
+**TestLevel, Desert, Colorado and ATVX**, plus **Nevada**, which matches no
+current environment name (the Desert level is shown as "Nevada" in the menu,
+so it is probably the old name). There is no `MapNRhino` or `MapSRhino`, so
+the Rhino demo's radar has no map image to draw: the five maps all belong to
+the cut car-combat levels.
+
+Other HUD sheets for the car game: `VehicleWeapons` (light and heavy machine
+gun, minigun, missile launcher), `CarWeapons`, `CharacterWeapons`,
+`CharacterItems` (binoculars, medikit, wrench), `Health`/`HealthArmour` and
+`Target`.
+
+### Debug page sprites (`Init/DebugPage.bed`)
+Every archive's `Init/` folder carries the sprite sheet of an in-game debug
+window: `Close`, `Minimise`, `Maximise`, `More`, `Pointer`, `Pickup`,
+`Follow`, `Play`, `Pause`, `Reset`. These are the buttons of the debug
+panels (`cDebugPanelTarget`) that developer mode can open.
+
 ### Front-end screens in the code
 The XBE still contains working state classes and UI layouts for:
 
@@ -447,6 +467,10 @@ asset fails to load), `clip.bog`, `Seethru.bog`, `white.bog`, and
 - `SoundDatabase.xml` has separate `<PS2>`, `<PC>` and `<Xbox>` volume
   tables.
 - Weapon-dealer prompts use PlayStation button names (see above).
+- The front end's controller-button sprite sheet
+  (`Frontend/Textures/FE_ControllerButtons`) has only PlayStation buttons:
+  `CROSS`, `CIRCLE`, `SQUARE`, `TRIANGLE`, plus the d-pad, yes/no and sound
+  on/off. There are no Xbox A/B/X/Y sprites.
 
 ---
 

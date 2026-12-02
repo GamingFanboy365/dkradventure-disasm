@@ -18,14 +18,14 @@ Adventure**, a GameCube Diddy Kong Racing sequel that was never made.
 ## Progress
 
 <!-- progress:start -->
-**Overall completion: 18.17%** `████░░░░░░░░░░░░░░░░`
+**Overall completion: 18.20%** `████░░░░░░░░░░░░░░░░`
 
 | Area | Classified | Named | Class known | Completion | Functions named |
 |---|---|---|---|---|---|
-| Game code (.text) | 99.82% | 13.45% | 14.16% | **20.53%** | 2,583 / 24,880 |
+| Game code (.text) | 99.82% | 13.48% | 14.16% | **20.56%** | 2,584 / 24,880 |
 | XDK libraries | 83.24% | 10.30% | 0.00% | **10.30%** | 533 / 3,983 |
-| **All code** | 95.76% | 12.72% | 10.89% | **18.17%** | 3,116 / 28,863 |
-| **Code that runs** (seen in xemu) | — | 18.25% | 11.05% | **23.77%** | 787 / 5,159 |
+| **All code** | 95.76% | 12.75% | 10.89% | **18.20%** | 3,117 / 28,863 |
+| **Code that runs** (seen in xemu) | — | 18.32% | 11.05% | **23.85%** | 788 / 5,159 |
 
 *Code that runs* = functions observed executing in xemu (`config/coverage.txt`, from `tools/coverage.py`). 
 *Classified* = code-section bytes that are either decoded instructions or data the code refers to (padding excluded); the rest is still unknown. *Named* = function bytes with a real name. *Class known* = RTTI says which class the virtual function belongs to, but not what it does. *Completion* = named + ½ class-known, by bytes. Regenerate with `make progress`.
@@ -122,7 +122,7 @@ Names are applied in this priority order:
 | `tools/verify.py` | Byte-exact round-trip check of the listings |
 | `tools/xdksig.py` | XDK library signature matcher (reads XbSymbolDatabase as data) |
 | `tools/make_xiso.py` | Builds an Xbox disc image from the game folder, for xemu |
-| `tools/assets.py` | Converts extracted assets: textures (`.bog`) to DDS/PNG, models (`.pingu`, `.rom`) to OBJ, characters to skinned, animated glTF (`.bac` clips), wave banks (`.xwb`) to WAV, terrain to OBJ + heightmaps, collision meshes to OBJ |
+| `tools/assets.py` | Converts extracted assets: textures (`.bog`) to DDS/PNG, models (`.pingu`, `.rom`) to OBJ, characters to skinned, animated glTF (`.bac` clips), wave banks (`.xwb`) to WAV, terrain to OBJ + heightmaps, collision meshes to OBJ, sprite atlases to PNGs |
 | `tools/coverage.py` | Turns xemu `-d in_asm` logs into `config/coverage.txt` (which functions ran) |
 | `tools/make_retail.py` | Re-encodes the entry point/import table for retail kernels and writes a shareable `.bps` patch (unverified; needs a signature-skipping BIOS) |
 | `tools/patch_debug.py` | Makes a developer-mode copy of the executable (reads `Debug.xml` on disc boots) |
@@ -141,5 +141,4 @@ Names are applied in this priority order:
   skinned characters with animations (glTF) and the sound banks (WAV) are
   done, and so are the terrain with its placed objects (OBJ per field,
   heightmaps) and the collision meshes; still open: the rest of the `.hsc`
-  hull format, vegetation billboards and the front-end formats
-  (`.bed`/`.feb`).
+  hull format and vegetation billboards.

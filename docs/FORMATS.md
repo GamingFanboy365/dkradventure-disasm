@@ -417,6 +417,29 @@ as props usually are.
   (32 bytes of zeros, position, direction, up vector, extents, then links
   as indices with -1 = none).
 
+## Sprite atlases (`.bed`) and front-end layouts (`.fex`/`.feb`)
+
+`.bed` describes the sprites in one texture (all 43 parse exactly):
+
+```
+u8 1, u8 texture count, texture names (C strings, ".tga" source names;
+the texture is the .bog with the same base name)
+u16 atlas width, u16 atlas height, u16 entry count
+entry: u16 point count n, n x (u32 u, u32 v) in 1/65536 of the texture,
+       C-string name, u16 link (index of another entry, 0xFFFF = none)
+```
+
+Sprites are usually 4-point rectangles. Fonts store each character as a
+one-point entry named by its character code (`"65"` = A) that links to the
+glyph's rectangle. `python3 tools/assets.py sprites extracted/ out/` cuts
+every named sprite and glyph into its own PNG (775 in total).
+
+`.fex` is the front-end layout as XML (layers, objects, rectangles,
+focus order), `.fpj` a project listing fonts and `.fex` documents, and
+`.feb` the same layout in the engine's binary object format (the
+`0x00020040` header and `F0 0D AB CD` / `DE AD DC BA` object markers of the
+archive index). Every layer and object ID of each `.fex` is also in its `.feb`.
+
 ## Asset extensions seen
 
 | Ext | Guess |
@@ -426,11 +449,11 @@ as props usually are.
 | `.pingu` | model (the `Pingu` namespace) |
 | `.rom` | render object / mesh |
 | `.bog` | texture |
-| `.bed` | sprite/font atlas descriptor |
+| `.bed` | sprite/font atlas descriptor (decoded above) |
 | `.ker` | font kerning |
 | `.hsc` / `.kdt` / `.clm` | convex hulls / collision mesh with kd-tree (decoded above) / name used in models.xml |
 | `.bum` | ? (burning barrel FX) |
-| `.fex` / `.feb` / `.fpj` | front-end layout (XML) / its binary form / front-end project |
+| `.fex` / `.feb` / `.fpj` | front-end layout (XML) / its binary form / front-end project (see above) |
 | `.aid` / `.spl` | AI data / splines |
 | `.heat` | world descriptor from the terrain editor (decoded above) |
 | `.tqt` / `.tdt` / `.mat` | terrain quadtree / node grids / surface materials (decoded above) |
