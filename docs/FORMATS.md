@@ -392,6 +392,31 @@ the transpose and about 0.64 for random). `terrain --objects` places them:
 their lowest point ends a median 0.3 m below the ground, i.e. slightly sunk in,
 as props usually are.
 
+### Collision
+- **`.kdt`** (228 files, all parse exactly): u32 triangle count, then 92
+  bytes per triangle: four planes (nx, ny, nz, d): the face plane, then one
+  plane per edge, a bounding box padded by about 3 cm, and a u32 material
+  (always 2). Then a u32 node count and 48-byte kd-tree nodes (4 x i32
+  links, -1 = none; triangle count, first triangle; bounding box).
+  Intersecting the face plane with each pair of edge planes gives the
+  corners; every rebuilt corner lies inside its triangle's box, and the
+  meshes follow the visible models (median 2.5 cm from the nearest visual
+  vertex). Collision is simplified: a crate is only its four side walls.
+  `python3 tools/assets.py collision extracted/ out/` writes them as OBJ.
+- **`.hsc`** ("CSH\0"): convex hulls for movable props (crates, barrels,
+  bins): u32 1, u32 1, u32 plane count, planes (nx, ny, nz, d), then more
+  data not decoded yet (for a single box: u32 0, a centre and a radius).
+- `models.xml` names `.clm` files; there are none on the disc, the game uses
+  the `.kdt`/`.hsc` of the same name.
+
+### Markers and AI tracks
+- **`.spl`** (XML): `NodeList` of named `Node`s with `Pos`, `Look`, `Up`.
+  The code looks nodes up by name (`PlayerStart`, `NORTH`).
+- **`.aid`** ("AID 1.05"): u32 0, u32 1, u32 1, u32 node count, a 24-byte
+  track name, 8 more bytes, then 120 bytes per node starting at 0x38
+  (32 bytes of zeros, position, direction, up vector, extents, then links
+  as indices with -1 = none).
+
 ## Asset extensions seen
 
 | Ext | Guess |
@@ -403,7 +428,7 @@ as props usually are.
 | `.bog` | texture |
 | `.bed` | sprite/font atlas descriptor |
 | `.ker` | font kerning |
-| `.hsc` / `.kdt` / `.clm` | physics shape / collision kd-tree / collision model |
+| `.hsc` / `.kdt` / `.clm` | convex hulls / collision mesh with kd-tree (decoded above) / name used in models.xml |
 | `.bum` | ? (burning barrel FX) |
 | `.fex` / `.feb` / `.fpj` | front-end layout (XML) / its binary form / front-end project |
 | `.aid` / `.spl` | AI data / splines |

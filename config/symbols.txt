@@ -196,6 +196,9 @@
 0007CA30 LoadIngameFrontend func         # Ingame.fpj + pause/options/garage/Diddy overlay layers
 000CD920 LoadVehicleModels func          # own label; SerialiseBlueprints/SerialiseDatabase; the car-combat vehicles
 000CA820 ParseVehicleList func           # VehicleLists.xml: Type, Chassis, MaxArmour, HardPoints, Level%d
+00079050 PlayerSetup_SetDefaults func    # cStrings 'Mustang', 'PlayerStart', 'MissileLauncher'
+0007AA90 PlayerProfile_SetDefaults func  # 'Beckett', player name 'SomeTwat', 'PlayerStart'
+0008A630 Radar_FindNorthNode func        # looks up the 'NORTH' spline node (compass); runs at level start
 000DE2C0 LoadSampleBanksXml func         # Setup/Samplebanks.xml: wave names in bank order (runs at boot)
 000DE370 LoadStreamBanksXml func         # Setup/StreamBanks.xml (not on the disc; never ran in xemu)
 001D7530 Tooter_LoadSampleBank func      # <path> + ".xwb" -> Tooter::cSoundSamplebank

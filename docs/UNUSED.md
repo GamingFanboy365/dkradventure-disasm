@@ -247,6 +247,31 @@ Both Rhino worlds still say `mTrackName="Desert"` in their `settings.xml`,
 copied from the Nevada desert level.
 
 
+### SRhino's map markers (`SRhino.spl`)
+The world's spline file is really a list of 54 named markers (position plus
+facing) left over from the open-world car game. Only `PlayerStart` and
+`NORTH` (the radar's compass reference) are read by the code; no script uses
+any of the others.
+
+| Marker | Position (x, z) | Notes |
+|---|---|---|
+| `PlayerStart` | 1783, 1218 | Where the demo starts |
+| `WeaponShop` | 2115, 2067 | Goes with the weapon dealer screen |
+| `salvageYard` | 2015, 1393 | |
+| `RaceTrack`, `racerSnap`, `racer2Snap`, `playerRaceEndSnap`, `playerCar` | around 700-1900, 1700-2030 | A race against two opponents, ending at the track |
+| `BanditCamp`, `CaravanSite`, `ID_DRYSEABED` | 3833, 1775 / 1354, 688 / 467, 3217 | Named places |
+| `ID_SETTLEMENT1`, `ID_SETTLEMENT2`, `ID_POI1`-`3` | map corners and edges | Settlements and points of interest (the `ID_` names look like string-table keys) |
+| `Mission1`-`15` `PlayerSnap` / `VehicleSnap` | all over the map | Start points for **15 missions** |
+| `MPStart1`-`8` | in the north (z 3100-3600) | **Multiplayer** starts; `MPStart5` is missing |
+
+NRhino's spline file has only `PlayerStart` and `ID_SETTLEMENT1`.
+
+### AI tracks (`.aid`)
+Both worlds ship an "AID 1.05" file holding one track named
+`ExportedTrack <number>`. SRhino's has two nodes 16 units apart near the
+weapon shop; NRhino's has four, forming a loop about 50 units across. Both
+look like test exports rather than real racing lines.
+
 ---
 
 ## 3. Unused Diddy Kong Racing Adventure content
@@ -388,6 +413,11 @@ asset fails to load), `clip.bog`, `Seethru.bog`, `white.bog`, and
   entry; localisation was never started.
 - `Worlds/Generic/GameLib.lua`: the shared Lua library, including helpers
   for random characters, vehicles and vehicle weapons.
+- **Default player profile**: the code fills in a default player called
+  `SomeTwat`, playing `Beckett`, starting at `PlayerStart`, with a `Mustang`
+  and a `MissileLauncher` (`PlayerProfile_SetDefaults`,
+  `PlayerSetup_SetDefaults`). The Rhino demo replaces all of this through its
+  scripts.
 - `Mission1/Agents.xml` in both worlds defines `Player1`, `Guard1`, `Guard2`
   and a `Driver`, all with the AI thought `Guard`. These are combat-game agents
   that come along with every level.

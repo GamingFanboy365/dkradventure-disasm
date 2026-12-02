@@ -32,6 +32,10 @@ terrain    every world (a folder with a .heat file and Fields/) becomes one
            field (Instances/<field>.bin + Instances/models.xml), with their
            textures; vegetation and the complex objects are not included.
 
+collision  every collision mesh (.kdt) becomes an .obj.  The file stores
+           each triangle as planes (face + 3 edges); the corners are
+           rebuilt by intersecting them.
+
 audio      every XACT wave bank (.xwb, "WBND" version 3) becomes one .wav per
            entry (Xbox ADPCM decoded to 16-bit PCM).  The banks carry no
            names; they are taken from Setup/Samplebanks.xml (the bank build
@@ -835,6 +839,75 @@ def terrain(src, dst, objects=False):
     return 0
 
 
+# --- collision meshes (.kdt) --------------------------------------------------
+def parse_kdt(data):
+    """Return (triangles, nodes).  Triangle: (planes[4] as (nx, ny, nz, d)
+    with the face plane first, bbox (min, max), material); node: (4 x i32,
+    triangle count, first triangle, bbox min[3], bbox max[3])."""
+    n = struct.unpack_from("<I", data, 0)[0]
+    o = 4
+    tris = []
+    for _ in range(n):
+        r = struct.unpack_from("<22fI", data, o)
+        tris.append(([r[0:4], r[4:8], r[8:12], r[12:16]], (r[16:19], r[19:22]), r[22]))
+        o += 92
+    m = struct.unpack_from("<I", data, o)[0]
+    o += 4
+    nodes = [struct.unpack_from("<4i2I6f", data, o + 48 * i) for i in range(m)]
+    o += 48 * m
+    if o != len(data):
+        raise ValueError("kdt layout not recognised")
+    return tris, nodes
+
+
+def _solve3(rows, rhs):
+    (a, b, c), (d, e, f), (g, h, i) = rows
+    det = a * (e * i - f * h) - b * (d * i - f * g) + c * (d * h - e * g)
+    if abs(det) < 1e-12:
+        return None
+    x = (rhs[0] * (e * i - f * h) - b * (rhs[1] * i - f * rhs[2]) + c * (rhs[1] * h - e * rhs[2])) / det
+    y = (a * (rhs[1] * i - f * rhs[2]) - rhs[0] * (d * i - f * g) + c * (d * rhs[2] - rhs[1] * g)) / det
+    z = (a * (e * rhs[2] - rhs[1] * h) - b * (d * rhs[2] - rhs[1] * g) + rhs[0] * (d * h - e * g)) / det
+    return x, y, z
+
+
+def kdt_triangle(planes):
+    """Corners of a .kdt triangle: the face plane meets each pair of edge planes."""
+    face = planes[0]
+    out = []
+    for a, b in ((1, 2), (2, 3), (3, 1)):
+        p = _solve3([face[:3], planes[a][:3], planes[b][:3]], [-face[3], -planes[a][3], -planes[b][3]])
+        if p is None:
+            return None
+        out.append(p)
+    return out
+
+
+def collision(src, dst):
+    n = 0
+    for d, _, fs in os.walk(src):
+        for f in sorted(fs):
+            if not f.lower().endswith(".kdt"):
+                continue
+            tris, _nodes = parse_kdt(open(os.path.join(d, f), "rb").read())
+            rel = os.path.relpath(d, src)
+            os.makedirs(os.path.join(dst, rel), exist_ok=True)
+            with open(os.path.join(dst, rel, f[:-4] + "_collision.obj"), "w") as o:
+                o.write(f"# collision mesh from {f} (tools/assets.py)\n")
+                k = 1
+                for planes, _box, _mat in tris:
+                    corners = kdt_triangle(planes)
+                    if not corners:
+                        continue
+                    for v in corners:
+                        o.write("v %.4f %.4f %.4f\n" % v)
+                    o.write(f"f {k} {k + 1} {k + 2}\n")
+                    k += 3
+            n += 1
+    print(f"{n} collision meshes written to {dst}")
+    return 0
+
+
 # --- XACT wave banks (.xwb, "WBND" v3) and Xbox ADPCM -----------------------
 _IMA_STEPS = [
     7, 8, 9, 10, 11, 12, 13, 14, 16, 17, 19, 21, 23, 25, 28, 31, 34, 37, 41, 45,
@@ -989,12 +1062,17 @@ def main():
     tr.add_argument("src")
     tr.add_argument("dst")
     tr.add_argument("--objects", action="store_true", help="also export the placed models")
+    k = sub.add_parser("collision")
+    k.add_argument("src")
+    k.add_argument("dst")
     w = sub.add_parser("audio")
     w.add_argument("src")
     w.add_argument("dst")
     a = ap.parse_args()
     if a.cmd == "terrain":
         return terrain(a.src, a.dst, a.objects)
+    if a.cmd == "collision":
+        return collision(a.src, a.dst)
     if a.cmd == "audio":
         return audio(a.src, a.dst)
     if a.cmd == "textures":
