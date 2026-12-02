@@ -300,6 +300,15 @@ and empty `<Xbox/>` and `<PS2/>` sections, showing that the engine was
 multi-platform.
 
 ### In the executable
+- **A debug console**, registered at every boot (`RegisterConsoleCommands`,
+  seen running in xemu). Its commands: `CmdList`, `CVarList`, `Clear`,
+  `Quit`, `ConDump <filename>`, `ConDropHeight <dropheight>`,
+  `DrawHUD <TRUE/FALSE>`, `DrawLuaInfo`, `DrawProxyPoolUtilisation`,
+  `AllMissions`, `EnableMission`, `DisableMission` and `StartMission`. How it
+  is opened (if at all) on a disc boot is not known yet.
+- **Weapons load at runtime.** `LoadWeapons` and `ParseWeaponBlueprint` run
+  during level load (seen in xemu), so the car-combat weapon blueprints are
+  parsed even though no weapon can be used.
 - **Tweak-variable system** (`TweakVar::*`, `NServer::TweakInterface`): live
   editing of values, probably from a PC over the network.
 - **Profilers**: `LumberJack::cCPUProfiler`, `cGPUProfiler`,

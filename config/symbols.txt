@@ -203,3 +203,20 @@
 0012AC60 LoadAnimationFile func          # by extension: .bac / .bal
 0013AF70 LoadBedFile func                # .bed sprite/font descriptors
 000B45E0 BindVehicleComponents func      # _doorFL/_exhaust/_steer, accel/brake: vehicle part names
+00097A50 RegisterConsoleCommands func     # debug console: CmdList, CVarList, ConDump, StartMission, DrawLuaInfo, ...
+000A8B40 LoadWorldScripts func            # Worlds/<w>/Script.lua, Initialise.lua, Generic/GameLib.lua (+ error messages)
+000B5AC0 LuaSetupPlayers func             # Lua globals Player/Players/Agent/Vehicles, v_player
+000B9180 ParseVehicleHandling func        # AccRate, AirAlign*, AngDamping*, AirResistance, Body_Inertia
+001BAB60 LoadModelShaders func            # Shaders\Model{No,One,Four}Light[Env|Spec]
+001E9DE0 LoadAnimModelShaders func        # Shaders\AnimModel{No,One,Three,Four}Light[Env]
+001277D0 CreateBloomEffect func           # BloomBackBuffer, BloomDownSample2/3, Shaders/BloomPixel|BloomVert
+000B2390 ParseBloomSettings func          # BloomAmount, BloomThreshold, BloomScale, BlurLevel, ColourAdjust
+0013FA60 CreateRenderTargets func         # backbuffer, frontbuffer, zedbuffer; D3D_SetPushBufferSize
+0005BDE0 ParseFireEffect func             # ColourFire0-3, ColourSmoke*, AlphaRefFlame/Smoke
+00066F60 ParseTrailsSetup func            # TrailType, TrailObjects, TrailLength4..128
+0002F8B0 ParseCharacterAnimalSetup func   # DiddyKong/Squaw/Reins, mAnkleHeight, foot polygons (rider IK)
+0001BE60 CreateCameraPresets func         # Character, FollowNear/Far, Hood, Slow_Orbit, Free_World
+000F2CB0 LoadWeapons func                 # profiler scopes Weapons/Blueprints/ModelsAndTextures/Tweaks
+000ECE00 ParseWeaponBlueprint func        # BulletSpeed, CanUseForDriveBy, CanMountOnTurret, CanUse1Handed
+000F1200 ParseSoundDatabase func          # BulletImpacts, Explosions, EnginePatches, Engine{Min,Max}Dist
+000EC630 ParseSoundSample func            # AttackLevel, DecayRate, Looping, OneShot, Pitch
