@@ -464,3 +464,4 @@
 0015D980 adjust_varargs func       # builds the 'arg' table
 0015DB30 luaD_precall func         # tryfuncTM, luaD_growCI, adjust_varargs
 0015DC90 luaD_pcall func           # luaD_rawrunprotected, seterrorobj
+00098820 LoadWorldManagers func         # CameraNodeManager / EnvBoxManager / FloaterManager / PointsOfInterest ::Load

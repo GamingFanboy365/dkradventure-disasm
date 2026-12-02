@@ -493,6 +493,7 @@ class Disassembler:
         self.find_constructors()
         self.find_profiled_allocations()
         self.find_class_name_getters()
+        self.find_class_registrations()
         self.find_serialisers()
         self.name_virtuals()
         self.assign_names()
@@ -740,6 +741,38 @@ class Disassembler:
                     if m and self.in_image(int(m.group(1), 16)):
                         if self.x.cstr(int(m.group(1), 16)) in (cls, short):
                             an.setdefault(f, f"{ident(cls)}__GetClassName")
+
+    REGISTER_CLASS = 0x0017B830
+
+    def find_class_registrations(self):
+        """Static initialisers of the dynamic-creation registry (front-end
+        layouts use _DYN_CREATE_): their whole body is
+            push factory; push "BaseName"; push "ClassName"; call RegisterClass
+        Name the stub ClassName__RegisterClass and the factory ClassName__Create."""
+        an = self.auto_names
+        an.setdefault(self.REGISTER_CLASS, "Oats_RegisterDynamicClass")
+        n = 0
+        for f in self.sorted_funcs:
+            body = self.insns_after(f, 6)
+            if len(body) < 6 or [b[1][1] for b in body] != ["push", "push", "push", "call", "add", "ret"]:
+                continue
+            if body[3][1][2] != hex(self.REGISTER_CLASS):
+                continue
+            vals = []
+            for b in body[:3]:
+                m = re.fullmatch(r"0x[0-9a-f]+", b[1][2])
+                vals.append(int(m.group(), 16) if m else None)
+            factory, _base, name = vals
+            if name is None or not self.in_image(name):
+                continue
+            cls = self.x.cstr(name)
+            if not re.fullmatch(r"[A-Za-z_]\w*", cls or ""):
+                continue
+            an.setdefault(f, f"{cls}__RegisterClass")
+            if factory in self.funcs:
+                an.setdefault(factory, f"{cls}__Create")
+            n += 1
+        self.class_registrations = n
 
     FIELD_NAME = re.compile(r"^m[A-Z][A-Za-z0-9_-]*$")
 
