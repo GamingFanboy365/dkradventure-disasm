@@ -271,7 +271,7 @@
 00197960 Plancake_SerialiseListBox func    # mEntryHeight, mFont, 'Test Item 1..5'
 000C0AC0 Serialise_DetachablePart func     # ModelFile, Parent, Pivot1HingeDamage, Pivot1DetachDamage, JitterMag
 00165BF0 lua_parser_constructor func       # lparser.c constructor(): 'items in a constructor', checklimit
-0015CDC0 luaV_settable func                # luaH_set inlined: 'table index is nil' / 'table index is NaN', __newindex tag method
+0015CDC0 rehash func                       # ltable.c rehash + inlined luaH_set tail ('table index is nil' / NaN); called from newkey
 00078BD0 Plancake_SerialiseBar func        # mBackgroundBox/Colour, mForgroundBox/Colour, mTexture
 0013B520 ResolveTextureFilename func       # '.tga' -> '.bog', 'missing'
 00100FB0 Terrain_CreatePools func          # cTreeNode/cRenderChunk/cVeggie/cStatic/cDynamic InstancePoolManager
@@ -297,3 +297,80 @@
 001D7880 Sound_InitDirectSound func        # DirectSoundCreate, Sound\dsstdfx.bin, stream thread + mutex
 00100CD0 TerrainField_LoadFiles func       # <field>.tqt + <field>.tdt
 00096DD0 InitFileSystems func              # HOST / ARCHIVE file systems, OpenArchive, /Init, /Sprites
+
+# --- Lua 5.0 core, matched to the 5.0 sources by their error strings ---
+00158F00 luaG_ordererror func      # 'attempt to compare two %s values'
+00159190 luaD_growCI func          # 'stack overflow'
+0015A2D0 luaO_chunkid func         # '[string "'
+0015AD00 setnodevector func        # ltable.c: 'table overflow'
+0015B1B0 luaV_tostring func        # '%.4g'
+0015BE30 funcinfo func             # ldebug.c: '=[C]', 'main'
+0015BF20 info_tailcall func        # '=(tail call)'
+0015BF70 getobjname func           # 'global', 'local', 'field'
+0015C1F0 luaG_typeerror func       # 'attempt to %s a %s value'
+0015C280 luaG_concaterror func     # 'concatenate'
+0015C2A0 luaG_aritherror func      # 'perform arithmetic on'
+0015C2F0 seterrorobj func          # ldo.c: 'not enough memory', 'error in error handling'
+0015C3D0 tryfuncTM func            # ldo.c: typeerror 'call'
+0015D1B0 luaV_getnotable func      # typeerror 'index'
+0015D230 luaV_gettable func        # 'loop in gettable'
+0015F460 luaD_call func            # 'C stack overflow', calls luaV_execute
+0015FE20 luaO_pushfstring func
+0015FF10 addinfo func              # '%s:%d: %s'
+0015FF90 luaG_runerror func
+0015FFC0 lua_resume func           # 'cannot resume dead coroutine'
+00160120 lua_yield func            # 'attempt to yield across metamethod/C-call boundary'
+001602D0 luaM_realloc func         # 'memory allocation error: block too big'
+001608F0 ezgetc func               # lundump.c: 'unexpected end of file in %s'
+00160A80 LoadInt func              # 'bad integer in %s'
+00160CE0 LoadSignature func        # 'bad signature in %s'
+00160D30 TestSize func             # 'virtual machine mismatch in %s'
+00160D60 LoadHeader func           # '%s too new / too old'
+00161DD0 LoadUpvalues func         # 'bad nupvalues in %s'
+00161F09 LoadConstants func        # 'bad constant type (%d) in %s'
+00162070 LoadFunction func         # 'bad code in %s'
+00162140 luaU_undump func          # 'binary string'
+001612C0 luaX_syntaxerror func
+001625D0 addk func                 # lcode.c: 'constant table overflow'
+00162700 luaK_code func            # 'code size overflow'
+00162850 inclinenumber func        # 'lines in a chunk'
+001628E0 read_long_string func     # 'unfinished long string / comment'
+00162C90 read_string func          # 'unfinished string', 'escape sequence too large'
+00163CC0 str_checkname func        # '<name> expected'
+00163DF0 new_localvar func         # 'local variables'
+00163E90 indexupvalue func         # 'upvalues'
+00164160 parlist func              # 'parameters'
+001645F0 body func                 # 'self'
+00165980 recfield func             # 'items in a constructor'
+00165F60 funcargs func             # 'function arguments expected'
+001660E0 prefixexp func            # 'unexpected symbol'
+00166580 subexpr func              # enterlevel: 'too many syntax levels'
+00166920 assignment func           # 'syntax error'
+00167030 localfunc func
+001670F0 localstat func
+00167550 breakstat func            # 'no loop to break'
+00167E50 fornum func               # '(for limit)', '(for step)'
+001680F0 forlist func              # '(for generator)', '(for state)'
+00168670 chunk func                # enterlevel + statement loop
+00168740 luaY_parser func          # '<eof> expected'
+00158AA0 symbexec func             # ldebug.c: uses luaP_opmodes
+00168D20 luaL_checkstack func      # 'stack overflow (%s)'
+00168F40 getsizes func             # lauxlib.c: weak table '__mode'
+001695D0 luaB_getfenv func         # '__fenv'
+00169680 getpath func              # 'LUA_PATH', '?;?.lua'
+00169710 pushnexttemplate func     # 'too many marks in a path component'
+001697A0 auxresume func            # 'too many arguments to resume'
+001698F0 hookf func                # ldblib.c: 'tail return'
+0016A010 matchbalance func         # 'unbalanced pattern'
+0016A1D0 start_capture func        # 'too many captures'
+0016A220 end_capture func          # 'invalid pattern capture'
+0016A280 match_capture func        # 'invalid capture index'
+0016A8B0 push_onecapture func      # 'unfinished capture'
+0016A910 push_captures func
+0016AA80 add_s func                # gsub replacement: 'invalid capture index'
+0016ABE0 scanformat func           # 'invalid format (too long)'
+0016AD80 auxsort func              # 'invalid order function for sorting'
+0016B520 luaL_checkany func        # 'value expected'
+0016B830 callalert func            # '_ALERT'
+0015D060 newkey func               # ltable.c: rehash then set
+0015AFC0 luaH_get func
