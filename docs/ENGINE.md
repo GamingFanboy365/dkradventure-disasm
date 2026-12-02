@@ -71,6 +71,14 @@ PreRender
 Vehicles
 ```
 
+With `EnableTweakVars="Yes"` the environment settings are live-editable
+(`RegisterEnvironmentTweaks`): *Fullscreen Filters* (Bloom: thresholds,
+scale, blur level; **Bleach Bypass**: per-channel adjust, contrast,
+brightness), shadow switches for characters and vehicles, mip-map LOD bias,
+landscape LOD distances, `WireframeLandscape`, `SkyDome`, *Time* (update
+rate), *Wind* (direction, gustiness, speed range) and the `ChavManager` car
+scene (see [UNUSED.md](UNUSED.md)).
+
 `cStateGameWorld::Update` runs `LoadGameWorld` first while the world is
 still streaming, then the update scopes above; in xemu the CPU column showed
 the scene at roughly three times the frame budget, mostly in shadows and
