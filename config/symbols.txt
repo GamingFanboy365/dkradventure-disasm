@@ -990,3 +990,8 @@
 001F24B0 cDebugLines__AddLine func  # if enabled (+0x3C): appends a 32-byte line (start, end, colour) to the debug line buffer
 001217F0 Frustum_TestSphere func  # (sphere): plane distances against the six planes at +0x60; used by every Render
 001EC3E0 B1Model_DrawMesh func  # sets render states, shaders and textures and draws one B1 model mesh (renderables, shadows, impostors, sky dome)
+001B7550 Quark__cBehaviourLifetime__UpdateParticles func  # cAllParticleBehaviour slot 3: walks the live particles (cParticleIterator), calls Update (slot 4) on each and kills those it rejects
+001B0A40 Quark__cParticleIterator__Next func  # steps to the next live particle in the system's ring buffer (+0x30 data, +0x28 stride, +0x3C live count)
+001B0AD0 Quark__cParticleIterator__KillCurrent func  # clears the current particle's alive field (+0x48 offset) and decrements the live counts
+001B0F00 Quark__cInitialiserSquareRandS32__Initialise func  # cParticleInitialiser slot 2: sets one field of a new particle (fixed, random, multiply/divide)
+000111B0 cCameraPropertyBase__Reset func  # slot 1: copies what it needs from the subject (position +0x38), then Update(0) to snap
