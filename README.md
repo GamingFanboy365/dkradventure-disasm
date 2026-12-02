@@ -139,5 +139,5 @@ Names are applied in this priority order:
   behind them are the core of the gameplay code.
 - Asset converter (`tools/assets.py`): textures, both model formats,
   skinned characters with animations (glTF) and the sound banks (WAV) are
-  done; still open: the `.rom` mesh-to-texture link and the world formats
-  (`.tdt`/`.tqt` terrain fields, instance tables).
+  done; still open: the world formats (`.tdt`/`.tqt` terrain fields,
+  instance tables) and collision (`.hsc`/`.kdt`/`.clm`).
