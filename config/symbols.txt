@@ -561,3 +561,43 @@
 00024DE0 cObjectPhysical__GetPosition func  # GetStatusString calls slot 0x11 for x, y, z
 000F4D90 cObjectProjectile__GetTypeName func  # Coffee::cInstanceBase slot 3: returns 'ObjectProjectile'
 0001F270 cObjectCharacter__Init func  # cObject slot 0x10: post-create setup (character builds its IK, others chain to cObjectPhysical)
+
+# --- third batch from referenced strings ---
+001CDA70 ArchiveIndex_SerialiseDirectory func  # Directory / File / Path -> ArchiveIndex_SerialiseFile
+00051E30 CreateRenderTargets func          # BloomFilter, EnvMapTexture, FireTexture, ShadowTexture
+000665D0 LoadCritterSystems func           # Critters.xml: CritterSystem group
+00067310 LoadTrailEffects func             # 'Effects' -> ParseTrailsSetup
+001B1A60 CreateParticleInitialiser func    # by Name: 'Initialiser', 'INVALID'
+001B1860 CreateParticleBehaviour func      # by Name: 'Behaviour', 'INVALID'
+001B1970 CreateParticleRenderer func       # by Name: 'Renderer', 'INVALID'
+001B1580 Serialise_ParticleInfo func       # ParticleInfo, Texture
+0016FEA0 Lua_CreateChildState func         # 'ChildState', lua_newthread
+000B2BC0 LuaRegister_AgentClass func       # 'Agent', 'gNumFuncs'
+00185050 Plancake_SerialiseMessage func    # mMessageID, mAttachedData(Type), mIntData1/2, mFloatData, mStringData
+0001A9E0 Serialise_VehicleCameraSettings func  # FrontPosOffset, RearPosOffset, Hood
+001E86C0 B1Model_ReadModelHeader func      # 'B1MODEL'
+001E8610 B1Model_ReadAnimHeader func       # 'B1ANIM'
+00072D00 LoadingScreen_SetText func        # 'Loading ', 'Loading ...'
+000AB7B0 LuaRegister_CameraTable func      # 'Camera' table, Lua_Camera_Create
+000EABE0 Serialise_WeaponSounds func       # Fire, Rate, Reload
+000F2500 cConsole_RegisterVars func        # con_DropTime, con_ScrollAmount
+000F26A0 LoadSoundDatabase func            # 'Sound' -> ParseSoundDatabase
+0001E580 LoadCharacterMovementXml func     # CharacterMovement -> Serialise_AnimalMovement
+0001B470 CreateCharacterPools func         # memory labels 'Model Pool', 'Skeleton Pool'
+000B4470 LoadLightingSequence func         # /Worlds/<name>/LightingSequence.xml
+0004BBE0 LoadGameXml func                  # /Game.xml: Generic / Xbox sections
+001274E0 LoadGaussianShaders func          # Shaders/GaussianPixel, Shaders/GaussianVert
+00119000 LoadTerrainShaders func           # Shaders\Terrain, Shaders\TerrainPS2Mimic
+000FABD0 TerrainField_LoadMaterials func   # <field>.mat
+00057680 LoadWeaponFx func                 # /Weapons/WeaponFx.xml
+0001FFA0 LoadSkeletonPools func            # SkeletonPools, AnimationClips, Characters/Skeletons/*.skel
+0016FFE0 Lua_ErrorHandler func             # '*** LUA SCRIPT ERROR (State %s, lua_State* 0x%p)', _TRACEBACK
+000A9810 Lua_GetFieldInt func              # 'Signed Int expected, got %s'
+000A9750 Lua_GetFieldNumber func           # 'Number expected, got %s'
+000A9B30 Lua_GetFieldString func           # 'String expected, got %s'
+000A22F0 CreateWorldScript func            # 'WorldScript'
+000F0B90 cConsole_RegisterCommand func     # 'Failed to register cmd %s, variable list is full'
+000F0D40 cConsole_RegisterVariable func    # 'Failed to register variable %s, variable list is full'
+00185F10 StringTable_Lookup func           # '! Not In String Table !'
+00214021 acos func                         # CRT math, 'acos' for _matherr
+002140ED asin func                         # CRT math, 'asin' for _matherr
