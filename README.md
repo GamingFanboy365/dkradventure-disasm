@@ -20,14 +20,14 @@ Adventure**, a GameCube Diddy Kong Racing sequel that was never made.
 ## Progress
 
 <!-- progress:start -->
-**Overall completion: 33.44%** `███████░░░░░░░░░░░░░`
+**Overall completion: 33.45%** `███████░░░░░░░░░░░░░`
 
 | Area | Classified | Named | Class known | Completion | Functions named |
 |---|---|---|---|---|---|
-| Game code (.text) | 99.82% | 33.97% | 12.81% | **40.38%** | 5,307 / 24,793 |
+| Game code (.text) | 99.82% | 33.99% | 12.80% | **40.39%** | 5,312 / 24,793 |
 | XDK libraries | 83.24% | 10.30% | 0.00% | **10.30%** | 533 / 3,983 |
-| **All code** | 95.76% | 28.51% | 9.86% | **33.44%** | 5,840 / 28,776 |
-| **Code that runs** (seen in xemu) | — | 38.83% | 12.77% | **45.21%** | 1,828 / 5,768 |
+| **All code** | 95.76% | 28.53% | 9.85% | **33.45%** | 5,845 / 28,776 |
+| **Code that runs** (seen in xemu) | — | 38.87% | 12.74% | **45.24%** | 1,833 / 5,768 |
 
 *Code that runs* = functions observed executing in xemu (`config/coverage.txt`, from `tools/coverage.py`). 
 *Classified* = code-section bytes that are either decoded instructions or data the code refers to (padding excluded); the rest is still unknown. *Named* = function bytes with a real name. *Class known* = the class a function belongs to is known (virtual functions from RTTI, other methods from `this` calls), but not what it does. *Completion* = named + ½ class-known, by bytes. Regenerate with `make progress`.

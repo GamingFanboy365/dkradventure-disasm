@@ -109,7 +109,8 @@ An agent *controls* a character or vehicle (`GetControlledObject`); riding is
 an agent whose character is attached to an animal character (see
 [STRUCTS.md](STRUCTS.md)). `cObject` virtuals named so far: `Init` (0x10),
 `GetPosition` (0x11), `GetDebugInfo` (0x17), `GetStatusString` (0x18),
-`LoadParameters` (0x1A, vehicles), `Update` (0x1B), `Render` (0x1C: a
+`Update` (0x1A, once per frame from `cObjectLists__UpdateAll`), `PreRender`
+(0x1B, the "PreRender" scope), `Render` (0x1C: a
 frustum test, then the draw; the vehicle's is the "Vehicles" profiler scope)
 and `DrawDebug` (0x1D: debug sphere and debug panel).
 

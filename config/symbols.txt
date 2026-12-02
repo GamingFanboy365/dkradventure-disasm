@@ -4,7 +4,6 @@
 #
 # Lua here is 5.0 built with LUA_NUMBER = float (TValue is 8 bytes and
 # numbers are loaded with fild/fstp dword).
-
 # --- Lua 5.0 core API (lapi.c), confirmed against luaL_openlib ------------
 00157D50 lua_negindex          # static helper, L passed in eax
 00157E60 lua_settop func
@@ -21,7 +20,6 @@
 0015F370 lua_newtable func
 0015FEA0 lua_pushfstring func
 001621A0 lua_pushcclosure func
-
 # identified from the Lua 5.0 standard-library handlers' call sequences
 00157DE0 lua_xmove func
 00157E50 lua_gettop func
@@ -49,11 +47,9 @@
 0015FF00 lua_error func
 00160FB0 lua_newthread func
 00161020 lua_next func
-
 # --- Lua internals ---------------------------------------------------------
 0015B020 luaH_set func
 0015D2A0 luaV_settable func
-
 # --- Lua auxiliary library (lauxlib.c) --------------------------------------
 00168D50 luaL_callmeta func
 00168B30 luaL_where func
@@ -64,13 +60,11 @@
 0016B3C0 luaL_argerror func
 0016B550 luaL_checklstring func
 0016B620 luaL_checknumber func
-
 # --- C runtime ----------------------------------------------------------------
 00213EAD _purecall func                 # abstract vtable slots; calls handler or _amsg_exit(25)
 00217716 _amsg_exit func
 00214290 _ftol func
 0021580D strtoul func
-
 # --- LIBCMT (Visual C++ 7 runtime), identified by structure ---------------------
 00214575 atoi func                       # jmp atol
 0021451D atol func                       # sign, then digit * 10 accumulation
@@ -106,7 +100,6 @@
 002155A0 memchr func
 00216430 strncpy func                    # copies up to NUL, then zero-pads
 002154A3 floor func
-
 # --- Environments / level loading -------------------------------------------
 00027010 cEnumTable_ValueToName func   # ecx = {pairs*, count}; returns name for value
 0031CFF8 EnvironmentNameTable          # {id, "TestLevel"} ... {13, "MadMax"}
@@ -116,7 +109,6 @@
 00080D70 InitEnvironmentArchive func   # opens <archive name of config+0x43C> as "EnvironmentArchive"
 0006D710 cGameSetup_SetEnvironment func  # this+0x43C = id, this+0x440 = display name
 0032D208 g_pGameSetup                     # holds the chosen environment (+0x43C)
-
 # --- Host / boot configuration ----------------------------------------------
 00322264 g_HostType                      # -1 devkit, 0 cd (default), 1 testkit, 2 proview
 00125960 GetHostType func
@@ -125,50 +117,42 @@
 00125990 IsTestkitOrProviewHost func
 001259B0 IsCDHost func                   # true on a normal disc boot
 00125B00 ParseHostCommandLine func       # "-host devkit|cd|testkit|proview"
-
 # --- Debug.xml -----------------------------------------------------------------
 0032D200 g_pDebugConfig
 0004B430 cDebugConfig_ctor func          # defaults used on disc boots (see docs/UNUSED.md)
 0004B500 cDebugConfig_Serialise func     # reads the Debug.xml keys
 0004DA70 LoadDebugXml func               # skipped entirely when IsCDHost()
-
 # --- named by their own error strings ("Class::Method: ...") -------------------
 00098F90 B1Model__Create func
 000A7CB0 cVehicleProxy__LuaCreate func   # Vehicle:Create
 000B63D0 cTriggerProxy__LuaCreate func   # Trigger:Create
-
 # --- memory --------------------------------------------------------------------
 001321B0 operator_new func              # (size); routes through the engine allocator
 001321F0 operator_new_array func        # same body; called with computed sizes
 00132230 operator_delete func           # identical bodies; delete vs delete[] by layout order (guess)
 00132270 operator_delete_array func
-
 # --- engine string class (ptr @0, length @4 (-1 = unknown), flags @8; bit0 = owns buffer)
 00132030 cString__ctor_cstr func        # wraps a C string without copying
 00132070 cString__ctor_buf func         # (ptr, len, owned)
 00133230 cString__ctor func             # empty string
 00132F00 cString__dtor func             # frees the buffer if owned
 001336A0 cString_ICompare func          # case-insensitive compare (used by the -host parser)
-
 # --- script handlers named by the call name they store in g_CurrentScriptCall
 00331158 g_CurrentScriptCall            # const char*, e.g. "Agent:IsDriving()"; for error reports
 00331154 g_InScriptCall
 000B5260 Lua_Camera_Create func          # Camera:Create
 000B6A90 Lua_Agent_Create func           # Agent:Create
 000B0330 Lua_Agent_Message_helper func   # also tags itself "Agent:Message()"
-
 # --- agents, characters, riding (see docs/STRUCTS.md) -------------------------
 000A01D0 LuaArg_GetAgentProxy func       # (L, field, ..., out) -> table field whose Class == "cAgentProxy"
 000A0A60 cObjectAgent__SetControlledObject func  # agent+0x140 = obj; obj+0x48 = agent
 000AB170 cObjectAgent__GetControlledObject func  # vtable slot 0C (base cObject returns this)
 000AB180 cObjectAgent__GetControlledObject_c func # slot 0B, const twin
 0007A350 cGameWorldViewport__SetAgent func  # this+0xF4 = agent; retargets camera at this+0xF8 (called by SwapCharacter)
-
 # --- memory profiler (labelled scopes around subsystem allocations) -----------
 0032D1FC g_pMemProfiler
 001F6BE0 cMemProfiler__Push func         # (label) open a named scope
 001F6C80 cMemProfiler__Pop func          # (label) record memory used inside the scope
-
 # --- game state machine (cGameState; 30 states). One implementation per slot is
 # named here; name_virtuals() spreads the names to every state.
 #   02 Enter       cStateLoadGameWorld does all its loading here; layers fetch their UI layer
@@ -183,12 +167,10 @@
 000725D0 cStateLayer__HandleMessage func
 000912C0 cStateGameWorld__Update func
 000707A0 cStateFrontEnd__Exit func
-
 # --- camera properties (cCameraPropertyBase; 37 classes) ---------------------
 # slot 06 GetClassName is found automatically; slot 04 is pure virtual in the
 # base, large in every subclass and takes a float time step (moderate confidence)
 00013D50 cCameraPropertyCharacter__Update func
-
 # --- seen running in xemu (config/coverage.txt), named from their strings ------
 0015DFC0 luaV_execute func               # Lua 5.0 VM loop ("`for' limit must be a number", arithmetic errors)
 00097F60 EnvironmentLoad func            # own profiler label; cameras, env boxes, floaters, triggers, POIs, .aid/.spl
@@ -227,7 +209,6 @@
 000ECE00 ParseWeaponBlueprint func        # BulletSpeed, CanUseForDriveBy, CanMountOnTurret, CanUse1Handed
 000F1200 ParseSoundDatabase func          # BulletImpacts, Explosions, EnginePatches, Engine{Min,Max}Dist
 000EC630 ParseSoundSample func            # AttackLevel, DecayRate, Looping, OneShot, Pitch
-
 # --- debug console (only active when !IsCDHost(): needs a devkit boot) --------
 0032E344 g_pConsole
 000F36B0 cConsole__ctor func              # memory-profiler label "Console", 0x1BC bytes
@@ -236,7 +217,6 @@
 001192D0 cConsole__HandleInput func       # toggles on input 0x80000800 (engine input code, key not decoded yet)
 000F0F00 cConsole__SetOpen func           # (bool); +0x1B4 = open
 00118D10 cConsole__RegisterCallback func  # (moderate) registered right after the console is created
-
 # --- named from referenced strings (executed in xemu) ---
 0001D5A0 CharacterAnimation_CreateIK func   # cIKProcessor, ikMain{Spine,Leg,AnimalLeg,Rider,RiderLeg,Weapon}, RhinoPrint/BisonPrint
 000624A0 LoadBantamGroups func             # mModelFileName, mPoolSize, mGravity, mDragFactor -> Bantam::cBantamInstanceGroup
@@ -297,7 +277,6 @@
 001D7880 Sound_InitDirectSound func        # DirectSoundCreate, Sound\dsstdfx.bin, stream thread + mutex
 00100CD0 TerrainField_LoadFiles func       # <field>.tqt + <field>.tdt
 00096DD0 InitFileSystems func              # HOST / ARCHIVE file systems, OpenArchive, /Init, /Sprites
-
 # --- Lua 5.0 core, matched to the 5.0 sources by their error strings ---
 00158F00 luaG_ordererror func      # 'attempt to compare two %s values'
 00159190 luaD_growCI func          # 'stack overflow'
@@ -374,7 +353,6 @@
 0016B830 callalert func            # '_ALERT'
 0015D060 newkey func               # ltable.c: rehash then set
 0015AFC0 luaH_get func
-
 # --- second batch from referenced strings ---
 001631B0 luaX_lex func                     # llex.c: 'invalid control char', calls read_string/read_long_string/read_numeral
 000EE390 Serialise_TurretBlueprint func    # AttachedWeapon, DeployHeight/Speed, ElevateMin/Max/Speed, MountOffset
@@ -418,7 +396,6 @@
 001B2640 cBColourFade_InitColour func      # 'cBColourFade::InitColour'
 0010A080 Wahoo_LoadModelFiles func         # /Worlds/../Models/<name>.kdt / .row
 00195130 Plancake_SerialiseTextBox func    # mFont, mColour1/2, mEndColour1/2, mAspect, mExtraWrappingYSpace
-
 # --- virtual slot families (seed one implementation; the name spreads to every override) ---
 0008C710 cHUDDebugVehicleParams__Draw func  # Plancake::cDisplayObject slot 0x17: draws the object (debug HUD text, list boxes)
 0008BA70 cHUDDebug__Update func  # cDisplayObjectBase slot 0x10: per-frame update (formats FPS / Lua heap text)
@@ -481,7 +458,6 @@
 001EE150 Net__cCableMonitor__Update func  # Net::cTask slot 2: per-tick work (XNetGetEthernetLinkStatus)
 001D6C90 Tooter__cSoundObjectStream__Load func  # Tooter::cSoundObject slot 1: opens the sound (d:\Sound\music\ddkr2.wma, DirectSoundCreateStream)
 001D8060 Tooter__cSoundObjectSample__ApplyParams func  # Tooter::cSoundObject slot 0xA: pushes volume/pitch/position/distance to DirectSound
-
 # --- engine methods behind the Lua bindings (only caller is the binding) ---
 0003FAA0 cObjectAgent__FreezeControls func      # Agent:FreezeControls
 00079260 cObjectAgent__StoreStartPos func       # Agent:StoreStartPos
@@ -548,7 +524,6 @@
 00168540 statement func                  # lparser.c, called by chunk
 001EB400 B1Model_LoadAnimModelData func  # from cB1AnimModel slot 1: cB1ModelDataBase, cB1ModelMorphData
 001EC750 B1Model_LoadModelData func      # from cB1Model slot 1
-
 # --- engine string/memory helpers (very widely used) ---
 00133CA0 cString__Assign func      # 1,116 calls; empty string when the source is NULL
 00133D40 cString__Append func      # 349 calls; operator+=
@@ -557,11 +532,9 @@
 00132410 MemCopy func              # memcpy with alignment handling (luaZ_read, newlstr)
 00131B30 MemCompare func           # memcmp (luaS_newlstr)
 00096710 cObject__GetStatusString func  # '%s at {x, y, z} - ', 'NO GRID ENTRY.', 'Lists: Obj Physical Vehicle'
-000C9EA0 cObjectVehicle__LoadParameters func  # 'Loading parameters...', 'Done.'
 00024DE0 cObjectPhysical__GetPosition func  # GetStatusString calls slot 0x11 for x, y, z
 000F4D90 cObjectProjectile__GetTypeName func  # Coffee::cInstanceBase slot 3: returns 'ObjectProjectile'
 0001F270 cObjectCharacter__Init func  # cObject slot 0x10: post-create setup (character builds its IK, others chain to cObjectPhysical)
-
 # --- third batch from referenced strings ---
 001CDA70 ArchiveIndex_SerialiseDirectory func  # Directory / File / Path -> ArchiveIndex_SerialiseFile
 00051E30 CreateEffectTextures func         # BloomFilter, EnvMapTexture, FireTexture, ShadowTexture
@@ -601,7 +574,6 @@
 00185F10 StringTable_Lookup func           # '! Not In String Table !'
 00214021 acos func                         # CRT math, 'acos' for _matherr
 002140ED asin func                         # CRT math, 'asin' for _matherr
-
 # --- file loaders around a named serialiser ---
 0017B260 Oats__cSerialiseXML__dtor func       # called after Close by every XML loader
 0001E680 LoadCharacterMovementFile func       # -> LoadCharacterMovementXml
@@ -627,7 +599,6 @@
 00026A50 TicksToSeconds func         # u64 ticks / timer frequency; 45 callers
 001E0B60 Input_ApplyStickDeadzone func  # radial dead zone on a thumbstick pair
 00019490 GetFreeCameraBindings func     # static table of 12 input codes for the debug free camera
-
 # --- most-called helpers ---
 00133250 cString__Free func          # 656 calls; frees the buffer through the allocator (vtable +0x58)
 0011D9E0 FixedMul15 func             # 234 calls; (a * b) >> 15 on 17.15 fixed point, done in pieces
@@ -691,7 +662,6 @@
 001F8930 Odeon_RenderProjections func        # profile scopes 'Projectable', 'ProjTarget' (shadows)
 0007BF80 RegisterEnvironmentTweaks func      # tweak vars: Fullscreen Filters, Bloom (Enabled, UseAlpha, ...), Vehicles
 000A1A20 cObjectAgentAI__UpdateControl func  # cObjectAgent slot 0x24: per-frame control (Local: pad input, AI: behaviours, Remote: network)
-
 # --- from the developer-mode coverage session ---
 000C7B50 Serialise_VehicleSmokeEffects func  # ExhaustSmoke, DamageSmoke, BarrelSmoke: Colour, ExpandRate, FadeIn/OutTime
 00112B30 Serialise_RandomisedValue func      # Start, StartRand, Delta, DeltaRand, Flags
@@ -713,7 +683,6 @@
 00051600 cChavManager__SetDefaults func  # only caller is the constructor; fills the settings
 000FABB0 Serialise_WireframeLandscape func  # tweak bool 'WireframeLandscape'
 000890A0 Serialise_SkyDomeToggle func       # tweak bool 'SkyDome'
-
 # --- never executed in xemu, named from their strings ---
 0014DCC0 Dyne1_ParseCarParams func          # text keys ANGDAMPINGCURVE, ANGRESISTANCE, BRAKECURVE, BRAKEFORCEMAX ...
 0014EF30 Dyne1_ParseCarDriveParams func     # ACCRATE, ACCRETURNRATE, AIRALIGN*, AIRGRAVITYSCALE, AIRRESISTANCE ...
@@ -983,7 +952,7 @@
 00332154 g_pImpostorManager                # Odeon::cImpostorManager, set by its ctor
 003300D4 g_pSoundCameraEffectManager       # Tooter::cSoundCameraEffectManager, stored after new + ctor
 0032E6A4 g_pFileSystemHost                 # Store::cFileSystemHost (the HOST file system), stored after new + ctor
-00024D00 cObject__Update func  # slot 0x1B: per-frame update (vehicle converts its ticks with TicksToSeconds; turret aims with rotation matrices)
+00024D00 cObject__PreRender func  # slot 0x1B: called from the "PreRender" scope (cObjectLists__PreRenderAll) for objects in the world grid; vehicles advance their animation time (TicksToSeconds), turrets aim
 00024D10 cObject__Render func  # slot 0x1C: frustum test (Frustum_TestSphere) then draw; the vehicle's override is the "Vehicles" profiler scope, the inventory item's draws its B1 model
 00098C90 cObject__DrawDebug func  # slot 0x1D: debug sphere (DebugDraw_Sphere) and the object's debug panel
 001F26F0 DebugDraw_Sphere func  # three circles from FastSin/FastCos segments through cDebugLines__AddLine; Lua Debug.DrawSphere, navigators, landscape
@@ -1026,3 +995,9 @@
 001451E0 Dyne1__cBody__ApplyGravity func  # slot 0xD: unless static (+0x1F0 == 2), force (+0xE8) += gravity vector (0x323BD8) * mass (+0x118)
 00148410 Dyne1__cBody__ResolveContacts func  # slot 0xE (dt): iterates the contacts (+0x1C4)
 001473B0 Dyne1__cBody__Integrate func  # slot 9 (dt): advances position and orientation
+00024CF0 cObject__Update func  # slot 0x1A (dt): per-frame update, run for every object at the end of cStateGameWorld::Update (cObjectLists__UpdateAll)
+000C98C0 cObjectVehicle__ApplyHandling func  # re-applies the handling parameter block (wheel bones, ...); from Init and the live re-check in Update
+000A56C0 cObjectLists__UpdateAll func  # (dt): cObject::Update on every object (list +0x00)
+000A55B0 cObjectLists__PreRenderAll func  # "PreRender" scope: finds each object's world-grid cell (+0x34) and calls cObject::PreRender
+000A5630 cObjectLists__RenderAll func  # from cGameWorldViewport::Draw: cObject::Render on each object
+000A5700 cObjectLists__UpdateAgentControls func  # agents (list +0x60): UpdateControl (slot 0x24), frozen ones handled by func_000A3670

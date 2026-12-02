@@ -70,6 +70,15 @@ probably **not** work as-is with the patched executable:
 | `<Buttons>` | debug button bindings on controller 2 (`PickupVehicle`, `HitVehicle`, `ExplodeVehicle`) |
 | `LoadThreaded` | background loading; one error message says it must be `No` for some debug features |
 
+### Live vehicle tuning
+
+When the game is **not** booted from disc (`IsCDHost()` false: devkit or PC
+host), every vehicle re-checks its handling parameters every 100 frames in
+`cObjectVehicle::Update`: it sums the 3,504-byte parameter block and, if the
+sum changed since the last check, prints `Loading parameters...` and
+re-applies the handling (`cObjectVehicle__ApplyHandling`). Together with the
+tweak-variable system this let the designers tune handling while driving.
+
 ## How this helps the disassembly
 
 - `DrawLuaInfo`, `DrawProfiler` and the debug panels show which systems are
