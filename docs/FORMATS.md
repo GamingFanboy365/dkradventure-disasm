@@ -191,7 +191,9 @@ parsed but not yet written).
 
 - **`.skel`** is text: `skel_version 1.01`, `bones N`, `groups G`, one
   `parent <child>, <parent>` line per bone, then named `bonegroup` masks
-  listing bones (used to animate body parts separately).
+  listing bones (used to animate body parts separately). The older
+  `skel_version 1.00` (only `ATVbloke.skel`) lists left/right `mirror` bone
+  pairs instead of parents.
 - **`.bas`** ("BAS 1.03"): u32 bone count at `0x0C`, then one 288-byte
   record per bone from `0x10`: the bone name at `+0` (the rest of that area
   is uninitialised exporter memory) and the **rest-pose translation relative
@@ -208,11 +210,52 @@ hierarchy with rest pose and inverse bind matrices, per-vertex joints and
 weights, embedded texture. All 17 characters with a model on the disc pass a
 structural check (accessor sizes, index/joint ranges, weights summing to 1).
 
+## Animations (`.bac`, "BAC 2.05")
+
+Keyframed skeletal clips. The layout below parses **all 227 clips exactly to
+their last byte**, all frame times increase, and the first frame's bone
+translations equal the skeleton's rest offsets (`.bas`) for the clips of
+every animal and for `newAnims` on `Male`.
+
+```
+0x00  char[12]  "BAC 2.05", NUL, then 3 padding bytes (FF FF FF, or leftover
+                memory in one clip per folder)
+0x0C  u32       bones B
+0x10  u32       bones in the exporter's scene (>= B)
+0x14  u32       frames F
+0x18  u32       translation index bits (8 or 16)
+0x1C  u32       rotation index bits (8 or 16)
+0x20  u32       scale index bits (0 = no scale track, else 8)
+0x24  u32       translation key count
+0x28  u32       rotation key count
+0x2C  u32       scale key count
+0x30  u32[2]    0
+0x38  u16[B]    bone -> scene bone index, padded with 0xFFFF to 4 bytes
+                (absent in GogglesAnims and TestAnims, the older clips)
+      f32[F-1]  time from each frame to the next (1/30 s usually, 1/100 s in
+                GogglesAnims, longer when a pose is held); then u32 0
+      keys      translation f32[3] x count, rotation f32[4] (x, y, z, w)
+                x count, scale f32[3] x count
+      indices   per track, F x B key indices (frame-major: frame*B + bone),
+                each table padded to 4 bytes except the last
+```
+
+Keys are stored once and shared: a bone that does not move points every frame
+at the same key, which is how 30 fps clips stay small. Rotations are local to
+the parent bone and unit length.
+
+`python3 tools/assets.py characters extracted/ out/ --textures <png dir> --anims`
+adds every clip whose folder and bone count match a character's skeleton to
+its `.glb` as a glTF animation (linear translation/rotation/scale channels
+per joint): 161 clips for each human (`newAnims`), 4-6 for each animal and
+Diddy Kong. A structural check passes for all 1,955 exported animations
+(increasing times, unit quaternions, a channel set per joint).
+
 ## Asset extensions seen
 
 | Ext | Guess |
 |---|---|
-| `.bac` | skeletal animation clip (`BAC 2.05` magic) |
+| `.bac` | skeletal animation clip (`BAC 2.05`, decoded above) |
 | `.skel` / `.bas` | skeleton / skeleton binding |
 | `.pingu` | model (the `Pingu` namespace) |
 | `.rom` | render object / mesh |

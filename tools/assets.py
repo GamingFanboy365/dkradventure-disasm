@@ -19,7 +19,9 @@ models     every .pingu (PINGU 1.03) and .rom (ROM 1.32) becomes an .obj +
 
 characters every character in Setup/Characters.xml becomes a skinned .glb
            (glTF 2.0: mesh, skeleton with rest pose, joint weights).  Pass
-           --textures <dir> (output of `textures --png`) to embed textures.
+           --textures <dir> (output of `textures --png`) to embed textures and
+           --anims to add the character's animation clips (.bac) as glTF
+           animations (Animations/<Skeleton>Anims; Male also gets newAnims).
 
 See docs/FORMATS.md for the formats.
 """
@@ -238,6 +240,71 @@ def models(src, dst):
     return 0
 
 
+# --- animations (.bac, "BAC 2.05") -------------------------------------------
+def _bac_has_remap(data, nb, nscene):
+    """True when a u16 per-bone table follows the header (strictly increasing
+    indices into the exporter's scene, padded with 0xFFFF to 4 bytes)."""
+    if 0x38 + 2 * nb > len(data):
+        return False
+    ids = struct.unpack_from(f"<{nb}H", data, 0x38)
+    return all(a < b for a, b in zip(ids, ids[1:])) and ids[-1] < max(nscene, nb) \
+        and (nb % 2 == 0 or struct.unpack_from("<H", data, 0x38 + 2 * nb)[0] == 0xFFFF)
+
+
+def parse_bac(data):
+    """Return {'bones', 'times', 'trans', 'rot', 'scale', 'remap'}; the
+    tracks are [frame][bone] tuples (rotation quaternions are x, y, z, w).
+
+    Layout:
+      0x0C bones B, 0x10 bones in the exporter's scene, 0x14 frames F,
+      0x18/0x1C/0x20 translation/rotation/scale index bits (8 or 16; scale 0
+      = no scale track), 0x24/0x28/0x2C translation/rotation/scale key counts
+      0x38 optional u16[B] bone -> scene index (0xFFFF-padded to 4 bytes)
+           f32[F-1] frame intervals, u32 0
+           translation keys f32[3], rotation keys f32[4], scale keys f32[3]
+           per track: index[F*B] (frame-major), padded to 4 bytes before the next"""
+    if not data.startswith(b"BAC 2.05"):
+        raise ValueError("not a BAC 2.05 file")
+    u = lambda o: struct.unpack_from("<I", data, o)[0]
+    nb, nscene, nf, tbits, rbits, sbits, nt, nr, ns = [u(o) for o in range(0x0C, 0x30, 4)]
+    if nf == 0 or nb == 0 or any(x not in (8, 16) for x in (tbits, rbits)) or sbits not in (0, 8, 16):
+        raise ValueError("unsupported index width or empty clip")
+    if not sbits:
+        ns = 0
+    n = nb * nf
+    o = 0x38
+    remap = list(range(nb))
+    if nscene != nb or _bac_has_remap(data, nb, nscene):
+        remap = list(struct.unpack_from(f"<{nb}H", data, o))
+        o += (2 * nb + 3) // 4 * 4
+    times, t = [0.0], 0.0
+    for i in range(nf - 1):
+        t += struct.unpack_from("<f", data, o + 4 * i)[0]
+        times.append(t)
+    o += 4 * (nf - 1) + 4
+    keys = []
+    for count, size in ((nt, 3), (nr, 4), (ns, 3)):
+        keys.append([struct.unpack_from(f"<{size}f", data, o + 4 * size * i) for i in range(count)])
+        o += 4 * size * count
+    tracks = []
+    for bits, k in zip((tbits, rbits, sbits), keys):
+        if not bits:
+            tracks.append(None)
+            continue
+        w = bits // 8
+        idx = [int.from_bytes(data[o + i * w:o + (i + 1) * w], "little") for i in range(n)]
+        o += n * w
+        if o % 4 and o < len(data) - 3:
+            o += 4 - o % 4          # padding between tables (none after the last)
+        if any(x >= len(k) for x in idx):
+            raise ValueError("key index out of range")
+        tracks.append([[k[idx[f * nb + b]] for b in range(nb)] for f in range(nf)])
+    if o != len(data):
+        raise ValueError(f"layout not recognised ({len(data) - o:+d} bytes)")
+    return {"bones": nb, "times": times, "trans": tracks[0], "rot": tracks[1],
+            "scale": tracks[2], "remap": remap}
+
+
 # --- skeletons and skinned glTF export --------------------------------------
 def load_skeleton(skel_path, bas_path):
     """.skel (text: parent links) + .bas (BAS 1.03: 288-byte bone records,
@@ -270,7 +337,7 @@ def _pad4(b, fill=b"\0"):
     return b + fill * ((4 - len(b) % 4) % 4)
 
 
-def write_skinned_glb(model, bones, out_path, name, texture_dir=None):
+def write_skinned_glb(model, bones, out_path, name, texture_dir=None, clips=()):
     import json
     verts, joints, weights, indices = [], [], [], []
     for mesh in model["meshes"]:
@@ -306,6 +373,43 @@ def write_skinned_glb(model, bones, out_path, name, texture_dir=None):
                 break
     if image:
         blobs.append(image)
+    anim_acc = []          # accessors for animation data, appended after the base ones
+    animations = []
+    for clip_name, clip in clips:
+        if clip["bones"] != len(bones):
+            continue
+        nf = len(clip["times"])
+        tblob = struct.pack(f"<{nf}f", *clip["times"])
+        blobs.append(tblob)
+        t_acc = {"blob": len(blobs) - 1, "componentType": 5126, "count": nf, "type": "SCALAR",
+                 "min": [min(clip["times"])], "max": [max(clip["times"])]}
+        anim_acc.append(t_acc)
+        samplers, channels = [], []
+        for bi in range(len(bones)):
+            tr = b"".join(struct.pack("<3f", *clip["trans"][f][bi]) for f in range(nf))
+            rq = []
+            for f in range(nf):
+                q = clip["rot"][f][bi]
+                ln = sum(x * x for x in q) ** 0.5 or 1.0
+                rq.append(struct.pack("<4f", *(x / ln for x in q)))
+            blobs.append(tr)
+            anim_acc.append({"blob": len(blobs) - 1, "componentType": 5126, "count": nf, "type": "VEC3"})
+            tr_acc = len(anim_acc) - 1
+            blobs.append(b"".join(rq))
+            anim_acc.append({"blob": len(blobs) - 1, "componentType": 5126, "count": nf, "type": "VEC4"})
+            rq_acc = len(anim_acc) - 1
+            outs = [("translation", tr_acc), ("rotation", rq_acc)]
+            if clip.get("scale"):
+                blobs.append(b"".join(struct.pack("<3f", *clip["scale"][f][bi]) for f in range(nf)))
+                anim_acc.append({"blob": len(blobs) - 1, "componentType": 5126, "count": nf, "type": "VEC3"})
+                outs.append(("scale", len(anim_acc) - 1))
+            for path, acc_i in outs:
+                samplers.append({"input": None, "output": acc_i, "interpolation": "LINEAR"})
+                channels.append({"sampler": len(samplers) - 1, "target": {"node": bi + 1, "path": path}})
+        t_index = anim_acc.index(t_acc)
+        for smp in samplers:
+            smp["input"] = t_index
+        animations.append({"name": clip_name, "samplers": samplers, "channels": channels})
     buf, views = b"", []
     for i, blob in enumerate(blobs):
         views.append({"buffer": 0, "byteOffset": len(buf), "byteLength": len(blob)})
@@ -321,6 +425,15 @@ def write_skinned_glb(model, bones, out_path, name, texture_dir=None):
         {"bufferView": 5, "componentType": 5125, "count": len(indices), "type": "SCALAR"},
         {"bufferView": 6, "componentType": 5126, "count": len(bones), "type": "MAT4"},
     ]
+    base_acc = len(acc)
+    for a in anim_acc:
+        a = dict(a)
+        a["bufferView"] = a.pop("blob")
+        acc.append(a)
+    for anim in animations:
+        for smp in anim["samplers"]:
+            smp["input"] += base_acc
+            smp["output"] += base_acc
     nodes = [{"name": name, "mesh": 0, "skin": 0}]
     for i, b in enumerate(bones):
         node = {"name": b["name"], "translation": list(b["offset"])}
@@ -340,8 +453,10 @@ def write_skinned_glb(model, bones, out_path, name, texture_dir=None):
                    "skeleton": roots[0] if roots else 1}],
         "accessors": acc, "bufferViews": views, "buffers": [{"byteLength": len(buf)}],
     }
+    if animations:
+        gltf["animations"] = animations
     if image:
-        gltf["images"] = [{"bufferView": len(blobs) - 1, "mimeType": "image/png"}]
+        gltf["images"] = [{"bufferView": 7, "mimeType": "image/png"}]
         gltf["textures"] = [{"source": 0}]
         gltf["materials"] = [{"name": model["textures"][0],
                               "pbrMetallicRoughness": {"baseColorTexture": {"index": 0},
@@ -355,7 +470,27 @@ def write_skinned_glb(model, bones, out_path, name, texture_dir=None):
     return nv, len(indices) // 3
 
 
-def characters(src, dst, texture_dir=None):
+def clips_for(src, skeleton, nbones):
+    """.bac clips that belong to a skeleton (by folder, checked by bone count)."""
+    folders = {skeleton.lower() + "anims"}
+    if skeleton.lower() == "male":
+        folders.add("newanims")
+    out = []
+    for d, _, fs in os.walk(src):
+        if os.path.basename(d).lower() not in folders:
+            continue
+        for f in sorted(fs):
+            if f.lower().endswith(".bac"):
+                try:
+                    clip = parse_bac(open(os.path.join(d, f), "rb").read())
+                except ValueError:
+                    continue
+                if clip["bones"] == nbones:
+                    out.append((os.path.splitext(f)[0], clip))
+    return out
+
+
+def characters(src, dst, texture_dir=None, anims=False):
     import re
     setup = None
     for d, _, fs in os.walk(src):
@@ -383,8 +518,9 @@ def characters(src, dst, texture_dir=None):
             continue
         model = parse_rom(open(rom, "rb").read())
         bones = load_skeleton(skel, bas)
+        clips = clips_for(src, skel_name, len(bones)) if anims else []
         nv, nt = write_skinned_glb(model, bones, os.path.join(dst, model_name + ".glb"),
-                                   model_name, texture_dir)
+                                   model_name, texture_dir, clips)
         n += 1
     print(f"{n} characters written to {dst}")
     return 0
@@ -404,13 +540,14 @@ def main():
     c.add_argument("src")
     c.add_argument("dst")
     c.add_argument("--textures", help="folder written by `textures --png`")
+    c.add_argument("--anims", action="store_true", help="add animation clips")
     a = ap.parse_args()
     if a.cmd == "textures":
         return textures(a.src, a.dst, a.png)
     if a.cmd == "models":
         return models(a.src, a.dst)
     if a.cmd == "characters":
-        return characters(a.src, a.dst, a.textures)
+        return characters(a.src, a.dst, a.textures, a.anims)
     return 1
 
 

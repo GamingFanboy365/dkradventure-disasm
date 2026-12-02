@@ -77,14 +77,32 @@ test animations), a **Mechanic** and **ATVBloke** (the ATV rider), but none of
 the three has a model on the disc.
 
 ### Animations (`archive.imp:/Animations/`)
-- `GogglesAnims` (38 clips): getting into and out of a car through either
-  door, bailing out, being run over, and idle/walk/run sets for handgun,
-  shotgun and AK.
-- `newAnims` (158 clips): an AK reload and more of the same.
-- `TestAnims`: `dan_idle01/02`, `dan_run01`, `dan_walk01`, `dan_spotturn01`,
-  `lean_back`, `lean_left`, `testanim`, all for a test skeleton called
-  **Dan** (`Characters/Skeletons/Dan.skel`).
-- `ATVbloke.skel`: a rider skeleton for the ATV.
+All 227 clips decode (see [FORMATS.md](FORMATS.md#animations-bac-bac-205)).
+Matching each clip's first-frame bone offsets against the skeletons' rest
+poses shows who they were made for:
+
+- `GogglesAnims` (38 clips, 26 bones): getting into and out of a car through
+  either door, bailing out, being run over, and idle/walk/run sets for
+  handgun, shotgun and AK. No skeleton on the disc has these proportions
+  (Diddy Kong's also has 26 bones but is off by 0.4 units), so they belong to
+  a character that was removed, probably the "Goggles" of the folder name.
+- `newAnims` (158 clips, 31 bones): the same moveset redone for the shared
+  `Male` skeleton (82 clips match its rest pose exactly, the rest within
+  0.001). Every human character can play them, though the demo has no
+  combat or vehicles to use them. Their bone-remap tables say the exporter's
+  scene had 67 bones.
+- `TestAnims`: `dan_idle01/02`, `dan_run01`, `dan_walk01` and
+  `dan_spotturn01` have 27 bones, matching only `Dan.skel` (no `.bas` or
+  model on the disc). `lean_back`, `lean_left` and `testanim` have 31 bones
+  but do **not** fit `Male` (0.55 units off); their bones 0-3 form a straight
+  vertical chain, the torso layout of `ATVbloke.skel`, so they are most likely
+  the ATV rider leaning (moderate confidence, as that skeleton has no `.bas`).
+- `ATVbloke.skel`: a rider skeleton for the ATV, in an older skeleton format
+  (`skel_version 1.00`: left/right `mirror` pairs instead of `parent` lines).
+- Three clips carry a **scale** track, a feature nothing else uses:
+  `BisonAnims/gallop`, `newAnims/idle_get_shot_pistol` and
+  `newAnims/mean_walk_run_ak_recoil` (body squash on a hit or a hoof
+  impact).
 
 ### Music (`archive.imp:/Sound/Music/`)
 | File | Notes |
