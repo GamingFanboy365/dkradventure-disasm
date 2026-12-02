@@ -153,7 +153,11 @@ Approaches that did **not** work, so nobody retries them:
 
 First session (boot, main menu, Single Player, title screen, about a minute
 of riding the rhino): **5,115 of 28,863 functions executed**, 4,367 of them
-in the game's own code.
+in the game's own code. A second session went through the options screens and
+the pause menu. A third ran the developer build straight into SRhino with
+every `Debug.xml` overlay, debug-line and tweak switch set to `Yes` (profiler,
+terrain stats, Lua info, safe area, ...), plus the pause menu: the merged
+`config/coverage.txt` now lists **5,803 functions**.
 
 xemu rewrites `xemu.toml` when it exits; keep a known-good copy and restore
 it before each launch, or settings such as `mem_limit = '128'` (needed by the

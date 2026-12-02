@@ -690,3 +690,4 @@
 001033D0 Landscape_RenderVegetables func     # profile scope 'Vegetables'
 001F8930 Odeon_RenderProjections func        # profile scopes 'Projectable', 'ProjTarget' (shadows)
 0007BF80 RegisterEnvironmentTweaks func      # tweak vars: Fullscreen Filters, Bloom (Enabled, UseAlpha, ...), Vehicles
+000A1A20 cObjectAgentAI__UpdateControl func  # cObjectAgent slot 0x24: per-frame control (Local: pad input, AI: behaviours, Remote: network)
