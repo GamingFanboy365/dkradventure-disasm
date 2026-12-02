@@ -13,7 +13,9 @@ Adventure**, a GameCube Diddy Kong Racing sequel that was never made.
 - [docs/DEBUG.md](docs/DEBUG.md): patching the executable to unlock the
   developer switches (`make debug-xbe`)
 - [docs/STRUCTS.md](docs/STRUCTS.md): structure layouts recovered so far
-  (agents, characters, riding, configs)
+  (agents, characters, riding, configs, input codes)
+- [docs/ENGINE.md](docs/ENGINE.md): how the engine fits together (start-up,
+  state machine, the frame, the object model, scripting, worlds)
 
 ## Progress
 
