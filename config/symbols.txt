@@ -374,3 +374,47 @@
 0016B830 callalert func            # '_ALERT'
 0015D060 newkey func               # ltable.c: rehash then set
 0015AFC0 luaH_get func
+
+# --- second batch from referenced strings ---
+001631B0 luaX_lex func                     # llex.c: 'invalid control char', calls read_string/read_long_string/read_numeral
+000EE390 Serialise_TurretBlueprint func    # AttachedWeapon, DeployHeight/Speed, ElevateMin/Max/Speed, MountOffset
+00189350 LoadSpriteAtlas func              # <name>.bed + its texture
+000ECAB0 Serialise_VehicleSoundModel func  # EnginePatch, EnginePitch, TurboPatch, TransmissionPatch, Suspension*
+000743E0 WeaponDealerScreen_Load func      # Frontend/GameScreens.fex, LAYER_WEAPON_DEALER_SCREEN
+0001F880 LoadCharacterAnimationXml func    # CharacterAnimation
+0001FAB0 LoadCharacterSubAnimationXml func # CharacterSubAnimation
+0001E7F0 LoadCharacterAnimalXml func       # CharacterAnimalSetup
+00033930 Serialise_CharacterEntry func     # Characters.xml: ModelName (.rom), Skeleton, Movement, HitDamage
+0007E0A0 LoadEnvBoxesXml func              # NumBoxes
+00130E20 CreateRenderTreeRoots func        # FIRST / OPAQUE / ALPHA / LAST ROOT
+00070300 LoadFloatersXml func              # NumFloaters, Floater
+00140670 LoadVertexShader func             # .xvu (+ .txt), D3DDevice_CreateVertexShader
+00140330 LoadPixelShader func              # .txt, D3DDevice_CreatePixelShader
+0006C8B0 Serialise_DecalType func          # TextureBox, Radius, RandomRotation, DetailMap, EnvironmentWrapped, BufferSize
+000AC580 LuaRegister_CameraClass func      # cCameraClass / cLuaClass: Camera, Create, __gc, __index
+00018F70 LoadCamerasXml func               # NumCameras, Camera
+000E7C40 Serialise_ExplosionSoundPatch func  # ExplosionPatch: Impact, InFlight, Type, Pitch, Volume
+0008EF90 LoadSplineFile func               # .spl: NodeList, noOfNodes, Node
+0007C870 LoadWorldSettings func            # Worlds/<name>/settings.xml
+000E5B20 Serialise_MasterVolumes func      # FrontEndVolume, MusicVolume, EngineVolume ...
+00012960 Serialise_CameraSettings func     # OnGround/OffGround, GroundHeightMin/MaxSpeed, BlendTime, SlideEnhance
+00109C30 OpenArchiveFileSystem func        # '/%s.bin', '/%s.xml' -> Store::cFileSystemArchive
+000FBBF0 LoadHullFile func                 # .hsc
+000EC990 Serialise_WheelSound func         # SurfacePatch, SecondaryPatch, Pitch, Volume
+0001F620 LoadCharacterPool func            # Worlds/<name>/CharacterPool.xml
+001C9060 ArchiveIndex_SerialiseFile func   # Name, Offset, CompressedSize, Compression
+00063FB0 LoadDebrisXml func                # DebrisGroup -> LoadBantamGroups
+0012F020 LoadSkelFile func                 # .skel
+000F94B0 TerrainField_LoadSmallTexture func  # '<field>Small' colour map
+000B53E0 LightSequencer_Load func          # Environment/LightSequencer, SaveLightSettingsXML
+00075250 TimeOfDayScreen_Load func         # LAYER_TIME_OF_DAY: Morning, Midday, Night
+00074D40 RaceConfigScreen_Load func        # LAYER_RACE_CONFIG
+0004B920 InitDebugLineOptions func         # DebugLinesAgent/Character/Vehicle/Splines/Veggies...
+000A2560 RunScriptFile func                # 'ERROR: Script file failed to run'
+0006D150 Serialise_FloaterType func        # Quantity, FloaterSize, Near/FarFade, Activate/DeactivateTime, OBBox
+000E5A30 Serialise_CollisionSounds func    # Small/LargeThreshold, MinRetriggerTime, OffsetEnhance
+001530B0 LoadKerningFile func              # .ker
+00033F40 CreateObjectCharacter func        # memory label 'ObjectCharacter', CreateCharacterComponents
+001B2640 cBColourFade_InitColour func      # 'cBColourFade::InitColour'
+0010A080 Wahoo_LoadModelFiles func         # /Worlds/../Models/<name>.kdt / .row
+00195130 Plancake_SerialiseTextBox func    # mFont, mColour1/2, mEndColour1/2, mAspect, mExtraWrappingYSpace
