@@ -818,3 +818,24 @@
 0009CF80 Oats__cSerialise__SerialiseDouble func  # slot 0x24: XML: like SerialiseFloat but qword loads/stores, double range
 0009CFE0 Oats__cSerialise__SerialiseEnumArray func  # slot 0x2F: XML: array of enum values looked up in a cEnumTable
 0009CFF0 Oats__cSerialise__SerialiseEnumFlags func  # slot 0x31: XML: bit mask, one enum name per set bit ("Couldn't recognise enum bit")
+00131E20 StrLength func  # byte loop until NUL, returns count
+00131D80 StrCopy func  # copies bytes up to and including NUL
+00133E00 cString__ReplaceChar func  # (from, to, start): replaces every UTF-8 character `from` with `to`
+001C80F0 Path_SetSeparators func  # (path, sep): replaces '\\' or '/' (whichever is not `sep`) through cString__ReplaceChar
+00185E90 Plancake__cDOString__SetText func  # (text, copy): frees an owned buffer, then copies (new[] + StrCopy) or references the text
+0018EB80 Plancake__cDisplayObject__FindByName func  # (name, recurse): compares own name (+0x14), else searches the children at +0x8C; ~69 callers with "ID_..." names
+0018E3B0 Plancake__cFenderProject__FindPage func  # (path): splits the path at '\\' and walks the project's pages
+00190310 Plancake__cFenderProject__ResolveRef func  # (ref, flags): ref = {page, object} strings (cStateLayer +0x10); returns the display object or 0
+0007EEA0 UnloadGameWorldResources func  # from cStateUnloadGameWorld::Update; releases world managers, then the /Worlds/<name>/{Fields,Instances,Materials,Models,Textures} and Generic model folders
+000735A0 cStateChangeVehicleScreen__FindControls func  # from Activate: ID_VEHICLE_LISTBOX and ID_SPRITE_{HUMMER,DIRTBIKE,BUGGY,ATV}
+0007D8F0 cStateMultiplayerMain__ShowConnecting func  # sets ID_STR_Connecting
+00077300 cStateWeaponDealerScreen__RefreshBuyButton func  # from HandleMessage; ID_BUY text via cEnumTable_ValueToName
+0008F0D0 LoadNodeListXml func  # from LoadWorldManagers: NodeList / noOfNodes / Node groups
+00054540 RegisterSkidmarkTweaks func  # SerialiseTweakVar group "Effects", bool "Render Skidmarks"
+00047DF0 CreateExplosionEffect func  # looks up Explosion01_Fire and Explosion01_Smoke particle systems
+001554A0 LoadHaloMaterial func  # serialises group "B1Halo": Texture, ZedBias (float range) and creates the texture
+0006D520 Serialise_PointOfInterest func  # from Serialise_GameSetup: field "POI%s"
+00110CD0 cVisualMotionSmooth__Reset func  # slot 1: clears timers, copies the owner's current position (+0x10) and rotation (+0x34)
+00110E10 cVisualMotionSmooth__Update func  # slot 2: blends position/rotation; tweaks Smooth/SmoothPosOn, Smooth/SmoothRotOn
+001110F0 cVisualMotionSmooth__StartSmoothing func  # slot 3: sets the smoothing time from tweak Smooth/TimeToSmooth (default 0.5)
+001F4600 LumberJack__cMemoryLogNode__WriteReport func  # "Memory already used at log start", "%s -WARNING: %s EXCEEDED"
