@@ -450,3 +450,17 @@
 000FCDB0 cCharacterProjectable__Project func  # moderate: Odeon projectable (shadows, impostors)
 001BD5C0 Savage__cPlaneProjectionTarget__ProjectOnto func  # moderate: projection target
 00054D10 cWorldMarkerView__Render func  # moderate: Coffee::cInstanceView slot 3 builds tri strips
+00173E60 Oats__cSerialiseXML__SerialiseFloat func  # slot 0x25: FresnelMin, SpecularPower, PixelError
+00215144 _setjmp3 func             # MSVC CRT: saves regs, 'VC20' cookie
+002150C8 longjmp func              # MSVC CRT
+00158F50 luaD_throw func           # longjmp to the current error handler
+00158F80 luaD_rawrunprotected func # _setjmp3 around a call
+001590A0 luaD_reallocCI func       # used by luaD_growCI
+00159110 luaD_growstack func
+0015A760 luaS_resize func
+0015A800 newlstr func              # lstring.c: allocate + copy + maybe resize
+0015A880 luaS_newlstr func         # hash lookup (memcmp) then newlstr
+0015B800 luaZ_read func            # lzio.c: memcpy from the reader buffer
+0015D980 adjust_varargs func       # builds the 'arg' table
+0015DB30 luaD_precall func         # tryfuncTM, luaD_growCI, adjust_varargs
+0015DC90 luaD_pcall func           # luaD_rawrunprotected, seterrorobj
