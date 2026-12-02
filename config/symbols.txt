@@ -995,3 +995,17 @@
 001B0AD0 Quark__cParticleIterator__KillCurrent func  # clears the current particle's alive field (+0x48 offset) and decrements the live counts
 001B0F00 Quark__cInitialiserSquareRandS32__Initialise func  # cParticleInitialiser slot 2: sets one field of a new particle (fixed, random, multiply/divide)
 000111B0 cCameraPropertyBase__Reset func  # slot 1: copies what it needs from the subject (position +0x38), then Update(0) to snap
+00022560 Coffee__cInstanceBase__CreateView func  # slot 1: news the instance's view (cInstanceView + cRenderable) and returns it
+00130690 Coffee__cInstanceBase__DestroyView func  # slot 2: (view): calls the view's deleting destructor
+00022570 Coffee__cInstance__GetLocalMatrix func  # slot 4: base returns the identity matrix at 0x322168; B1 models +0x20
+00022580 Coffee__cInstance__GetWorldMatrix func  # slot 5: base forwards to GetLocalMatrix; B1 models +0x50
+00022590 Coffee__cInstance__UpdateTransform func  # slot 6: base clears the dirty bit (flags +4 bit 1); models recompute the world matrix and bounds
+0002F480 cCharacterView__AddToRenderList func  # cInstanceView slot 1: (lists): links the view's renderable into its bucket (cRenderLists__Add)
+000342A0 cCharacterView__RemoveFromRenderList func  # cInstanceView slot 2: unlinks the renderable (cList__Remove)
+00031990 cCharacterView__UpdateVisibility func  # cInstanceView slot 5: shows or hides the renderables from the view's and instance's visible flags
+00130BF0 cRenderLists__Add func  # (node, bucket): bucket = lists + 0x30 + 72*index; cList__PushBack and marks the list dirty
+00130860 Coffee__cRenderable__Show func  # re-links into the bucket remembered at +0x2C
+00130890 Coffee__cRenderable__Hide func  # unlinks and remembers the bucket at +0x2C
+00131F60 cList__PushFront func  # intrusive list {head, -, tail, count}; node {next, prev}
+00131F90 cList__PushBack func  # 142 callers
+00131FC0 cList__Remove func  # (node): unlinks, fixes head/tail; 222 callers (was mis-detected as a destructor)
