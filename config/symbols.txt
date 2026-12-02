@@ -636,3 +636,7 @@
 001329D0 Utf8_NextChar func          # decodes one UTF-8 sequence and advances the pointer
 00133710 Utf8_Length func            # 139 calls; counts characters with Utf8_NextChar
 0004FE20 ColourToARGBOverbright func   # A*255, RGB*128 (0..2 overbright range) packed as D3DCOLOR; 87 calls
+000340B0 CreateMagicBag func              # memory label 'MagicBag'
+000700E0 CreateBeamHeap func              # memory label 'BeamHeap', beam texture
+00097EC0 LoadAgentAndCharacterPools func  # memory labels 'LoadAgentPool', 'LoadCharacterPool'
+000CB150 CreateWheelAndTurretModels func  # memory labels 'Wheels', 'Turrets'; Vehicles/Generic
