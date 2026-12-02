@@ -424,8 +424,16 @@ multi-platform.
   seen running in xemu). Its commands: `CmdList`, `CVarList`, `Clear`,
   `Quit`, `ConDump <filename>`, `ConDropHeight <dropheight>`,
   `DrawHUD <TRUE/FALSE>`, `DrawLuaInfo`, `DrawProxyPoolUtilisation`,
-  `AllMissions`, `EnableMission`, `DisableMission` and `StartMission`. How it
-  is opened (if at all) on a disc boot is not known yet.
+  `AllMissions`, `EnableMission`, `DisableMission` and `StartMission`
+  (handlers `ConsoleCmd_*`). `Quit` is an empty stub: its handler is a bare
+  `ret`. `AllMissions` enables every mission of both mission sets;
+  `DrawLuaInfo` and `DrawProxyPoolUtilisation` toggle their debug panels and
+  ignore the number passed to them. Off-disc (`IsCDHost()` false) the
+  console opens by itself on every loading screen
+  (`cStateLoadingScreen::Activate`, closed again in `Deactivate`), and
+  `LoadGameWorld` opens it to show "You must set LoadThreaded to No in
+  Debug.xml" when a debug option needs unthreaded loading. On a disc boot
+  nothing found so far opens it.
 - **Weapons load at runtime.** `LoadWeapons` and `ParseWeaponBlueprint` run
   during level load (seen in xemu), so the car-combat weapon blueprints are
   parsed even though no weapon can be used.
