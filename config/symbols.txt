@@ -640,3 +640,5 @@
 000700E0 CreateBeamHeap func              # memory label 'BeamHeap', beam texture
 00097EC0 LoadAgentAndCharacterPools func  # memory labels 'LoadAgentPool', 'LoadCharacterPool'
 000CB150 CreateWheelAndTurretModels func  # memory labels 'Wheels', 'Turrets'; Vehicles/Generic
+000D3F10 Wittgenstein__cBehaviour_NavigateToPoint__GetStatusText func  # cExecutable slot 0xA: 'NavToPoint: running' / 'Waiting'
+000D2C30 Wittgenstein__cBehaviour_NavigateToPoint__Start func  # cExecutable slot 3: posts message 0x4000003 to the owner, sets the mode (moderate confidence)
