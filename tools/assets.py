@@ -11,9 +11,11 @@ textures   every .bog (BOG 1.01) becomes a .dds; with --png also a .png
            complete DDS file; all textures in this game are DXT1 or DXT5,
            which the Xbox stores unswizzled, so the DDS is usable as is.
 
-models     every .pingu (PINGU 1.03) becomes an .obj + .mtl.  Textures are
-           referenced as <name>.png, so run `textures --png` into the same
-           output folder first.  .rom models are not converted yet.
+models     every .pingu (PINGU 1.03) and .rom (ROM 1.32) becomes an .obj +
+           .mtl.  Textures are referenced as <name>.png, so run
+           `textures --png` into the same output folder first.  Skinned
+           .rom models (characters, animals) are exported in their rest pose;
+           bone indices/weights are not written (OBJ has no skinning).
 
 See docs/FORMATS.md for both formats.
 """
@@ -115,6 +117,50 @@ def parse_pingu(data):
     return {"radius": radius, "bbox": bbox, "textures": textures, "meshes": meshes}
 
 
+ROM_MAGIC = b"ROM 1.32"
+ROM_VERTEX = 112      # pos f32[3], normal f32[3], tangent f32[3], uv f32[2], ...,
+                      # +64 bone index u32[4] (-1 = none), +80 weight f32[4]
+
+
+def parse_rom(data):
+    """Same result shape as parse_pingu; strips are (length, start) pairs and
+    each mesh also gets 'bones': [(index[4], weight[4])] per vertex."""
+    if not data.startswith(ROM_MAGIC):
+        raise ValueError("not a ROM 1.32 file")
+    u = lambda o: struct.unpack_from("<I", data, o)[0]
+    ntex, nmesh = u(0x0C), u(0x20)
+    bbox = (struct.unpack_from("<3f", data, 0x30), struct.unpack_from("<3f", data, 0x3C))
+    textures = [data[0x48 + 128 * t:0x48 + 128 * t + 128].split(b"\0")[0].decode("latin-1")
+                for t in range(ntex)]
+    o = 0x48 + 140 * ntex                 # names, then 12 bytes per texture
+    meshes = []
+    for _ in range(nmesh):
+        nstrips, nverts = u(o + 0x1C), u(o + 0x20)
+        o += 0x28
+        strips = [struct.unpack_from("<2I", data, o + 8 * i) for i in range(nstrips)]
+        o += 8 * nstrips
+        verts, bones = [], []
+        for _v in range(nverts):
+            p = struct.unpack_from("<3f", data, o)
+            n = struct.unpack_from("<3f", data, o + 12)
+            t = struct.unpack_from("<2f", data, o + 36)
+            verts.append((p, n, t))
+            bones.append((struct.unpack_from("<4i", data, o + 64), struct.unpack_from("<4f", data, o + 80)))
+            o += ROM_VERTEX
+        done = 0
+        while done < nstrips:              # bone batches: palette[18], used, strips, verts
+            pi = u(o + 76)
+            if pi == 0 or pi > nstrips - done:
+                raise ValueError("bad bone batch")
+            o += 84
+            done += pi
+        o += 4 * nstrips                   # strip index list
+        meshes.append({"texture": 0, "strips": strips, "verts": verts, "bones": bones})
+    if o != len(data):
+        raise ValueError(f"parse ended at {o:#x}, file is {len(data):#x}")
+    return {"radius": None, "bbox": bbox, "textures": textures, "meshes": meshes}
+
+
 def strip_triangles(start, length):
     """Triangle-strip indices -> triangles, alternating winding, no degenerates."""
     tris = []
@@ -147,12 +193,16 @@ def write_obj(model, obj_path, name):
             if model["textures"]:
                 f.write(f"usemtl {model['textures'][mesh['texture']]}\n")
             start = 0
-            for length in mesh["strips"]:
-                for a, b, c in strip_triangles(start, length):
+            for strip in mesh["strips"]:
+                if isinstance(strip, tuple):       # .rom: (length, start)
+                    length, s0 = strip
+                else:                              # .pingu: consecutive strips
+                    length, s0 = strip, start
+                    start += length
+                for a, b, c in strip_triangles(s0, length):
                     ia, ib, ic = a + base, b + base, c + base
                     f.write(f"f {ia}/{ia}/{ia} {ib}/{ib}/{ib} {ic}/{ic}/{ic}\n")
                     tri_count += 1
-                start += length
             base += len(mesh["verts"])
     return tri_count
 
@@ -161,19 +211,22 @@ def models(src, dst):
     n = bad = 0
     for d, _, files in os.walk(src):
         for fn in files:
-            if not fn.lower().endswith(".pingu"):
+            low = fn.lower()
+            if not (low.endswith(".pingu") or low.endswith(".rom")):
                 continue
             path = os.path.join(d, fn)
             rel = os.path.relpath(path, src)
+            parser = parse_pingu if low.endswith(".pingu") else parse_rom
             try:
-                model = parse_pingu(open(path, "rb").read())
+                model = parser(open(path, "rb").read())
             except (ValueError, struct.error) as e:
                 print(f"skip {rel}: {e}", file=sys.stderr)
                 bad += 1
                 continue
             if not model["meshes"]:
                 continue
-            out = os.path.join(dst, os.path.splitext(rel)[0] + ".obj")
+            ext = "" if low.endswith(".pingu") else "_rom"   # Foo.pingu and Foo.rom often coexist
+            out = os.path.join(dst, os.path.splitext(rel)[0] + ext + ".obj")
             os.makedirs(os.path.dirname(out), exist_ok=True)
             write_obj(model, out, fn)
             n += 1

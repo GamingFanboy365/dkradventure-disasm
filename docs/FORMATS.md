@@ -144,8 +144,45 @@ animations, meshes, radius.
 `python3 tools/assets.py models extracted/ out/` writes `.obj` + `.mtl`
 (textures referenced as `<name>.png`, so run `textures --png` into the same
 folder first). Still unknown: the meaning of most mesh-header words and of
-the unused vertex slots. `.rom` ("ROM 1.32", skydomes and some items) is a
-second model format, not converted yet.
+the unused vertex slots.
+
+## Skinnable models (`.rom`, "ROM 1.32")
+
+Used for characters and animals (skinned), skydomes and many props. The
+layout below parses **all 187 `.rom` files exactly to their last byte**;
+every vertex lies inside the stored bounding box, and in all 27 skinned
+meshes every vertex's bone weights sum to 1.
+
+```
+0x00  char[12]   "ROM 1.32"
+0x0C  u32        texture count T
+0x20  u32        mesh count M
+0x24  u32, u32   -1, -1
+0x2C  f32        -1.0
+0x30  f32[3]     bounding-box minimum
+0x3C  f32[3]     bounding-box maximum
+0x48  T x char[128]  texture names
+      T x 12 bytes   per-texture block (u8 flags 00 00 01 01, u32, u32 -1)
+      M x mesh:
+        +0x00 u32[7]  header
+        +0x1C u32     strip count S
+        +0x20 u32     vertex count V
+        +0x24 u32     1
+        +0x28 S x (u32 length, u32 first vertex)
+        then  V x 112 vertices:
+                +0  position f32[3]    +12 normal f32[3]   +24 tangent f32[3]
+                +36 UV f32[2]          +64 bone index i32[4] (-1 = none)
+                +80 bone weight f32[4] (NaN when unused)
+        then  bone batches until their strip counts add up to S:
+                i32[18] bone palette, u32 bones used, u32 strips, u32 vertices
+        then  S x u32 strip indices
+```
+
+Static props have a single batch with an empty palette (all -1, 0 used).
+Skinned models split each mesh into batches of at most 18 bones, the limit
+of one draw call. `tools/assets.py models` exports `.rom` geometry in the
+rest pose as `<name>_rom.obj` (OBJ has no skinning; bones and weights are
+parsed but not yet written).
 
 ## Asset extensions seen
 
