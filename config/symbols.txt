@@ -1001,3 +1001,18 @@
 000A55B0 cObjectLists__PreRenderAll func  # "PreRender" scope: finds each object's world-grid cell (+0x34) and calls cObject::PreRender
 000A5630 cObjectLists__RenderAll func  # from cGameWorldViewport::Draw: cObject::Render on each object
 000A5700 cObjectLists__UpdateAgentControls func  # agents (list +0x60): UpdateControl (slot 0x24), frozen ones handled by func_000A3670
+# --- per-frame calls from cStateGameWorld::Update ---
+001FB120 NippleServer_Update func  # the "UpdateNippleServer" scope (network debug server, off-disc only); also run by cNippleThread
+0009FC40 cPhysicsLoop__Step func  # (dt): accumulates time and runs the physics callback once per fixed step ("Physics Frame Execute")
+000E1920 cSoundManager__Update func  # per frame, before physics
+0004EEC0 cMouseTrap__Update func  # "Game Update" scope
+0004DED0 cMouseTrap__Draw func  # debug sprite overlay after the scene
+00088D90 cSkyDome__Update func  # "Game Update" scope
+000799B0 cEnvironment__Update func  # "Game Update" scope
+00051240 cWindManager__Update func  # "Game Update" scope (wind direction/gusts, see the Wind tweaks)
+00099BE0 cMissionManager__Update func  # "Game Update" scope
+0010C9B0 cTriggerManager__Update func  # "Game Update" scope
+000562B0 cWorldEffectManager__Update func  # after PreRender
+0018AAD0 Plancake__cDisplayManager__Update func  # (dt): front-end/HUD layers; also from the loading screen and multiplayer menus
+00190920 Plancake__cDisplayManager__Draw func  # draws the display lists (HUD/front end) after the scene
+00141AC0 Crayon__cRenderManager__Present func  # finishes the frame (render callback) and D3DDevice_Swap
