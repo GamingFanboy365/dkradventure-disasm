@@ -997,6 +997,11 @@ class Disassembler:
             m = re.fullmatch(r"g_p([A-Z]\w*)", name)
             if m:
                 classes.setdefault("c" + m.group(1), "c" + m.group(1))
+        # classes without RTTI are known from their named ctors/dtors (cString)
+        for name in list(self.auto_names.values()) + list(self.user_names.values()):
+            m = re.fullmatch(r"(c[A-Z]\w*?)__(?:ctor|dtor)(?:_\w+)?", name)
+            if m:
+                classes.setdefault(m.group(1), m.group(1))
         def chain(c):
             return [c] + list(self.hierarchy.get(c) or [])
         def class_of(name):
