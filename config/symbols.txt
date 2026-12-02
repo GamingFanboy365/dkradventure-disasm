@@ -791,3 +791,4 @@
 002074C0 FormatIPAddress func              # '%d.%d.%d.%d', '%s:%u'
 000AB700 LuaRegister_TriggerTable func     # 'Trigger', cTriggerProxy__LuaCreate
 000A96D0 Lua_ParamError func               # 'In function %s, parameter %i : %s'
+000229F0 cEnumTable__dtor func       # frees each {value, name} entry's name when owned (+8), then the array; 61 global tables

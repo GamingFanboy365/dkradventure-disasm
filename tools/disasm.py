@@ -497,6 +497,7 @@ class Disassembler:
         self.find_serialisers()
         self.name_virtuals()
         self.find_this_calls()
+        self.find_atexit_destructors()
         self.assign_names()
 
     # -- higher level naming passes ---------------------------------------
@@ -973,6 +974,48 @@ class Disassembler:
         self.vfunc_shared = shared
 
     THIS_REGS = ("esi", "edi", "ebx", "ebp")
+
+    ATEXIT = 0x0021427B
+
+    def find_atexit_destructors(self):
+        """MSVC destroys global objects through `atexit`: a stub
+        `push F; call atexit; pop ecx; ret` registers F, and F is
+        `mov ecx, <global>; jmp Class::~Class`.  Name F
+        atexit_<Class>_dtor_<global>, the stub atexit_register_<F>, and the
+        global g_<Class>_<addr> when it has no better name."""
+        known = {}
+        known.update(self.auto_names)
+        known.update(self.lib_names)
+        known.update(self.user_names)
+        an = self.auto_names
+        for f in self.sorted_funcs:
+            body = self.function_body(f)[:60]
+            if not any(x[2] == "call" and x[3] == hex(self.ATEXIT) for x in body):
+                continue
+            regs = []
+            for i in range(1, len(body)):
+                if body[i][2] == "call" and body[i][3] == hex(self.ATEXIT) and body[i - 1][2] == "push":
+                    m = re.fullmatch(r"0x[0-9a-f]+", body[i - 1][3])
+                    if m:
+                        regs.append(int(m.group(), 16))
+            for g in regs:
+                gb = self.insns_after(g, 2)
+                if len(gb) == 2 and gb[0][1][1] == "mov" and gb[1][1][1] in ("jmp", "call"):
+                    mm = re.fullmatch(r"ecx, (0x[0-9a-f]+)", gb[0][1][2])
+                    tgt = gb[1][1][2]
+                    tname = known.get(int(tgt, 16), "") if re.fullmatch(r"0x[0-9a-f]+", tgt) else ""
+                    cm = re.fullmatch(r"(\w+?)__(?:dtor|Free)(?:_\w+)?", tname)
+                    if mm and cm:
+                        obj = int(mm.group(1), 16)
+                        cls = cm.group(1)
+                        if g not in self.user_names and (g not in an or an[g].startswith("func_")):
+                            an[g] = f"atexit_{cls}_dtor_{obj:08X}"
+                        if obj not in self.user_names and obj not in self.lib_names:
+                            an.setdefault(obj, f"g_{cls}_{obj:08X}")
+            if len(regs) == 1 and f not in self.user_names and f not in an:
+                gname = an.get(regs[0]) or known.get(regs[0])
+                if gname and not gname.startswith("func_"):
+                    an[f] = f"dyninit_{gname[7:] if gname.startswith('atexit_') else gname}"
 
     def reads_ecx_first(self, f):
         """True if the first instruction touching ecx reads it (a __thiscall
