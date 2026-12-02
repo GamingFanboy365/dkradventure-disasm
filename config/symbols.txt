@@ -1016,3 +1016,17 @@
 0018AAD0 Plancake__cDisplayManager__Update func  # (dt): front-end/HUD layers; also from the loading screen and multiplayer menus
 00190920 Plancake__cDisplayManager__Draw func  # draws the display lists (HUD/front end) after the scene
 00141AC0 Crayon__cRenderManager__Present func  # finishes the frame (render callback) and D3DDevice_Swap
+# --- scene rendering (cGameWorldViewport::Draw) ---
+000FD9F0 cLandscape__RenderTerrain func  # "Terrain" profiler scope
+0010BB70 cWahooManager__Render func  # "Wahoos" profiler scope
+001034B0 cLandscape__RenderObjects func  # "LandscapeObjectRender" scope: vegetation and static/dynamic instances
+0011ABA0 cSky__Render func  # before the scene: sky shaders and render states
+00090510 cSkyDome__Render func  # before the scene
+00056370 WorldEffects_RenderEarly func  # "World Effects Early" scope (decals, ...)
+00054B50 cWorldEffectManager__RenderLate func  # "World Effects Late" scope: floaters, smoke stacks
+00051C70 WorldEffects_RenderPost func  # "World Effects Post" scope
+00130E00 cRenderLists__Draw func  # draws every renderable linked into the render lists (cInstanceView::AddToRenderList)
+001F6BA0 CPUProfiler_Begin func  # (name, mask): LumberJack CPU profiler scope begin; used by Profile_Begin and renderers
+001F6BC0 CPUProfiler_End func
+00109B90 cDebugProfiler__BeginScene func  # opens the "Scene" scope
+00109BC0 cDebugProfiler__EndScene func  # closes the "Scene" scope before Present
