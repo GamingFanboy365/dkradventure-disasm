@@ -1041,3 +1041,25 @@
 001018D0 Terrain__cField__LoadInstances func  # from cField::LoadData: reads the field's instance file; static/dynamic instance pools, complex objects, adds dynamic objects to g_pObjectLists
 000C4A20 cObjectVehicle__UpdateEffects func  # from cObjectVehicle::PreRender: skidmarks, dust/smoke, debris (cPhysicsParticles)
 000BF650 cObjectVehicle__UpdateSkidmarks func  # per wheel: contact point, cSkidmarkManager segments
+# --- from memory-profiler tags (cMemProfiler__Push/Pop around the call) ---
+0032D3B0 g_pFX_Manager                     # MetallicaFX::cFX_Manager, created in cWorldEffectManager::ctor (tag "MetallicaFX::cFX_Manager")
+0032E280 g_pWeaponFx_Manager               # MetallicaFX::cWeaponFx_Manager (tag)
+0032E270 g_pFXPerlinNoise                  # MetallicaFX::cFXPerlinNoise (tag)
+0032E290 g_pBeamManager                    # MetallicaFX::cBeamManager (tag)
+0032E28C g_pAnimalReins                    # MetallicaFX::cAnimalReins, stored by its ctor (tag "MetallicaFX::cAnimalReins(0.033f)")
+0032E450 g_pBehaviourTemplateListFactory   # Lego::cBehaviourTemplateListFactory (tag, InitEnvironmentArchive)
+0032E34C g_pGameTimeManager                # cGameTimeManager (tag, InitEnvironmentArchive)
+0032E338 g_pEnvBoxManager                  # cEnvBoxManager (tag, InitEnvironmentArchive)
+00060BD0 MetallicaFX__cAnimalReins__ctor func  # (timestep 0.033): stores itself in g_pAnimalReins; the rider's reins effect
+00060D10 MetallicaFX__cFXPerlinNoise__Init func  # fills the noise tables (tag "MetallicaFX::cFXPerlinNoise")
+00055E80 MetallicaFX__cFX_Manager__Load func  # tag "Fx_Manager::Load": XML effects setup + "Effects" tweak group
+000706A0 MetallicaFX__cBeamManager__Load func  # tag "BeamManager::Load": Setup/Beams.xml, CreateBeamHeap
+00052C10 cWorldMarkerManager__Load func  # tag "WorldMarkerManager::Load"
+00070720 Decal__cDecalManager__Load func  # tag "DecalManager::Load": Setup/Decals.xml
+0010D670 cTriggerManager__Load func  # tag "TriggerManager::Load"
+0001C4E0 cCameraNodeManager__Load func  # tag "CameraNodeManager::Load"
+000E1020 cSoundManager__LoadEnvironment func  # tag "SoundMan::LoadEnv"
+00088CB0 cSkyDome__Load func  # tag "SkyDome::Load"
+000D71F0 Wittgenstein__cTrackNet__Clear func  # first step of the "cTrackNet::Load" tag: frees the old track net
+000D7390 Wittgenstein__cTrackNet__Load func  # tag "cTrackNet::Load"
+00141CB0 Crayon__cRenderManager__Init func  # tag "cRenderManager::Init": texture surface manager, render targets, shader managers
