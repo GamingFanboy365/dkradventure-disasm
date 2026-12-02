@@ -1153,3 +1153,11 @@
 0016F670 Lua_SetHeap func                # stores the LuaHeap in g_pLuaHeap
 00331140 g_pLuaHeap                      # tag 'LuaHeap' in B1Model::Create
 0009FC20 cPhysicsLoop__Reset func        # clears counters; called right after the ctor
+00175BB0 Oats__cXMLNode__Identify func   # TinyXML-style: creates a comment, declaration, element or unknown node from the next characters
+00152BF0 Font__cFontRenderer__DrawText func  # moderate: (pos, text); handles CR and spaces (console, profiler rows, loading screen)
+001F65C0 cDebugLines__Render func        # WorldEffects_RenderPost; saves and restores the D3D shaders and transform
+0008F430 cSkyDome__DrawMesh func         # from cSkyDome::Render (B1Model_DrawMesh)
+001DC400 Wahoo__cWahooData__Init func    # from the ctor: textures and arrays
+001D3690 Tooter__cSoundObjectStream__OpenStream func  # XWaveFileCreateMediaObject + DirectSoundCreateStream
+001D7D60 Tooter__cSoundObjectXB__ApplyVoiceParams func  # shared by cSoundObjectSample / cSoundObjectStreamBase ApplyParams
+0008E520 cHUDMap__BuildBackgroundStrips func  # Savage tri strips for the map background
