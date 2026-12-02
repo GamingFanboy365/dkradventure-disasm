@@ -56,7 +56,8 @@ luadoc:
 
 # Developer-mode copy of the executable (see docs/DEBUG.md); DEVKIT=1 for the experimental devkit patch
 debug-xbe: check
-	$(PYTHON) tools/patch_debug.py $(XBE) $(if $(DEVKIT),--devkit) -o build/default_debug.xbe
+	$(PYTHON) tools/patch_debug.py $(XBE) $(if $(DEVKIT),--devkit) \
+		$(if $(wildcard $(DDK)/Debug.xml),--debug-xml $(DDK)/Debug.xml) $(DEBUGSET) -o build/default_debug.xbe
 
 # Retail-kernel conversion + shareable .bps (DEBUGXML=1 also reads Debug.xml); see docs/DEBUG.md
 retail: check

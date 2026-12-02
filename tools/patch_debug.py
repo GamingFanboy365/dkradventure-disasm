@@ -52,7 +52,12 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("xbe")
     ap.add_argument("-o", "--out", default="build/default_debug.xbe")
-    ap.add_argument("--devkit", action="store_true", help="also apply the experimental devkit patch")
+    ap.add_argument("--devkit", action="store_true", help="also apply the devkit-host patch")
+    ap.add_argument("--debug-xml", metavar="IN",
+                    help="also write a usable copy of the disc's Debug.xml next to the output: "
+                         "trailing sector junk removed, TryArchiveFirst=Yes")
+    ap.add_argument("--set", action="append", default=[], metavar="KEY=VALUE",
+                    help="override a Debug.xml attribute, e.g. --set SkipFrontend=Yes --set Environment=SRhino")
     a = ap.parse_args()
 
     data = bytearray(open(a.xbe, "rb").read())
@@ -85,7 +90,29 @@ def main():
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     open(a.out, "wb").write(data)
     print(f"wrote {a.out}  (sha1 {hashlib.sha1(data).hexdigest()})")
-    print("Put it next to your Debug.xml in the game folder; see docs/DEBUG.md.")
+    if a.debug_xml:
+        import re
+        raw = open(a.debug_xml, "rb").read()
+        end = raw.find(b"</Root>")
+        if end < 0:
+            print("error: no </Root> in Debug.xml", file=sys.stderr)
+            return 1
+        # the disc copy is padded to 2048 bytes with leftover junk after
+        # </Root>, which makes the game's XML parser reject the whole file
+        text = raw[:end + 7].decode("latin-1") + "\r\n"
+        settings = {"TryArchiveFirst": "Yes"}
+        for kv in a.set:
+            k, v = kv.split("=", 1)
+            settings[k] = v
+        for k, v in settings.items():
+            text, n = re.subn(rf'\b{k}="[^"]*"', f'{k}="{v}"', text)
+            if not n:
+                print(f"warning: {k} not found in Debug.xml", file=sys.stderr)
+        out_xml = os.path.join(os.path.dirname(os.path.abspath(a.out)), "Debug.xml")
+        open(out_xml, "wb").write(text.encode("latin-1"))
+        print(f"wrote {out_xml} ({len(raw) - end - 7} junk bytes removed; "
+              + ", ".join(f"{k}={v}" for k, v in settings.items()) + ")")
+    print("Put both in the game folder (default.xbe + Debug.xml); see docs/DEBUG.md.")
     return 0
 
 

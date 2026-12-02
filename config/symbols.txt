@@ -220,3 +220,12 @@
 000ECE00 ParseWeaponBlueprint func        # BulletSpeed, CanUseForDriveBy, CanMountOnTurret, CanUse1Handed
 000F1200 ParseSoundDatabase func          # BulletImpacts, Explosions, EnginePatches, Engine{Min,Max}Dist
 000EC630 ParseSoundSample func            # AttackLevel, DecayRate, Looping, OneShot, Pitch
+
+# --- debug console (only active when !IsCDHost(): needs a devkit boot) --------
+0032E344 g_pConsole
+000F36B0 cConsole__ctor func              # memory-profiler label "Console", 0x1BC bytes
+000EBBD0 cConsole__Update func            # returns at once on disc boots; slides the panel (+0x178 pos, +0x188 target)
+000EBD00 cConsole__Draw func              # returns at once on disc boots
+001192D0 cConsole__HandleInput func       # toggles on input 0x80000800 (engine input code, key not decoded yet)
+000F0F00 cConsole__SetOpen func           # (bool); +0x1B4 = open
+00118D10 cConsole__RegisterCallback func  # (moderate) registered right after the console is created

@@ -1,17 +1,33 @@
 # Developer mode
 
+> **Verified in xemu:** with `--devkit` and a cleaned `Debug.xml` set to
+> `SkipFrontend="Yes"` and `Environment="SRhino"`, the game skips the menus
+> and boots straight into the **SRhino** world (otherwise unreachable), with
+> an FPS counter, a radar minimap and the player's world position on screen.
+
 The demo still contains Climax's developer switches, but a normal disc boot
 never reads them (see [UNUSED.md](UNUSED.md#how-the-boot-settings-are-chosen-resolved)).
 `tools/patch_debug.py` makes a copy of the executable that does.
 
-> **Status: untested in-game.** Everything below comes from reading the
-> code. Treat the effects as expectations until someone runs it.
+> Individual switches beyond those above have not all been tried yet; their
+> descriptions come from reading the code.
 
 ## Making the patched executable
 
 ```bash
-make debug-xbe        # -> build/default_debug.xbe
+python3 tools/patch_debug.py baserom/default.xbe --devkit \
+    --debug-xml /path/to/ddk/Debug.xml \
+    --set SkipFrontend=Yes --set Environment=SRhino \
+    -o build/devkit/default.xbe          # also writes build/devkit/Debug.xml
 ```
+
+`make debug-xbe DEVKIT=1 DDK=/path/to/ddk` does the same with the default
+settings (add `DEBUGSET="--set SkipFrontend=Yes --set Environment=SRhino"`).
+
+**The `Debug.xml` on the disc must be cleaned.** It is padded to 2,048 bytes
+with junk after `</Root>`, and the game's XML reader then rejects the whole
+file, silently falling back to the defaults. `--debug-xml` writes a copy that
+ends at `</Root>` and sets `TryArchiveFirst="Yes"`.
 
 Copy it into the game folder in place of `default.xbe` (keep a backup of
 the original), next to the existing `Debug.xml`. It runs where the original

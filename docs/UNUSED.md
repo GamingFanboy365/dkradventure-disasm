@@ -138,22 +138,28 @@ the menus, the scripts or the archives. They are only in this table, which
 suggests they were planned locations for the car-combat game. `rhino`
 appears twice in the archive table (an alias for ID 9).
 
-### The single-player level select
+### The single-player level select (never shown)
 
-`Frontend/SinglePlayer.fex` has **two** level-select layers, and the
-`SalesPitch` switch decides which one the game shows:
+`Frontend/SinglePlayer.fex` defines **two** level-select layers:
 
-| Layer | Buttons → environment ID | Shown when |
-|---|---|---|
-| `LAYER_SINGLE_SALES` | Rhino → 9, ATVX → 12, Mad Max → 13, Nintendo → 10, Sony → 11 | `SalesPitch` on: **the default, and what a disc boot gets** |
-| `LAYER_SINGLE_MAIN` | Nevada → `Desert`, Colorado, San Fransico → `SanFran`, Test Level | `SalesPitch` off, which needs a dev-kit boot with `Debug.xml` (see below) |
+| Layer | Buttons → environment ID |
+|---|---|
+| `LAYER_SINGLE_SALES` | Rhino → 9, ATVX → 12, Mad Max → 13, Nintendo → 10, Sony → 11 |
+| `LAYER_SINGLE_MAIN` | Nevada → `Desert`, Colorado, San Fransico → `SanFran`, Test Level |
 
-The sales-pitch buttons are handled in `cStateSinglePlayerMain__vfunc_07`,
-which passes the ID to `cGameSetup_SetEnvironment`. Only **Nintendo** and
-**Sony** have archives on the disc; Rhino, ATVX and Mad Max ask for `rhino`,
-`atvx` and `madmax`, which are missing. The whole developer layer (Nevada,
-Colorado, San Francisco, Test Level) is hidden on a normal boot.
-*(Unverified in-game: what happens when a missing archive is requested.)*
+**Neither is ever shown.** The main menu's Single Player button
+(`cStateMainMenu__HandleMessage`) calls `cGameSetup_SetEnvironment(10)` and
+goes straight on, so Single Player always loads **NRhino**, the "Nintendo"
+world. The state that owns the level-select layers,
+`cStateSinglePlayerMain`, is constructed by the front end but never entered:
+its `Enter` and `HandleMessage` did not run once in the xemu sessions, where
+Single Player was chosen each time.
+
+This means **SRhino, the larger "Sony" world, cannot be reached from the
+menus at all.** It loads with the developer settings described in
+[DEBUG.md](DEBUG.md) (`SkipFrontend="Yes"`, `Environment="SRhino"`). In xemu
+it starts with the player as the rhino, not riding it, which matches its
+script, where the `Ride` line is commented out.
 
 ### How the boot settings are chosen (resolved)
 
@@ -172,10 +178,11 @@ uses the defaults from `cDebugConfig_ctor`:
 | `Environment` | 4 (Desert) | Desert |
 
 So the `Debug.xml` shipped on the disc describes a developer setup (skip the
-menus, boot straight into the desert test level, tweak vars on). A retail-style
-boot never applies it. That is why the demo reaches the Rhino worlds through
-the sales-pitch menu instead. The level actually loaded comes from the race
-setup (`g_pGameSetup + 0x43C`), not from the debug config's `Environment`.
+menus, boot straight into the desert test level, tweak vars on). A disc boot
+never applies it. Even when it is read, the copy on the disc does not parse:
+it is padded to 2,048 bytes with leftover junk after `</Root>` (1,098 bytes;
+`Game.xml` has the same problem), and the game's XML reader rejects the file.
+`tools/patch_debug.py --debug-xml` writes a cleaned copy.
 
 The "Sony" and "Nintendo" labels suggest Climax prepared the Rhino demo for
 two different publishers. The **SRhino** world is much larger (2,446 world
@@ -263,7 +270,9 @@ messages. Three of them carry copy-pasted names from a neighbouring function:
 `cGameModule::GetTimeUpdateRate()`.
 
 All three share radar methods (`ShowOnRadar`, `SetRadarColour`, `FlashFor`,
-...) for a minimap the demo doesn't have. The weapon and per-side armour
+...). The radar itself exists: a developer boot into SRhino shows a minimap
+with markers in the bottom-left corner, which normal play in NRhino never
+displays. The weapon and per-side armour
 methods belong to the car-combat game.
 
 ---
