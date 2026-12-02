@@ -967,6 +967,10 @@ class Disassembler:
         classes = {}
         for c in set(self.hierarchy) | {cls for cls, _o, _e in self.vtables.values()}:
             classes.setdefault(ident(c), c)
+        for name in self.user_names.values():
+            m = re.fullmatch(r"g_p([A-Z]\w*)", name)
+            if m:
+                classes.setdefault("c" + m.group(1), "c" + m.group(1))
         def chain(c):
             return [c] + list(self.hierarchy.get(c) or [])
         def class_of(name):
@@ -977,12 +981,30 @@ class Disassembler:
                     return c
             return None
         an = self.auto_names
+        # singletons: a hand-named global g_pFoo holds a cFoo*, so
+        # `mov ecx, [g_pFoo]; call F` makes F a cFoo method
+        global_this = {}
+        for addr, name in self.user_names.items():
+            m = re.fullmatch(r"g_p([A-Z]\w*)", name)
+            if m:
+                global_this[f"dword ptr [{hex(addr)}]"] = "c" + m.group(1)
         for _round in range(3):
             known = {}
             known.update(an)
             known.update(self.lib_names)
             known.update(self.user_names)
             seen = collections.defaultdict(set)
+            for f in self.sorted_funcs:
+                ecx_global = None
+                for _a, _sz, mn, ops, _raw in self.function_body(f):
+                    if mn == "mov" and ops.startswith("ecx, "):
+                        ecx_global = global_this.get(ops[5:])
+                    elif mn == "call":
+                        if ecx_global and re.fullmatch(r"0x[0-9a-f]+", ops):
+                            seen[int(ops, 16)].add(ecx_global)
+                        ecx_global = None
+                    elif mn != "push" and ops.split(",")[0].strip() == "ecx":
+                        ecx_global = None
             for f in self.sorted_funcs:
                 name = known.get(f)
                 cls = class_of(name) if name else None
