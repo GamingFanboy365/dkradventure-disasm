@@ -647,3 +647,8 @@
 0019FE10 Plancake__cDSZedWritesOff__BeginRender func  # cDisplayStrategy slot 0xC: pushes a render-state entry before the object draws
 0019FE60 Plancake__cDSZedWritesOff__EndRender func  # cDisplayStrategy slot 0xE: pops it afterwards
 001865F0 Plancake__cDSAlphaFade__Update func  # cDisplayStrategy slot 0xD: advances the effect by dt / duration
+00174320 Oats__cSerialiseXML__SerialiseBool func  # 'true' / 'false', ' not boolean: '
+0006F0F0 MetallicaFX__cSnowBox__Render func  # cFloaterBox_Base slot 1: draws the sprites (ColourToARGBOverbright, sprite batch)
+0006B5B0 MetallicaFX__cSnowBox__Update func  # cFloaterBox_Base slot 4: moves the flakes (dt, wind, wrap)
+00053580 MetallicaFX__cFX_ParticleEmitter__Update func  # cFX_EffectBase slot 3: emits and advances particles (moderate)
+0007E6C0 cGameLightManager__Load func  # 'EnvironmentDatabase::Load', 'SoundMan::LoadEnv', LoadWorldSettings, Terrain_CreatePools
