@@ -522,3 +522,25 @@
 0015BD90 lua_setlocal func                      # debug.setlocal
 00169990 makemask func                          # ldblib.c sethook
 0016B4D0 luaL_checktype func                    # '%s expected, got %s' (typerror inlined)
+# lapi.c functions filled in by source order between named neighbours
+00157E30 lua_atpanic func
+00157EC0 lua_remove func
+00157F60 lua_replace func
+001580A0 lua_isuserdata func
+00158120 lua_tocfunction func
+00158160 lua_touserdata func
+001581B0 lua_tothread func
+001581F0 lua_topointer func             # calls lua_touserdata
+001582D0 lua_pushlightuserdata func
+00158360 lua_getfenv func
+00158420 lua_setfenv func
+001584A0 lua_version func               # returns "Lua 5.0"
+00158510 lua_getupvalue func
+00158590 lua_setupvalue func
+0015B9F0 lua_equal func                 # calls luaV_equalval
+0015BA70 lua_lessthan func              # calls luaV_lessthan
+0015BB30 lua_strlen func                # luaV_tostring fallback
+0015B4B0 l_strcmp func                  # lvm.c: strcoll per segment
+0015B520 luaV_lessthan func             # luaG_ordererror, l_strcmp
+0015B5B0 luaV_lessequal func
+0015B650 luaV_equalval func
