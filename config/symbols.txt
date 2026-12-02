@@ -627,3 +627,11 @@
 00026A50 TicksToSeconds func         # u64 ticks / timer frequency; 45 callers
 001E0B60 Input_ApplyStickDeadzone func  # radial dead zone on a thumbstick pair
 00019490 GetFreeCameraBindings func     # static table of 12 input codes for the debug free camera
+
+# --- most-called helpers ---
+00133250 cString__Free func          # 656 calls; frees the buffer through the allocator (vtable +0x58)
+0011D9E0 FixedMul15 func             # 234 calls; (a * b) >> 15 on 17.15 fixed point, done in pieces
+00132C60 StrCompare func             # 231 calls; byte-wise strcmp
+00020C60 VectorConstructorIterator func  # 178 calls; MSVC `vector constructor iterator': fn(ecx = element) for n elements
+001329D0 Utf8_NextChar func          # decodes one UTF-8 sequence and advances the pointer
+00133710 Utf8_Length func            # 139 calls; counts characters with Utf8_NextChar
