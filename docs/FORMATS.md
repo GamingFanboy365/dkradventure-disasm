@@ -129,7 +129,8 @@ inside the bounding box stored in its file.
 0x28  f32[3]     bounding-box maximum
 0x34  T x 140    texture entries: char[128] name (no extension) + 3 u32 (usually 1, 1, x)
       M x mesh:
-        +0x00 u32[11] header: [1] texture index (moderate confidence),
+        +0x00 u32[11] header: [0] render flags, [1] base texture (-1 = none),
+                      [2], [3] overlay texture layers (-1 = none),
                       [5] strip count S, [6] vertex count V, [7..10] 0xFFFFFFFF
         +0x2C u32[S]  vertices per strip
         then  V x 84  vertices: position f32[3], normal f32[3], UV f32[2],
@@ -143,8 +144,16 @@ animations, meshes, radius.
 
 `python3 tools/assets.py models extracted/ out/` writes `.obj` + `.mtl`
 (textures referenced as `<name>.png`, so run `textures --png` into the same
-folder first). Still unknown: the meaning of most mesh-header words and of
-the unused vertex slots.
+folder first).
+
+**Textures per mesh.** In all 692 files the base and overlay words together
+reference every texture of the file, and only those. The overlay layers are
+blend masks (`newalpha4`-`8`), dirt, cracks, rust and tyre overlays drawn on
+top of the base texture; OBJ export uses the base only. Render flags seen:
+`0` opaque, `2` alpha-tested cut-out (fences, wire, hair), `4` unlit (skies),
+`6` unlit with alpha (muzzle flashes), `8` the debug `Missing` placeholder,
+plus `0x40` and `0x800` bits not identified yet.
+Still unknown: header word 4 and the unused vertex slots.
 
 ## Skinnable models (`.rom`, "ROM 1.32")
 
@@ -161,10 +170,12 @@ meshes every vertex's bone weights sum to 1.
 0x2C  f32        -1.0
 0x30  f32[3]     bounding-box minimum
 0x3C  f32[3]     bounding-box maximum
-0x48  T x char[128]  texture names
-      T x 12 bytes   per-texture block (u8 flags 00 00 01 01, u32, u32 -1)
+0x48  T x 140     texture records: char[128] name, u8[4] usually 00 00 01 01
+                 (last byte 0 for sky textures), u32 (4 for the muzzle-flash
+                 textures, else 0), u32 -1
       M x mesh:
-        +0x00 u32[7]  header
+        +0x00 u32[7]  header: [0] render flags (as PINGU), [1] 1 = skinned,
+                      [2] base texture, [3], [4] overlay layers (-1 = none)
         +0x1C u32     strip count S
         +0x20 u32     vertex count V
         +0x24 u32     1
@@ -177,6 +188,12 @@ meshes every vertex's bone weights sum to 1.
                 i32[18] bone palette, u32 bones used, u32 strips, u32 vertices
         then  S x u32 strip indices
 ```
+
+As with PINGU, the texture words of all meshes together cover every texture
+of the file in all 187 models.
+
+Names repeat across folders: `Worlds/SkyDomes/rhino.rom` is a sky dome,
+not the rhino character in `Characters/newCharacters/rhino/`.
 
 Static props have a single batch with an empty palette (all -1, 0 used).
 Skinned models split each mesh into batches of at most 18 bones, the limit
@@ -205,9 +222,10 @@ times closer to that bone's joint than to a random joint (human rig: median
 0.15 vs 0.82), so vertex bone indices are skeleton indices, not palette slots.
 
 `python3 tools/assets.py characters extracted/ out/ --textures <png dir>`
-writes one skinned glTF 2.0 file (`.glb`) per character: mesh, joint
-hierarchy with rest pose and inverse bind matrices, per-vertex joints and
-weights, embedded texture. All 17 characters with a model on the disc pass a
+writes one skinned glTF 2.0 file (`.glb`) per character: mesh (one primitive
+and material per base texture, with alpha mode MASK or BLEND when the texture
+has 1-bit or graded alpha), joint hierarchy with rest pose and inverse bind
+matrices, per-vertex joints and weights, embedded textures. All 17 characters with a model on the disc pass a
 structural check (accessor sizes, index/joint ranges, weights summing to 1).
 
 ## Animations (`.bac`, "BAC 2.05")
@@ -247,8 +265,8 @@ the parent bone and unit length.
 `python3 tools/assets.py characters extracted/ out/ --textures <png dir> --anims`
 adds every clip whose folder and bone count match a character's skeleton to
 its `.glb` as a glTF animation (linear translation/rotation/scale channels
-per joint): 161 clips for each human (`newAnims`), 4-6 for each animal and
-Diddy Kong. A structural check passes for all 1,955 exported animations
+per joint): 158 clips for each human (`newAnims`), 4-6 for each animal and
+Diddy Kong. A structural check passes for all 1,919 exported animations
 (increasing times, unit quaternions, a channel set per joint).
 
 ## Wave banks (`.xwb`, XACT "WBND" version 3)

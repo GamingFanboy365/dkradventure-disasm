@@ -92,7 +92,8 @@ VERTEX = 84           # pos f32[3], normal f32[3], uv f32[2], 44 bytes unused
 def parse_pingu(data):
     """Return {'radius', 'bbox', 'textures': [names], 'meshes': [...]}.
 
-    Each mesh: {'texture': index, 'strips': [lengths], 'verts': [(pos, nrm, uv)]}.
+    Each mesh: {'texture': index or None, 'layers': [overlay texture indices],
+    'flags': render flags, 'strips': [lengths], 'verts': [(pos, nrm, uv)]}.
     Raises ValueError if the file does not parse exactly to its end."""
     if not data.startswith(PINGU_MAGIC):
         raise ValueError("not a PINGU 1.03 file")
@@ -111,7 +112,7 @@ def parse_pingu(data):
     for _ in range(nmesh):
         hdr = struct.unpack_from("<11I", data, o)
         nstrips, nverts = hdr[5], hdr[6]
-        tex = hdr[1] if hdr[1] < ntex else 0          # moderate confidence
+        tex = struct.unpack_from("<3i", data, o + 4)   # base texture, overlay layers (-1 = none)
         o += MESH_HDR
         strips = list(struct.unpack_from(f"<{nstrips}I", data, o))
         o += 4 * nstrips
@@ -122,7 +123,8 @@ def parse_pingu(data):
             t = struct.unpack_from("<2f", data, o + 24)
             verts.append((p, n, t))
             o += VERTEX
-        meshes.append({"texture": tex, "strips": strips, "verts": verts})
+        meshes.append({"texture": tex[0] if tex[0] >= 0 else None, "layers": [t for t in tex[1:] if t >= 0],
+                       "flags": hdr[0], "strips": strips, "verts": verts})
     if o != len(data):
         raise ValueError(f"parse ended at {o:#x}, file is {len(data):#x}")
     return {"radius": radius, "bbox": bbox, "textures": textures, "meshes": meshes}
@@ -141,11 +143,14 @@ def parse_rom(data):
     u = lambda o: struct.unpack_from("<I", data, o)[0]
     ntex, nmesh = u(0x0C), u(0x20)
     bbox = (struct.unpack_from("<3f", data, 0x30), struct.unpack_from("<3f", data, 0x3C))
-    textures = [data[0x48 + 128 * t:0x48 + 128 * t + 128].split(b"\0")[0].decode("latin-1")
+    # 140 bytes per texture: char[128] name + 00 00 01 01, u32, u32 -1
+    textures = [data[0x48 + 140 * t:0x48 + 140 * t + 128].split(b"\0")[0].decode("latin-1")
                 for t in range(ntex)]
-    o = 0x48 + 140 * ntex                 # names, then 12 bytes per texture
+    o = 0x48 + 140 * ntex
     meshes = []
     for _ in range(nmesh):
+        flags = u(o)
+        tex = struct.unpack_from("<3i", data, o + 8)   # base texture, overlay layers (-1 = none)
         nstrips, nverts = u(o + 0x1C), u(o + 0x20)
         o += 0x28
         strips = [struct.unpack_from("<2I", data, o + 8 * i) for i in range(nstrips)]
@@ -166,7 +171,8 @@ def parse_rom(data):
             o += 84
             done += pi
         o += 4 * nstrips                   # strip index list
-        meshes.append({"texture": 0, "strips": strips, "verts": verts, "bones": bones})
+        meshes.append({"texture": tex[0] if tex[0] >= 0 else None, "layers": [t for t in tex[1:] if t >= 0],
+                       "flags": flags, "strips": strips, "verts": verts, "bones": bones})
     if o != len(data):
         raise ValueError(f"parse ended at {o:#x}, file is {len(data):#x}")
     return {"radius": None, "bbox": bbox, "textures": textures, "meshes": meshes}
@@ -190,7 +196,7 @@ def write_obj(model, obj_path, name):
         for t in model["textures"]:
             m.write(f"newmtl {t}\nKd 1 1 1\nmap_Kd {t}.png\n\n")
     with open(obj_path, "w") as f:
-        f.write(f"# {name}: converted from PINGU 1.03 by tools/assets.py\nmtllib {mtl_name}\n")
+        f.write(f"# {name}: converted by tools/assets.py\nmtllib {mtl_name}\n")
         base = 1
         tri_count = 0
         for mi, mesh in enumerate(model["meshes"]):
@@ -201,7 +207,7 @@ def write_obj(model, obj_path, name):
                 f.write("vn %.6f %.6f %.6f\n" % n)
             for p, n, t in mesh["verts"]:
                 f.write("vt %.6f %.6f\n" % (t[0], 1.0 - t[1]))
-            if model["textures"]:
+            if mesh["texture"] is not None:
                 f.write(f"usemtl {model['textures'][mesh['texture']]}\n")
             start = 0
             for strip in mesh["strips"]:
@@ -342,9 +348,27 @@ def _pad4(b, fill=b"\0"):
     return b + fill * ((4 - len(b) % 4) % 4)
 
 
+def _alpha_mode(png):
+    """glTF alphaMode for a texture: MASK for 1-bit alpha (DXT1), BLEND for
+    graded alpha (DXT5), None when opaque or when Pillow is missing."""
+    try:
+        import io
+        from PIL import Image
+    except ImportError:
+        return None
+    im = Image.open(io.BytesIO(png))
+    if "A" not in im.mode:
+        return None
+    hist = im.getchannel("A").histogram()
+    if sum(hist[:255]) == 0:
+        return None
+    return "MASK" if sum(hist[1:255]) == 0 else "BLEND"
+
+
 def write_skinned_glb(model, bones, out_path, name, texture_dir=None, clips=()):
     import json
-    verts, joints, weights, indices = [], [], [], []
+    verts, joints, weights = [], [], []
+    groups = {}                       # texture index -> triangle indices
     for mesh in model["meshes"]:
         base = len(verts)
         for (p, n, t), (idx, w) in zip(mesh["verts"], mesh["bones"]):
@@ -355,29 +379,35 @@ def write_skinned_glb(model, bones, out_path, name, texture_dir=None, clips=()):
             ws = [x / tot for x in ws] if sum(ws) else [1.0, 0.0, 0.0, 0.0]
             joints.append(js)
             weights.append(ws)
+        tri = groups.setdefault(mesh["texture"], [])
         for length, s0 in mesh["strips"]:
             for a, b, c in strip_triangles(s0, length):
-                indices += [a + base, b + base, c + base]
+                tri += [a + base, b + base, c + base]
     nv = len(verts)
     pos = b"".join(struct.pack("<3f", *v[0]) for v in verts)
     nrm = b"".join(struct.pack("<3f", *v[1]) for v in verts)
     uv = b"".join(struct.pack("<2f", *v[2]) for v in verts)
     jnt = b"".join(struct.pack("<4H", *j) for j in joints)
     wgt = b"".join(struct.pack("<4f", *w) for w in weights)
-    idx = b"".join(struct.pack("<I", i) for i in indices)
     ibm = b"".join(struct.pack("<16f", 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0,
                                -b["world"][0], -b["world"][1], -b["world"][2], 1) for b in bones)
-    blobs = [pos, nrm, uv, jnt, wgt, idx, ibm]
-    image = None
-    if texture_dir and model["textures"]:
-        tex = model["textures"][0].lower() + ".png"
+    blobs = [pos, nrm, uv, jnt, wgt, ibm]
+    tex_order = sorted(groups, key=lambda t: -1 if t is None else t)
+    for t in tex_order:
+        blobs.append(b"".join(struct.pack("<I", i) for i in groups[t]))
+    images = {}                       # texture index -> bufferView of its PNG
+    if texture_dir:
+        pngs = {}
         for d, _, fs in os.walk(texture_dir):
-            hit = [f for f in fs if f.lower() == tex]
-            if hit:
-                image = open(os.path.join(d, hit[0]), "rb").read()
-                break
-    if image:
-        blobs.append(image)
+            for f in fs:
+                if f.lower().endswith(".png"):
+                    pngs.setdefault(f.lower(), os.path.join(d, f))
+        for t in tex_order:
+            if t is not None:
+                hit = pngs.get(model["textures"][t].lower() + ".png")
+                if hit:
+                    blobs.append(open(hit, "rb").read())
+                    images[t] = len(blobs) - 1
     anim_acc = []          # accessors for animation data, appended after the base ones
     animations = []
     for clip_name, clip in clips:
@@ -427,9 +457,13 @@ def write_skinned_glb(model, bones, out_path, name, texture_dir=None, clips=()):
         {"bufferView": 2, "componentType": 5126, "count": nv, "type": "VEC2"},
         {"bufferView": 3, "componentType": 5123, "count": nv, "type": "VEC4"},
         {"bufferView": 4, "componentType": 5126, "count": nv, "type": "VEC4"},
-        {"bufferView": 5, "componentType": 5125, "count": len(indices), "type": "SCALAR"},
-        {"bufferView": 6, "componentType": 5126, "count": len(bones), "type": "MAT4"},
+        {"bufferView": 5, "componentType": 5126, "count": len(bones), "type": "MAT4"},
     ]
+    prims = []
+    for k, t in enumerate(tex_order):
+        acc.append({"bufferView": 6 + k, "componentType": 5125, "count": len(groups[t]), "type": "SCALAR"})
+        prims.append({"attributes": {"POSITION": 0, "NORMAL": 1, "TEXCOORD_0": 2, "JOINTS_0": 3,
+                                     "WEIGHTS_0": 4}, "indices": len(acc) - 1, "mode": 4})
     base_acc = len(acc)
     for a in anim_acc:
         a = dict(a)
@@ -447,32 +481,37 @@ def write_skinned_glb(model, bones, out_path, name, texture_dir=None, clips=()):
             node["children"] = kids
         nodes.append(node)
     roots = [i + 1 for i, b in enumerate(bones) if b["parent"] < 0]
-    prim = {"attributes": {"POSITION": 0, "NORMAL": 1, "TEXCOORD_0": 2, "JOINTS_0": 3, "WEIGHTS_0": 4},
-            "indices": 5, "mode": 4}
     gltf = {
         "asset": {"version": "2.0", "generator": "dkradventure-disasm tools/assets.py"},
         "scene": 0, "scenes": [{"nodes": [0] + roots}],
         "nodes": nodes,
-        "meshes": [{"name": name, "primitives": [prim]}],
-        "skins": [{"joints": [i + 1 for i in range(len(bones))], "inverseBindMatrices": 6,
+        "meshes": [{"name": name, "primitives": prims}],
+        "skins": [{"joints": [i + 1 for i in range(len(bones))], "inverseBindMatrices": 5,
                    "skeleton": roots[0] if roots else 1}],
         "accessors": acc, "bufferViews": views, "buffers": [{"byteLength": len(buf)}],
     }
     if animations:
         gltf["animations"] = animations
-    if image:
-        gltf["images"] = [{"bufferView": 7, "mimeType": "image/png"}]
-        gltf["textures"] = [{"source": 0}]
-        gltf["materials"] = [{"name": model["textures"][0],
-                              "pbrMetallicRoughness": {"baseColorTexture": {"index": 0},
-                                                       "metallicFactor": 0.0}}]
-        prim["material"] = 0
+    if images:
+        gltf["images"], gltf["textures"], gltf["materials"] = [], [], []
+        for prim, t in zip(prims, tex_order):
+            if t not in images:
+                continue
+            gltf["images"].append({"bufferView": images[t], "mimeType": "image/png"})
+            gltf["textures"].append({"source": len(gltf["images"]) - 1})
+            gltf["materials"].append({"name": model["textures"][t],
+                                      "pbrMetallicRoughness": {"baseColorTexture": {"index": len(gltf["textures"]) - 1},
+                                                               "metallicFactor": 0.0}})
+            prim["material"] = len(gltf["materials"]) - 1
+            mode = _alpha_mode(blobs[images[t]])
+            if mode:
+                gltf["materials"][-1]["alphaMode"] = mode
     js = _pad4(json.dumps(gltf, separators=(",", ":")).encode(), b" ")
     with open(out_path, "wb") as f:
         f.write(struct.pack("<3I", 0x46546C67, 2, 12 + 8 + len(js) + 8 + len(buf)))
         f.write(struct.pack("<2I", len(js), 0x4E4F534A) + js)
         f.write(struct.pack("<2I", len(buf), 0x004E4942) + buf)
-    return nv, len(indices) // 3
+    return nv, sum(len(g) for g in groups.values()) // 3
 
 
 def clips_for(src, skeleton, nbones):
@@ -509,8 +548,12 @@ def characters(src, dst, texture_dir=None, anims=False):
     pairs = re.findall(r'ModelName\s*=\s*"([^"]+)"[^>]*?Skeleton\s*=\s*"([^"]+)"', text)
     files = {}
     for d, _, fs in os.walk(src):
+        in_chars = "characters" in d.lower().replace("\\", "/").split("/")
         for f in fs:
-            files.setdefault(f.lower(), os.path.join(d, f))
+            # names clash across folders (Worlds/SkyDomes/rhino.rom is a sky):
+            # files under Characters/ win
+            if in_chars or f.lower() not in files:
+                files[f.lower()] = os.path.join(d, f)
     os.makedirs(dst, exist_ok=True)
     n = 0
     for model_name, skel_name in pairs:
