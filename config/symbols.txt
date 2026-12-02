@@ -801,3 +801,20 @@
 00170860 Oats__cSerialise__SerialiseVector4 func  # slot 0x1A: group + 4 floats
 00170760 Oats__cSerialise__SerialiseVector2 func  # slot 0x1C: group + 2 floats
 00170BB0 Oats__cSerialise__SerialiseOBBox func  # slot 0x14: group + 2 x Vector3 + Matrix33 (centre, extents, axes; OBBox fields)
+00177E40 Oats__cSerialise__SerialiseFloatList func  # slot 0x0D: group + S32 NumVals + Float Val%d each
+00170E70 Oats__cSerialise__SerialiseUV func  # slot 0x0E: group + Float U, V
+001726D0 Oats__cSerialise__SerialiseHistogram func  # slot 0x10: group + S32 NumBins + Float Bin%d each
+00172660 Oats__cSerialise__SerialiseRange func  # slot 0x11: group + Float Min, Max
+00170D10 Oats__cSerialise__SerialiseQuaternion func  # slot 0x12: group + Float X, Y, Z, S
+00170C30 Oats__cSerialise__SerialiseAABox func  # slot 0x13: group + Float XMax, XMin, YMax, YMin, ZMax, ZMin
+00170B40 Oats__cSerialise__SerialiseSphere func  # slot 0x15: group + Vector3 Pos + Float Rad
+00170AD0 Oats__cSerialise__SerialisePlane func  # slot 0x16: group + Vector3 Norm + Float Dist
+001706B0 Oats__cSerialise__SerialiseRect func  # slot 0x1D: group + Float X, Y, W, H
+0009CFD0 Oats__cSerialise__SerialiseFloatArray func  # slot 0x1E: XML: count + values written as one space-separated attribute (atof)
+0009CFC0 Oats__cSerialise__SerialiseS32Array func  # slot 0x1F: XML: count + values as one attribute (atol)
+0009CFB0 Oats__cSerialise__SerialiseBitfield func  # slot 0x20: XML: "Loading a %d wide bitfield, but the des..."
+0009CFA0 Oats__cSerialise__SerialiseString func  # slot 0x21: XML: string attribute (const char*)
+0009CF90 Oats__cSerialise__SerialiseStringAlloc func  # slot 0x22: XML: char* buffer reallocated with new[]; writing forwards to slot 0x21
+0009CF80 Oats__cSerialise__SerialiseDouble func  # slot 0x24: XML: like SerialiseFloat but qword loads/stores, double range
+0009CFE0 Oats__cSerialise__SerialiseEnumArray func  # slot 0x2F: XML: array of enum values looked up in a cEnumTable
+0009CFF0 Oats__cSerialise__SerialiseEnumFlags func  # slot 0x31: XML: bit mask, one enum name per set bit ("Couldn't recognise enum bit")
