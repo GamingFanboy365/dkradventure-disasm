@@ -139,7 +139,28 @@ def main():
     n, c, comp = pcts(totals, all_total)
     out.append(f"| **All code** | {cov_all:.2f}% | {n:.2f}% | {c:.2f}% | **{comp:.2f}%** "
                f"| {totals['count_named']:,} / {totals['count']:,} |")
+    cov_path = os.path.join(ROOT, "config", "coverage.txt")
+    if os.path.exists(cov_path):
+        executed = set()
+        for line in open(cov_path):
+            line = line.split("#", 1)[0].split()
+            if line:
+                executed.add(line[0].upper())
+        ex = {"named": 0, "class": 0, "unnamed": 0, "count": 0, "count_named": 0}
+        for f in funcs:
+            if f["address"].upper() in executed:
+                k = tier(f["name"])
+                ex[k] += int(f["size"])
+                ex["count"] += 1
+                ex["count_named"] += k == "named"
+        tot = ex["named"] + ex["class"] + ex["unnamed"]
+        if tot:
+            n, c, comp = pcts(ex, tot)
+            out.append(f"| **Code that runs** (seen in xemu) | — | {n:.2f}% | {c:.2f}% | **{comp:.2f}%** "
+                       f"| {ex['count_named']:,} / {ex['count']:,} |")
     out.append("")
+    out.append("*Code that runs* = functions observed executing in xemu "
+               "(`config/coverage.txt`, from `tools/coverage.py`). ")
     out.append("*Classified* = code-section bytes that are either decoded "
                "instructions or data the code refers to (padding excluded); the "
                "rest is still unknown. "

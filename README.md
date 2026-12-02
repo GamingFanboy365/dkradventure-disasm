@@ -25,7 +25,9 @@ Adventure**, a GameCube Diddy Kong Racing sequel that was never made.
 | Game code (.text) | 99.82% | 10.54% | 14.16% | **17.62%** | 2,541 / 24,880 |
 | XDK libraries | 83.24% | 10.30% | 0.00% | **10.30%** | 533 / 3,983 |
 | **All code** | 95.76% | 10.48% | 10.89% | **15.93%** | 3,074 / 28,863 |
+| **Code that runs** (seen in xemu) | — | 11.34% | 11.02% | **16.85%** | 732 / 5,115 |
 
+*Code that runs* = functions observed executing in xemu (`config/coverage.txt`, from `tools/coverage.py`). 
 *Classified* = code-section bytes that are either decoded instructions or data the code refers to (padding excluded); the rest is still unknown. *Named* = function bytes with a real name. *Class known* = RTTI says which class the virtual function belongs to, but not what it does. *Completion* = named + ½ class-known, by bytes. Regenerate with `make progress`.
 <!-- progress:end -->
 
@@ -120,6 +122,7 @@ Names are applied in this priority order:
 | `tools/verify.py` | Byte-exact round-trip check of the listings |
 | `tools/xdksig.py` | XDK library signature matcher (reads XbSymbolDatabase as data) |
 | `tools/make_xiso.py` | Builds an Xbox disc image from the game folder, for xemu |
+| `tools/coverage.py` | Turns xemu `-d in_asm` logs into `config/coverage.txt` (which functions ran) |
 | `tools/make_retail.py` | Re-encodes the entry point/import table for retail kernels and writes a shareable `.bps` patch (unverified; needs a signature-skipping BIOS) |
 | `tools/patch_debug.py` | Makes a developer-mode copy of the executable (reads `Debug.xml` on disc boots) |
 | `tools/progress.py` | Progress metrics; updates the table above |

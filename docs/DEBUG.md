@@ -112,3 +112,33 @@ signature check (a modified console or BIOS). **Status: unverified.** With
 a stock retail 4627 BIOS in xemu the kernel halts before starting the game
 (`cli; hlt` at `0x800151EE`), as expected for an unsigned executable on a
 stock kernel. Confirming the patch needs a signature-patched BIOS.
+
+## Coverage: which code actually runs
+
+```bash
+xemu ... -bios <debug BIOS> -d in_asm -D inasm.log   # play for a while
+python3 tools/coverage.py inasm.log                  # -> config/coverage.txt
+make progress                                        # adds the "Code that runs" row
+```
+
+QEMU's `in_asm` log records every block of guest code the first time it is
+translated, without pausing the CPU, so it gives complete coverage of what
+ran at practically full speed. `tools/coverage.py` maps the blocks onto
+`asm/functions.csv`; several logs can be merged.
+
+Approaches that did **not** work, so nobody retries them:
+
+- one-shot breakpoints on every function through the GDB stub: QEMU checks
+  each translated instruction against the whole breakpoint list and flushes
+  its translation cache on every change, so ~29,000 breakpoints make the game
+  crawl (one function hit per ~50 s);
+- sampling EIP and the stack by pausing the CPU several times a second:
+  the pauses disturb the guest's timing and the game stalls in the kernel.
+
+First session (boot, main menu, Single Player, title screen, about a minute
+of riding the rhino): **5,115 of 28,863 functions executed**, 4,367 of them
+in the game's own code.
+
+xemu rewrites `xemu.toml` when it exits; keep a known-good copy and restore
+it before each launch, or settings such as `mem_limit = '128'` (needed by the
+debug BIOS) can silently disappear.
