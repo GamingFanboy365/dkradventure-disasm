@@ -391,6 +391,21 @@ asset fails to load), `clip.bog`, `Seethru.bog`, `white.bog`, and
 - `Mission1/Agents.xml` in both worlds defines `Player1`, `Guard1`, `Guard2`
   and a `Driver`, all with the AI thought `Guard`. These are combat-game agents
   that come along with every level.
+- **Terrain editor state in the `.heat` files**: both worlds still carry the
+  editor's own settings (`EditorSettings`: camera speed, mouse inversion,
+  cull and detail distances, "don't select Wahoos") and the last editor
+  camera position (SRhino: x 1850, height 315, z 922, looking down over the
+  map). Every field also names the editor's source files
+  (`Fields\srhino0505.ter`, `ColourMaps\srhino0505.tga`,
+  `DetailTextures\tarmac.tga`), which are not on the disc.
+- **SRhino is mostly empty desert**: the world is 4,096 x 4,096 units, while
+  the roads, enclosures, the central crater town and the other built-up areas
+  sit inside a walled area. Its surface maps use only Tarmac, Sand and
+  Sand_Bank, plus one stray Mud cell (field 0508) and 15 `None` cells (fields
+  0507, 0508, 0510); NRhino uses only Grass and Sand.
+- That same file, `srhino0508.mat`, is 8,193 bytes: one byte more than the
+  128 x 128 grid, and the extra byte is `0xCC`, the value debug builds of
+  MSVC fill uninitialised memory with.
 
 ---
 

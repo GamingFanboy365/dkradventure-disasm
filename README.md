@@ -122,7 +122,7 @@ Names are applied in this priority order:
 | `tools/verify.py` | Byte-exact round-trip check of the listings |
 | `tools/xdksig.py` | XDK library signature matcher (reads XbSymbolDatabase as data) |
 | `tools/make_xiso.py` | Builds an Xbox disc image from the game folder, for xemu |
-| `tools/assets.py` | Converts extracted assets: textures (`.bog`) to DDS/PNG, models (`.pingu`, `.rom`) to OBJ, characters to skinned, animated glTF (`.bac` clips), wave banks (`.xwb`) to WAV |
+| `tools/assets.py` | Converts extracted assets: textures (`.bog`) to DDS/PNG, models (`.pingu`, `.rom`) to OBJ, characters to skinned, animated glTF (`.bac` clips), wave banks (`.xwb`) to WAV, terrain to OBJ + heightmaps |
 | `tools/coverage.py` | Turns xemu `-d in_asm` logs into `config/coverage.txt` (which functions ran) |
 | `tools/make_retail.py` | Re-encodes the entry point/import table for retail kernels and writes a shareable `.bps` patch (unverified; needs a signature-skipping BIOS) |
 | `tools/patch_debug.py` | Makes a developer-mode copy of the executable (reads `Debug.xml` on disc boots) |
@@ -139,5 +139,6 @@ Names are applied in this priority order:
   behind them are the core of the gameplay code.
 - Asset converter (`tools/assets.py`): textures, both model formats,
   skinned characters with animations (glTF) and the sound banks (WAV) are
-  done; still open: the world formats (`.tdt`/`.tqt` terrain fields,
-  instance tables) and collision (`.hsc`/`.kdt`/`.clm`).
+  done, and so is the terrain (OBJ per field, heightmaps); still open:
+  collision (`.hsc`/`.kdt`/`.clm`), AI/spline data (`.aid`/`.spl`) and
+  placing the instance models in the terrain export.

@@ -23,6 +23,12 @@ characters every character in Setup/Characters.xml becomes a skinned .glb
            --anims to add the character's animation clips (.bac) as glTF
            animations (Animations/<Skeleton>Anims; Male also gets newAnims).
 
+terrain    every world (a folder with a .heat file and Fields/) becomes one
+           .obj per terrain field, placed in world coordinates and textured
+           with the field's colour map (.png written next to it, needs
+           Pillow), plus <World>_heightmap.png (16-bit, 2 units per pixel)
+           and <World>_heightmap.txt with its scale.
+
 audio      every XACT wave bank (.xwb, "WBND" version 3) becomes one .wav per
            entry (Xbox ADPCM decoded to 16-bit PCM).  The banks carry no
            names; they are taken from Setup/Samplebanks.xml (the bank build
@@ -574,6 +580,155 @@ def characters(src, dst, texture_dir=None, anims=False):
     return 0
 
 
+# --- terrain (.heat world descriptor, .tqt quadtree, .tdt node grids) -------
+TDT_NODE = 2436          # 16-byte header + 11 x 11 vertices of 20 bytes
+_QUAD_ORDER = ((0, 0), (1, 0), (0, 1), (1, 1))   # child quadrants (x, row)
+
+
+def load_field(tqt, tdt, size):
+    """Return the leaf grids of one field: [(x, row, size, heights[9][9])].
+
+    A .tqt is u32 0x00010800, u32 node count, then 24-byte nodes:
+    u16 children[4] (0 = leaf), f32 LOD error, f32 centre height,
+    f32 bounding radius, u32 index.  The .tdt holds one 2,436-byte grid
+    per node (internal nodes are the coarser LODs): u32 0, f32 scale,
+    f32 base, f32 morph scale, then 11 x 11 vertices (a 9 x 9 grid with a
+    one-vertex skirt): u16 height, i16 morph delta, 4 x i16, 2 x u32
+    colour (detail-texture blend).  Height = base + scale * (height +
+    morph scale * delta); the delta is non-zero only on odd grid points,
+    whose stored height is the parent LOD's interpolation."""
+    count = struct.unpack_from("<I", tqt, 4)[0]
+    if len(tqt) < 8 + 24 * count or len(tdt) != TDT_NODE * count:
+        raise ValueError("field files do not match")
+    children = [struct.unpack_from("<4H", tqt, 8 + 24 * i) for i in range(count)]
+    leaves = []
+    stack = [(0, 0.0, 0.0, float(size))]
+    while stack:
+        i, x, y, s = stack.pop()
+        if children[i] == (0, 0, 0, 0):
+            o = TDT_NODE * i
+            scale, base, morph = struct.unpack_from("<3f", tdt, o + 4)
+            grid = []
+            for r in range(1, 10):
+                row = []
+                for c in range(1, 10):
+                    h, d = struct.unpack_from("<Hh", tdt, o + 16 + 20 * (r * 11 + c))
+                    row.append(base + scale * (h + morph * d))
+                grid.append(row)
+            leaves.append((x, y, s, grid))
+            continue
+        for ch, (dx, dy) in zip(children[i], _QUAD_ORDER):
+            stack.append((ch, x + dx * s / 2, y + dy * s / 2, s / 2))
+    return leaves
+
+
+def parse_heat(path):
+    import xml.etree.ElementTree as ET
+    raw = open(path, "rb").read()
+    root = ET.fromstring(raw[:raw.rfind(b"</Root>") + 7])
+    info = root.find(".//DocInfo")
+    settings = root.find(".//WorldInfo/Settings")
+    size = float(settings.get("SplitFieldSize", "256")) if settings is not None else 256.0
+    fields = []
+    for f in root.find(".//Fields"):
+        geo = f.get("Geometry", "").replace("\\", "/")
+        pos = f.find("Position")
+        fields.append({
+            "name": os.path.splitext(os.path.basename(geo))[0].lower(),
+            "x": float(pos.get("X")), "z": float(pos.get("Z")),
+            "colour": os.path.splitext(os.path.basename(f.get("BaseColourMap", "").replace("\\", "/")))[0],
+            "detail": [f.get(f"DetailTexture{k}") for k in range(1, 5) if f.get(f"DetailTexture{k}")],
+        })
+    extent = {k: float(info.get(k)) for k in ("mMapMinXUnits", "mMapMaxXUnits", "mMapMinZUnits", "mMapMaxZUnits")}
+    return size, extent, fields
+
+
+def terrain(src, dst):
+    worlds = []
+    for d, _, fs in os.walk(src):
+        for f in fs:
+            if f.lower().endswith(".heat") and os.path.isdir(os.path.join(d, "Fields")):
+                worlds.append((d, os.path.join(d, f)))
+    try:
+        import io
+        from PIL import Image
+    except ImportError:
+        Image = None
+    total = 0
+    for wdir, heat in sorted(worlds):
+        wname = os.path.basename(wdir)
+        size, ext, fields = parse_heat(heat)
+        out = os.path.join(dst, wname)
+        os.makedirs(out, exist_ok=True)
+        files = {f.lower(): f for f in os.listdir(os.path.join(wdir, "Fields"))}
+        tex_dir = os.path.join(wdir, "Textures")
+        texs = {f.lower(): f for f in os.listdir(tex_dir)} if os.path.isdir(tex_dir) else {}
+        cell = 2.0
+        gw = int((ext["mMapMaxXUnits"] - ext["mMapMinXUnits"]) / cell) + 1
+        gd = int((ext["mMapMaxZUnits"] - ext["mMapMinZUnits"]) / cell) + 1
+        hmap = [[None] * gw for _ in range(gd)]
+        for fd in fields:
+            tq, td = files.get(fd["name"] + ".tqt"), files.get(fd["name"] + ".tdt")
+            if not (tq and td):
+                continue
+            leaves = load_field(open(os.path.join(wdir, "Fields", tq), "rb").read(),
+                                open(os.path.join(wdir, "Fields", td), "rb").read(), size)
+            mtl = fd["name"]
+            with open(os.path.join(out, mtl + ".mtl"), "w") as m:
+                m.write(f"newmtl {mtl}\nKd 1 1 1\nmap_Kd {mtl}.png\n")
+            bog = texs.get(fd["colour"].lower() + ".bog") or texs.get(fd["name"] + ".bog")
+            if bog and Image:
+                _, _, dds = bog_info(open(os.path.join(tex_dir, bog), "rb").read())
+                Image.open(io.BytesIO(dds)).save(os.path.join(out, mtl + ".png"))
+            with open(os.path.join(out, mtl + ".obj"), "w") as f:
+                f.write(f"# {wname} terrain field {fd['name']} (tools/assets.py)\nmtllib {mtl}.mtl\nusemtl {mtl}\n")
+                base = 1
+                for x0, y0, s, grid in leaves:
+                    step = s / 8
+                    for r in range(9):
+                        for c in range(9):
+                            lx, ly = x0 + c * step, y0 + r * step
+                            f.write("v %.3f %.4f %.3f\nvt %.6f %.6f\n" % (
+                                fd["x"] + lx, grid[r][c], fd["z"] + ly, lx / size, 1.0 - ly / size))
+                    for r in range(8):
+                        for c in range(8):
+                            a = base + r * 9 + c
+                            b, cc, d = a + 1, a + 9, a + 10
+                            f.write(f"f {a}/{a} {cc}/{cc} {b}/{b}\nf {b}/{b} {cc}/{cc} {d}/{d}\n")
+                    base += 81
+                    # heightmap: bilinear resample of this leaf onto the 2-unit grid
+                    n = int(s / cell)
+                    for j in range(n + 1):
+                        t = j * 8 / n
+                        r0 = min(int(t), 7)
+                        fr = t - r0
+                        gz = int(round((fd["z"] + y0 - ext["mMapMinZUnits"]) / cell)) + j
+                        for i in range(n + 1):
+                            u = i * 8 / n
+                            c0 = min(int(u), 7)
+                            fc = u - c0
+                            h = (grid[r0][c0] * (1 - fc) + grid[r0][c0 + 1] * fc) * (1 - fr) + \
+                                (grid[r0 + 1][c0] * (1 - fc) + grid[r0 + 1][c0 + 1] * fc) * fr
+                            gx = int(round((fd["x"] + x0 - ext["mMapMinXUnits"]) / cell)) + i
+                            if 0 <= gz < gd and 0 <= gx < gw:
+                                hmap[gz][gx] = h
+            total += 1
+        vals = [h for row in hmap for h in row if h is not None]
+        if vals and Image:
+            lo, hi = min(vals), max(vals)
+            k = 65535 / ((hi - lo) or 1)
+            img = Image.new("I;16", (gw, gd))
+            img.putdata([int(((h if h is not None else lo) - lo) * k) for row in hmap for h in row])
+            img.save(os.path.join(dst, wname + "_heightmap.png"))
+            with open(os.path.join(dst, wname + "_heightmap.txt"), "w") as t:
+                t.write(f"{wname} heightmap: {gw} x {gd} pixels, {cell} units per pixel\n"
+                        f"pixel (0, 0) = world x {ext['mMapMinXUnits']}, z {ext['mMapMinZUnits']} "
+                        f"(x grows right, z grows down)\n"
+                        f"height = {lo:.4f} + value * {(hi - lo) / 65535:.8f}\n")
+    print(f"{total} terrain fields written to {dst}")
+    return 0
+
+
 # --- XACT wave banks (.xwb, "WBND" v3) and Xbox ADPCM -----------------------
 _IMA_STEPS = [
     7, 8, 9, 10, 11, 12, 13, 14, 16, 17, 19, 21, 23, 25, 28, 31, 34, 37, 41, 45,
@@ -724,10 +879,15 @@ def main():
     c.add_argument("dst")
     c.add_argument("--textures", help="folder written by `textures --png`")
     c.add_argument("--anims", action="store_true", help="add animation clips")
+    tr = sub.add_parser("terrain")
+    tr.add_argument("src")
+    tr.add_argument("dst")
     w = sub.add_parser("audio")
     w.add_argument("src")
     w.add_argument("dst")
     a = ap.parse_args()
+    if a.cmd == "terrain":
+        return terrain(a.src, a.dst)
     if a.cmd == "audio":
         return audio(a.src, a.dst)
     if a.cmd == "textures":

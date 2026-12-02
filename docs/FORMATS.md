@@ -302,6 +302,85 @@ channel) in case other builds use it.
 
 The music (`Sound/Music/*.wma`) is ordinary WMA (the `wmav2` codec) that any player handles.
 
+## Worlds (`Worlds/<Name>/`)
+
+A world folder holds `settings.xml` (sky, fog, draw distance, pool sizes),
+the descriptor `<Name>.heat`, the terrain (`Fields/`, `Textures/`,
+`materials/`), object placement (`Instances/`, plus per-mission copies in
+`Mission1/Instances/`), AI/spline data (`.aid`, `.spl`) and scripts.
+
+### `.heat`: world descriptor (XML)
+Written by the terrain editor; the game reads it in `LoadWorldTerrainSettings`.
+`DocInfo` gives the map extent (`mMapMin/MaxX/ZUnits`), `WorldInfo/Settings`
+the field size (`SplitFieldSize` = 256) and `Fields` one entry per field:
+the editor's source names (`Geometry=".\Fields\srhino0505.ter"`,
+`BaseColourMap=".\ColourMaps\srhino0505.tga"`), up to four detail textures
+and a `<Position>` (world x, z of the field's corner).
+
+| World | Fields | Extent (x, z) |
+|---|---|---|
+| SRhino | 16 x 16 | 0..4096, -256..3840 |
+| NRhino | 4 x 4 | 0..1024, 0..1024 |
+
+Field `<world>AABB` lies at x = AA x 256, z = MinZ + (N - 1 - BB) x 256.
+Neighbouring fields share their border heights (the mean difference is under 2 cm).
+
+### Terrain fields (`Fields/*.tqt` + `*.tdt`)
+Each field is a quadtree whose nodes all carry an 11 x 11 vertex grid: the
+leaves are full detail, internal nodes are the coarser LODs.
+
+```
+.tqt  u32 0x00010800, u32 node count N
+      N x 24 bytes: u16 children[4] (0 = leaf; quadrants x-major:
+                    (0,0) (1,0) (0,1) (1,1)), f32 LOD error,
+                    f32 centre height, f32 bounding radius, u32 index
+.tdt  N x 2436 bytes, one per node:
+      u32 0, f32 scale, f32 base, f32 morph scale
+      11 x 11 vertices, rows along z, columns along x; the outer ring is a
+      skirt copy of the 9 x 9 grid inside it. 20 bytes each:
+        u16 height, i16 morph delta, i16[4] (0 or +-32767; unknown),
+        u32 colour, u32 colour (detail-texture blend weights, R/G channels)
+```
+
+Height = base + scale x (height + morph scale x delta). The delta is non-zero
+only on odd grid points, whose stored height is exactly the interpolation of
+their neighbours (the parent LOD's surface), so the game can morph between
+LODs. With the delta, leaf edges match to 0.011 m at worst (without it,
+0.58 m), and vegetation instances sit on the surface (median 4 cm off in
+SRhino). The 9 x 9 grid spans the node, so a 16-unit leaf has 2-unit spacing.
+
+### Field textures and surface materials
+- `Textures/<field>.bog` (256 x 256, one texel per unit) is the field's colour
+  map; `<field>Small.bog` (128 x 128) its distant version; `_light` /
+  `_lightSmall` exist for 16 SRhino fields. Texture rows run along z like the
+  vertex rows. The detail textures (tarmac, sand, cracked ground, grass) are
+  blended on top using the vertex colours.
+- `materials/<field>.mat` (8,192 bytes): a 128 x 128 grid of 4-bit surface
+  types, one per 2 x 2 units, rows along z. Each value indexes the list in
+  `Setup/Materials.xml` (2 Tarmac, 9 Grass, 10 Sand, 12 Sand_Bank, ...);
+  these drive tyre dust, skids and sounds. The Tarmac cells line up with the
+  grey roads of the colour maps.
+
+`python3 tools/assets.py terrain extracted/ out/` writes every field as an
+`.obj` in world coordinates with its colour map, plus a 16-bit heightmap of
+each world (`<World>_heightmap.png`, 2 units per pixel, scale in the `.txt`).
+
+### Instances (`Instances/<field>.bin`)
+Objects placed on each field. All 544 files (both worlds, base and mission
+copies) parse exactly:
+
+```
+u32[7]  counts: static, dynamic, vegetation groups, vegetation total,
+        "112-byte" objects, mission groups, mission items
+(static + dynamic) x 108 bytes: u32 model (index into Instances/models.xml
+        StaticModels / DynamicModels), f32 position[3], f32 rotation[9],
+        f32[9] (the rotation again, as a second matrix), f32 tint RGBA, u32 0
+count[4] x 112 bytes: same as above with one more u32
+vegetation groups: u32 type, u32 n, then n x (f32 position[3], f32 value)
+mission groups x 8 bytes, then mission items x 64 bytes (only in
+        Mission1/Instances/)
+```
+
 ## Asset extensions seen
 
 | Ext | Guess |
@@ -316,5 +395,7 @@ The music (`Sound/Music/*.wma`) is ordinary WMA (the `wmav2` codec) that any pla
 | `.hsc` / `.kdt` / `.clm` | physics shape / collision kd-tree / collision model |
 | `.bum` | ? (burning barrel FX) |
 | `.fex` / `.feb` / `.fpj` | front-end layout (XML) / its binary form / front-end project |
-| `.aid` / `.spl` / `.heat` | AI data / splines / heat-haze map |
+| `.aid` / `.spl` | AI data / splines |
+| `.heat` | world descriptor from the terrain editor (decoded above) |
+| `.tqt` / `.tdt` / `.mat` | terrain quadtree / node grids / surface materials (decoded above) |
 | `.lua` | Lua 5.0 scripts (plain text) |
