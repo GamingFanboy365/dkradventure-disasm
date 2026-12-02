@@ -793,3 +793,5 @@
 000A96D0 Lua_ParamError func               # 'In function %s, parameter %i : %s'
 000229F0 cEnumTable__dtor func       # frees each {value, name} entry's name when owned (+8), then the array; 61 global tables
 0010E540 Oats__cSerialiseXML__SerialiseEnum func  # slot 0x30: field + cEnumTable, matches names (cString_ICompare) or numbers (atol)
+00170DC0 Oats__cSerialise__SerialiseColour func   # slot 0xF: group + 4 floats (Colour, FogColour, SunColour ...)
+001707D0 Oats__cSerialise__SerialiseVector3 func  # slot 0x1B: group + 3 floats (Offset, Position, Centre, Look ...)
