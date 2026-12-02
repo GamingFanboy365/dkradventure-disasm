@@ -1066,3 +1066,9 @@
 001E1B80 Yoke__cDeviceManager__ctor func  # stores itself in g_pDeviceManager, sets its vtable, timestamps (ReadTimeStamp), clears the pad slots (was mis-detected as a destructor)
 0032D1A4 g_pDeviceManager                  # Yoke::cDeviceManager (input devices / gamepads)
 0032D1A8 g_pDebugLines                     # cDebugLines: the debug line buffer used by cDebugLines__AddLine / DebugDraw_Sphere
+001E13C0 Yoke__cDeviceManager__Update func  # per frame (game world, front end, multiplayer menu): Input_PollGamepads, rumble, repeat timers
+001E0C90 Yoke__cDeviceManager__UpdateRumble func  # XInputSetState with the motor speeds
+001E1D00 Yoke__cDeviceManager__IsPressed func  # (controller, &input): digital test of an input code (see STRUCTS.md); 0 if no device
+001E21C0 Yoke__cDeviceManager__GetValue func  # (controller, &input): analogue value of an input code as a float (0 if no device); 63 callers (cameras, agents)
+001E1120 Yoke__cDeviceManager__GetStatus func  # (controller): 1 = no device, else 2 or 3 depending on +0xE4
+001E23D0 Yoke__cDeviceManager__StopRumble func  # both motors of the pad set to 0 (func_001E1B00)
