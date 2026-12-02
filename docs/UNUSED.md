@@ -323,6 +323,11 @@ look like test exports rather than real racing lines.
 - Diddy-specific code states: `cStateDiddySplash`, `cStateDiddyOverlays` and
   `cStatePauseMenuDiddyMain`, which back `Game.SetupDiddySplash()` and
   `Game.SetupDiddyOverlays()` in the scripts.
+- The generic pause menu `cStatePauseMenuMain` from the car game is still
+  reachable: in developer mode (`SkipFrontend="Yes"`, so the Diddy scripts'
+  splash/overlay setup never runs) Start opens "PAUSED / MAIN" with *Return To
+  Game*, *Options*, *Main Menu* and *Exit Game* instead of Diddy's pause
+  screen (seen in xemu).
 
 ---
 
