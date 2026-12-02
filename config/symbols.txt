@@ -564,7 +564,7 @@
 
 # --- third batch from referenced strings ---
 001CDA70 ArchiveIndex_SerialiseDirectory func  # Directory / File / Path -> ArchiveIndex_SerialiseFile
-00051E30 CreateRenderTargets func          # BloomFilter, EnvMapTexture, FireTexture, ShadowTexture
+00051E30 CreateEffectTextures func         # BloomFilter, EnvMapTexture, FireTexture, ShadowTexture
 000665D0 LoadCritterSystems func           # Critters.xml: CritterSystem group
 00067310 LoadTrailEffects func             # 'Effects' -> ParseTrailsSetup
 001B1A60 CreateParticleInitialiser func    # by Name: 'Initialiser', 'INVALID'
