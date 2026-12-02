@@ -644,3 +644,6 @@
 000D2C30 Wittgenstein__cBehaviour_NavigateToPoint__Start func  # cExecutable slot 3: posts message 0x4000003 to the owner, sets the mode (moderate confidence)
 001C1450 Smash__cCollSkinSphere__UpdateBounds func  # cCollSkin slot 2: AABB reset to +/-1e30 then grown from the transformed shapes
 001C1640 Smash__cCollSkinSphere__Translate func     # cCollSkin slot 5: adds an offset to every sphere centre
+0019FE10 Plancake__cDSZedWritesOff__BeginRender func  # cDisplayStrategy slot 0xC: pushes a render-state entry before the object draws
+0019FE60 Plancake__cDSZedWritesOff__EndRender func  # cDisplayStrategy slot 0xE: pops it afterwards
+001865F0 Plancake__cDSAlphaFade__Update func  # cDisplayStrategy slot 0xD: advances the effect by dt / duration
