@@ -1035,3 +1035,9 @@
 001BDCF0 SetObjectShaderConstants func  # 3 KB: world/view/projection matrices, lights and material colours into vertex shader constants (B1 models, tri-strips)
 00148B40 Dyne1_CarParams_SetDefaults func  # default handling block (body, drive, six wheels); from cCar::ctor and ParseVehicleHandling
 00146980 Dyne1_WheelParams_SetDefaults func  # (position): one wheel's default suspension/tyre values
+000A67F0 cObjectLists__AddObject func  # (object, lists): under the mutex, links the object into each list whose bit is set (1 = all objects, 2 = physical, 4, 8, ...) and marks it (+0x18)
+000ABF70 cObjectLists__AllocNode func  # list node from the node pool (placement new)
+000A52A0 cObjectLists__AddPhysical func  # bit 2 of AddObject: registers a physical object (world grid, collision)
+001018D0 Terrain__cField__LoadInstances func  # from cField::LoadData: reads the field's instance file; static/dynamic instance pools, complex objects, adds dynamic objects to g_pObjectLists
+000C4A20 cObjectVehicle__UpdateEffects func  # from cObjectVehicle::PreRender: skidmarks, dust/smoke, debris (cPhysicsParticles)
+000BF650 cObjectVehicle__UpdateSkidmarks func  # per wheel: contact point, cSkidmarkManager segments
