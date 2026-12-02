@@ -780,22 +780,33 @@ class Disassembler:
         an.setdefault(self.REGISTER_CLASS, "Oats_RegisterDynamicClass")
         n = 0
         for f in self.sorted_funcs:
-            body = self.insns_after(f, 6)
-            if len(body) < 6 or [b[1][1] for b in body] != ["push", "push", "push", "call", "add", "ret"]:
+            body = self.insns_after(f, 12)
+            pushes = []
+            hit = None
+            keeps_this = False
+            for _a, (_sz, mn, ops, _raw) in body:
+                if mn == "mov" and ops.endswith(", ecx"):
+                    keeps_this = True
+                if mn == "push":
+                    m = re.fullmatch(r"0x[0-9a-f]+", ops)
+                    pushes.append(int(m.group(), 16) if m else None)
+                elif mn == "call":
+                    if ops == hex(self.REGISTER_CLASS) and len(pushes) >= 3:
+                        hit = pushes[-3:]
+                    break
+                elif mn in ("ret", "jmp"):
+                    break
+            if not hit:
                 continue
-            if body[3][1][2] != hex(self.REGISTER_CLASS):
-                continue
-            vals = []
-            for b in body[:3]:
-                m = re.fullmatch(r"0x[0-9a-f]+", b[1][2])
-                vals.append(int(m.group(), 16) if m else None)
-            factory, _base, name = vals
+            factory, _base, name = hit
             if name is None or not self.in_image(name):
                 continue
             cls = self.x.cstr(name)
             if not re.fullmatch(r"[A-Za-z_]\w*", cls or ""):
                 continue
-            an.setdefault(f, f"{cls}__RegisterClass")
+            # the variant that keeps and returns ecx is the constructor of a
+            # static registrar object rather than a plain initialiser
+            an.setdefault(f, f"{cls}__Registrar__ctor" if keeps_this else f"{cls}__RegisterClass")
             if factory in self.funcs:
                 an.setdefault(factory, f"{cls}__Create")
             n += 1
