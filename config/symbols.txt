@@ -674,3 +674,7 @@
 00167670 whilestat func            # lparser.c: re-emits the condition code after the body
 00167AB0 repeatstat func           # lparser.c: block then the 'until' match check
 00163F60 singlevaraux func         # lparser.c: recursive variable lookup, indexupvalue
+00159890 luaF_findupval func       # lfunc.c: walks L->openupval (+0x48), allocates a 0x14-byte UpVal
+001598E0 luaF_freeproto func       # lfunc.c: frees code, k, p, lineinfo, locvars, upvalues + the proto
+00159980 luaF_freeclosure func     # lfunc.c: sizeCclosure 8n+16 / sizeLclosure 4n+24
+001599D0 luaF_getlocalname func    # lfunc.c: locvars[i].startpc <= pc < endpc
