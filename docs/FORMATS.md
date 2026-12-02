@@ -184,6 +184,30 @@ of one draw call. `tools/assets.py models` exports `.rom` geometry in the
 rest pose as `<name>_rom.obj` (OBJ has no skinning; bones and weights are
 parsed but not yet written).
 
+## Skeletons (`.skel` + `.bas`)
+
+`Setup/Characters.xml` maps each character to a model and a skeleton
+(`ModelName`, `Skeleton`); all human characters share `Male` (31 bones).
+
+- **`.skel`** is text: `skel_version 1.01`, `bones N`, `groups G`, one
+  `parent <child>, <parent>` line per bone, then named `bonegroup` masks
+  listing bones (used to animate body parts separately).
+- **`.bas`** ("BAS 1.03"): u32 bone count at `0x0C`, then one 288-byte
+  record per bone from `0x10`: the bone name at `+0` (the rest of that area
+  is uninitialised exporter memory) and the **rest-pose translation relative
+  to the parent** at `+256` (f32[3]). Rotations are zero in every rest pose
+  seen; `+280` holds a constant 0.507 whose meaning is unknown.
+
+Checked against the skinned models: vertices fully weighted to a bone lie 3-5
+times closer to that bone's joint than to a random joint (human rig: median
+0.15 vs 0.82), so vertex bone indices are skeleton indices, not palette slots.
+
+`python3 tools/assets.py characters extracted/ out/ --textures <png dir>`
+writes one skinned glTF 2.0 file (`.glb`) per character: mesh, joint
+hierarchy with rest pose and inverse bind matrices, per-vertex joints and
+weights, embedded texture. All 17 characters with a model on the disc pass a
+structural check (accessor sizes, index/joint ranges, weights summing to 1).
+
 ## Asset extensions seen
 
 | Ext | Guess |

@@ -72,6 +72,10 @@ and allocates zero of the others. The same file also lists `nVidiaCyclops`
 and `nVidiaBeckett` skeletons, which suggests Nvidia-branded demo versions of
 those models.
 
+`Setup/Characters.xml` also lists **Dan** (the test skeleton with its own
+test animations), a **Mechanic** and **ATVBloke** (the ATV rider), but none of
+the three has a model on the disc.
+
 ### Animations (`archive.imp:/Animations/`)
 - `GogglesAnims` (38 clips): getting into and out of a car through either
   door, bailing out, being run over, and idle/walk/run sets for handgun,

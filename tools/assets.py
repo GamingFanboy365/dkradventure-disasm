@@ -17,7 +17,11 @@ models     every .pingu (PINGU 1.03) and .rom (ROM 1.32) becomes an .obj +
            .rom models (characters, animals) are exported in their rest pose;
            bone indices/weights are not written (OBJ has no skinning).
 
-See docs/FORMATS.md for both formats.
+characters every character in Setup/Characters.xml becomes a skinned .glb
+           (glTF 2.0: mesh, skeleton with rest pose, joint weights).  Pass
+           --textures <dir> (output of `textures --png`) to embed textures.
+
+See docs/FORMATS.md for the formats.
 """
 import argparse
 import os
@@ -234,6 +238,158 @@ def models(src, dst):
     return 0
 
 
+# --- skeletons and skinned glTF export --------------------------------------
+def load_skeleton(skel_path, bas_path):
+    """.skel (text: parent links) + .bas (BAS 1.03: 288-byte bone records,
+    name at +0, parent-relative translation f32[3] at +256)."""
+    parent = {}
+    for line in open(skel_path, encoding="latin-1"):
+        if line.startswith("parent"):
+            c, p = line[6:].split(",")
+            parent[int(c)] = int(p)
+    data = open(bas_path, "rb").read()
+    if not data.startswith(b"BAS 1.03"):
+        raise ValueError("not a BAS 1.03 file")
+    n = struct.unpack_from("<I", data, 0x0C)[0]
+    bones = []
+    for i in range(n):
+        r = 0x10 + 288 * i
+        name = data[r:r + 32].split(b"\0")[0].decode("latin-1") or f"bone{i}"
+        bones.append({"name": name, "parent": parent.get(i, -1),
+                      "offset": struct.unpack_from("<3f", data, r + 256)})
+    for i, b in enumerate(bones):                    # world positions (rest pose)
+        p, pos = b["parent"], list(b["offset"])
+        while p >= 0:
+            pos = [a + c for a, c in zip(pos, bones[p]["offset"])]
+            p = bones[p]["parent"]
+        b["world"] = tuple(pos)
+    return bones
+
+
+def _pad4(b, fill=b"\0"):
+    return b + fill * ((4 - len(b) % 4) % 4)
+
+
+def write_skinned_glb(model, bones, out_path, name, texture_dir=None):
+    import json
+    verts, joints, weights, indices = [], [], [], []
+    for mesh in model["meshes"]:
+        base = len(verts)
+        for (p, n, t), (idx, w) in zip(mesh["verts"], mesh["bones"]):
+            verts.append((p, n, t))
+            js = [i if 0 <= i < len(bones) else 0 for i in idx]
+            ws = [x if (x == x and 0 <= i < len(bones)) else 0.0 for x, i in zip(w, idx)]
+            tot = sum(ws) or 1.0
+            ws = [x / tot for x in ws] if sum(ws) else [1.0, 0.0, 0.0, 0.0]
+            joints.append(js)
+            weights.append(ws)
+        for length, s0 in mesh["strips"]:
+            for a, b, c in strip_triangles(s0, length):
+                indices += [a + base, b + base, c + base]
+    nv = len(verts)
+    pos = b"".join(struct.pack("<3f", *v[0]) for v in verts)
+    nrm = b"".join(struct.pack("<3f", *v[1]) for v in verts)
+    uv = b"".join(struct.pack("<2f", *v[2]) for v in verts)
+    jnt = b"".join(struct.pack("<4H", *j) for j in joints)
+    wgt = b"".join(struct.pack("<4f", *w) for w in weights)
+    idx = b"".join(struct.pack("<I", i) for i in indices)
+    ibm = b"".join(struct.pack("<16f", 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0,
+                               -b["world"][0], -b["world"][1], -b["world"][2], 1) for b in bones)
+    blobs = [pos, nrm, uv, jnt, wgt, idx, ibm]
+    image = None
+    if texture_dir and model["textures"]:
+        tex = model["textures"][0].lower() + ".png"
+        for d, _, fs in os.walk(texture_dir):
+            hit = [f for f in fs if f.lower() == tex]
+            if hit:
+                image = open(os.path.join(d, hit[0]), "rb").read()
+                break
+    if image:
+        blobs.append(image)
+    buf, views = b"", []
+    for i, blob in enumerate(blobs):
+        views.append({"buffer": 0, "byteOffset": len(buf), "byteLength": len(blob)})
+        buf = _pad4(buf + blob)
+    mins = [min(v[0][k] for v in verts) for k in range(3)]
+    maxs = [max(v[0][k] for v in verts) for k in range(3)]
+    acc = [
+        {"bufferView": 0, "componentType": 5126, "count": nv, "type": "VEC3", "min": mins, "max": maxs},
+        {"bufferView": 1, "componentType": 5126, "count": nv, "type": "VEC3"},
+        {"bufferView": 2, "componentType": 5126, "count": nv, "type": "VEC2"},
+        {"bufferView": 3, "componentType": 5123, "count": nv, "type": "VEC4"},
+        {"bufferView": 4, "componentType": 5126, "count": nv, "type": "VEC4"},
+        {"bufferView": 5, "componentType": 5125, "count": len(indices), "type": "SCALAR"},
+        {"bufferView": 6, "componentType": 5126, "count": len(bones), "type": "MAT4"},
+    ]
+    nodes = [{"name": name, "mesh": 0, "skin": 0}]
+    for i, b in enumerate(bones):
+        node = {"name": b["name"], "translation": list(b["offset"])}
+        kids = [j + 1 for j, c in enumerate(bones) if c["parent"] == i]
+        if kids:
+            node["children"] = kids
+        nodes.append(node)
+    roots = [i + 1 for i, b in enumerate(bones) if b["parent"] < 0]
+    prim = {"attributes": {"POSITION": 0, "NORMAL": 1, "TEXCOORD_0": 2, "JOINTS_0": 3, "WEIGHTS_0": 4},
+            "indices": 5, "mode": 4}
+    gltf = {
+        "asset": {"version": "2.0", "generator": "dkradventure-disasm tools/assets.py"},
+        "scene": 0, "scenes": [{"nodes": [0] + roots}],
+        "nodes": nodes,
+        "meshes": [{"name": name, "primitives": [prim]}],
+        "skins": [{"joints": [i + 1 for i in range(len(bones))], "inverseBindMatrices": 6,
+                   "skeleton": roots[0] if roots else 1}],
+        "accessors": acc, "bufferViews": views, "buffers": [{"byteLength": len(buf)}],
+    }
+    if image:
+        gltf["images"] = [{"bufferView": len(blobs) - 1, "mimeType": "image/png"}]
+        gltf["textures"] = [{"source": 0}]
+        gltf["materials"] = [{"name": model["textures"][0],
+                              "pbrMetallicRoughness": {"baseColorTexture": {"index": 0},
+                                                       "metallicFactor": 0.0}}]
+        prim["material"] = 0
+    js = _pad4(json.dumps(gltf, separators=(",", ":")).encode(), b" ")
+    with open(out_path, "wb") as f:
+        f.write(struct.pack("<3I", 0x46546C67, 2, 12 + 8 + len(js) + 8 + len(buf)))
+        f.write(struct.pack("<2I", len(js), 0x4E4F534A) + js)
+        f.write(struct.pack("<2I", len(buf), 0x004E4942) + buf)
+    return nv, len(indices) // 3
+
+
+def characters(src, dst, texture_dir=None):
+    import re
+    setup = None
+    for d, _, fs in os.walk(src):
+        for f in fs:
+            if f.lower() == "characters.xml" and "setup" in d.lower():
+                setup = os.path.join(d, f)
+    if not setup:
+        print("Setup/Characters.xml not found", file=sys.stderr)
+        return 1
+    text = open(setup, "rb").read().decode("latin-1")
+    pairs = re.findall(r'ModelName\s*=\s*"([^"]+)"[^>]*?Skeleton\s*=\s*"([^"]+)"', text)
+    files = {}
+    for d, _, fs in os.walk(src):
+        for f in fs:
+            files.setdefault(f.lower(), os.path.join(d, f))
+    os.makedirs(dst, exist_ok=True)
+    n = 0
+    for model_name, skel_name in pairs:
+        rom = files.get(model_name.lower() + ".rom")
+        skel = files.get(skel_name.lower() + ".skel")
+        bas = files.get(skel_name.lower() + ".bas")
+        if not (rom and skel and bas):
+            print(f"skip {model_name}: missing " + ", ".join(
+                x for x, y in (("model", rom), (".skel", skel), (".bas", bas)) if not y), file=sys.stderr)
+            continue
+        model = parse_rom(open(rom, "rb").read())
+        bones = load_skeleton(skel, bas)
+        nv, nt = write_skinned_glb(model, bones, os.path.join(dst, model_name + ".glb"),
+                                   model_name, texture_dir)
+        n += 1
+    print(f"{n} characters written to {dst}")
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -244,11 +400,17 @@ def main():
     m = sub.add_parser("models")
     m.add_argument("src")
     m.add_argument("dst")
+    c = sub.add_parser("characters")
+    c.add_argument("src")
+    c.add_argument("dst")
+    c.add_argument("--textures", help="folder written by `textures --png`")
     a = ap.parse_args()
     if a.cmd == "textures":
         return textures(a.src, a.dst, a.png)
     if a.cmd == "models":
         return models(a.src, a.dst)
+    if a.cmd == "characters":
+        return characters(a.src, a.dst, a.textures)
     return 1
 
 
