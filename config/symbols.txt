@@ -548,3 +548,14 @@
 00168540 statement func                  # lparser.c, called by chunk
 001EB400 B1Model_LoadAnimModelData func  # from cB1AnimModel slot 1: cB1ModelDataBase, cB1ModelMorphData
 001EC750 B1Model_LoadModelData func      # from cB1Model slot 1
+
+# --- engine string/memory helpers (very widely used) ---
+00133CA0 cString__Assign func      # 1,116 calls; empty string when the source is NULL
+00133D40 cString__Append func      # 349 calls; operator+=
+00135C30 cString__Format func      # printf-style into a cString
+00131840 IsDigit func              # '0'..'9'
+00132410 MemCopy func              # memcpy with alignment handling (luaZ_read, newlstr)
+00131B30 MemCompare func           # memcmp (luaS_newlstr)
+00096710 cObject__GetStatusString func  # '%s at {x, y, z} - ', 'NO GRID ENTRY.', 'Lists: Obj Physical Vehicle'
+000C9EA0 cObjectVehicle__LoadParameters func  # 'Loading parameters...', 'Done.'
+00024DE0 cObjectPhysical__GetPosition func  # GetStatusString calls slot 0x11 for x, y, z
