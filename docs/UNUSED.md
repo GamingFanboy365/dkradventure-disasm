@@ -449,6 +449,9 @@ asset fails to load), `clip.bog`, `Seethru.bog`, `white.bog`, and
   entry; localisation was never started.
 - `Worlds/Generic/GameLib.lua`: the shared Lua library, including helpers
   for random characters, vehicles and vehicle weapons.
+- **Default player names**: network players get placeholder names
+  `NetTwat1`, `NetTwat2`, ... (`Multiplayer_DefaultPlayerName`), next to
+  their `MPStart%i` start markers.
 - **Default player profile**: the code fills in a default player called
   `SomeTwat`, playing `Beckett`, starting at `PlayerStart`, with a `Mustang`
   and a `MissileLauncher` (`PlayerProfile_SetDefaults`,

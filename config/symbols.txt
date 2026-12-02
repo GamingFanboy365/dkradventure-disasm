@@ -759,3 +759,35 @@
 00095080 CreateTargetHUD func               # Target: CROSSHAIR_1, TARGET_CROSSHAIR, TARGET_HEALTH
 0006D5E0 Serialise_GameSetup func           # Environment, NumPlayers, POIStatus, PlayerSetup, PlayerVehicleSetup
 00078780 ShowMemcardConfigError func        # 'Error - memcard, no config file'
+00201690 TweakVar_ParseValue func          # 'true' / 'false', atoi / atof
+0016E850 addquoted func                    # lstrlib.c: %q, escapes '\000'
+0016C8E0 luaB_newproxy func                # lbaselib.c: 'boolean or proxy expected'
+0016D2C0 auxupvalue func                   # ldblib.c: lua_getupvalue / lua_setupvalue
+000F09B0 cConsole_WriteLogFile func        # 'Console.txt'
+000EEEA0 cConsole_ListVariables func       # '%d Registered cvars'
+000EEE30 cConsole_ListCommands func        # '%d Registered Commands'
+00174C00 HTML_WriteTitle func              # TITLE
+001CB373 Store_ErrorString func            # 'Directory not empty', 'Unknown error %d'
+000BDD40 VehicleDebug_DrawCrashMode func   # 'CRASH MODE', 'Self-righting: %.2f'
+0010B080 LoadInventoryItemModel func       # '/Items/%s' B1Model
+0010B240 Serialise_InventoryItem func      # 'Items/', ModelFile
+001A3B40 DebugPage_CreateTopLevel func     # ID_TOP_LEVEL_PAGE, ID_DEBUG_PAGE
+001F86D0 CreateShadowTexture func          # 'Shadow' render target
+001F8CC0 CreateImpostorTexture func        # 'Impostor' render target
+000A02C0 LuaArg_GetVehicleProxy func       # 'Class' == 'cVehicleProxy'
+000A03B0 LuaArg_GetCamera func             # 'Class' == 'cCameraClass'
+000A04A0 LuaArg_GetAgentOrVehicle func     # 'Agent' / 'Vehicle'
+001A18B0 Plancake_CreateSelectHandles func # front-end editor: /Sprites/Block, /Sprites/Move
+0009FFF0 Lua_GetPitchRoll func             # table fields Pitch, Roll
+00131CA0 FormatIntDigits func              # '0123456789abcdef' / 'ABCDEF'
+00136180 FatalError func                   # 'FATAL: %s' to OutputDebugStringA
+0016FA00 Lua_DumpStack func                # 'Stack dump (stack top = %d) of state 0x%p'
+000D39C0 AI_LogThoughtLoad func            # 'Thought loading...', 'Thought unloading...'
+00109AA0 SaveScreenshot func               # '/Screenshot%d.tga'
+000334B0 AnimDebug_Print func              # '[%d] anim [%s]', '[%d] blend [%s]'
+00125CF0 MemoryManager_DumpFreeBlocks func # '==Free Block @ %8d; size %8d'
+00153510 Serialise_FontName func           # mFontName
+0006C440 Multiplayer_DefaultPlayerName func  # 'MPStart%i', default network player name 'NetTwat%i'
+002074C0 FormatIPAddress func              # '%d.%d.%d.%d', '%s:%u'
+000AB700 LuaRegister_TriggerTable func     # 'Trigger', cTriggerProxy__LuaCreate
+000A96D0 Lua_ParamError func               # 'In function %s, parameter %i : %s'
