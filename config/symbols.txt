@@ -418,3 +418,21 @@
 001B2640 cBColourFade_InitColour func      # 'cBColourFade::InitColour'
 0010A080 Wahoo_LoadModelFiles func         # /Worlds/../Models/<name>.kdt / .row
 00195130 Plancake_SerialiseTextBox func    # mFont, mColour1/2, mEndColour1/2, mAspect, mExtraWrappingYSpace
+
+# --- virtual slot families (seed one implementation; the name spreads to every override) ---
+0008C710 cHUDDebugVehicleParams__Draw func  # Plancake::cDisplayObject slot 0x17: draws the object (debug HUD text, list boxes)
+0008BA70 cHUDDebug__Update func  # cDisplayObjectBase slot 0x10: per-frame update (formats FPS / Lua heap text)
+001938B0 Plancake__cDOGridText__HandleInput func  # cDisplayObjectBase slot 0x16: input (on-screen keyboard keys back/caps/enter)
+001B2AB0 Quark__cBehaviourFadeInOut__Serialise func  # particle behaviour parameters (Fade, FadeInTime, ...Name)
+001B5550 Quark__cInitialiserSquareRandF32__Serialise func  # particle initialiser parameters
+001B3DF0 Quark__cRendererSimpleFaceme__Serialise func  # particle renderer parameters
+001B8260 Quark__cBehaviourMomentumBounce__Update func  # per-particle update
+000E1BA0 Wittgenstein__cPathFinder_Follower__Execute func  # cExecutable slot 5: run one AI step
+00011740 cCameraPropertyCharacter__Serialise func  # camera property fields (DistanceMin/Max, Pitch...)
+00176310 Oats__cXMLDeclaration__Parse func  # XML node parse (version/encoding/standalone)
+00057000 MetallicaFX__cFX_MultiEffect_Blueprint__Serialise func  # effect blueprint fields (Name, LifeTime, SubEffect)
+001C4720 Smash__cCollDet_Sphere_Hull__Detect func  # collision detector functor
+00032A50 cCharacterBodyCRespFunctor__Respond func  # collision responder functor
+00127F80 Boom__cBloomFilter__Apply func  # post-process filter pass (render states)
+0019EB30 Plancake__cDSSetFocus__Initialise func  # resolves targets after load: "No target object specified"
+00182C50 Pingu__cPinguOpaqueRenderable__Render func  # Coffee::cRenderable slot 2
