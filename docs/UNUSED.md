@@ -33,6 +33,11 @@ the demo:
 `Pickup`, `Ricer`, `Rig` (semi truck), `SUV`, `Van`, plus `Debris` and
 `Generic` part sets.
 
+These are not just files on the disc: running the demo in xemu shows
+`LoadVehicleModels` and `ParseVehicleList` executing during level load, so
+the car-combat vehicles are loaded into memory even though nothing in the
+demo ever uses them (see [DEBUG.md](DEBUG.md#coverage-which-code-actually-runs)).
+
 `VehicleLists.xml` gives each vehicle armour levels (0–4) and per-level
 swappable body parts (doors, wings, bonnet, ...) that get knocked off as it
 takes damage. `HaloBlueprints.xml` and `MuzzleFlash.xml` set up headlight

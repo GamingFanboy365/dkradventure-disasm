@@ -188,3 +188,18 @@
 # slot 06 GetClassName is found automatically; slot 04 is pure virtual in the
 # base, large in every subclass and takes a float time step (moderate confidence)
 00013D50 cCameraPropertyCharacter__Update func
+
+# --- seen running in xemu (config/coverage.txt), named from their strings ------
+0015DFC0 luaV_execute func               # Lua 5.0 VM loop ("`for' limit must be a number", arithmetic errors)
+00097F60 EnvironmentLoad func            # own profiler label; cameras, env boxes, floaters, triggers, POIs, .aid/.spl
+000576F0 LoadEffectsSetup func           # ParticleSystems/Beam/Critter/Decal/Fx managers ::Load, Particles.xml, Beams.xml
+0007CA30 LoadIngameFrontend func         # Ingame.fpj + pause/options/garage/Diddy overlay layers
+000CD920 LoadVehicleModels func          # own label; SerialiseBlueprints/SerialiseDatabase; the car-combat vehicles
+000CA820 ParseVehicleList func           # VehicleLists.xml: Type, Chassis, MaxArmour, HardPoints, Level%d
+000E6AD0 ParseEngineSoundSetup func      # Engine, MinRevs/MaxRevs, GearChange, BackFire, AirBrake
+00101170 LoadWorldTerrainSettings func   # WorldInfo, terrain Fields, PixelError, Models/Veggies instances
+0012B570 LoadBasFile func                # "BAS 1.03" skeleton binding files
+0012F118 ParseSkelFile func              # skel_version, bones, bonegroup, parent, mirror
+0012AC60 LoadAnimationFile func          # by extension: .bac / .bal
+0013AF70 LoadBedFile func                # .bed sprite/font descriptors
+000B45E0 BindVehicleComponents func      # _doorFL/_exhaust/_steer, accel/brake: vehicle part names
