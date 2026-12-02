@@ -1053,6 +1053,12 @@ class Disassembler:
             m = re.fullmatch(r"((?:[A-Z][A-Za-z0-9]*__)?c[A-Z]\w*?)__(?:ctor|dtor)(?:_\w+)?", name)
             if m:
                 classes.setdefault(m.group(1), m.group(1))
+        # ... and from hand-named methods of namespaced classes
+        # (MetallicaFX__cFX_Manager__Load -> MetallicaFX::cFX_Manager)
+        for name in self.user_names.values():
+            m = re.fullmatch(r"([A-Z][A-Za-z0-9]*__c[A-Z][A-Za-z0-9_]*?)__(?!.*__)[A-Za-z]\w*", name)
+            if m:
+                classes.setdefault(m.group(1), m.group(1))
         def global_class(short):
             # g_pFoo -> cFoo, or the one namespaced class Ns::cFoo
             if "c" + short in classes:
