@@ -642,3 +642,5 @@
 000CB150 CreateWheelAndTurretModels func  # memory labels 'Wheels', 'Turrets'; Vehicles/Generic
 000D3F10 Wittgenstein__cBehaviour_NavigateToPoint__GetStatusText func  # cExecutable slot 0xA: 'NavToPoint: running' / 'Waiting'
 000D2C30 Wittgenstein__cBehaviour_NavigateToPoint__Start func  # cExecutable slot 3: posts message 0x4000003 to the owner, sets the mode (moderate confidence)
+001C1450 Smash__cCollSkinSphere__UpdateBounds func  # cCollSkin slot 2: AABB reset to +/-1e30 then grown from the transformed shapes
+001C1640 Smash__cCollSkinSphere__Translate func     # cCollSkin slot 5: adds an offset to every sphere centre
