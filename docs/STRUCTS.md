@@ -160,3 +160,18 @@ The full list, including non-class labels, is generated as `asm/class_sizes.csv`
 | `cWindManager` | 0x30 | `cWindManager__ctor` |
 | `cWorldEffectManager` | 0x54 | `cWorldEffectManager__ctor` |
 | `cWorldMarkerManager` | 0x28c | `cWorldMarkerManager__ctor` |
+
+## Input codes
+
+Bindings (for example the debug free camera's, returned by
+`GetFreeCameraBindings`) are 32-bit codes:
+
+| Code | Meaning |
+|---|---|
+| `0x40000000 \| 1 << (16 + n)` | analogue button *n* of `XINPUT_GAMEPAD.bAnalogButtons`: 0 A, 1 B, 2 X, 3 Y, 4 Black, 5 White, 6 left trigger, 7 right trigger |
+| `0x80000000 \| bits` | digital buttons, `XINPUT_GAMEPAD.wButtons` bits (`0x04` d-pad left, `0x20` Back, ...) |
+| `0x80000400`, `0x80000800` | digital codes above the eight XInput button bits; engine-defined (still unknown) |
+
+`Input_PollGamepads` reads every port with `XInputGetState` (opening and
+closing devices as `XGetDeviceChanges` reports them), and
+`Input_ApplyStickDeadzone` applies a radial dead zone to each thumbstick.
