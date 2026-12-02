@@ -1063,3 +1063,6 @@
 000D71F0 Wittgenstein__cTrackNet__Clear func  # first step of the "cTrackNet::Load" tag: frees the old track net
 000D7390 Wittgenstein__cTrackNet__Load func  # tag "cTrackNet::Load"
 00141CB0 Crayon__cRenderManager__Init func  # tag "cRenderManager::Init": texture surface manager, render targets, shader managers
+001E1B80 Yoke__cDeviceManager__ctor func  # stores itself in g_pDeviceManager, sets its vtable, timestamps (ReadTimeStamp), clears the pad slots (was mis-detected as a destructor)
+0032D1A4 g_pDeviceManager                  # Yoke::cDeviceManager (input devices / gamepads)
+0032D1A8 g_pDebugLines                     # cDebugLines: the debug line buffer used by cDebugLines__AddLine / DebugDraw_Sphere

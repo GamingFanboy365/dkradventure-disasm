@@ -1049,7 +1049,8 @@ class Disassembler:
             classes.setdefault(ident(c), c)
         # classes without RTTI are known from their named ctors/dtors
         # (cString, Decal__cDecalManager)
-        for name in list(self.auto_names.values()) + list(self.user_names.values()):
+        # (a hand name replaces the analysis name at the same address)
+        for name in {**self.auto_names, **self.user_names}.values():
             m = re.fullmatch(r"((?:[A-Z][A-Za-z0-9]*__)?c[A-Z]\w*?)__(?:ctor|dtor)(?:_\w+)?", name)
             if m:
                 classes.setdefault(m.group(1), m.group(1))
