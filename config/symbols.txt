@@ -685,3 +685,8 @@
 0008A350 cHUDMap__SetIconSprite func      # looks up a sprite by name, sets its colour
 0008EA00 cHUDMap__DrawIconAt func         # WorldToRadar then draws the sprite (clamped to the rim)
 0008A540 cHUDMap__WorldToRadar func       # world position -> radar coordinates, clamped to [-1, 1]
+0007FBA0 GameWorldViewport_RenderScene func  # profile scopes Terrain, Wahoos, Shadows
+000FE110 Landscape_RenderInstances func      # profile scopes 'Static Instances', 'Dynamic Instances'
+001033D0 Landscape_RenderVegetables func     # profile scope 'Vegetables'
+001F8930 Odeon_RenderProjections func        # profile scopes 'Projectable', 'ProjTarget' (shadows)
+0007BF80 RegisterEnvironmentTweaks func      # tweak vars: Fullscreen Filters, Bloom (Enabled, UseAlpha, ...), Vehicles

@@ -47,23 +47,35 @@ each hand-written name). Namespaces are Climax's own engine modules; see
 - In game: `cStateEnvironment`, `cStateGameWorld`, `cStateDiddyOverlays`,
   `cStatePauseMenuMain`, `cStatePauseMenuDiddyMain`.
 
-## One frame of `cStateGameWorld::Update`
+## One frame
 
-`LoadGameWorld` runs first while the world is still streaming in. Each frame
-is then split into profiler scopes (`Profile_Begin` / `Profile_End`):
+In developer mode the on-screen profiler (`Debug.xml`: `DrawProfiler="Yes"`)
+shows every timed scope of a frame, with CPU bars and a GPU row. The scopes
+(`Profile_Begin` / `Profile_End`) nest like this:
 
-| Scope | What runs |
-|---|---|
-| `UpdateNippleServer` | the "Nipple" network debug server (devkit hosts only) |
-| (input, sound) | gamepad polling and the sound/music update |
-| `Physics Frame Execute` | the physics loop (`Dyne1` bodies, `Smash` collision: `PhysicsExecuteMoves`, `DetectAllCollisions`, `PhysicsExecuteCollisions`) and the viewports' camera update |
-| `Game Update` | object lists, AI (`Wittgenstein` behaviours), missions and triggers, effects managers, the mission/environment loader state |
-| `PreRender` | per-object pre-render, lighting sequence |
+```
+Scene                                   cGameWorldViewport__Draw
+  Terrain, Wahoos, Shadows              GameWorldViewport_RenderScene
+    Projectable, ProjTarget             Odeon_RenderProjections (shadow casters / receivers)
+  World Effects Early
+  LandscapeObjectRender
+    Vegetables                          Landscape_RenderVegetables
+    Static Instances, Dynamic Instances Landscape_RenderInstances
+  World Effects Late, World Effects Post
+  HUD
+UpdateNippleServer                      network debug server (devkit hosts)
+Physics Frame Execute
+  DetectAllCollisions, PhysicsExecuteCollisions, PhysicsExecuteMoves
+Game Update                             object lists, AI, missions, effects
+PreRender
+Vehicles
+```
 
-then the world effect manager, the front end/HUD (`Plancake`), the console
-(`cConsole__Update`) and the debug HUD, and finally rendering
-(`cGameWorldViewport__Draw`: terrain, `Wahoo` streamed objects, `Pingu` and
-`B1Model` meshes, particles, post effects such as bloom).
+`cStateGameWorld::Update` runs `LoadGameWorld` first while the world is
+still streaming, then the update scopes above; in xemu the CPU column showed
+the scene at roughly three times the frame budget, mostly in shadows and
+world effects. Gamepad polling, the sound update, the console and the debug
+HUD run between the scopes.
 
 ## Objects
 
