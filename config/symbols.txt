@@ -465,3 +465,19 @@
 0015DB30 luaD_precall func         # tryfuncTM, luaD_growCI, adjust_varargs
 0015DC90 luaD_pcall func           # luaD_rawrunprotected, seterrorobj
 00098820 LoadWorldManagers func         # CameraNodeManager / EnvBoxManager / FloaterManager / PointsOfInterest ::Load
+0021427B atexit func                # _onexit wrapper; ~200 static initialisers register destructors with it
+00214243 _onexit func
+00216A81 __CxxFrameHandler         # target of the 'mov eax, FuncInfo; jmp' EH handler stubs
+0021E594 _I10_OUTPUT func           # MSVC CRT $I10_OUTPUT: '1#SNAN', '1#IND', '1#INF', '1#QNAN'
+00173500 Oats__cSerialiseXML__SerialiseS32 func  # TweakVar version makes an IntTweakNode; atol
+00173730 Oats__cSerialiseXML__SerialiseU32 func  # TweakVar version makes a UIntTweakNode
+00173080 Oats__cSerialiseXML__SerialiseS16 func  # movsx word
+001732C0 Oats__cSerialiseXML__SerialiseU16 func  # movzx word
+00172C00 Oats__cSerialiseXML__SerialiseS8 func  # movsx byte
+00172E40 Oats__cSerialiseXML__SerialiseU8 func  # movzx byte
+00173960 Oats__cSerialiseXML__SerialiseS64 func  # 64-bit pair with vfunc_27
+00173BE0 Oats__cSerialiseXML__SerialiseU64 func  # '%llu'
+00085980 cLobby_MessTarget__HandleMessage func  # Plancake::cDisplayMessageTarget slot 1: reacts to button IDs (ID_B_Host, ID_B_Join)
+001EE150 Net__cCableMonitor__Update func  # Net::cTask slot 2: per-tick work (XNetGetEthernetLinkStatus)
+001D6C90 Tooter__cSoundObjectStream__Load func  # Tooter::cSoundObject slot 1: opens the sound (d:\Sound\music\ddkr2.wma, DirectSoundCreateStream)
+001D8060 Tooter__cSoundObjectSample__ApplyParams func  # Tooter::cSoundObject slot 0xA: pushes volume/pitch/position/distance to DirectSound
