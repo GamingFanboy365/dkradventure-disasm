@@ -954,6 +954,16 @@ class Disassembler:
         for a in self.data_refs:
             n.setdefault(a, f"dat_{a:08X}")
         n.update(self.user_names)
+        # a name used for two addresses would give the listing duplicate labels
+        seen = {}
+        for a, name in sorted(n.items()):
+            if name in seen:
+                if a in self.user_names and seen[name] in self.user_names:
+                    print(f"warning: config/symbols.txt names both {seen[name]:08X} and {a:08X} "
+                          f"{name}; the second becomes {name}_{a:08X}", file=sys.stderr)
+                n[a] = f"{name}_{a:08X}"
+            else:
+                seen[name] = a
 
     # -- output ----------------------------------------------------------
     def sym(self, v):
