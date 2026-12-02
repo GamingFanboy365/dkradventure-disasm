@@ -668,3 +668,9 @@
 0016A990 str_find func             # lstrlib.c: calls match, pushes start/end
 0015FB50 luaO_pushvfstring func    # lobject.c: builds the message piece by piece (luaS_newlstr)
 0016FAB0 Lua_DumpGlobals func      # game helper: 'Globals dump of state 0x%p', 'Table @ 0x%p ...'
+00167C80 forbody func              # lparser.c: called by fornum and forlist
+00166C00 test_then_block func      # lparser.c: called twice by ifstat (if / elseif)
+00166D10 ifstat func               # lparser.c: test_then_block, jump fix-ups ('control structure too long')
+00167670 whilestat func            # lparser.c: re-emits the condition code after the body
+00167AB0 repeatstat func           # lparser.c: block then the 'until' match check
+00163F60 singlevaraux func         # lparser.c: recursive variable lookup, indexupvalue
