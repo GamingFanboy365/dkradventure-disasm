@@ -481,3 +481,44 @@
 001EE150 Net__cCableMonitor__Update func  # Net::cTask slot 2: per-tick work (XNetGetEthernetLinkStatus)
 001D6C90 Tooter__cSoundObjectStream__Load func  # Tooter::cSoundObject slot 1: opens the sound (d:\Sound\music\ddkr2.wma, DirectSoundCreateStream)
 001D8060 Tooter__cSoundObjectSample__ApplyParams func  # Tooter::cSoundObject slot 0xA: pushes volume/pitch/position/distance to DirectSound
+
+# --- engine methods behind the Lua bindings (only caller is the binding) ---
+0003FAA0 cObjectAgent__FreezeControls func      # Agent:FreezeControls
+00079260 cObjectAgent__StoreStartPos func       # Agent:StoreStartPos
+000792D0 cObjectAgent__SetStartNode func        # Agent:SetStartNode
+00016CF0 cObjectAgent__SetScriptAnimControl func  # Agent:AnimateNormally / AnimateUnderScriptControl
+000418B0 cObjectAgent__AttachToVehicle func     # Agent:AttachToVehicle
+00031820 cObjectAgent__Break func               # Agent:Break
+0001D4E0 cObjectAgent__DriveVehicle func        # Agent:DriveVehicle
+00037350 cObjectAgent__EquipWeapon func         # Agent:EquipWeapon
+0003FA20 cObjectAgent__GetHeadPos func          # Agent:GetHeadPos
+0002E9C0 cObjectAgent__PlayAnim func            # Agent:PlayAnim
+000337D0 cObjectAgent__IsAnimFinished func      # Agent:AnimFinished
+000A5CE0 HideObjectDebugPanel func              # Agent/Vehicle:HideDebugPanel
+0001A990 cGameCamera__AddSubject func           # Camera:AddSubject
+00015910 cGameCamera__RemoveSubject func        # Camera:RemoveSubject
+00013A80 CreateScriptCamera func                # Camera.Create
+000AE330 cGameCamera__SetToCamNode func         # Camera:SetToCamNode
+000A2980 DumpObjectTable func                   # Debug.DumpObjectTable
+00091200 cHUD__CreateKeyLocation func           # HUD.CreateKeyLocation
+0008EAB0 cHUD__FlashKeyLocation func            # HUD.FlashKeyLocation
+0008EB00 cHUD__FlashKeyLocationFor func         # HUD.FlashKeyLocationFor
+000B7BC0 HUD_DebugMessage func                  # HUD.DebugMessage
+001865D0 Viewport_GetFadeStatus func            # HUD.GetFadeStatus
+0019D140 Viewport_SetMovieBars func             # HUD.SetMovieBars
+00195AC0 Viewport_RemoveSplashScreen func       # Viewport.RemoveSplashScreen
+0010CAC0 cMission__Start func                   # Mission.StartMission
+0010CB40 cMission__Success func                 # Mission.Success
+000A98E0 ObjectProxy_SetFlashing func           # obj:SetFlashing
+000B7760 Sound_AmbientSetVolume func            # Sound.AmbientSetVolume
+000E5EB0 Sound_MusicStart func                  # Sound.MusicStart
+0010D140 cTrigger__Enable func                  # Trigger:Enable
+000CBA40 cObjectVehicle__SetArmourLevel func    # Vehicle:SetArmourLevel
+000BE460 cObjectVehicle__SetHealth func         # Vehicle:SetHealth
+00158940 lua_gethook func                       # ldebug.c order: gethook, gethookmask, gethookcount
+00158950 lua_gethookmask func
+00158960 lua_gethookcount func
+0015BCF0 lua_getlocal func                      # debug.getlocal
+0015BD90 lua_setlocal func                      # debug.setlocal
+00169990 makemask func                          # ldblib.c sethook
+0016B4D0 luaL_checktype func                    # '%s expected, got %s' (typerror inlined)
