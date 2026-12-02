@@ -1035,12 +1035,17 @@ class Disassembler:
                     elif mn != "push" and ops.split(",")[0].strip() == "ecx":
                         ecx_global = None
             ctor_re = re.compile(r"__ctor(?:_\w+)?$")
+            field_re = re.compile(r"(lea|mov) ecx, (?:dword ptr )?\[(\w+) \+ (0x[0-9a-f]+)\]$")
+            # member fields: (class, offset, lea|mov) -> classes of the known
+            # methods called on that field
+            field_calls = []
             for f in self.sorted_funcs:
                 name = known.get(f)
                 cls = class_of(name) if name else None
                 # register -> class of the object it points to: `this` arrives
                 # in ecx; a constructor returns its object in eax
                 regcls = {"ecx": cls} if cls else {}
+                ecx_field = None
                 for _a, _sz, mn, ops, _raw in self.function_body(f):
                     if mn == "ret":
                         break
@@ -1049,6 +1054,9 @@ class Disassembler:
                         c = regcls.get("ecx")
                         if c and target is not None:
                             seen[target].add(c)
+                        if ecx_field and target is not None:
+                            field_calls.append((ecx_field, target))
+                        ecx_field = None
                         for r in ("ecx", "eax", "edx"):
                             regcls.pop(r, None)
                         tn = known.get(target, "") if target is not None else ""
@@ -1060,6 +1068,13 @@ class Disassembler:
                     if mn == "push":
                         continue
                     dest = ops.split(",")[0].strip() if ops else ""
+                    fm = field_re.fullmatch(f"{mn} {ops}")
+                    if fm and fm.group(2) in regcls and fm.group(2) != "ecx":
+                        ecx_field = (regcls[fm.group(2)], int(fm.group(3), 16), fm.group(1))
+                        regcls.pop("ecx", None)
+                        continue
+                    if dest == "ecx":
+                        ecx_field = None
                     if mn == "mov" and "," in ops:
                         src = ops.split(",", 1)[1].strip()
                         if src in regcls and dest in self.THIS_REGS + ("ecx", "eax"):
@@ -1067,6 +1082,20 @@ class Disassembler:
                             continue
                     if dest in regcls and mn not in ("cmp", "test"):
                         regcls.pop(dest)
+            field_type = {}
+            by_field = collections.defaultdict(set)
+            for key, target in field_calls:
+                c = class_of(known[target]) if target in known else None
+                if c:
+                    by_field[key].add(c)
+            for key, cs in by_field.items():
+                chains = [chain(c) for c in cs]
+                common = [c for c in chains[0] if all(c in ch for ch in chains[1:])]
+                if common:
+                    field_type[key] = common[0]
+            for key, target in field_calls:
+                if key in field_type:
+                    seen[target].add(field_type[key])
             changed = 0
             for g, users in seen.items():
                 if g not in self.funcs or g in self.user_names or g in self.lib_names:
