@@ -64,8 +64,10 @@ Scene                                   cGameWorldViewport__Draw
   World Effects Late, World Effects Post
   HUD
 UpdateNippleServer                      network debug server (devkit hosts)
-Physics Frame Execute
-  DetectAllCollisions, PhysicsExecuteCollisions, PhysicsExecuteMoves
+Physics Frame Execute                   PhysicsFrameExecute (g_pObjectLists)
+  DetectAllCollisions                   PrepareCollisions on each object, then pair tests
+  PhysicsExecuteCollisions              ExecuteCollisions, ApplyGravity, ResolveContacts
+  PhysicsExecuteMoves                   ExecuteMove (cBody::Integrate), PostMove
 Game Update                             object lists, AI, missions, effects
 PreRender
 Vehicles

@@ -1009,3 +1009,20 @@
 00131F60 cList__PushFront func  # intrusive list {head, -, tail, count}; node {next, prev}
 00131F90 cList__PushBack func  # 142 callers
 00131FC0 cList__Remove func  # (node): unlinks, fixes head/tail; 222 callers (was mis-detected as a destructor)
+0032D1B4 g_pObjectLists                    # cObjectLists, allocated under the memory-profiler tag "ObjectLists"
+000A6600 cObjectLists__ctor func  # stores itself in g_pObjectLists; several object lists (+0x00, +0x20, +0x40, ...) and a mutex (+0xC8)
+000890F0 PhysicsFrameExecute func  # the "Physics Frame Execute" profiler scope: DetectAllCollisions, PhysicsExecuteCollisions, PhysicsExecuteMoves
+000A5D60 cObjectLists__DetectAllCollisions func  # calls cObjectPhysical::PrepareCollisions (slot 0x1F) on each object, then pairwise collision detection
+000A5470 cObjectLists__ExecuteCollisions func  # (dt): for each awake physical object: ExecuteCollisions, ApplyGravity, ResolveContacts (slots 0x20-0x22)
+000A5510 cObjectLists__ExecuteMoves func  # (dt): for each awake physical object: ExecuteMove, PostMove (slots 0x23, 0x24)
+00024D80 cObjectPhysical__PrepareCollisions func  # slot 0x1F: before detection; characters reset their body's contact list (cBody slot 6)
+00024D90 cObjectPhysical__ExecuteCollisions func  # slot 0x20 (dt): forwards to the body (cBody slot 0xC)
+00024DA0 cObjectPhysical__ApplyGravity func  # slot 0x21 (dt): force += gravity * mass (cBody slot 0xD; vehicle components do it themselves)
+00024DB0 cObjectPhysical__ResolveContacts func  # slot 0x22 (dt): cBody slot 0xE walks the contact list
+00024DC0 cObjectPhysical__ExecuteMove func  # slot 0x23 (dt): integrates the body (cBody slot 9) and moves the collision skin
+00024DD0 cObjectPhysical__PostMove func  # slot 0x24: characters copy the body's position/orientation back to the model
+00145620 Dyne1__cBody__ResetContacts func  # slot 6: clears the contact list (+0x1C4..+0x1D4)
+00148010 Dyne1__cBody__ExecuteCollisions func  # slot 0xC (dt)
+001451E0 Dyne1__cBody__ApplyGravity func  # slot 0xD: unless static (+0x1F0 == 2), force (+0xE8) += gravity vector (0x323BD8) * mass (+0x118)
+00148410 Dyne1__cBody__ResolveContacts func  # slot 0xE (dt): iterates the contacts (+0x1C4)
+001473B0 Dyne1__cBody__Integrate func  # slot 9 (dt): advances position and orientation
