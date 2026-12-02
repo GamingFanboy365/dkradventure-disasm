@@ -601,3 +601,21 @@
 00185F10 StringTable_Lookup func           # '! Not In String Table !'
 00214021 acos func                         # CRT math, 'acos' for _matherr
 002140ED asin func                         # CRT math, 'asin' for _matherr
+
+# --- file loaders around a named serialiser ---
+0017B260 Oats__cSerialiseXML__dtor func       # called after Close by every XML loader
+0001E680 LoadCharacterMovementFile func       # -> LoadCharacterMovementXml
+0001F4B0 LoadCharacterAnimalFile func         # -> LoadCharacterAnimalXml
+0001FDD0 LoadCharacterAnimationFiles func     # -> LoadCharacterAnimationXml + LoadCharacterSubAnimationXml
+0004DB00 RegisterDebugConfigTweaks func       # 'DebugConfig' through cSerialiseTweakVar -> cDebugConfig_Serialise
+0004EE30 LoadUserXml func                     # '/User.xml'
+00062240 LoadFireEffects func                 # -> ParseFireEffect
+000622B0 LoadSmokeStackEffects func           # 'SmokeStack' -> ParseFireEffect
+000C4D90 LoadVehicleHandling func             # -> ParseVehicleHandling
+000CD0C0 LoadVehicleRenderParams func         # RenderParams: MultiPassFadeStart/End, FresnelMin/Max
+000F2290 LoadProjectileBlueprints func        # 'Projectiles' -> Serialise_ProjectileBlueprint
+000F2820 LoadSoundDatabaseXml func            # 'Sound' -> ParseSoundDatabase
+0009A6A0 LoadTribes func                      # Tribes, maxTribes, Tribe, Name
+0009AA10 LoadTribeHostility func              # Tribes: Tribe, Name, Hostility
+001151D0 LoadComplexObject func               # 'ComplexObject'
+0013A1A0 LoadVertexAnim func                  # VertexAnim: mType, mName
