@@ -620,7 +620,7 @@
 0006F0F0 MetallicaFX__cSnowBox__Render func  # cFloaterBox_Base slot 1: draws the sprites (ColourToARGBOverbright, sprite batch)
 0006B5B0 MetallicaFX__cSnowBox__Update func  # cFloaterBox_Base slot 4: moves the flakes (dt, wind, wrap)
 00053580 MetallicaFX__cFX_ParticleEmitter__Update func  # cFX_EffectBase slot 3: emits and advances particles (moderate)
-0007E700 cGameWorldBuilder__Build func  # the world-load job (cGameWorldBuilder slot 1 tail-jumps here with the cGameWorldResources): 'EnvironmentDatabase::Load' (LoadWorldSettings), Terrain_CreatePools, 'SoundMan::LoadEnv', the .heat (Environment_LoadPhysicalWorld)
+0007E700 cGameWorldBuilder__Build func  # the world-load job (cGameWorldBuilder__Run tail-jumps here with the cGameWorldResources): 'EnvironmentDatabase::Load' (LoadWorldSettings), Terrain_CreatePools, 'SoundMan::LoadEnv', the .heat (Environment_LoadPhysicalWorld)
 000ED190 cObjectWeapon__ctor func  # cObjectPhysical::ctor, stores cObjectWeapon vftable, Dyne1 body, collision skin
 000EDB10 cObjectProjectile__ctor func  # called by the Alpha/Opaque ctors; cObjectPhysical::ctor, Dyne1 body, collision skin
 00176990 Oats__cSerialiseXML__BeginIndexedGroup func  # element with a running index: Camera, Node, Field0, Trigger...
@@ -1690,3 +1690,10 @@
 0015D860 auxgetinfo func  # ldebug: lua_getinfo's option switch: funcinfo ('S'), currentline, nups, getfuncname ('global', ...)
 00214021 acos_common func  # CRT: x87 acos body; acos falls into it, _CIacos jumps to it
 002140ED asin_common func  # CRT: x87 asin body; asin falls into it, _CIasin jumps to it
+00075320 cStateTimeOfDayScreen__PopulateList func  # 'Morning', 'Midday', 'Night' list items (func_001969F0); from Activate
+00075570 cStateStartPositionScreen__PopulateList func  # 'Start Position 1'..'Start Position 3' list items; from Activate
+00076350 cStateWeaponDealerScreen__OnBuy func  # from HandleMessage: buys the selected weapon, refreshes the screen, focus back on 'ID_BUY'
+000985E0 cMissionResources__Reload func  # reloads the world's track net (Worlds/<name>/<name>.aid, 'cTrackNet::Load') and its scripts (LoadWorldScripts); cEnvReloader job
+0021038C Xapi_FindDashboard func  # tries 'd:\dashupdate.xbe', 'y:\xboxdash.xbe', 'y:\XODash\xonlinedash.xbe'; unreferenced
+0007FFF0 cGameWorldBuilder__Run func  # OddJob::cJob slot 1: tail-jumps to cGameWorldBuilder__Build with g_pGameWorldResources
+000999F0 cEnvReloader__Run func  # OddJob::cJob slot 1: tail-jumps to cMissionResources__Reload with g_pMissionResources
