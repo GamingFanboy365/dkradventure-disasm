@@ -1357,3 +1357,46 @@
 001F5E60 Profiler_DumpToFile func        # debug action DumpProfile
 001F5040 Profiler_Reset func             # debug action ResetProfile (called for both profilers)
 00112240 NetPeer_PrintState func         # 'Peer State: %s' from the peer-state table (Waiting for Net ID, Lobby, ...)
+# cEnumTable descriptors {entries, count} (names from their contents)
+0031A2E0 g_enumCameraCoordSys          # World, Subject, Camera
+0031A2EC g_enumVehicleCameraMode       # FollowNear, FollowFar
+0031AF60 g_enumCharacterName           # Dan, Beckett, ... (20)
+0031AF6C g_enumAnimWrap                # Wrap, Clamp
+0031AF78 g_enumAnimInterp              # Lerp, SLerp
+0031AF84 g_enumAnimDirection           # Forward, Reverse
+0031AF9C g_enumAnimReleaseIks          # Release No/Arm/Body/Leg/All Iks, ForceRelease ...
+0031AFA8 g_enumAnimStripTranslation
+0031AFB4 g_enumAnimStripRotation
+0031AFC0 g_enumAnimBodyPart            # FullBody, 1, RightSide, UpperBody
+0031B85C g_enumDebugAction             # g_DebugActionNames, 27 entries
+0031B868 g_enumDebugLineFilter         # None, All, Vehicles, Agents, PhysicalObjects, Near, Far, Active, Inactive
+0031B880 g_enumUserType                # Coder, Artist, Designer, Tester, Publisher, SelfTest, EndUser
+0031BD68 g_enumSurfaceType             # 30 physical surfaces
+0031BDBC g_enumWeaponEffectTrigger     # Fire, CeaseFire, Reload
+0031BDC8 g_enumFXType                  # MultiEffect, ParticleEmitter, Flash, Fire
+0031C9F0 g_enumPOIType                 # Race, DeathMatch, BountyHunt
+0031DC38 g_enumDebugFont               # Fonts/Debug, DamageSmall, DamageMed
+0031E784 g_enumObjectType              # Object, Agent, Physical, Vehicle, ...
+0031E7B0 g_enumAgentBehaviour          # Idle ... NVidiaChase
+0031F0A4 g_enumMovieBars               # Off, Grow, Shrink, On
+0031FA18 g_enumVehicleType             # Bike ... Flier
+0031FD34 g_enumAgentMessage            # FRONTAL_*, CEREBELLUM_FirePrimary
+00320350 g_enumSoundReverb             # None, ReverbSmall, ReverbLarge (unused)
+00320688 g_enumExplosionSoundType      # BulletImpact, Explosion
+00320958 g_enumWeaponFireMode          # DirectFire, HighArc, Dropped
+00320964 g_enumHardPointType           # Primary, Secondary, Rear, Turret
+00320970 g_enumCharacterWeapon         # Handgun, Shotgun, AK47, RocketLauncher
+0032097C g_enumVehicleGun              # LMGUN, HMGUN, MLAUNCHER, MINIGUN (unused)
+00320988 g_enumProjectileGuidance
+00320994 g_enumProjectileFuse
+003209A0 g_enumProjectileVisual
+003209AC g_enumProjectileDamage
+00321350 g_enumInventoryItem           # Binoculars, Medikit, Wrench
+00321698 g_enumTriggerMarker           # SalvageYard, WeaponDealer
+003216A4 g_enumNetPeerState
+0032465C g_enumFrontEndButton          # Right, Left, Up, Down, Select, Cancel, Circle-RED, ...
+0032730C g_enumArchiveCompression      # none, zlib, lzss, lzhuf
+00327AA0 g_enumTweakVarType            # Unknown, VoidPtr, bool, u32, ... cMatrix44, cPlane, cSphere
+00327D40 g_enumXboxButton              # XB_BUTTON_*
+00327D4C g_enumDeviceAxis              # DEVICE_AXIS_*
+00328058 g_enumObjectComponentType     # Animated, Dynamic
