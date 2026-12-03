@@ -350,9 +350,11 @@ look like test exports rather than real racing lines.
   `Grassy_Ring`, `Palms_pair`, `Weeds`, `Dandelion_flower`, `Dandelion_seed`
   and `GEN_Crate_Collision`. None of them appear in the level's instance model
   table (`Mission1/Instances/models.xml`). A **start sign** model existing at
-  all points to a planned race start line. *(Veggie/foliage placement uses a
-  separate table, so some of the plants may still be scattered through it;
-  unverified.)*
+  all points to a planned race start line. The foliage tables do not use
+  them either: both NRhino `veggies.xml` files list two patches, both the
+  `nrhino-palm` sprite, and foliage is drawn as sprites, not models. No other
+  file in the three archives and nothing in the executable names these
+  models (only `Weeds` uses the dandelion *textures*).
 - Models that *are* placed in NRhino, for reference: palms, coconut, treasure
   `chest`, prickly pear, aloe, `ENV03_Arch`, canyon rock, `Stone_Head`,
   `Jungle_Gates`, `clam`, `Hut`, a pirate `Galleon`, and `Barrel_Diddy` (a
@@ -597,7 +599,8 @@ asset fails to load), `clip.bog`, `Seethru.bog`, `white.bog`, and
       HUD (`cHUDCarWeapons`, and `cHUDPlayerHealth` with vehicle health and
       armour bars), and `LoadVehicleModels` loads a different set of cars
       (see [Vehicles](#vehicles-archiveimpvehicles)).
-- [ ] Check the veggie/foliage tables for the NRhino plants listed as unplaced.
+- [x] Check the veggie/foliage tables for the NRhino plants listed as unplaced
+      (they are not there; see [section 3](#3-unused-diddy-kong-racing-adventure-content)).
 - [ ] Work out the `.bac`, `.bog`, `.rom` and `.pingu` formats so the unused
       models and animations can be previewed.
 - [ ] Test on hardware or an emulator what a missing environment archive does
