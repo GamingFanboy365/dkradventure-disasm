@@ -128,6 +128,23 @@ poses shows who they were made for:
   `newAnims/mean_walk_run_ak_recoil` (body squash on a hit or a hoof
   impact).
 
+**Clips no setup file plays.** The game finds clips only through
+`Setup/CharacterAnimation.xml` and `CharacterSubAnimation.xml` (an
+`ANIM_*` slot per character with a `FileName`); the executable names no
+clip. Together they reference 81 files. The other 146 are never loaded:
+
+| Folder | Unreferenced | Notes |
+|---|---|---|
+| `GogglesAnims` | all 38 | no character section uses the folder |
+| `TestAnims` | all 8 | |
+| `newAnims` | 97 of 158 | the `Male` section fills its 64 slots from 53 clips (`mean_walk` alone fills five strafe slots). Unused: the directional pistol sets (`walk_`/`run_pistol_{forward,backward,left,right}_{aim,fire,ready,reload}`, the one-handed `_get_hit_left`/`_right` and `_reload` variants), the AK and shotgun walk/run/recoil sets, `walk_normal_*`/`run_normal_*` strafes, three deaths (`death_explosion_up`, `death_front_multiple_hits`, `death_front_shotgun`) and seven **run-over** reactions (`runover_front_over_bonnet`, `_under_roll`, `_left_spin`, ...; only the plain `runover` is used) |
+| `SquawAnims` | `old idle`, `run` | the Squaw has a **run** clip, but its section has only the four slots the other animals use (walk, trot, gallop, idle) |
+| `BisonAnims` | `old idle` | |
+
+The clips that *are* referenced still describe the car game: the `Male`
+slots include getting into a Mustang, Humvee, big rig, monster truck and
+dune buggy, onto an ATV and a dirt bike, bailing out, and RPG aiming.
+
 ### Music (`archive.imp:/Sound/Music/`)
 | File | Notes |
 |---|---|
