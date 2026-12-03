@@ -403,6 +403,39 @@ the four `renosub_*` blocks and `Bridge_SmlConcrete_W` are not placed. In
 `Worlds/Generic/`, `PylonWires` is placed by neither world (NRhino places
 only `water`).
 
+### Shared models that neither world places (`Worlds/Generic/Models/`)
+`Worlds/Generic/` is shared by both worlds (it is in all three archives).
+Its `Models/` folder holds 51 models by base name. The instance tables
+name them by their source folders, `..\Generic\SmallModels\<name>.clm` and
+`Generic\ComplexModels\<name>.clm`, which the disc flattens into one
+`Models/` folder. 17 are placed: `Barrel_Diddy` in NRhino, and in SRhino
+`Burnt_Bus`, `Crate_Wooden`, `Destructable_Fence`, `Destructable_Fence_Lrg`,
+`Lamp_Post`, `LockUpDoor`, `Pylon_01`, `TrafficLights`, `WaterTower_Support`,
+`WaterTower_Tank`, `dumpster`, `van_wreck`, `wreck1` and the animated
+`Turbine` (`TurbineBase` + `TurbineBlades`, SRhino's only complex object).
+`MuzzleFlash1` and `MuzzleStar1` are used by the weapon effects
+(`MuzzleFlash.xml`, `FX.xml`).
+
+The other 32 are placed by neither world and named by nothing in the
+executable:
+
+| Group | Models |
+|---|---|
+| Race-track dressing (`Dyn_` = breakable) | `Dyn_CrashBarrier_01`, `Dyn_CrashBarrier_02`, `Dyn_Fence_Rally_Lrg`, `Dyn_Sign_01_Ahead`, `Dyn_Sign_01_DeadEnd`, `Dyn_Sign_01_LeftTurn`, `Dyn_sign_01_TurnRight`, `Tyre_Lrg` |
+| Wasteland props | `Barbed_Coil`, `Barrel_01`, `Crate_01`, `Crate_wood`, `GarbageCan`, `Telegraph_pole`, `antenna`, `Destructable_Chainlink`, `Destructable_Chainlink_LRG`, `PylonWires` (`.row`) |
+| Complex objects (`.xml` + parts) | `BurningBarrel` (a barrel with a `BarrelFire` effect; part `BurningBarrelBarrel`), `WaterTower` (a tank on four legs that can be knocked off: `WaterTowerTank`, `WaterTowerleg1`–`4`), `windmill` (`windmillBase`, `windmillArm`, `windmillRotor`; the arm swings 0–90° back and forth and the rotor spins) |
+| Test pieces | `Ball_Test` (a ball 2.6 units across), `dome` |
+
+A complex object's parts are files named after the object plus the
+component name from its `.xml` (`windmill` + `Arm` = `windmillArm`). The
+placed `WaterTower_Tank`/`_Support` pair is a static replacement for the
+breakable `WaterTower`. `GarbageCan`, `antenna` and `Destructable_Chainlink`
+do turn up in other files, but not as placements: `antenna` and
+`Destructable_Chainlink` are part names inside SRhino models
+(`Canyon_RadioShack`, `Deathmatch_Gates`), and `ls\GarbageCan.clm` is a
+leftover string in the padding of an SRhino instance file
+(`srhino0013.bin`), from an older table that did place it.
+
 ---
 
 ## 3. Unused Diddy Kong Racing Adventure content
