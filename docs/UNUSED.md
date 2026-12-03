@@ -223,10 +223,16 @@ At level start, `InitEnvironmentArchive` takes the environment ID from the
 race config and opens `<archive name>.bin/.imp`. Only `nrhino` and `srhino`
 exist on the disc.
 `OpenArchiveFileSystem` tries `/<name>.bin` and then `/<name>.xml`; if
-neither exists it returns no archive, and `InitEnvironmentArchive` does not
-check for that: it carries on loading the world with nothing mounted, so
-every world file is then missing. What that does on screen is still
-untested.
+neither exists it returns no archive. `InitEnvironmentArchive` copes with
+that (it only skips setting the archive's search mode), but the loaders
+after it do not: `LoadCharacterPool` opens `Worlds/<name>/CharacterPool.xml`
+by calling straight into the environment archive object. **Tested in xemu**
+with the developer settings and `Environment="Desert"`: the archive comes
+back NULL, `LoadCharacterPool` reads its vtable through the null pointer,
+the CPU takes a page fault, and the game freezes on the "Loading" screen
+for good. Any of the menu buttons for a missing level (Rhino, ATVX, Mad
+Max, Nevada, Colorado, San Fransico, Test Level) would end the same way if
+the level select were reachable.
 
 | ID | Name | Archive | On disc? | In the menu? |
 |---|---|---|---|---|
@@ -644,5 +650,7 @@ asset fails to load), `clip.bog`, `Seethru.bog`, `white.bog`, and
 - [x] Work out the `.bac`, `.bog`, `.rom` and `.pingu` formats so the unused
       models and animations can be previewed (all four parse every file in
       the archives; see [FORMATS.md](FORMATS.md) and `tools/assets.py`).
-- [ ] Test on hardware or an emulator what a missing environment archive does
-      (Rhino / ATVX / Mad Max buttons).
+- [x] Test on hardware or an emulator what a missing environment archive does
+      (Rhino / ATVX / Mad Max buttons): it crashes on a null pointer in
+      `LoadCharacterPool` and the game hangs on "Loading" (see
+      [the environment list](#the-environment-list-in-the-code)).

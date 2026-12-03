@@ -1670,3 +1670,4 @@
 001CC2B0 Store__cFileSystemArchive__PushSearchMode func  # (mode) onto the stack at +0x124/+0x128: bit 0 set = loose files before the archive, bit 1 set = no fallback; InitFileSystems/InitEnvironmentArchive push 2 on a CD host, else 0 (TryArchiveFirst) or 1
 001CC2E0 Store__cFileSystemArchive__PopSearchMode func
 001CC300 Store__cFileSystemArchive__GetSearchMode func
+0032D1EC g_pGameWorldResources  # cGameWorldResources (cStateLoadGameWorld), set by InitEnvironmentArchive; +4 = the environment archive (NULL when <name>.bin is missing), read unchecked by LoadCharacterPool
