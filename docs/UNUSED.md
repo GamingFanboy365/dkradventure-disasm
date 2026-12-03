@@ -527,6 +527,18 @@ asset fails to load), `clip.bog`, `Seethru.bog`, `white.bog`, and
   shipped by mistake in the archive. The six language string tables beside
   them (`text_en_GB/en_US/de/fr/it/es.txt`) each contain only a single `NONE`
   entry; localisation was never started.
+- **Assertion text without the asserts.** About 500 strings in `.rdata`
+  are referenced by nothing: the messages of asserts and debug logs that
+  were compiled out of this build but whose text the linker kept. Besides
+  plain checks ("Vehicle pool full", "A blueprint list cannot be empty",
+  the front end's long trace of display-manager events) they include
+  "Make your Wahoo collision geometry smaller you muppet.",
+  "Memory leak Pete !", "Where's my vehicle", "Oi, you haven't associated
+  a string object with this message type yet" and "Not implemented, be my
+  guest!". The file system's "Archive must be .bin or .xml" and "`%s'
+  should have exactly one Directory object at root level" show that an
+  archive could also be a loose `.xml` directory description, which is why
+  `OpenArchiveFileSystem` tries `.xml` after `.bin`.
 - `Worlds/Generic/GameLib.lua`: the shared Lua library, including helpers
   for random characters, vehicles and vehicle weapons.
 - **Default player names**: network players get placeholder names
