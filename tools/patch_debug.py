@@ -18,6 +18,13 @@ Patches
                             "Nipple" network debug server, which may expect a
                             PC tool to connect.  Untested; use only if the
                             first patch is not enough.
+  level-select    (--level-select) cStateMainMenu::HandleMessage: Single
+                            Player pushes the front end's unused level-select
+                            state (cStateSinglePlayerMain, through the same
+                            state-machine request the Multiplayer button
+                            uses) instead of starting NRhino.  Only NRhino
+                            and SRhino exist on the disc; the other levels
+                            hang on "Loading" (see docs/UNUSED.md).
 
 Note: the RSA header signature is not (and cannot be) updated.  The original
 is already signed with development keys, so it only runs on setups that
@@ -40,6 +47,12 @@ PATCHES = {
                        "LoadDebugXml: always read Debug.xml (jne -> nop nop)"),
     "devkit": (0x00125B0C, bytes.fromhex("00000000"), bytes.fromhex("ffffffff"),
                "ParseHostCommandLine: default g_HostType = -1 (devkit) instead of 0 (cd)"),
+    # mov ecx,[g_pPlayerProfile]; push 10; call SetEnvironment; mov ecx,esi; call StartGame
+    # -> nop nop; mov eax,[g_pFrontEndResources]; push [eax+0Ch] (single-player state);
+    #    mov ecx,[esi+4] (cGameSM); push 3 (push state); call cGameSM__QueueRequest
+    "level-select": (0x00073FD6, bytes.fromhex("8b0d08d232006a0ae82d97ffff8bcee846e6ffff"),
+                     bytes.fromhex("9090a150e33200ff700c8b4e046a03e8b60a0200"),
+                     "cStateMainMenu: Single Player opens the hidden level select"),
 }
 
 
@@ -53,6 +66,8 @@ def main():
     ap.add_argument("xbe")
     ap.add_argument("-o", "--out", default="build/default_debug.xbe")
     ap.add_argument("--devkit", action="store_true", help="also apply the devkit-host patch")
+    ap.add_argument("--level-select", action="store_true",
+                    help="also make Single Player open the hidden level select")
     ap.add_argument("--debug-xml", metavar="IN",
                     help="also write a usable copy of the disc's Debug.xml next to the output: "
                          "trailing sector junk removed, TryArchiveFirst=Yes")
@@ -66,7 +81,8 @@ def main():
         return 1
     x = xbelib.parse(bytes(data))
 
-    chosen = ["read-debug-xml"] + (["devkit"] if a.devkit else [])
+    chosen = ["read-debug-xml"] + (["devkit"] if a.devkit else []) + \
+        (["level-select"] if a.level_select else [])
     touched = set()
     for name in chosen:
         va, old, new, desc = PATCHES[name]

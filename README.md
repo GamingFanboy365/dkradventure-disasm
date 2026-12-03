@@ -20,14 +20,14 @@ Adventure**, a GameCube Diddy Kong Racing sequel that was never made.
 ## Progress
 
 <!-- progress:start -->
-**Overall completion: 37.49%** `███████░░░░░░░░░░░░░`
+**Overall completion: 37.50%** `████████░░░░░░░░░░░░`
 
 | Area | Classified | Named | Class known | Completion | Functions named |
 |---|---|---|---|---|---|
-| Game code (.text) | 99.82% | 40.00% | 11.11% | **45.55%** | 6,075 / 24,723 |
+| Game code (.text) | 99.82% | 40.02% | 11.11% | **45.57%** | 6,083 / 24,723 |
 | XDK libraries | 83.24% | 10.57% | 0.00% | **10.57%** | 533 / 3,977 |
-| **All code** | 95.76% | 33.21% | 8.55% | **37.49%** | 6,608 / 28,700 |
-| **Code that runs** (seen in xemu) | — | 47.17% | 10.56% | **52.45%** | 2,274 / 5,738 |
+| **All code** | 95.76% | 33.23% | 8.55% | **37.50%** | 6,616 / 28,700 |
+| **Code that runs** (seen in xemu) | — | 47.20% | 10.55% | **52.48%** | 2,278 / 5,738 |
 
 *Code that runs* = functions observed executing in xemu (`config/coverage.txt`, from `tools/coverage.py`). 
 *Classified* = code-section bytes that are either decoded instructions or data the code refers to (padding excluded); the rest is still unknown. *Named* = function bytes with a real name. *Class known* = the class a function belongs to is known (virtual functions from RTTI, other methods from `this` calls), but not what it does. *Completion* = named + ½ class-known, by bytes. Regenerate with `make progress`.
@@ -134,7 +134,7 @@ Names are applied in this priority order:
 | `tools/assets.py` | Converts extracted assets: textures (`.bog`) to DDS/PNG, models (`.pingu`, `.rom`) to OBJ, characters to skinned, animated glTF (`.bac` clips), wave banks (`.xwb`) to WAV, terrain to OBJ + heightmaps, collision meshes to OBJ, sprite atlases to PNGs |
 | `tools/coverage.py` | Turns xemu `-d in_asm` logs into `config/coverage.txt` (which functions ran) |
 | `tools/make_retail.py` | Re-encodes the entry point/import table for retail kernels and writes a shareable `.bps` patch (unverified; needs a signature-skipping BIOS) |
-| `tools/patch_debug.py` | Makes a developer-mode copy of the executable (reads `Debug.xml` on disc boots) |
+| `tools/patch_debug.py` | Makes a developer-mode copy of the executable (reads `Debug.xml` on disc boots; `--level-select` restores the hidden level select) |
 | `tools/progress.py` | Progress metrics; updates the table above |
 | `tools/luadoc.py` | Generates `docs/LUA_API.md` |
 | `tools/archive.py` | List/extract the `.bin`/`.imp` archives (with LZSS); raw files only, no format conversion yet |

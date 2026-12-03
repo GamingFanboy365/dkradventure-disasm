@@ -38,6 +38,7 @@ such as xemu, or a modified console.
 |---|---|
 | `read-debug-xml` (always) | `LoadDebugXml` no longer skips on disc boots, so `Debug.xml` is applied |
 | `devkit` (`make debug-xbe DEVKIT=1`) | the game believes it is on a development kit; this also enables debug panels and the "Nipple" network debug server, which may wait for a PC tool to connect. *Experimental.* |
+| `level-select` (`--level-select`) | the main menu's Single Player button opens the hidden level select (`cStateSinglePlayerMain`) instead of starting NRhino. **Verified in xemu**: with the disc's own files it shows *Rhino, Nintendo, Sony, ATVX, Mad Max*, and *Sony* loads SRhino from the menu. Levels whose archive is not on the disc hang on "Loading". |
 
 The tool refuses to run on anything but the known `default.xbe` (SHA-1
 check), checks the original bytes at each patch site, and recomputes the

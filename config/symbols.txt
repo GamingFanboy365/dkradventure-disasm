@@ -1671,3 +1671,13 @@
 001CC2E0 Store__cFileSystemArchive__PopSearchMode func
 001CC300 Store__cFileSystemArchive__GetSearchMode func
 0032D1EC g_pGameWorldResources  # cGameWorldResources (cStateLoadGameWorld), set by InitEnvironmentArchive; +4 = the environment archive (NULL when <name>.bin is missing), read unchecked by LoadCharacterPool
+0032E350 g_pFrontEndResources  # cFrontEndResources (0x14 bytes): +8 cStateMainMenu, +0xC cStateSinglePlayerMain (the hidden level select), +0x10 cStateMultiplayerMain
+0032E6D8 g_StateFrontEnd  # static cStateFrontEnd object (StaticInit at 0x229760)
+0006C3B0 cFrontEndResources__ctor func  # sets g_pFrontEndResources
+0006D450 cFrontEndResources__CreateMenuStates func  # new cStateMainMenu, cStateSinglePlayerMain (+0xC), cStateMultiplayerMain (+0x10, g_pStateMultiplayerMain)
+0006AD80 cFrontEndResources__GetMainMenu func  # +8; unreferenced
+0006AD90 cFrontEndResources__GetSinglePlayerMain func  # +0xC; unreferenced: the Single Player button was hard-wired to NRhino instead (patch_debug.py --level-select restores the push)
+0006ADA0 cFrontEndResources__GetMultiplayerMain func  # +0x10; pushed by the main menu's Multiplayer button
+0006AE60 cStateFrontEnd__GetGameModePtr func  # +0x14: the main menu writes 1 (single player) or 2 (multiplayer)
+00094AA0 cGameSM__QueueRequest func  # (op, state): appends {op, state} at +0x4C (count +0x9C); op 3 = push, 4 = pop, 0 = used for the loading screen, 5 = clear the queue
+00072630 cStateLayer__StartGame func  # queues pop, cStateLoadingScreen (op 0), cStateUnloadFrontEnd (push); from the main menu and the level select

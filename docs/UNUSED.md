@@ -268,14 +268,27 @@ appears twice in the archive table (an alias for ID 9).
 **Neither is ever shown.** The main menu's Single Player button
 (`cStateMainMenu__HandleMessage`) calls `cPlayerProfile__SetEnvironment(10)` and
 goes straight on, so Single Player always loads **NRhino**, the "Nintendo"
-world. The state that owns the level-select layers,
+world. The front end still builds the level-select state and keeps a
+getter for it, `cFrontEndResources__GetSinglePlayerMain`, which nothing
+calls; its neighbour `GetMultiplayerMain` is what the Multiplayer button
+pushes. So Single Player most likely pushed the level select the same way
+before it was hard-wired to NRhino for the demo.
+
+**Restored (verified in xemu):** `tools/patch_debug.py --level-select`
+changes the Single Player button to push that state. With the disc's own
+files the "SINGLE PLAYER" screen appears with *Rhino, Nintendo, Sony, ATVX*
+and *Mad Max* (`LAYER_SINGLE_SALES`, since `SalesPitch` is on by default),
+and **Sony loads SRhino straight from the menu**. Rhino, ATVX and Mad Max
+have no archive on the disc and hang on "Loading" (see the environment
+list above). The state that owns the level-select layers,
 `cStateSinglePlayerMain`, is constructed by the front end but never entered:
 its `Enter` and `HandleMessage` did not run once in the xemu sessions, where
 Single Player was chosen each time.
 
 This means **SRhino, the larger "Sony" world, cannot be reached from the
-menus at all.** It loads with the developer settings described in
-[DEBUG.md](DEBUG.md) (`SkipFrontend="Yes"`, `Environment="SRhino"`). In xemu
+menus of the unmodified game.** It loads with the developer settings
+described in [DEBUG.md](DEBUG.md) (`SkipFrontend="Yes"`,
+`Environment="SRhino"`), or from the restored level select above. In xemu
 it starts with the player as the rhino, not riding it, which matches its
 script, where the `Ride` line is commented out.
 
@@ -638,8 +651,10 @@ asset fails to load), `clip.bog`, `Seethru.bog`, `white.bog`, and
 
 ## To investigate
 
-- [ ] Find the level-select dispatch in the disassembly and see whether the
-      missing levels can be reached (and what happens when you pick one).
+- [x] Find the level-select dispatch in the disassembly and see whether the
+      missing levels can be reached (and what happens when you pick one):
+      `patch_debug.py --level-select` restores the screen; SRhino loads,
+      the levels without an archive hang on "Loading".
 - [x] Check whether `SalesPitch="Yes"` changes anything besides the menu
       layer. It does: with it off, `LoadHUD` also creates the car-combat
       HUD (`cHUDCarWeapons`, and `cHUDPlayerHealth` with vehicle health and
