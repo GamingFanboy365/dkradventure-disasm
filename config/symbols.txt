@@ -1185,3 +1185,30 @@
 001C85B0 Store__cFileAsyncITOSync__EndReadAlloc func    # slot 0B -> ReadAlloc
 001C85E0 Store__cFileAsyncITOSync__BeginWrite func  # slot 0C
 001C8610 Store__cFileAsyncITOSync__EndWrite func    # slot 0D -> Write
+# Store::cFileSystem interface (worked out from cFileSystemHost, which maps each slot onto an XAPI call)
+001D0D80 Store__cFileSystemHost__Exists func       # slot 1: (path) FindFirstFile + FindClose
+001D1160 Store__cFileSystemHost__DeleteFile func   # slot 2: (path)
+001D11C0 Store__cFileSystemHost__CreateDirectory func  # slot 3: (path), skipped if it already exists
+001D1250 Store__cFileSystemHost__RemoveDirectory func  # slot 4: (path)
+001D12A0 Store__cFileSystemHost__Open func         # slot 5: (path, mode, flags) -> new file object (via g_pFileSystemSuper slot 5 for all mounts)
+001CE3E0 Store__cFileSystem__NormalisePath func    # slot 9: separators
+001D1420 Store__cFileSystemHost__GetFreeSpace func # slot 0D: int64 (the host reports 0x17FFFFFFF)
+001D0E00 Store__cFileSystemHost__ReadHandle func   # slot 0F: (handle, buf, size)
+001D0E60 Store__cFileSystemHost__WriteHandle func  # slot 10: (handle, buf, size)
+001D0ED0 Store__cFileSystemHost__SeekHandle func   # slot 11: (handle, int64 offset, origin)
+001D0F50 Store__cFileSystemHost__TellHandle func   # slot 12
+001D0FA0 Store__cFileSystemHost__GetHandleSize func  # slot 13
+001D1000 Store__cFileSystemHost__CloseHandle func  # slot 14
+001D10D0 Store__cFileSystemHost__MakeHostPath func # prefixes the host root
+# XAPI (kernel32-style wrappers over the Nt* kernel calls)
+0020D647 FindFirstFileA func     # NtOpenFile + NtQueryDirectoryFile
+0020D36A CloseHandle func        # NtClose
+0020E412 DeleteFileA func        # NtOpenFile (non-directory) + NtSetInformationFile (delete)
+0020E857 RemoveDirectoryA func   # NtOpenFile (directory) + NtSetInformationFile (delete)
+0020E7EB CreateDirectoryA func   # NtCreateFile
+0020E2AF GetFileAttributesA func # NtQueryFullAttributesFile
+0020D7A5 ReadFile func           # NtReadFile (+ wait)
+0020D892 WriteFile func          # NtWriteFile (+ wait)
+0020D9EC SetFilePointer func     # NtQueryInformationFile / NtSetInformationFile position
+0020DD86 GetFileSizeEx func      # NtQueryInformationFile
+0020E1CE GetFileSize func
