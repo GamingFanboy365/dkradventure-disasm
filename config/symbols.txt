@@ -1521,7 +1521,7 @@
 00159A20 reallymarkobject func  # lgc: set mark bit, switch on GC type 5..9
 0015C9F0 callGCTM func  # lgc: allowhook = 0, runs __gc for each object in tmudata
 0015C910 checkSizes func  # lgc: shrink the string table (luaS_resize) and buffer when under a quarter used
-0015CB10 luaC_collectgarbage func  # lgc: mark (GCState on the stack), sweep, checkSizes, callGCTM
+0015CB10 mark func  # lgc mark(): GCState on the stack, markstacks, propagatemarks, clear weak tables, separate udata, marktmu
 0015C890 propagatemarks func  # lgc: pops the gray list, traversetable / traverseclosure / ...
 0015C710 traversetable func  # lgc
 00159CB0 traverseclosure func  # lgc
@@ -1537,3 +1537,14 @@
 00169F20 matchbracketclass func  # lstrlib: [^...] sets with %-escapes and ranges
 001691E0 adjuststack func  # lauxlib: concatenates luaL_Buffer stack pieces (lvl at +4, L at +8)
 00165790 leaveblock func  # lparser: pops fs->bl, OP_CLOSE (33) for upvalues, patch break list
+00161070 lua_newuserdata func  # lapi: luaC_checkGC inlined (mark, sweep, checkSizes, callGCTM), luaS_newudata, push (tag 7), returns u + 1
+001606F0 luaS_newudata func  # lstring: header 0x10 + size ("memory allocation error: block too big"), tag 7, default metatable, rootudata list
+0015A070 markstacks func  # lgc: registry, globals, then every thread stack
+00159FC0 cleartablevalues func  # lgc: weak-value tables
+00159F60 cleartablekeys func  # lgc: weak-key tables
+0015C680 luaC_separateudata func  # lgc: moves userdata with __gc to tmudata, returns dead size
+001618E0 luaM_growaux func  # lmem: double the vector (minimum 4), error at the limit
+00165EF0 explist1 func  # lparser: expr {',' exp2nextreg expr}, returns the count
+001692A0 luaL_addlstring func  # lauxlib: luaL_putchar loop over the 512-byte buffer (B+0xC .. B+0x20C)
+0015AD90 luaH_new func  # ltable: luaM_realloc(sizeof(Table) = 0x20), tag 5, link into rootgc
+001591F0 luaD_callhook func  # ldo: L->hook (+0x3C) when allowhook (+0x31), lua_Debug on the stack
