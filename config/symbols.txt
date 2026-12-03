@@ -1617,3 +1617,16 @@
 0021D4AD _filbuf func  # stream flag checks (_IOREAD/_IOWRT/_IORW/_IOSTRG), _getbuf, refill
 0021D58E _ungetc_lk func  # EOF check, _IOREAD / _IORW, _getbuf when unbuffered
 0021E1BF _getbuf func
+00214004 _CIacos func  # x87 wrapper: argument to the stack, acos
+002140D0 _CIasin func  # x87 wrapper for asin
+0021430C _CIpow func  # two-argument x87 wrapper; lua_math_pow
+0021483C ceil func  # _control87 rounding mode; lua_math_ceil
+00215582 fmod func  # lua_math_mod
+002153EB iscntrl func  # _isctype(c, _CONTROL 0x20) or _pctype; luaX_lex, match_class
+0021457A _atoi64 func  # Oats SerialiseS64 / SerialiseU64
+00209873 SuspendThread func  # NtSuspendThread
+00209E7F XPhysicalAlloc func  # MmAllocateContiguousMemoryEx wrapper; D3D, sound streams
+00209F05 XPhysicalFree func  # jmp MmFreeContiguousMemory
+00209C53 GetCurrentThreadId func  # KeGetCurrentThread()->UniqueThread (fs:[0x28] + 0x12C)
+00212B7E XMemAlloc func  # default XMemAlloc: decodes the allocation attributes (physical vs heap); 139 callers
+00212C1E XMemFree func  # attribute bit 31 -> XPhysicalFree, else heap free
