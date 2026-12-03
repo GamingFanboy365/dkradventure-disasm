@@ -280,7 +280,10 @@ files the "SINGLE PLAYER" screen appears with *Rhino, Nintendo, Sony, ATVX*
 and *Mad Max* (`LAYER_SINGLE_SALES`, since `SalesPitch` is on by default),
 and **Sony loads SRhino straight from the menu**. Rhino, ATVX and Mad Max
 have no archive on the disc and hang on "Loading" (see the environment
-list above). The state that owns the level-select layers,
+list above). With a cleaned `Debug.xml` set to `SalesPitch="No"` the same
+screen shows the car-combat list instead (`LAYER_SINGLE_MAIN`): *Nevada,
+Colorado, San Fransico, Test Level*, none of which has an archive on the
+disc. The state that owns the level-select layers,
 `cStateSinglePlayerMain`, is constructed by the front end but never entered:
 its `Enter` and `HandleMessage` did not run once in the xemu sessions, where
 Single Player was chosen each time.
