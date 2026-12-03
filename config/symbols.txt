@@ -1636,3 +1636,6 @@
 00206D30 Net__cAddr__ctor func  # 0x30-byte address: clears +8..+0x2C, flags +4 / +0x2C = 1
 00206E30 Net__cAddr__Assign func  # 12-dword copy
 00206DD0 Net__cAddr__Equals func  # compares the 6-byte MAC at +0x12 (and the rest by type flag +0x2C)
+00201CD0 OddJob__cJobManager__AddJob func  # under the mutex (+0x54): takes a node from the pool, appends the job to the queue tail, wakes the worker (slot 4); 0 if the pool is full
+00201D50 OddJob__cJobManager__AddJobFront func  # same, but inserts at the head (mission manager, wahoos)
+00202330 OddJob__cJobManager__AllocNode func  # pool allocation used by AddJob / AddJobFront
