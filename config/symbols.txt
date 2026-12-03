@@ -1451,3 +1451,17 @@
 001448B0 cNodeList__ParseLOO func  # checks a 'LOO 1.00' header, then N 0x80-byte entries with 0x20-char names
 00144A90 cNodeList__LoadLOOFile func  # opens the file and calls cNodeList__ParseLOO; unreferenced, no LOO file on the disc
 000A6EB0 cDebugPanel__DrawPositionInfo func  # world position text 'Distance: %.1f', '{%.0f, %.0f, %.0f}'; from cDebugPanelManager__ctor
+# Application lifetime (run on the Bass main thread)
+0009A640 cAppBase_Run func  # Bass::cMainThread slot 1: init, cAppBase_Load, main loop, shutdown
+0004BCB0 cAppBase_InitHostFlags func  # IsCDHost(); from cAppBase/cApp ctors and cAppBase_Run
+00098E60 cAppBase_MainLoop func  # per frame: delta time clamped to 1/120..0.1 s, NetUpdate, state machine Update, app Update; runs until the state stack is empty
+0009A310 cAppBase_Shutdown func  # never runs (the game has no exit path): writes the console log, frees subsystems, resets the extension paths to /Init and /Sprites
+# Behaviour templates, camera property helpers, front-end
+001128F0 Serialise_BehaviourMsg_EffectAtPoint func  # Serialise_BehaviourMessage + 'Effect', 'Point'; from LoadBehaviourTemplates
+001129F0 Serialise_BehaviourMsg_EffectAtPoints func  # 'Effect', 'Points'
+000244C0 Serialise_CameraEaseDamping func  # 'EaseOfChange', 'Damping'; cCameraPropertySloppyOrientation
+00024570 Serialise_CameraEaseDamping_2 func  # same fields; cCameraPropertySloppyZoom, ReduceOffsetToLOS
+0019CAE0 Serialise_AspectCustomRect func  # 'mpCustomRect'; Plancake::cDSAspectModifier
+001E5EB0 Serialise_ComplexObjectList func  # 'NumObjects', 'Object' -> Serialise_ComplexObjectComponents
+001E61E0 LoadComplexObjectXml func  # 'ComplexObject' group; unreferenced (LoadComplexObject is the one used)
+000794D0 cStateMultiplayerMain__ShowPleaseWait func  # 'ID_STR_PleaseWait'; Multiplayer_SetDefaultPlayers

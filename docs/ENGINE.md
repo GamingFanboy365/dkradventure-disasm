@@ -27,6 +27,12 @@ each hand-written name). Namespaces are Climax's own engine modules; see
    `LoadEffectsSetup`, `LoadHUD`, ...
 6. `Sound_InitDirectSound` (DirectSound, `Sound\dsstdfx.bin`, a streaming
    thread) and `Input_PollGamepads` (XInput) come up with the app.
+7. The whole app runs on a Bass main thread (`cAppBase_Run`): after
+   `cAppBase_Load`, `cAppBase_MainLoop` measures the frame time (clamped
+   to 1/120–0.1 s), runs `NetUpdate`, then the state machine and app
+   updates, until the state stack is empty. `cAppBase_Shutdown` (console log,
+   freeing the subsystems) never runs in practice: the demo has no way to
+   quit.
 
 ## State machine
 
