@@ -1630,3 +1630,9 @@
 00209C53 GetCurrentThreadId func  # KeGetCurrentThread()->UniqueThread (fs:[0x28] + 0x12C)
 00212B7E XMemAlloc func  # default XMemAlloc: decodes the allocation attributes (physical vs heap); 139 callers
 00212C1E XMemFree func  # attribute bit 31 -> XPhysicalFree, else heap free
+# Net library packets and addresses (packet: +4 length, +8 position, +0xC data, +0x10 capacity)
+00206E50 Net__cOutputPacket__WriteBytes func  # copies n bytes at the position if they fit, grows the length
+00206C70 Net__cInputPacket__ReadBytes func  # copies n bytes out; zero-fills the destination when the packet is too short
+00206D30 Net__cAddr__ctor func  # 0x30-byte address: clears +8..+0x2C, flags +4 / +0x2C = 1
+00206E30 Net__cAddr__Assign func  # 12-dword copy
+00206DD0 Net__cAddr__Equals func  # compares the 6-byte MAC at +0x12 (and the rest by type flag +0x2C)
