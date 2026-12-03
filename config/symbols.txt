@@ -1491,3 +1491,6 @@
 00090380 cPointsOfInterest__FindByName func  # node lookup by name (0xDEAFD00D = not found); Lua DoesNodeExist, SetStartNode, HUD key locations, player/vehicle setup
 00102FF0 cLandscape__StreamInAt func  # (moderate confidence) locks the loader, updates terrain fields and wahoos around a new position; Lua_Agent_MoveTo, Lua_Agent_SwapCharacter
 000ED640 cObjectWeapon__UpdateTransforms func  # from PreRender of weapons and turrets: barrel/turret rotation matrices
+0032D1DC g_pIkSingleton  # set by ikSingleton__ctor (InitEnvironmentArchive); byte +2 forces character slow motion
+00048C60 ikSingleton__ctor func  # 'ikSingleton' mem-profiler scope in InitEnvironmentArchive; sets g_pIkSingleton
+00048C90 ikSingleton__dtor func  # clears g_pIkSingleton
