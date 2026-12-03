@@ -1798,3 +1798,15 @@
 000B76C0 cMusicSFX__SetVolume func  # (volume clamped to 0..1, fade time): target at +0x408, rate at +0x404 (Sound.MusicFadeIn/Out/SetVolume)
 000BE4C0 Vehicle_SetPanelHealth func  # (panel, fraction 0..1): panel health = fraction x its maximum; refused once +0x8c is set (Vehicle.SetFront/Back/Left/RightHealth)
 000A4C30 cObjectAgent__ReleaseVehicle func  # hands the controlled vehicle (+0x1b0) back to the vehicle manager and clears its driver (Vehicle.Break)
+00025EF0 cMatrix33__SetIdentity func  # copies the 3x3 identity at 0x322100 into this
+00120570 cMatrix33__SetLookDirection func  # (direction, up vector by value): row 2 = normalised direction, rows 0/1 from cross products; identity if the direction is zero (Agent/Vehicle.TurnTo)
+000B77B0 EnumNameTable_FindValue func  # array of {value, name} pairs: case-insensitive name lookup, 0 if not found (behaviours, trigger markers, string-enum tweaks)
+00013B20 cCameraNodeDesc__ctor func  # name string, identity orientation at +0x18, field of view 45 degrees at +0x3c (Camera.SetPosFixed/SetToCamNode)
+00013640 cCamera__SetPosOffset func  # (offset vector, distance-or-time) into +0xc4..+0xd0 (Camera.SetPosOffset)
+000135D0 cCamera__SetPosOffsetAngles func  # (angle1, angle2, ..., value): offset from sin/cos of two angles into +0xc4..+0xd0 (Camera.SetPosOffset)
+00011530 cCameraViewport__SetCamera func  # (camera, blend time): previous camera kept at +0x18, blend timer at +0x20/+0x24 when both cameras allow blending (Camera.Activate)
+00322100 g_Matrix33Identity  # 3x3 identity matrix
+000A9690 LuaState_SetGlobalTop func  # (name): globals[name] = value on top of the stack (CacheObjectProxy)
+000928E0 cStartNodeRef__ctor func  # (name): name string at +0, an 80-byte buffer string at +0xc (Agent.SetStartNode)
+00018950 cCameraViewport__SetCameraByName func  # (name, blend time): looks the camera up, then cCameraViewport__SetCamera (Game.ResetCamera)
+00091280 cHUD__RemoveKeyLocation func  # (id): finds the key-location entry in the list at +0x214 and removes it; 1 if found (HUD.DeleteKeyLocation)
