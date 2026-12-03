@@ -1743,3 +1743,37 @@
 00073280 cStateWeaponDealerScreen__FindControls func  # ID_AVAILABLE_WEAPONS/AMMO, ID_LEFT/RIGHT_SLOTS, prompts
 00175750 Oats__cXMLDeclaration__Print func  # <?xml version= encoding= standalone=
 00175230 Oats__cXMLElement__Print func  # children, then </%s>
+001DE8A0 Wahoo__cWahoo__Load func  # falls back to Missing.Wahoo
+000B7DD0 cLightingEvent__Serialise func  # Time, then ParseBloomSettings
+000B2720 cSeqEvent__Serialise func  # Time
+00188160 Plancake__cDOSprite__SetProperty func  # (name, value): applies one changed property: base properties, mColour, mRotation
+0018AA50 Plancake__cDisplayLayer__SetProperty func  # (name, value): applies one changed property: base properties, mType
+001AF350 Plancake__cDOMultiList__SetProperty func  # (name, value): applies one changed property: mColWidthsStr, mFontID, mFontScale, mFontAspect
+00188CA0 Plancake__cDOKeyboardTextEntry__SetProperty func  # (name, value): applies one changed property: mFont, mScale, mColour1, mColour2
+001AEF70 Plancake__cDOStretchSprite__SetProperty func  # (name, value): applies one changed property: cDOSprite fields, mLeftDiffuse, mRightDiffuse
+0019FBA0 Plancake__cDSAspectModifier__SetProperty func  # (name, value): applies one changed property: mJustify, mModifier
+00062F60 MetallicaFX__cTrailManager__Serialise func  # 'Render Trails' switch + Trails list
+00054350 MetallicaFX__cFX_Manager__Serialise func  # 'Render Managed FX' switch + effect list
+00066D30 MetallicaFX__cTrailManager__RegisterTweaks func  # Effects tweak group
+00066B60 MetallicaFX__cSmokeStackViewManager__RegisterTweaks func  # Effects tweak group, 'Render Smoke Stacks'
+00055F50 MetallicaFX__cFX_Manager__RegisterTweaks func  # Effects tweak group
+00088B00 cHUDCarWeapons__LoadTextures func  # CarWeapons
+00077400 cStateGarageScreen__SetSpecsTitle func  # '%s Specifications'
+00073400 cStateGarageScreen__SetCurrentVehicleText func  # 'Current Vehicle: %s'
+00073390 cStateGarageScreen__FindControls func  # ID_CURRENT_VEHICLE, ID_VEHICLE_LIST, ID_SELECTED_VEHICLE_SPECS
+001FE270 NIP__SessionPrivate__Close func  # 'Closing socket...'
+001FCF10 NIP__Session__OnList func  # debug print 'list: %s'
+001FCF30 NIP__Session__OnStartList func  # 'startlist: %s'
+001FCF50 NIP__Session__OnEndList func  # 'endlist: %s'
+001FCF70 NIP__Session__OnListLength func  # 'len: %s (%d entries)'
+001FCF90 NIP__Session__OnDirectory func  # 'entry: directory: %s'
+001FCFB0 NIP__Session__OnInteger func  # 'entry: integer: %s[%d] = %d'
+001FCFD0 NIP__Session__OnIntegerRange func  # 'entry: integer: %s  range %d - %d'
+001FCFF0 NIP__Session__OnFloat func  # 'entry: float: %s[%d] = %f'
+001FD020 NIP__Session__OnFloatRange func  # 'entry: float: %s  range %f - %f'
+001FD050 NIP__Session__OnBool func  # 'entry: bool: %s[%d] = %d'
+001FD070 NIP__Session__OnEnumStrings func  # 'entry: start enum strings %s'
+001FD090 NIP__Session__OnEnumString func  # 'entry: enum %s  %d = %s'
+001FD0B0 NIP__Session__OnEnum func  # 'entry: enum %s[%d] = %s'
+001FD0D0 NIP__Session__OnString func  # 'entry: string %s[%d] = %s'
+000570D0 cWorldEffectManager__RegisterEffectTweaks func  # FX manager, smoke stacks and trails: their Effects tweak groups
