@@ -407,7 +407,7 @@
 000E1BA0 Wittgenstein__cPathFinder_Follower__Execute func  # cExecutable slot 5: run one AI step
 00011740 cCameraPropertyCharacter__Serialise func  # camera property fields (DistanceMin/Max, Pitch...)
 00176310 Oats__cXMLDeclaration__Parse func  # XML node parse (version/encoding/standalone)
-00057000 MetallicaFX__cFX_MultiEffect_Blueprint__Serialise func  # effect blueprint fields (Name, LifeTime, SubEffect)
+00057000 MetallicaFX__cFX_MultiEffect_Blueprint__Load func  # slot 1: reads Name, LifeTime, SubEffect list
 001C4720 Smash__cCollDet_Sphere_Hull__Detect func  # collision detector functor
 00032A50 cCharacterBodyCRespFunctor__Respond func  # collision responder functor
 00127F80 Boom__cBloomFilter__Apply func  # post-process filter pass (render states)
@@ -1725,7 +1725,7 @@
 000C1490 cObjectVehicle__RotateWheelBone func  # (wheel, flip): per-wheel angle -> bone rotation about Z; the BuggyXT's rear wheels (2, 3) turn about X instead, angle negated
 001504E0 Dyne1_ParseParamsText func  # the text .params reader: Dyne1_ParseCarParams + Dyne1_ParseDriveAndWheelParams; unreferenced (handling comes from <car>_handling.xml)
 000FE5C0 LoadInstanceModelsXml func  # Instances/models.xml: NumStaticModels, NumDynamicModels, NumComplexObjects, Model%i; a complex object also reads <name>.pts
-00182FC0 Pingu__cPingu__Load func  # opens the model; falls back to Missing.Pingu
+00182FC0 Pingu__cPingu__LoadData func  # slot 1: opens the model file; falls back to Missing.Pingu
 001E8060 B1Model__cB1AnimModel__Load func  # B1Model_LoadAnimModelData; falls back to missing.rom
 000B28E0 cSeqTrackBase__Serialise func  # Event groups keyed by their time (%.3f)
 00115410 cNetObjectManager__Init func  # registers the Net/PacketSendDelay tweak
@@ -1734,8 +1734,8 @@
 001FE050 NIP__SessionPrivate__Receive func  # 'Error reading: ...' messages
 001FE1C0 NIP__SessionPrivate__Send func  # '***** SOCKET ERROR %d %x'
 000F9640 Terrain__cFieldDebugTarget__DrawDebug func  # sphere + 'Job in progress' / 'LOD Off/High/Low'
-00053100 MetallicaFX__cFX_ParticleEmitter_Blueprint__Serialise func  # Type=ParticleEmitter, Name, LifeTime, ParticleSystem, ReleaseRate, ...
-00052F40 MetallicaFX__cFX_MultiEffect_Blueprint__Serialise func  # Type=MultiEffect, Name, LifeTime, SubEffect list
+00053100 MetallicaFX__cFX_ParticleEmitter_Blueprint__Save func  # slot 3, writes: Type=ParticleEmitter, Name, LifeTime, ParticleSystem, ReleaseRate, ...
+00052F40 MetallicaFX__cFX_MultiEffect_Blueprint__Save func  # slot 3, writes: Type=MultiEffect, Name, LifeTime, SubEffect list
 0004F040 MetallicaFX__cExplosion_ParticleSystem_BLEVE__BindParticleFields func  # Colour, ExpandRate, FadeOutTime, Height, Position, Velocity
 00109440 Pingu__cPingu__LoadCollision func  # <model>.kdt
 0007AD70 cStateMultiplayerMain__RefreshSessionList func  # ID_LB_Sessions rows '%d/%d - %s', ID_STR_SearchStatus
@@ -1810,3 +1810,5 @@
 000928E0 cStartNodeRef__ctor func  # (name): name string at +0, an 80-byte buffer string at +0xc (Agent.SetStartNode)
 00018950 cCameraViewport__SetCameraByName func  # (name, blend time): looks the camera up, then cCameraViewport__SetCamera (Game.ResetCamera)
 00091280 cHUD__RemoveKeyLocation func  # (id): finds the key-location entry in the list at +0x214 and removes it; 1 if found (HUD.DeleteKeyLocation)
+00056FD0 MetallicaFX__cFX_MultiEffect_Blueprint__CreateEffect func  # slot 4: placement-new of the effect (cFX_MultiEffect, 0x6c bytes) built from this blueprint
+00052130 MetallicaFX__cFX_Flash_Blueprint__ReleaseResources func  # slot 2: frees the flash's resource at +0x38 (texture handle released first); empty in the other blueprints
