@@ -1606,3 +1606,14 @@
 001587E0 getjumpcontrol func  # lcode: previous instruction if it is a test (luaP_opmodes)
 00159430 DumpString func  # ldump: size + bytes through the writer (+4)
 00159770 DumpFunction func  # ldump: source, lines, params, code, constants, debug info
+# C runtime (XDK libc), matched to the MSVC CRT sources
+002157F6 strtol func  # strtoxl(nptr, endptr, base, 0)
+0021564D strtoxl func  # isspace skip (_pctype / _isctype), sign, base; strtoul passes flag 1
+00216E50 strncmp func  # repne scasb for the length, then repe cmpsb
+002177A4 _unlock func  # LeaveCriticalSection(_locktable[n]) (8-byte entries at 0x32C0D0)
+002177CA _mtinitlocknum func  # malloc(0x1C) CRITICAL_SECTION under _lock(10), errno 12 on failure
+0032C0D0 _locktable  # {CRITICAL_SECTION*, kind} per lock number
+00218F5E _inc func  # input.c: --_cnt >= 0 ? *_ptr++ : _filbuf
+0021D4AD _filbuf func  # stream flag checks (_IOREAD/_IOWRT/_IORW/_IOSTRG), _getbuf, refill
+0021D58E _ungetc_lk func  # EOF check, _IOREAD / _IORW, _getbuf when unbuffered
+0021E1BF _getbuf func
