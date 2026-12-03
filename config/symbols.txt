@@ -1170,3 +1170,18 @@
 00013540 cCameraBase__HandleMessage func # slot 7: (id, a, b, c) passed to every property, returns true
 000111C0 cCameraPropertyBase__Deactivate func  # slot 2 (empty in every property)
 00011210 cCameraPropertyBase__HandleMessage func  # slot 7: (id, a, b, c) -> bool; LookAtTarget reacts to 5, Driving to 4
+# Store::cFile interface (worked out from cFixMemFile, the in-memory file; async variants from cFileAsyncITOSync)
+001C9AC0 Store__cFixMemFile__Read func   # slot 1: (buf, size) -> bytes read, -1 if not open
+001CB0F0 Store__cFile__ReadAlloc func    # slot 2: allocates a buffer for the rest of the file and reads it; mode -3 adds a terminating 0 (text)
+001C8CB0 Store__cFile__AllocReadBuffer func  # clamps the size to the bytes remaining, allocates under the allocator lock
+001C9B40 Store__cFixMemFile__Write func  # slot 3: (buf, size)
+001C9C00 Store__cFixMemFile__Seek func   # slot 4: (int64 offset, origin 0 = start, 1 = current, 2 = end)
+001C7EF0 Store__cFixMemFile__Tell func   # slot 5: int64 position
+001C7F10 Store__cFixMemFile__GetBytesRemaining func  # slot 6: size - position
+001C7A80 Store__cFile__Close func        # slot 7: hands the file back to its file system, returns the error code
+001C8510 Store__cFileAsyncITOSync__BeginRead func   # slot 8
+001C8540 Store__cFileAsyncITOSync__EndRead func     # slot 9 -> Read
+001C8570 Store__cFileAsyncITOSync__BeginReadAlloc func  # slot 0A
+001C85B0 Store__cFileAsyncITOSync__EndReadAlloc func    # slot 0B -> ReadAlloc
+001C85E0 Store__cFileAsyncITOSync__BeginWrite func  # slot 0C
+001C8610 Store__cFileAsyncITOSync__EndWrite func    # slot 0D -> Write
