@@ -1779,3 +1779,11 @@
 000570D0 cWorldEffectManager__RegisterEffectTweaks func  # FX manager, smoke stacks and trails: their Effects tweak groups
 00043E00 IKManager_FindVehicleSetup func  # (name): searches g_pIKManager's per-vehicle IK setups by vehicle name
 0003A870 cCharacterAnimation__UseVehicleIK func  # applies a vehicle IK setup to the character (Lua_Agent_AttachToVehicle, cObjectAgent__DriveVehicle)
+00073650 cStateChangeVehicleScreen__BuildVehicleList func  # HumveeXT, BuggyXT, ATVXT, DirtBikeXT
+000739E0 cStateTimeOfDayScreen__FindControls func  # ID_TIME_LISTBOX and one ID_SPRITE_* per vehicle (HUMMER, DIRTBIKE, BUGGY, ATV)
+00111C80 cScreenTrigger__OnEnter func  # calls the Lua handler with a { Vehicle = ... } table ('cScreenTrigger::EnterEvent')
+001DBB70 Wahoo__cWahooInstance__SetTypeName func  # 'Wahoo'; shared by the three constructors
+00124910 Bantam__cBantamInstanceGroup__LoadModel func  # <name>.Pingu
+000189E0 cCameraManagerViewport__SerialiseCameras func  # Cameras group, one entry per camera
+001E6020 Lego__cComplexObjectManager__LoadObject func  # opens the object .xml and reads its ComplexObject group
+00196BB0 Plancake__cDOGridText__BuildKeys func  # on-screen keyboard grid: letters plus caps, symb, back, enter
