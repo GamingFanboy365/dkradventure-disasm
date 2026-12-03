@@ -1445,3 +1445,9 @@
 0032E5E0 g_PleaseWaitText  # cString[4]
 0022A4B0 StaticInit_MineLauncherName func  # 'MineLauncher'
 0022A510 StaticInit_MissileLauncherName func  # 'MissileLauncher'
+00044900 VehicleIs_Monster func  # 'Monster'; driving anim state, ikComDriving__Process
+000449A0 VehicleIs_Rig func  # 'Rig'
+000B43D0 cLightSequencer__SaveSettings func  # tweak node 'Environment/LightSequencer' -> 'SaveLightSettingsXML'
+001448B0 cNodeList__ParseLOO func  # checks a 'LOO 1.00' header, then N 0x80-byte entries with 0x20-char names
+00144A90 cNodeList__LoadLOOFile func  # opens the file and calls cNodeList__ParseLOO; unreferenced, no LOO file on the disc
+000A6EB0 cDebugPanel__DrawPositionInfo func  # world position text 'Distance: %.1f', '{%.0f, %.0f, %.0f}'; from cDebugPanelManager__ctor
