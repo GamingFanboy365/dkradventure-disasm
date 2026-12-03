@@ -113,7 +113,10 @@ cObject
 
 An agent *controls* a character or vehicle (`GetControlledObject`); riding is
 an agent whose character is attached to an animal character (see
-[STRUCTS.md](STRUCTS.md)). `cObject` virtuals named so far: `Init` (0x10),
+[STRUCTS.md](STRUCTS.md)). `cObject` virtuals named so far: `Deactivate`
+(0x0D), `Activate` (0x0E) and `Destroy` (0x0F), which set the object state
+at `+0x14` (0 active, 1 destroyed, 2 inactive) and switch collision off or
+on (a vehicle passes them on to its components), `Init` (0x10),
 `GetPosition` (0x11), `GetDebugInfo` (0x17), `GetStatusString` (0x18),
 `Update` (0x1A, once per frame from `cObjectLists__UpdateAll`), `PreRender`
 (0x1B, the "PreRender" scope), `Render` (0x1C: a

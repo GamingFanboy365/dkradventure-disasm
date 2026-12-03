@@ -1465,3 +1465,8 @@
 001E5EB0 Serialise_ComplexObjectList func  # 'NumObjects', 'Object' -> Serialise_ComplexObjectComponents
 001E61E0 LoadComplexObjectXml func  # 'ComplexObject' group; unreferenced (LoadComplexObject is the one used)
 000794D0 cStateMultiplayerMain__ShowPleaseWait func  # 'ID_STR_PleaseWait'; Multiplayer_SetDefaultPlayers
+# cObject state slots (+0x14: 0 active, 1 destroyed, 2 inactive)
+00024C30 cObject__Deactivate func  # slot 0D: state 2; projectile/vehicle/component versions also disable their collidables
+00024C40 cObject__Activate func  # slot 0E: state 0; overrides re-enable collision
+000966F0 cObject__Destroy func  # slot 0F: state 1, then cObjectLists__RemoveObject
+000A69C0 cObjectLists__RemoveObject func  # clears the object's list flags (+0x18 bits 1/2/4: update, render, grid) and unlinks it; from cObject dtors
