@@ -1582,3 +1582,27 @@
 0015A250 luaO_rawequalObj func  # lobject: same tag, then compare by type
 0015F5F0 call_binTM func  # lvm: metamethod from p1 or p2 (G->tmname), callTMres
 0015B3F0 call_orderTM func  # lvm: both operands must have the same metamethod, callTMres, result is the truth value
+002F32B0 luaP_opmodes  # lopcodes: one mode byte per opcode (shows up as the string '$a $ a4A')
+0015FA70 luaG_errormsg func  # ldebug: call L->errfunc (+0x54) if set, then throw (longjmp, else the panic function)
+0015A420 removevars func  # lparser: endpc for locals above the level
+0015A3E0 adjustlocalvars func  # lparser: nactvar += n, startpc for each
+0015A460 searchvar func  # lparser: actvar[] at fs+0x178, newest first
+0015A490 markupval func  # lparser: flag the enclosing block as having upvalues
+00158EA0 kname func  # ldebug: RK index - MAXSTACK (250) -> constant name or "?"
+0015ACB0 setarrayvector func  # ltable: luaM_realloc of the array part
+00159DC0 traversestack func  # lgc: mark the thread's globals and stack, shrink CallInfo/stack (checkstacksizes)
+001698C0 setfield func  # loslib date table: pushstring key, pushnumber value, rawset
+001663D0 simpleexp func  # lparser: NUMBER, STRING, nil, true, false, '{' constructor, function body, else primaryexp
+00166180 primaryexp func  # lparser: prefixexp, then field / index / call suffixes
+00165400 luaK_infix func  # lcode: AND -> goiftrue, OR -> goiffalse, CONCAT -> exp2nextreg, else exp2RK
+00165510 luaK_posfix func  # lcode
+00165350 luaK_prefix func  # lcode: OPR_MINUS (OP_UNM) or OPR_NOT (codenot)
+00165260 codenot func  # lcode
+00165100 luaK_goiftrue func  # lcode
+001651B0 luaK_goiffalse func  # lcode
+00164900 luaK_jump func  # lcode: OP_JMP, concat the pending jpc list
+00164940 condjump func  # lcode: codeABC then a jump
+00162380 patchlistaux func  # lcode: fixjump with luaP_opmodes test ("control structure too long")
+001587E0 getjumpcontrol func  # lcode: previous instruction if it is a test (luaP_opmodes)
+00159430 DumpString func  # ldump: size + bytes through the writer (+4)
+00159770 DumpFunction func  # ldump: source, lines, params, code, constants, debug info
