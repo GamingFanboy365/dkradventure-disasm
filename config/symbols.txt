@@ -684,7 +684,7 @@
 000890A0 Serialise_SkyDomeToggle func       # tweak bool 'SkyDome'
 # --- never executed in xemu, named from their strings ---
 0014DCC0 Dyne1_ParseCarParams func          # text keys ANGDAMPINGCURVE, ANGRESISTANCE, BRAKECURVE, BRAKEFORCEMAX ...
-0014EF30 Dyne1_ParseCarParams func     # one keyword chain for the car and its wheels: ACCRATE, ACCRETURNRATE, AIRALIGN*, AIRGRAVITYSCALE, AIRRESISTANCE ..., COLLPLANE, COLLSPHERE, WHEELDAMPING, WHEELSPINDIFF, OPTIMUMREVSCALE ...
+0014EF30 Dyne1_ParseDriveAndWheelParams func     # one keyword chain for the car and its wheels: ACCRATE, ACCRETURNRATE, AIRALIGN*, AIRGRAVITYSCALE, AIRRESISTANCE ..., COLLPLANE, COLLSPHERE, WHEELDAMPING, WHEELSPINDIFF, OPTIMUMREVSCALE ...
 0008D200 cHUDDebugTerrainStats__DrawObjectStats func      # 'ACTIVE OBJECTS', 'INSTANCE DENSITY', 'Grid Total: %i', 'Max chunks: %i'
 001F57C0 Profiler_WriteResults func         # Root, Start, Total, Average, Peak, Count, NumFrames, Unaccounted
 001F48D0 Profiler_DumpReport func           # ' (NOT FINISHED PROFILING)', Average, Highest, Unaccounted
@@ -1723,3 +1723,5 @@
 00123450 cMatrix33__SetRotationX func  # (out, angle): row 0 = (1,0,0), cos/sin in the other two
 001235E0 cMatrix33__SetRotationZ func  # (out, angle): row 2 = (0,0,1)
 000C1490 cObjectVehicle__RotateWheelBone func  # (wheel, flip): per-wheel angle -> bone rotation about Z; the BuggyXT's rear wheels (2, 3) turn about X instead, angle negated
+001504E0 Dyne1_ParseParamsText func  # the text .params reader: Dyne1_ParseCarParams + Dyne1_ParseDriveAndWheelParams; unreferenced (handling comes from <car>_handling.xml)
+000FE5C0 LoadInstanceModelsXml func  # Instances/models.xml: NumStaticModels, NumDynamicModels, NumComplexObjects, Model%i; a complex object also reads <name>.pts

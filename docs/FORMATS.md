@@ -496,6 +496,55 @@ focus order), `.fpj` a project listing fonts and `.fex` documents, and
 `0x00020040` header and `F0 0D AB CD` / `DE AD DC BA` object markers of the
 archive index). Every layer and object ID of each `.fex` is also in its `.feb`.
 
+## Named points (`.pts`, "POINT 1.00")
+
+Attachment points for a model: every vehicle's `chassis.pts` and the
+animated `Turbine`'s two parts (`TurbineBase.pts`, `TurbineBlades.pts`).
+All 19 files parse exactly:
+
+```
+0x00  char[16]   "POINT 1.00", zero padded
+0x10  u32        point count N
+0x14  N x 80     char[32] name, f32[3] position, f32[9] 3x3 orientation
+```
+
+`Serialise_VehicleChassis` reads `<vehicle>/chassis.pts`, and
+`LoadInstanceModelsXml` reads `<name>.pts` for a complex object. A complex
+object's parts have `P2O` (pivot to origin) and `P2M` (parent to mount)
+points. A Mustang's chassis has 55 points, and they spell out the whole
+car-combat vehicle:
+
+- the wheels (`_wheelFL` ...), suspension wishbones (`_wishFL` ...) and the
+  steering wheel (`_steer`);
+- the detachable panels: doors, bonnet, boot, wings and armour (`_doorFL`,
+  `_armourF`, `_armourL2`, ...), each with a `...centre` point;
+- door handles inside and out (`doorFLi`, `doorFLo`), seats (`seatFLc`,
+  `seatFRc`) and the pedals (`accel`, `brake`), used to place the driver;
+- weapon mounts (`weapon0`, `weapon2`, `weapon3`);
+- the lights (`HEADLIGHT`, `TAILLIGHT`, `BRAKELIGHT`) and exhausts
+  (`smokeL`, `smokeR`).
+
+Vehicle chassis orientations are scaled by 0.01 (3ds Max centimetres); the
+Turbine's are plain rotations.
+
+## Older exports nothing loads (`.bum`, `.shm`, `.params`)
+
+- **`.bum`** (`BurningBarrel`, `WaterTower`, `windmill` in
+  `Worlds/Generic/Models/`): XML like the complex object's `.xml`, plus
+  per part a `DynamicModel` ID and `Pivot2Origin` / `Parent2Mount` 4x3
+  matrices. The executable never names the extension; the one placed
+  complex object, `Turbine`, has a `.pts` with `P2O`/`P2M` points instead.
+- **`.shm`** (21 files in `Vehicles/Generic/`): `ROM 1.29` meshes, an older
+  version of the `ROM 1.32` layout, each beside a `.pingu` of the same name
+  (wheels for road, sand and snow, sport body kits, `monster`, `hearse`,
+  `Raptor`, ...). They have no textures, and nothing loads them.
+- **`.params`** (`Vehicles/Generic/Generic.params`): the car physics as text,
+  `KEYWORD<tab>values` lines with `//` comments (`MASS`, `GEARRATIOS`,
+  `WHEELSTIFFNESS`, ..., and `ATV_BEGIN`/`ATV_END` blocks). The executable
+  still has its reader (`Dyne1_ParseParamsText` with `Dyne1_ParseCarParams`
+  and `Dyne1_ParseDriveAndWheelParams`, about 10 KB of code), but nothing
+  calls it: handling comes from each vehicle's `<name>_handling.xml`.
+
 ## Asset extensions seen
 
 | Ext | Guess |
@@ -509,7 +558,10 @@ archive index). Every layer and object ID of each `.fex` is also in its `.feb`.
 | `.bed` | sprite/font atlas descriptor (decoded above) |
 | `.ker` | font kerning |
 | `.hsc` / `.kdt` / `.clm` | convex hulls / collision mesh with kd-tree (decoded above) / name used in models.xml |
-| `.bum` | ? (burning barrel FX) |
+| `.bum` | complex object exported with each part's pivot matrices (XML); not loaded, see below |
+| `.pts` | named points (`POINT 1.00`), see below |
+| `.shm` | older mesh export (`ROM 1.29`) beside each `Vehicles/Generic` `.pingu`; not loaded |
+| `.params` | text car-physics settings (`Vehicles/Generic/Generic.params`); not loaded |
 | `.fex` / `.feb` / `.fpj` | front-end layout (XML) / its binary form / front-end project (see above) |
 | `.aid` / `.spl` | AI data / splines |
 | `.heat` | world descriptor from the terrain editor (decoded above) |

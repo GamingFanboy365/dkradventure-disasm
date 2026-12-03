@@ -425,6 +425,16 @@ the four `renosub_*` blocks and `Bridge_SmlConcrete_W` are not placed. In
 `Worlds/Generic/`, `PylonWires` is placed by neither world (NRhino places
 only `water`).
 
+### Files in older formats that nothing loads
+Three file types are exports from an earlier pipeline that the executable
+no longer reads (details in [FORMATS.md](FORMATS.md#older-exports-nothing-loads-bum-shm-params)):
+the complex-object `.bum` files for `BurningBarrel`, `WaterTower` and
+`windmill`; 21 `ROM 1.29` meshes (`.shm`) in `Vehicles/Generic/`; and
+`Vehicles/Generic/Generic.params`, the car physics as text. The text
+reader for that last one is still in the executable (`Dyne1_ParseParamsText`,
+about 10 KB) with no caller. The `.params` file also has `ATV_BEGIN` /
+`ATV_END` blocks of quad-bike settings.
+
 ### Shared models that neither world places (`Worlds/Generic/Models/`)
 `Worlds/Generic/` is shared by both worlds (it is in all three archives).
 Its `Models/` folder holds 51 models by base name. The instance tables
