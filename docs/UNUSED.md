@@ -222,6 +222,11 @@ The executable has a 14-entry environment enum, stored as two lookup tables
 At level start, `InitEnvironmentArchive` takes the environment ID from the
 race config and opens `<archive name>.bin/.imp`. Only `nrhino` and `srhino`
 exist on the disc.
+`OpenArchiveFileSystem` tries `/<name>.bin` and then `/<name>.xml`; if
+neither exists it returns no archive, and `InitEnvironmentArchive` does not
+check for that: it carries on loading the world with nothing mounted, so
+every world file is then missing. What that does on screen is still
+untested.
 
 | ID | Name | Archive | On disc? | In the menu? |
 |---|---|---|---|---|
