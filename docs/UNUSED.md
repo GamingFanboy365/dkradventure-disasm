@@ -525,6 +525,15 @@ executable loads 38 of them by name (`Shaders\Model*Light*`,
   `Transform` and `Lights0` variants of `SpriteUV1`-`4`, `SpritePS` and
   `Spritep` (only plain `SpriteUV1` is loaded).
 
+### Fonts (`archive.imp:/Fonts/`)
+The front-end project (`Frontend.fpj`) and the executable load four fonts:
+`Debug`, `DamageSmall`, `DamageMed` and `Console`. Two complete fonts
+(atlas `.bed`, texture `.bog` and kerning `.ker`) are never named:
+**`FontMedium`** and **`font_large`**. `Blimey.ttf` is not a Climax font
+at all: its name table says it is Monotype's **Arial** (version 2.76, 1,296
+glyphs), renamed after Climax's *Blimey* tweak tool; nothing in the game
+renders TrueType.
+
 ### Textures that nothing uses
 
 Of the 1,153 textures (`.bog`, by name) in the three archives, these are
