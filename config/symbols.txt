@@ -1161,3 +1161,12 @@
 001D3690 Tooter__cSoundObjectStream__OpenStream func  # XWaveFileCreateMediaObject + DirectSoundCreateStream
 001D7D60 Tooter__cSoundObjectXB__ApplyVoiceParams func  # shared by cSoundObjectSample / cSoundObjectStreamBase ApplyParams
 0008E520 cHUDMap__BuildBackgroundStrips func  # Savage tri strips for the map background
+# Cameras: cCameraBase slots (each forwards to its property list at +0x34)
+00013240 cCameraBase__Reset func         # slot 1: sets flag 8 and resets every property (property slot 1)
+00013280 cCameraBase__Deactivate func    # slot 2: clears flag 1, property slot 2 on each property
+00017BE0 cCameraBase__Update func        # slot 3: per-frame update; keeps the camera out of the ground (cEnvironment::ProbeSurface)
+00025CA0 cCameraBase__GetPosition func   # slot 4: &this->position (+0x38)
+000181F0 cCameraBase__Serialise func     # slot 6: CanBlendTo, Properties
+00013540 cCameraBase__HandleMessage func # slot 7: (id, a, b, c) passed to every property, returns true
+000111C0 cCameraPropertyBase__Deactivate func  # slot 2 (empty in every property)
+00011210 cCameraPropertyBase__HandleMessage func  # slot 7: (id, a, b, c) -> bool; LookAtTarget reacts to 5, Driving to 4
