@@ -1474,3 +1474,5 @@
 00145300 Smash__cCollidable__Disable func  # +0x1F0 = 2, then vtable slot 6
 00024C80 cObject__HandleMessage func  # slot 16 (msg, data, ...): returns false; 0x5000000 = enable/disable collision (data[0])
 0007D720 cGameWorldViewportManager__GetProjectedSize func  # (pos, radius): largest on-screen size over all viewports
+00024DF0 cObjectPhysical__GetOrientation func  # slot 12: body +0x44 (the second argument Init is re-run with, next to GetPosition's body +0x10)
+000D1D10 cObjectVehicle__GetRadius func  # slot 15: bounding radius; passed with GetPosition to cGameWorldViewportManager__GetProjectedSize
