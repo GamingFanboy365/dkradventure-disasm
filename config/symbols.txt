@@ -1476,3 +1476,7 @@
 0007D720 cGameWorldViewportManager__GetProjectedSize func  # (pos, radius): largest on-screen size over all viewports
 00024DF0 cObjectPhysical__GetOrientation func  # slot 12: body +0x44 (the second argument Init is re-run with, next to GetPosition's body +0x10)
 000D1D10 cObjectVehicle__GetRadius func  # slot 15: bounding radius; passed with GetPosition to cGameWorldViewportManager__GetProjectedSize
+00330E24 g_vZero  # cVector3 in .bss, never written: the shared zero vector (175 uses)
+00029540 cVector3__ApproxEquals func  # component-wise |a-b| < epsilon
+000294C0 cObjectPhysical__PredictPosition func  # slot 13 (out, time, dist): position + velocity*time, or + facing*dist when not moving
+00024E00 cObjectPhysical__GetVelocity func  # slot 25: body +0x68
