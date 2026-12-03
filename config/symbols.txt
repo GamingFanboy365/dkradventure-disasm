@@ -1720,3 +1720,7 @@
 00211412 Xapi_RemapPartitionsNZ func  # rewrites a 512-byte sector, removes \??\N: and \??\Z: and links both to partitions again; unreferenced
 0021041B XWriteTitleInfoAndRebootA func  # XLaunchNewImageA: builds the Partition2 / TDATA\%08x\$u path, persists the launch data, HalReturnToFirmware(2)
 00209CA2 Xapi_PersistLaunchData func  # MmAllocateContiguousMemory + MmPersistContiguousMemory: the launch-data page that survives the reboot
+0006E210 MetallicaFX__cBeam__Draw func  # cBeamRenderable::Render tail-jumps here with the beam ([this+0x30]): builds and draws the beam strip
+00123450 cMatrix33__SetRotationX func  # (out, angle): row 0 = (1,0,0), cos/sin in the other two
+001235E0 cMatrix33__SetRotationZ func  # (out, angle): row 2 = (0,0,1)
+000C1490 cObjectVehicle__RotateWheelBone func  # (wheel, flip): per-wheel angle -> bone rotation about Z; the BuggyXT's rear wheels (2, 3) turn about X instead, angle negated

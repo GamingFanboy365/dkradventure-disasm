@@ -66,6 +66,11 @@ state check for `Monster`, `DirtBikeXT`, `ATVXT` and `BuggyXT` (a separate
 check for `Rig` exists as well), and the camera moves
 differently behind a `Van` or `Pickup`. Checks for `Mustang` and `HumveeXT`
 also exist but nothing calls them.
+One more check sits in the vehicle's per-frame bone posing
+(`cObjectVehicle__RotateWheelBone`): for the **`BuggyXT`** the two rear
+wheels (2 and 3) are turned about the X axis, with the angle negated,
+instead of about Z like every other wheel, a fix for that one model's
+bone orientation.
 
 ### Weapons (`archive.imp:/Weapons/`)
 50 weapon models (`.pingu`) plus blueprint and FX XML, all unused:
