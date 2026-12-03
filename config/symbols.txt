@@ -1529,3 +1529,11 @@
 0015A150 LuaMem_Alloc func  # lmem.cpp line 35: same call with a NULL block
 0015A190 LuaMem_Free func  # lmem.cpp line 52: g_pLuaHeap free (slot 0x40)
 00158970 lua_getstack func  # ldebug: walks CallInfo (0x18 bytes) back by level, counting tail calls
+00164DC0 luaK_exp2anyreg func  # lcode: dischargevars; VNONRELOC without jumps returns its register, else exp2nextreg
+00164C10 exp2reg func  # lcode: called by luaK_exp2anyreg / luaK_exp2nextreg
+00164E30 luaK_exp2RK func  # lcode: VNIL / VK constants as RK (index + MAXSTACK <= MAXARG_C 511), else exp2anyreg
+0015AEE0 luaH_getnum func  # ltable: array part for 1..sizearray, else hash lookup
+0015B740 luaZ_fill func  # lzio: reader(NULL, data, &size), returns the first byte or EOZ
+00169F20 matchbracketclass func  # lstrlib: [^...] sets with %-escapes and ranges
+001691E0 adjuststack func  # lauxlib: concatenates luaL_Buffer stack pieces (lvl at +4, L at +8)
+00165790 leaveblock func  # lparser: pops fs->bl, OP_CLOSE (33) for upvalues, patch break list
