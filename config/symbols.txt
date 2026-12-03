@@ -1480,3 +1480,5 @@
 00029540 cVector3__ApproxEquals func  # component-wise |a-b| < epsilon
 000294C0 cObjectPhysical__PredictPosition func  # slot 13 (out, time, dist): position + velocity*time, or + facing*dist when not moving
 00024E00 cObjectPhysical__GetVelocity func  # slot 25: body +0x68
+0001F310 cObjectCharacter__UpdateAnimation func  # slot 2A, once per frame (from PreRender): frame time (0.06 s if over 0.1), CharacterSloMo debug action (x0.25), then cCharacterAnimation__Update
+0001EE70 cCharacterAnimation__Update func  # the character component at +0x54: movement, IK (driving/riding), collision; from cObjectCharacter__UpdateAnimation
