@@ -1725,3 +1725,21 @@
 000C1490 cObjectVehicle__RotateWheelBone func  # (wheel, flip): per-wheel angle -> bone rotation about Z; the BuggyXT's rear wheels (2, 3) turn about X instead, angle negated
 001504E0 Dyne1_ParseParamsText func  # the text .params reader: Dyne1_ParseCarParams + Dyne1_ParseDriveAndWheelParams; unreferenced (handling comes from <car>_handling.xml)
 000FE5C0 LoadInstanceModelsXml func  # Instances/models.xml: NumStaticModels, NumDynamicModels, NumComplexObjects, Model%i; a complex object also reads <name>.pts
+00182FC0 Pingu__cPingu__Load func  # opens the model; falls back to Missing.Pingu
+001E8060 B1Model__cB1AnimModel__Load func  # B1Model_LoadAnimModelData; falls back to missing.rom
+000B28E0 cSeqTrackBase__Serialise func  # Event groups keyed by their time (%.3f)
+00115410 cNetObjectManager__Init func  # registers the Net/PacketSendDelay tweak
+001146F0 cLanSessionManager__HostSession func  # MP_HOST
+001147A0 cLanSessionManager__JoinSession func  # client side
+001FE050 NIP__SessionPrivate__Receive func  # 'Error reading: ...' messages
+001FE1C0 NIP__SessionPrivate__Send func  # '***** SOCKET ERROR %d %x'
+000F9640 Terrain__cFieldDebugTarget__DrawDebug func  # sphere + 'Job in progress' / 'LOD Off/High/Low'
+00053100 MetallicaFX__cFX_ParticleEmitter_Blueprint__Serialise func  # Type=ParticleEmitter, Name, LifeTime, ParticleSystem, ReleaseRate, ...
+00052F40 MetallicaFX__cFX_MultiEffect_Blueprint__Serialise func  # Type=MultiEffect, Name, LifeTime, SubEffect list
+0004F040 MetallicaFX__cExplosion_ParticleSystem_BLEVE__BindParticleFields func  # Colour, ExpandRate, FadeOutTime, Height, Position, Velocity
+00109440 Pingu__cPingu__LoadCollision func  # <model>.kdt
+0007AD70 cStateMultiplayerMain__RefreshSessionList func  # ID_LB_Sessions rows '%d/%d - %s', ID_STR_SearchStatus
+00076E50 cStateGarageScreen__RefreshSlots func  # ID_ENGINE, ID_TURRET, ID_LEFT/RIGHT_SLOT_%d, EMPTY
+00073280 cStateWeaponDealerScreen__FindControls func  # ID_AVAILABLE_WEAPONS/AMMO, ID_LEFT/RIGHT_SLOTS, prompts
+00175750 Oats__cXMLDeclaration__Print func  # <?xml version= encoding= standalone=
+00175230 Oats__cXMLElement__Print func  # children, then </%s>
