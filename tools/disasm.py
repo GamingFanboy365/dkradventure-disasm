@@ -493,7 +493,14 @@ class Disassembler:
         self.funcs.update(seeds)
         self.trace(seeds)
         log(f"  descent: {len(self.insns)} insns, {len(self.funcs)} funcs ({time.time()-t0:.1f}s)")
-        ptrs = [p for p in self.scan_code_pointers() if p not in self.insns]
+        # a "pointer" that lands inside an instruction the descent already
+        # decoded is a constant (0x20000, 0x30000, ...), not a function
+        interior = set()
+        for a, (sz, *_rest) in self.insns.items():
+            interior.update(range(a + 1, a + sz))
+        ptrs = [p for p in self.scan_code_pointers()
+                if p not in self.insns and p not in interior]
+        del interior
         self.funcs.update(ptrs)
         self.trace(ptrs)
         log(f"  data ptrs: {len(self.insns)} insns, {len(self.funcs)} funcs ({time.time()-t0:.1f}s)")
@@ -512,6 +519,19 @@ class Disassembler:
                     self.funcs.add(t)
         self.funcs = {f for f in self.funcs if f in self.insns}
         self.drop_fallthrough_starts()
+        # keep only starts on the instruction stream the listing prints; a
+        # start inside another instruction came from overlapping decoding
+        on_path = set()
+        for s in self.code_secs:
+            va, end = s.vaddr, s.vaddr + s.raw_size
+            while va < end:
+                if va in self.insns:
+                    on_path.add(va)
+                    va += self.insns[va][0]
+                else:
+                    va += 1
+        self.funcs = {f for f in self.funcs if f in on_path}
+        del on_path
         self.find_strings()
         self.sorted_insns = sorted(self.insns)
         self.sorted_funcs = sorted(self.funcs)

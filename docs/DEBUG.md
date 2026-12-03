@@ -199,7 +199,9 @@ in the game's own code. A second session went through the options screens and
 the pause menu. A third ran the developer build straight into SRhino with
 every `Debug.xml` overlay, debug-line and tweak switch set to `Yes` (profiler,
 terrain stats, Lua info, safe area, ...), plus the pause menu: the merged
-`config/coverage.txt` now lists **5,803 functions**.
+`config/coverage.txt` now lists **5,645 functions** (counted against the
+current function list; earlier counts included function starts that were
+really constants such as `0x20000` landing inside other instructions).
 
 xemu rewrites `xemu.toml` when it exits; keep a known-good copy and restore
 it before each launch, or settings such as `mem_limit = '128'` (needed by the
