@@ -1421,3 +1421,27 @@
 0010D100 cScriptTrigger__Serialise func  # Serialise_Trigger + OnEnter/OnExit script names; unreferenced
 00012AB0 Serialise_CameraPosOffsets func  # FrontPosOffset/RearPosOffset (range -20..20); unreferenced copy, the camera-settings loader inlines it
 00094C50 cStateMachine__GetName_Default func  # returns "Unnamed SM"
+# Trigger / mission scripting and Lua helpers
+00112E50 Serialise_TriggerMarker func  # Serialise_Trigger + 'MapIcon'; from LoadTriggerMarker, Serialise_Mission
+0010B5A0 cTrigger__ResolveScriptCallbacks func  # OnEnter/OnExit names ('None' = no callback) looked up in Lua
+0009FD00 Lua_FindMissionCallbacks func  # looks up the MissionStarted / MissionEnded script functions; from RunScriptFile
+000A2250 Lua_RunScriptInChildState func  # 'ERROR: %s run script Lua state failed to initialise'; from LoadMissionScript, LoadWorldScripts
+000AD860 Lua_RegisterPauseTable func  # global 'Pause' table of closures; from LoadWorldScripts
+000A00D0 Lua_ReadPosAndLook func  # 'Pos' / 'Look' table fields; from Lua_Agent_Create, Lua_VehicleCreateFromTable
+# Setup-file serialisers
+0007BED0 Serialise_EnvBoxPlacement func  # Name, Type, OBBox; one per box in LoadEnvBoxesXml
+000DE1C0 Serialise_SoundRef func  # 'Bank' + 'Sample'; engine/transmission sound patches, sample lists
+000B8360 Serialise_HandlingValueArray func  # 'Val%d' entries; from ParseVehicleHandling
+# Start-up
+001261D0 CreateSystemFromLaunchInfo func  # XGetLaunchInfo -> command line -> new Bass::cSystem; 'Unknown.xbe'; from mainXapiStartup
+0004BDC0 cUserConfig__ctor func  # defaults UserName '<Unknown>', HostIP '127.0.0.1' (the /User.xml fields); from cAppBase_Load
+001FDF40 NServer_InitListenSocket func  # 'init - server listening on port %d'
+# Multiplayer screen animated texts ("Searching", "Searching.", ...)
+00229370 StaticInit_SearchingText func  # 'Searching'..'Searching...' + 'Sessions' -> g_SearchingText
+002293D0 StaticInit_ConnectingText func  # 'Connecting'..'Connecting...' -> g_ConnectingText
+00229420 StaticInit_PleaseWaitText func  # 'Please Wait'..'Please Wait...' -> g_PleaseWaitText
+0032E574 g_SearchingText  # cString[4]; cStateMultiplayerMain session search
+0032E5B0 g_ConnectingText  # cString[4]; cStateMultiplayerMain__ShowConnecting
+0032E5E0 g_PleaseWaitText  # cString[4]
+0022A4B0 StaticInit_MineLauncherName func  # 'MineLauncher'
+0022A510 StaticInit_MissileLauncherName func  # 'MissileLauncher'

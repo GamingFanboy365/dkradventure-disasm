@@ -453,7 +453,8 @@ multi-platform.
   Debug.xml" when a debug option needs unthreaded loading. On a disc boot
   nothing found so far opens it.
 - **`/User.xml` is never read.** `LoadUserXml` / `Serialise_UserXml`
-  (`UserName`, `HostIP`, `UserType`) have no callers. `UserType` takes
+  (`UserName`, `HostIP`, `UserType`) have no callers; the values stay at
+  the defaults set in `cAppBase_Load` (`<Unknown>`, `127.0.0.1`). `UserType` takes
   `Coder`, `Artist`, `Designer`, `Tester`, `Publisher`, `SelfTest` or
   `EndUser`, which suggests per-discipline builds or settings that were
   dropped.
