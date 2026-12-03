@@ -502,6 +502,14 @@ class Disassembler:
         # library names that land on a decoded instruction are function entries
         # (names that land on data, e.g. D3D render-state globals, stay labels)
         self.funcs.update(a for a in self.lib_names if a in self.insns)
+        # tail calls: a jmp to a 16-byte aligned address right after int3
+        # padding enters a function that may have no other reference
+        for a, (_sz, mn, ops, _raw) in self.insns.items():
+            if mn == "jmp" and ops.startswith("0x"):
+                t = int(ops, 16)
+                if t % 16 == 0 and t in self.insns and t not in self.funcs \
+                        and self.x.read(t - 1, 1) == b"\xcc":
+                    self.funcs.add(t)
         self.funcs = {f for f in self.funcs if f in self.insns}
         self.drop_fallthrough_starts()
         self.find_strings()

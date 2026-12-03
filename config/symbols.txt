@@ -620,7 +620,7 @@
 0006F0F0 MetallicaFX__cSnowBox__Render func  # cFloaterBox_Base slot 1: draws the sprites (ColourToARGBOverbright, sprite batch)
 0006B5B0 MetallicaFX__cSnowBox__Update func  # cFloaterBox_Base slot 4: moves the flakes (dt, wind, wrap)
 00053580 MetallicaFX__cFX_ParticleEmitter__Update func  # cFX_EffectBase slot 3: emits and advances particles (moderate)
-0007E6C0 cGameLightManager__Load func  # 'EnvironmentDatabase::Load', 'SoundMan::LoadEnv', LoadWorldSettings, Terrain_CreatePools
+0007E700 cGameWorldBuilder__Build func  # the world-load job (cGameWorldBuilder slot 1 tail-jumps here with the cGameWorldResources): 'EnvironmentDatabase::Load' (LoadWorldSettings), Terrain_CreatePools, 'SoundMan::LoadEnv', the .heat (Environment_LoadPhysicalWorld)
 000ED190 cObjectWeapon__ctor func  # cObjectPhysical::ctor, stores cObjectWeapon vftable, Dyne1 body, collision skin
 000EDB10 cObjectProjectile__ctor func  # called by the Alpha/Opaque ctors; cObjectPhysical::ctor, Dyne1 body, collision skin
 00176990 Oats__cSerialiseXML__BeginIndexedGroup func  # element with a running index: Camera, Node, Field0, Trigger...
@@ -1667,3 +1667,6 @@
 00210203 Xapi_ReadContentMeta func  # opens 't:\$u\contentmeta.xbx' and reads its 0x44-byte header
 0020FE3E Xapi_FormatUtilityPath func  # _snprintf 't:\$u\%s'; SetLastError(ERROR_INSUFFICIENT_BUFFER) when it does not fit
 001DAFA0 Wahoo__cWahooFile__Setup func  # (.row data): header, two 0x8C texture lists, 0x24-byte records, then sums the leaf meshes of the node tree (0x34 node, 0x28 + 4*strips + 52*verts per mesh, 0x4C records)
+001CC2B0 Store__cFileSystemArchive__PushSearchMode func  # (mode) onto the stack at +0x124/+0x128: bit 0 set = loose files before the archive, bit 1 set = no fallback; InitFileSystems/InitEnvironmentArchive push 2 on a CD host, else 0 (TryArchiveFirst) or 1
+001CC2E0 Store__cFileSystemArchive__PopSearchMode func
+001CC300 Store__cFileSystemArchive__GetSearchMode func
