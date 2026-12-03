@@ -433,11 +433,32 @@ class Disassembler:
         keep = self.call_targets | vt_entries | set(self.user_names) | \
             set(self.lib_names) | {self.x.entry} | {s.vaddr for s in self.code_secs}
         ends = {}
-        for a, (sz, mn, _ops, _raw) in self.insns.items():
-            ends[a + sz] = mn
+        for a, (sz, mn, ops, _raw) in self.insns.items():
+            ends[a + sz] = (mn, ops)
         dropped = 0
+        # MSVC aligns loop heads with multi-byte NOPs (lea esp,[esp] etc.)
+        # and jumps over them into the loop; padding there is not the start
+        # of a new function.
+        nop_padding = (b"\x8d\xa4\x24\x00\x00\x00\x00", b"\x8d\x9b\x00\x00\x00\x00",
+                       b"\x8d\x64\x24\x00", b"\x8d\x49\x00", b"\x8b\xff", b"\x90")
+        for f in list(self.funcs):
+            if f in self.call_targets or f in vt_entries or f not in self.insns:
+                continue
+            prev = ends.get(f)
+            raw = self.insns[f][3]
+            if not prev or prev[0] != "jmp" or not any(raw == p for p in nop_padding):
+                continue
+            try:
+                target = int(prev[1], 16)
+            except ValueError:
+                continue
+            if f < target <= f + 16:
+                self.funcs.discard(f)
+                self.labels.add(f)
+                dropped += 1
         for f in list(self.funcs):
             mn = ends.get(f)
+            mn = mn and mn[0]
             if mn is None or f in keep:
                 continue
             if mn not in ("ret", "jmp", "int3") and not mn.startswith("ret"):

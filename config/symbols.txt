@@ -124,7 +124,7 @@
 0004DA70 LoadDebugXml func               # skipped entirely when IsCDHost()
 # --- named by their own error strings ("Class::Method: ...") -------------------
 00098F90 B1Model__Create func
-000A7CB0 cVehicleProxy__LuaCreate func   # Vehicle:Create
+000A7CB0 cVehicleProxy__LuaCreate func   # Vehicle:Create / Vehicle:LuaCreate: CreateVehicle, Node, Weapon fields
 000B63D0 cTriggerProxy__LuaCreate func   # Trigger:Create
 # --- memory --------------------------------------------------------------------
 001321B0 operator_new func              # (size); routes through the engine allocator
@@ -188,7 +188,6 @@
 000E6AD0 ParseEngineSoundSetup func      # Engine, MinRevs/MaxRevs, GearChange, BackFire, AirBrake
 00101170 LoadWorldTerrainSettings func   # WorldInfo, terrain Fields, PixelError, Models/Veggies instances
 0012B570 LoadBasFile func                # "BAS 1.03" skeleton binding files
-0012F118 ParseSkelFile func              # skel_version, bones, bonegroup, parent, mirror
 0012AC60 LoadAnimationFile func          # by extension: .bac / .bal
 0013AF70 LoadBedFile func                # .bed sprite/font descriptors
 000B45E0 BindVehicleComponents func      # _doorFL/_exhaust/_steer, accel/brake: vehicle part names
@@ -223,7 +222,6 @@
 00050C90 Serialise_SurfaceMaterial func    # Materials.xml entry: Friction, Hardness, Damping, DirtSprayProb, Skidmark*
 000CAD70 Serialise_VehicleBlueprint func   # Armour%d, ArmourRegions, ArmourValues, ForceReloadCounter, Fresnel
 0009A020 cAppBase_Load func                # 'cAppBase::Load': console, debug config, render manager, app resources
-001CDBA8 ArchiveIndex_SerialiseEntry func  # Directory / File / Path objects of the .bin index
 000F9930 Serialise_HeatField func          # .heat Field: Geometry, BaseColourMap, DetailTexture%i, Position
 000CD630 CreateVehicleResourcePools func   # ObjVehicles, ObjWheels, ObjectComps, RenderComps, Turrets
 000A6A80 DebugPage_Create func             # DebugPage sprites: Maximise, Minimise, Play, Pause
@@ -382,7 +380,7 @@
 0001F620 LoadCharacterPool func            # Worlds/<name>/CharacterPool.xml
 001C9060 ArchiveIndex_SerialiseFile func   # Name, Offset, CompressedSize, Compression
 00063FB0 LoadDebrisXml func                # DebrisGroup -> LoadBantamGroups
-0012F020 LoadSkelFile func                 # .skel
+0012F020 LoadSkelFile func                 # .skel: skel_version, bones, bonegroup, parent, mirror
 000F94B0 TerrainField_LoadSmallTexture func  # '<field>Small' colour map
 000B53E0 LightSequencer_Load func          # Environment/LightSequencer, SaveLightSettingsXML
 00075250 TimeOfDayScreen_Load func         # LAYER_TIME_OF_DAY: Morning, Midday, Night
@@ -536,7 +534,7 @@
 000F4D90 cObjectProjectile__GetTypeName func  # Coffee::cInstanceBase slot 3: returns 'ObjectProjectile'
 0001F270 cObjectCharacter__Init func  # cObject slot 0x10: post-create setup (character builds its IK, others chain to cObjectPhysical)
 # --- third batch from referenced strings ---
-001CDA70 ArchiveIndex_SerialiseDirectory func  # Directory / File / Path -> ArchiveIndex_SerialiseFile
+001CDA70 ArchiveIndex_SerialiseDirectory func  # Directory / File / Path objects of the .bin index -> ArchiveIndex_SerialiseFile
 00051E30 CreateEffectTextures func         # BloomFilter, EnvMapTexture, FireTexture, ShadowTexture
 000665D0 LoadCritterSystems func           # Critters.xml: CritterSystem group
 00067310 LoadTrailEffects func             # 'Effects' -> ParseTrailsSetup
@@ -667,7 +665,6 @@
 00112B30 Serialise_RandomisedValue func      # Start, StartRand, Delta, DeltaRand, Flags
 001E3C10 TweakVar_RegisterColour func        # ':%s:color:%s_r %s_g %s_b' -> three FloatTweakNodes
 000C6830 SetupCarWheelBones func             # _wheelFL/FR/BL/BR (+A), _wheelF, _wheelB -> Dyne1 car
-000A7E26 Lua_VehicleCreateFromTable func     # 'Vehicle:LuaCreate': CreateVehicle, Node, Weapon fields
 001E5BE0 Serialise_ComplexObjectPart func    # Name, Mass, Friction, AngularResistance, Fresnel, MultiPassFade
 00113310 Serialise_Mission func              # MissionID, Active/Inactive/Completed, (De)ActivatedMissionsOnSuccess/Fail
 000F9C00 Serialise_LandscapeSettings func    # Landscape: DetailWrap, High/LowLodStart/Stop, PerspectiveScale, CameraVelFactor
@@ -687,13 +684,13 @@
 0014DCC0 Dyne1_ParseCarParams func          # text keys ANGDAMPINGCURVE, ANGRESISTANCE, BRAKECURVE, BRAKEFORCEMAX ...
 0014EF30 Dyne1_ParseCarDriveParams func     # ACCRATE, ACCRETURNRATE, AIRALIGN*, AIRGRAVITYSCALE, AIRRESISTANCE ...
 00150034 Dyne1_ParseWheelParams func        # COLLPLANE, COLLSPHERE, WHEELDAMPING, WHEELSPINDIFF, OPTIMUMREVSCALE ...
-0008D276 HUDDebug_DrawObjectStats func      # 'ACTIVE OBJECTS', 'INSTANCE DENSITY', 'Grid Total: %i', 'Max chunks: %i'
+0008D200 cHUDDebugTerrainStats__DrawObjectStats func      # 'ACTIVE OBJECTS', 'INSTANCE DENSITY', 'Grid Total: %i', 'Max chunks: %i'
 001F57C0 Profiler_WriteResults func         # Root, Start, Total, Average, Peak, Count, NumFrames, Unaccounted
 001F48D0 Profiler_DumpReport func           # ' (NOT FINISHED PROFILING)', Average, Highest, Unaccounted
 00035FA0 InitVehicleTypeNames func          # static table: Beetle, Buggy, Humvee, Mustang, Pickup, Ricer
 0001D290 InitWeaponTypeNames func           # static table: AK47, Handgun, RocketLauncher, Shotgun
 0007D9A0 NetDebug_DescribeObject func       # 'DO NetID: %d', 'DO Config Data', 'Character Type: %s', '%d.%d.%d.%d'
-000A7806 LuaSetupVehicles func              # 'Vehicles' table, 'v_player', luaL_setn
+000A7740 LuaSetupVehicles func              # 'Vehicles' table, 'v_player', luaL_setn
 00110680 Multiplayer_SetDefaultPlayers func # 'MPStart%i', Beckett, Mustang, MiniGun, MissileLauncher, 'Normal'
 0007F7B0 LobbyScreen_UpdatePlayerList func  # 'Lobby - HOST' / 'Lobby - CLIENT', ID_LB_Players, ID_LB_Settings
 0007B3F0 LobbyScreen_UpdateInfo func        # 'General', ID_LB_Info, ID_LB_Players
@@ -1427,7 +1424,7 @@
 0009FD00 Lua_FindMissionCallbacks func  # looks up the MissionStarted / MissionEnded script functions; from RunScriptFile
 000A2250 Lua_RunScriptInChildState func  # 'ERROR: %s run script Lua state failed to initialise'; from LoadMissionScript, LoadWorldScripts
 000AD860 Lua_RegisterPauseTable func  # global 'Pause' table of closures; from LoadWorldScripts
-000A00D0 Lua_ReadPosAndLook func  # 'Pos' / 'Look' table fields; from Lua_Agent_Create, Lua_VehicleCreateFromTable
+000A00D0 Lua_ReadPosAndLook func  # 'Pos' / 'Look' table fields; from Lua_Agent_Create, cVehicleProxy__LuaCreate
 # Setup-file serialisers
 0007BED0 Serialise_EnvBoxPlacement func  # Name, Type, OBBox; one per box in LoadEnvBoxesXml
 000DE1C0 Serialise_SoundRef func  # 'Bank' + 'Sample'; engine/transmission sound patches, sample lists
