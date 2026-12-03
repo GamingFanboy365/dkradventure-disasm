@@ -1482,3 +1482,9 @@
 00024E00 cObjectPhysical__GetVelocity func  # slot 25: body +0x68
 0001F310 cObjectCharacter__UpdateAnimation func  # slot 2A, once per frame (from PreRender): frame time (0.06 s if over 0.1), CharacterSloMo debug action (x0.25), then cCharacterAnimation__Update
 0001EE70 cCharacterAnimation__Update func  # the character component at +0x54: movement, IK (driving/riding), collision; from cObjectCharacter__UpdateAnimation
+# cGameSM: a stack of 12-byte entries at +0xC {state, level, ?}; level 0 = none, 1 = entered, 2 = active
+00094B30 cGameSM__SetStateLevel func  # (index, level): steps up with Enter (0->1) / Activate (1->2), down with Deactivate / Exit
+00094BD0 cGameSM__SetStateAt func  # (index, state): stores the state, links it to the machine, level 0
+00095500 cGameSM__ApplyStackChanges func  # from cGameSM slot 2: brings every stack entry to its target level after pushes/pops
+# HUD
+00089410 cHUDPlayerHealth__LoadSprites func  # 'Health' texture; VHEALTH_ICON, VARMOUR_EDGE, VARMOUR_FILL (vehicle health/armour, car game)
