@@ -1212,3 +1212,6 @@
 0020D9EC SetFilePointer func     # NtQueryInformationFile / NtSetInformationFile position
 0020DD86 GetFileSizeEx func      # NtQueryInformationFile
 0020E1CE GetFileSize func
+001CC4F0 Store__cFileSystemArchive__PrefetchDirectory func  # slot 6: (dir, ...) creates a cPrefetchedArchiveDir and loads it under the allocator lock; base returns 0
+001CC5E0 Store__cFileSystemArchive__ReleasePrefetch func    # slot 7: (dir) removes and deletes the matching cPrefetchedArchiveDir
+001CB6E0 Store__cFileSystemArchive__IsPrefetched func       # slot 8: (dir, ...) searches the prefetched list; base returns true
