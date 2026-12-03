@@ -1548,3 +1548,29 @@
 001692A0 luaL_addlstring func  # lauxlib: luaL_putchar loop over the 512-byte buffer (B+0xC .. B+0x20C)
 0015AD90 luaH_new func  # ltable: luaM_realloc(sizeof(Table) = 0x20), tag 5, link into rootgc
 001591F0 luaD_callhook func  # ldo: L->hook (+0x3C) when allowhook (+0x31), lua_Debug on the stack
+0015D510 Arith func  # lvm: tonumber via atof, __pow error "`__pow' (`^' operator) is not a function", luaG_aritherror
+0015F570 callTMres func  # lvm: push f, p1, p2, luaD_call with 1 result
+00164EB0 luaK_storevar func  # lcode: switch VLOCAL/VUPVAL/VGLOBAL/VINDEXED
+001627B0 luaK_codeABC func  # lcode: (A<<9|B)<<9|C ... -> luaK_code
+001689D0 lua_load func  # lapi: chunkname default "?", luaZ_init, lookahead via the reader, luaD_protectedparser
+00168910 luaD_protectedparser func  # ldo: luaD_rawrunprotected(f_parser), seterrorobj on failure
+0016ACF0 set2 func  # ltablib sort: lua_rawseti(L, 1, i); lua_rawseti(L, 1, j)
+0016AD10 sort_comp func  # ltablib sort: custom comparator via lua_call, else lua_lessthan
+0015FE40 lua_pushvfstring func  # lapi: luaC_checkGC inlined, luaO_pushvfstring
+00159320 luaD_poscall func  # ldo: callrethooks when hookmask & LUA_MASKRET, then move results
+001592C0 callrethooks func  # ldo
+001610F0 lua_getinfo func  # ldebug: '>' option, "value for `lua_getinfo' is not a function"
+0016B750 luaL_loadfile func  # lauxlib: LoadF (0x204 bytes), "cannot read '%s'", lua_load
+00158780 luaK_setcallreturns func  # lcode: VCALL (12): SETARG_C nresults+1, nresults 1 -> VNONRELOC
+00158900 lua_sethook func  # ldebug: hook (+0x3C), count, mask; NULL func or 0 mask clears both
+0015AE60 luaH_getany func  # ltable: nil key -> luaO_nilobject, else mainposition chain with rawequal
+0015A960 luaH_mainposition func  # ltable
+00161C90 LoadString func  # lundump: LoadSize, buffer, ezread, luaS_newlstr
+00160B00 LoadSize func  # lundump
+00163C00 check_match func  # lparser: "`%s' expected (to close `%s' at line %d)"
+00161950 luaX_token2str func  # llex
+00165710 adjust_assign func  # lparser: VCALL -> setcallreturns, else exp2nextreg + luaK_nil for missing values
+00164870 luaK_nil func  # lcode
+00169370 luaL_addvalue func  # lauxlib: copy into the buffer if it fits, else push and adjuststack
+00169DA0 luaI_classend func  # lstrlib: "malformed pattern (missing `]')", "(ends with `%')"
+0016A080 max_expand func  # lstrlib: singlematch loop (matchbracketclass / match_class), then match backwards
