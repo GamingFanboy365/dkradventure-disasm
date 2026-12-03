@@ -1709,3 +1709,14 @@
 000F8570 Serialise_BulletImpactSurfaceMap func  # the map body: Serialise_BulletImpactSound per entry
 000E67B0 Serialise_BulletImpactSound func  # name + Serialise_SoundSampleParams
 000F5390 BulletImpactSurfaceMap_Find func  # case-insensitive name lookup
+000DD6C0 Serialise_StreamBank func  # one bank: name, BankOutputName ("<dir>/<name>"), its wave list
+000DD8F0 Serialise_StreamBankList func  # LoadStreamBanksXml -> Serialise_StreamBank per entry
+0016FC20 Lua_DebugPrintGlobal func  # "Global variable '%s':" + value, or dumps every global; unreferenced
+000A2790 LuaArg_GetRangeTable func  # LuaArg_GetTarget helper: table with Name, Start, End
+001D7090 Tooter_LoadWaveBank func  # "<name>.xwb" under the sound mutex, creates the 0xA24-byte bank objects
+001E4370 TweakVar_CreateHistogramRanges func  # SerialiseHistogram: adds <name>_xrange and <name>_grange tweak vars
+001DA940 cDOWatchLabel__FormatValue func  # by type: true/false, %u, %d, %s
+002111B7 Xapi_MountPartitionN func  # rewrites a 512-byte sector, then links \??\N: to \Device\Harddisk0\Partition%d\; unreferenced
+00211412 Xapi_RemapPartitionsNZ func  # rewrites a 512-byte sector, removes \??\N: and \??\Z: and links both to partitions again; unreferenced
+0021041B XWriteTitleInfoAndRebootA func  # XLaunchNewImageA: builds the Partition2 / TDATA\%08x\$u path, persists the launch data, HalReturnToFirmware(2)
+00209CA2 Xapi_PersistLaunchData func  # MmAllocateContiguousMemory + MmPersistContiguousMemory: the launch-data page that survives the reboot
