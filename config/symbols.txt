@@ -1326,3 +1326,10 @@
 0003CDC0 ik_Alloc func               # (size) 16-byte aligned from the IK heap
 0003BDA0 ikPtrArray_Push func        # placement-new a pointer at the end of a fixed array
 001BAB00 Savage_BindShaders func     # vertex shader through ShaderCache_GetVertexShader, then the pixel shader
+00330E88 g_CurrentTransform              # 3x4 matrix set by SetCurrentTransform (rotation rows + translation)
+000CE2E0 SetCurrentTransform func        # (matrix): copies 12 floats into g_CurrentTransform
+000CE360 TransformByCurrent func         # (point) -> result in 0x330E78 using g_CurrentTransform
+0013A6D0 Crayon__cTextureManager__SetTexture func  # (stage, texture): cached D3DDevice_SetTexture
+00021290 Vector3_MulTransposed33 func    # (out, v, m): out = transpose(m) * v (inverse rotation)
+000223A0 cString__Equals func            # (a, b): string equality, null treated as ""
+0013C2C0 Crayon__cTexture__LoadSurface func  # (name, flags) through the texture surface resource manager
