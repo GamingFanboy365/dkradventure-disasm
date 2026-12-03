@@ -1488,3 +1488,6 @@
 00095500 cGameSM__ApplyStackChanges func  # from cGameSM slot 2: brings every stack entry to its target level after pushes/pops
 # HUD
 00089410 cHUDPlayerHealth__LoadSprites func  # 'Health' texture; VHEALTH_ICON, VARMOUR_EDGE, VARMOUR_FILL (vehicle health/armour, car game)
+00090380 cPointsOfInterest__FindByName func  # node lookup by name (0xDEAFD00D = not found); Lua DoesNodeExist, SetStartNode, HUD key locations, player/vehicle setup
+00102FF0 cLandscape__StreamInAt func  # (moderate confidence) locks the loader, updates terrain fields and wahoos around a new position; Lua_Agent_MoveTo, Lua_Agent_SwapCharacter
+000ED640 cObjectWeapon__UpdateTransforms func  # from PreRender of weapons and turrets: barrel/turret rotation matrices
