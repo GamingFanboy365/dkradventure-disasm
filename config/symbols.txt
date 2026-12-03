@@ -1215,3 +1215,12 @@
 001CC4F0 Store__cFileSystemArchive__PrefetchDirectory func  # slot 6: (dir, ...) creates a cPrefetchedArchiveDir and loads it under the allocator lock; base returns 0
 001CC5E0 Store__cFileSystemArchive__ReleasePrefetch func    # slot 7: (dir) removes and deletes the matching cPrefetchedArchiveDir
 001CB6E0 Store__cFileSystemArchive__IsPrefetched func       # slot 8: (dir, ...) searches the prefetched list; base returns true
+# Tooter::cSoundObject interface (from cSoundObjectSample; state +0xC0: 2 stopped, 5 playing, 9 paused)
+001D6550 Tooter__cSoundObjectSample__Stop func      # slot 2: IDirectSoundBuffer_Stop, state 2
+001D3220 Tooter__cSoundObjectSample__Pause func     # slot 3: state 9
+001D3280 Tooter__cSoundObjectSample__Resume func    # slot 4: un-pause, state 5
+001D6630 Tooter__cSoundObjectSample__ReleaseVoice func  # slot 5: detaches the camera effect and frees the voice slot
+001D31D0 Tooter__cSoundObjectSample__PollFinished func  # slot 7: releases the voice once the buffer has stopped playing
+001D33A0 Tooter__cSoundObjectSample__AttachCameraEffect func  # slot 0B: routes the voice through the camera effect's mix bins (reverb)
+001D3410 Tooter__cSoundObjectSample__DetachCameraEffect func  # slot 0C
+001D6700 Tooter__cSoundObjectStreamBase__SetFile func  # slot 0D: builds the stream path, adding .wav or .wma
