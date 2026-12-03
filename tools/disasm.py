@@ -537,7 +537,6 @@ class Disassembler:
                         and self.x.read(t - 1, 1) == b"\xcc":
                     self.funcs.add(t)
         self.funcs = {f for f in self.funcs if f in self.insns}
-        self.drop_fallthrough_starts()
         # keep only starts on the instruction stream the listing prints; a
         # start inside another instruction came from overlapping decoding
         on_path = set()
@@ -551,6 +550,7 @@ class Disassembler:
                     va += 1
         self.funcs = {f for f in self.funcs if f in on_path}
         del on_path
+        self.drop_fallthrough_starts()
         self.find_strings()
         self.sorted_insns = sorted(self.insns)
         self.sorted_funcs = sorted(self.funcs)

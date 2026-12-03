@@ -684,8 +684,7 @@
 000890A0 Serialise_SkyDomeToggle func       # tweak bool 'SkyDome'
 # --- never executed in xemu, named from their strings ---
 0014DCC0 Dyne1_ParseCarParams func          # text keys ANGDAMPINGCURVE, ANGRESISTANCE, BRAKECURVE, BRAKEFORCEMAX ...
-0014EF30 Dyne1_ParseCarDriveParams func     # ACCRATE, ACCRETURNRATE, AIRALIGN*, AIRGRAVITYSCALE, AIRRESISTANCE ...
-00150034 Dyne1_ParseWheelParams func        # COLLPLANE, COLLSPHERE, WHEELDAMPING, WHEELSPINDIFF, OPTIMUMREVSCALE ...
+0014EF30 Dyne1_ParseCarParams func     # one keyword chain for the car and its wheels: ACCRATE, ACCRETURNRATE, AIRALIGN*, AIRGRAVITYSCALE, AIRRESISTANCE ..., COLLPLANE, COLLSPHERE, WHEELDAMPING, WHEELSPINDIFF, OPTIMUMREVSCALE ...
 0008D200 cHUDDebugTerrainStats__DrawObjectStats func      # 'ACTIVE OBJECTS', 'INSTANCE DENSITY', 'Grid Total: %i', 'Max chunks: %i'
 001F57C0 Profiler_WriteResults func         # Root, Start, Total, Average, Peak, Count, NumFrames, Unaccounted
 001F48D0 Profiler_DumpReport func           # ' (NOT FINISHED PROFILING)', Average, Highest, Unaccounted
@@ -704,7 +703,7 @@
 00079140 Serialise_VehicleSpawn func        # Type, Engine, ArmourLevel, StartNode, Weapon%i
 000A2410 LoadMissionScript func             # '/Initialise.lua', '/Mission.lua', 'Mission'
 000A2650 RunMissionScriptInit func          # '*** Mission Script initialise() function run.'
-000A6234 LuaArg_GetTarget func              # resolves a target given as Agent, Camera, Node or Vehicle
+000A61B0 LuaArg_GetTarget func              # resolves a target given as Agent, Camera, Node or Vehicle
 0016F6C0 Lua_ValueToString func             # 'True' / 'False', '%.4f', '0x%p', 'Unknown'
 0016F960 Lua_ReportError func               # '*** LUA SCRIPT ERROR (State %s, lua_State* 0x%p)'
 00170240 Lua_ReportError_2 func             # same message, second copy
@@ -735,7 +734,7 @@
 000EEEA0 cConsole_ListVariables func       # '%d Registered cvars'
 000EEE30 cConsole_ListCommands func        # '%d Registered Commands'
 00174C00 HTML_WriteTitle func              # TITLE
-001CB373 Store_ErrorString func            # 'Directory not empty', 'Unknown error %d'
+001CB210 Store_GetErrorString func  # (this) error code at +0x110 -> text: 'No error', the errno set ('Operation not permitted', ...), 'Incomplete read/write', and 22 PS2 memory-card messages ('No PS2 memory card in port', 'A PocketStation memory card is inserted', 'Old version of MCMAN.IRX', ...); else 'Unknown error %d'
 000BDD40 VehicleDebug_DrawCrashMode func   # 'CRASH MODE', 'Self-righting: %.2f'
 0010B080 LoadInventoryItemModel func       # '/Items/%s' B1Model
 0010B240 Serialise_InventoryItem func      # 'Items/', ModelFile

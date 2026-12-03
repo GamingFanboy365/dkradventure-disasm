@@ -751,8 +751,12 @@ asset fails to load), `clip.bog`, `Seethru.bog`, `white.bog`, and
 
 ## 6. PlayStation 2 and PC leftovers in the XBE
 
-- Strings that mention PS2 memory-card IOP modules (`MCSERV.IRX`,
-  `MCMAN.IRX`).
+- The file system's error-text function (`Store_GetErrorString`) still
+  carries the PS2 memory-card messages: 22 of them, from *No PS2 memory card
+  in port* and *The PS2 memory card is full* to *A PS1 memory card is
+  inserted*, *A PocketStation memory card is inserted* and *Old version of
+  MCSERV.IRX* / *MCMAN.IRX* (the PS2 memory-card IOP modules), next to a
+  Unix-style errno list. The Xbox file system never produces those codes.
 - A Winsock version check message, from the PC build of the networking code.
 - `SoundDatabase.xml` has separate `<PS2>`, `<PC>` and `<Xbox>` volume
   tables.
