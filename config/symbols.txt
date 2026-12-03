@@ -220,7 +220,7 @@
 0001D5A0 CharacterAnimation_CreateIK func   # cIKProcessor, ikMain{Spine,Leg,AnimalLeg,Rider,RiderLeg,Weapon}, RhinoPrint/BisonPrint
 000624A0 LoadBantamGroups func             # mModelFileName, mPoolSize, mGravity, mDragFactor -> Bantam::cBantamInstanceGroup
 00050C90 Serialise_SurfaceMaterial func    # Materials.xml entry: Friction, Hardness, Damping, DirtSprayProb, Skidmark*
-000CAD70 Serialise_VehicleBlueprint func   # Armour%d, ArmourRegions, ArmourValues, ForceReloadCounter, Fresnel
+000CAD70 Serialise_VehicleArmourAndRenderParams func   # ArmourValues/ArmourRegions (Front, Back, Left, Right), RenderParams (MultiPass fade, Fresnel, specular); Armour%d, ArmourRegions, ArmourValues, ForceReloadCounter, Fresnel
 0009A020 cAppBase_Load func                # 'cAppBase::Load': console, debug config, render manager, app resources
 000F9930 Serialise_HeatField func          # .heat Field: Geometry, BaseColourMap, DetailTexture%i, Position
 000CD630 CreateVehicleResourcePools func   # ObjVehicles, ObjWheels, ObjectComps, RenderComps, Turrets
@@ -264,7 +264,7 @@
 001B5D80 Serialise_ParticleSystemEntry func  # ParticleSystem: Name, MaxParticles
 001A2430 DebugPage_CreateCaption func      # ID_DEBUG_PAGE, ID_DEBUG_MODE, cDODebugPageCaption
 001557F0 Serialise_B1SunHalo func          # B1SunHalo: Texture, TextureBox, Layer, ZedBias
-0006C700 Serialise_BeamType func           # Beams.xml: StartColour/Width, EndColour/Width, LifeTime, MaxBeamLength
+0006C700 Serialise_TrailType func           # TrailType entries from ParseTrailsSetup: Name, TrailLength, StartColour/Width, EndColour/Width, LifeTime, MaxBeamLength
 001870E0 Plancake_SerialiseLayer func      # mRect, mVisible, mAlpha, mZedOffset, mAvailable, mFocusTime
 00161470 luaX_read_numeral func            # llex.c: 'malformed number', 'ambiguous syntax (decimal point x string concatenation)'
 000EA7A0 Serialise_TransmissionSoundPatch func  # GearChange, Whine, MinSpeed/MaxSpeed, MinRetriggerTime
@@ -314,9 +314,9 @@
 001628E0 read_long_string func     # 'unfinished long string / comment'
 00162C90 read_string func          # 'unfinished string', 'escape sequence too large'
 00163CC0 str_checkname func        # '<name> expected'
-00163DF0 new_localvar func         # 'local variables'
+00163DF0 new_localvarstr func         # luaS_new(name) then new_localvar inlined: 'local variables'; for 'self', '(for index)' etc.
 00163E90 indexupvalue func         # 'upvalues'
-00164160 parlist func              # 'parameters'
+00164160 code_params func          # lparser: 'parameters' limit, adjustlocalvars, 'arg' via new_localvarstr; tail of parlist
 001645F0 body func                 # 'self'
 00165980 recfield func             # 'items in a constructor'
 00165F60 funcargs func             # 'function arguments expected'
@@ -1636,3 +1636,16 @@
 00201CD0 OddJob__cJobManager__AddJob func  # under the mutex (+0x54): takes a node from the pool, appends the job to the queue tail, wakes the worker (slot 4); 0 if the pool is full
 00201D50 OddJob__cJobManager__AddJobFront func  # same, but inserts at the head (mission manager, wahoos)
 00202330 OddJob__cJobManager__AllocNode func  # pool allocation used by AddJob / AddJobFront
+00163E60 create_local func  # lparser: new_localvarstr(name, 0) + adjustlocalvars(1) inlined; unreferenced
+00164440 parlist func  # lparser: names or '...' ("<name> or `...' expected"), new_localvar inlined, then jumps to code_params
+00164F90 luaK_self func  # lcode: from primaryexp ':'; exp2anyreg, reserveregs(2) ('function or expression too complex'), OP_SELF
+00164210 pushclosure func  # lparser: grows f->p ('constant table overflow'), OP_CLOSURE, then MOVE/GETUPVAL per upvalue; from body
+00164BB0 discharge2anyreg func  # lcode: reserveregs(1) + discharge2reg unless VNONRELOC; from codenot and jumponcond
+00164AC0 discharge2reg func  # lcode: dischargevars, then VNIL -> luaK_nil, VTRUE/VFALSE -> OP_LOADBOOL, VK -> OP_LOADK, VRELOCABLE, VNONRELOC -> OP_MOVE
+00165080 jumponcond func  # lcode: folds a preceding OP_NOT (0x12) into condjump(OP_TEST)
+001611B0 luaF_newCclosure func  # lfunc: size 0x10 + 8*nelems, tt 6 (function), isC 1; luaM_realloc inlined
+00162260 f_Ccall func  # ldo: luaF_newCclosure(0), push lightuserdata, luaD_call; run by lua_cpcall
+001622F0 lua_cpcall func  # ldo: luaD_pcall(f_Ccall, {func, ud}); unreferenced
+00161BB0 lua_open func  # lstate: allocates the 0x58-byte lua_State, luaD_rawrunprotected(f_luaopen), close_state on failure
+001604B0 f_luaopen func  # lstate: global_State (0x90 bytes), registry and globals tables (luaH_new), luaS_resize(4); 'not enough memory'
+00161A50 close_state func  # lstate: luaF_close, sweeps every object (sweeplist/sweepstrings), frees the state
