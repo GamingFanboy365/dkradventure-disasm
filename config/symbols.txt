@@ -1807,8 +1807,22 @@
 00011530 cCameraViewport__SetCamera func  # (camera, blend time): previous camera kept at +0x18, blend timer at +0x20/+0x24 when both cameras allow blending (Camera.Activate)
 00322100 g_Matrix33Identity  # 3x3 identity matrix
 000A9690 LuaState_SetGlobalTop func  # (name): globals[name] = value on top of the stack (CacheObjectProxy)
-000928E0 cStartNodeRef__ctor func  # (name): name string at +0, an 80-byte buffer string at +0xc (Agent.SetStartNode)
+000928E0 cString80__ctor_cstr func  # (text): string with an 80-byte inline buffer at +0xc (same shape as cHashedString without the hash) (Agent.SetStartNode)
 00018950 cCameraViewport__SetCameraByName func  # (name, blend time): looks the camera up, then cCameraViewport__SetCamera (Game.ResetCamera)
 00091280 cHUD__RemoveKeyLocation func  # (id): finds the key-location entry in the list at +0x214 and removes it; 1 if found (HUD.DeleteKeyLocation)
 00056FD0 MetallicaFX__cFX_MultiEffect_Blueprint__CreateEffect func  # slot 4: placement-new of the effect (cFX_MultiEffect, 0x6c bytes) built from this blueprint
 00052130 MetallicaFX__cFX_Flash_Blueprint__ReleaseResources func  # slot 2: frees the flash's resource at +0x38 (texture handle released first); empty in the other blueprints
+0002A200 cHashedString__ctor_cstr func  # (text): string with a 24-byte inline buffer at +0xc, cached hash at +0x24 cleared (weapon names Shotgun/AK47/Handgun, IK weapon poses)
+000B8010 cMissionAgentPool__Alloc func  # moves a record from the free list (+0x1c) to the used list (+4); 0 when all (+0x14) are taken (g_pMissionResources+0x34)
+000A2CD0 cMissionAgent__ResetSpawn func  # clears the spawn position and sets an identity orientation
+000B2D10 cMissionAgent__Spawn func  # places the object (+0x68) at the spawn transform, registers it with the network object manager in mode 2, adds it to the object lists
+0002F310 cCharacterPool__Create func  # (setup name): takes a free slot, looks up the character setup by name and builds the character (Agent.Create/Recreate, LuaSetupPlayers)
+00037160 cWeaponInventory__FindIndex func  # (hashed name): index of the 20-byte entry {name, weapons, clips, clip size, loaded rounds}, -1 if absent
+000387B0 cWeaponInventoryEntry__Add func  # (weapons, clips, rounds): adds, rolling loose rounds over into whole clips (clip size -1 = unlimited)
+00037310 cWeaponInventory__Add func  # (name, weapons, clips, rounds) (Agent.AddWeapon)
+00037480 cWeaponInventory__TakeWeapon func  # (name): one weapon out of the inventory; returns its rounds (-1 unlimited) (Agent.EquipWeapon)
+000F15E0 cWeaponDatabase__Find func  # (hashed name): 0x14c-byte weapon record, 0 if absent
+000EAC90 cWeaponManager__CreateWeapon func  # forwards to the weapon factory at +0xc
+0003D8A0 cCharacter__CreateHeldWeapon func  # (name, rounds): builds the weapon object, sets its owner and ammo, keeps it at +0x4c (Agent.EquipWeapon)
+0003F770 cCharacter__FindAttachedWeapon func  # (weapon type): attached object of kind 9 whose type (+0x54) matches
+0032D1D4 g_pWeaponManager  # weapon database / factory
