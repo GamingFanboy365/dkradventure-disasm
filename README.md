@@ -24,10 +24,10 @@ Adventure**, a GameCube Diddy Kong Racing sequel that was never made.
 
 | Area | Classified | Named | Class known | Completion | Functions named |
 |---|---|---|---|---|---|
-| Game code (.text) | 99.82% | 41.35% | 11.38% | **47.04%** | 6,128 / 24,296 |
+| Game code (.text) | 99.82% | 41.32% | 11.42% | **47.03%** | 6,122 / 24,296 |
 | XDK libraries | 81.76% | 10.77% | 0.00% | **10.77%** | 533 / 3,942 |
-| **All code** | 95.40% | 34.30% | 8.75% | **38.67%** | 6,661 / 28,238 |
-| **Code that runs** (seen in xemu) | — | 48.85% | 10.56% | **54.13%** | 2,294 / 5,645 |
+| **All code** | 95.40% | 34.28% | 8.79% | **38.67%** | 6,655 / 28,238 |
+| **Code that runs** (seen in xemu) | — | 48.82% | 10.59% | **54.11%** | 2,290 / 5,645 |
 
 *Code that runs* = functions observed executing in xemu (`config/coverage.txt`, from `tools/coverage.py`). 
 *Classified* = code-section bytes that are either decoded instructions or data the code refers to (padding excluded); the rest is still unknown. *Named* = function bytes with a real name. *Class known* = the class a function belongs to is known (virtual functions from RTTI, other methods from `this` calls), but not what it does. *Completion* = named + ½ class-known, by bytes. Regenerate with `make progress`.

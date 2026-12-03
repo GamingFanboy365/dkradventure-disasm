@@ -1008,6 +1008,11 @@ class Disassembler:
                 continue
             fam_names[fam].add(meth)
         an = self.auto_names
+        def foreign_new(f, o):
+            # "X__new" only says the function allocates an X; unless X is the
+            # slot's own class (a clone), the slot says better what it is
+            n = an.get(f, "")
+            return "__new" in n and not re.fullmatch(re.escape(o) + r"__new(_[0-9A-F]{8})?", n)
         for (c, i), fam in fam_of.items():
             f = by_class[c][i]
             if f in shared or f in self.user_names or f in self.lib_names:
@@ -1016,9 +1021,9 @@ class Disassembler:
             names = fam_names.get(fam)
             if names and len(names) == 1:
                 meth = next(iter(names))
-                if f not in an or "__vfunc_" in an.get(f, ""):
+                if f not in an or "__vfunc_" in an[f] or foreign_new(f, o):
                     an[f] = f"{o}__{meth}"
-            elif f not in an:
+            elif f not in an or foreign_new(f, o):
                 an[f] = f"{o}__vfunc_{i:02X}"
         self.vfunc_shared = shared
 
