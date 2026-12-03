@@ -43,6 +43,12 @@ swappable body parts (doors, wings, bonnet, ...) that get knocked off as it
 takes damage. `HaloBlueprints.xml` and `MuzzleFlash.xml` set up headlight
 halos and vehicle-mounted guns.
 
+The vehicle `Type` in `VehicleLists.xml` comes from a 13-entry table
+(`g_cEnumTable_0031FA18`): `Bike`, `Trike`, `Quad`, `Car`, `Truck`, `Rig`,
+`Trailer`, `Hovercraft`, `Airboat`, `Tank`, `ArmCar`, `Halftrack`, `Flier`.
+Only some of these have models on the disc; hovercraft, airboat, tank,
+half-track and flier are names only.
+
 ### Weapons (`archive.imp:/Weapons/`)
 50 weapon models (`.pingu`) plus blueprint and FX XML, all unused:
 
@@ -438,6 +444,29 @@ multi-platform.
   `LoadGameWorld` opens it to show "You must set LoadThreaded to No in
   Debug.xml" when a debug option needs unthreaded loading. On a disc boot
   nothing found so far opens it.
+- **`/User.xml` is never read.** `LoadUserXml` / `Serialise_UserXml`
+  (`UserName`, `HostIP`, `UserType`) have no callers. `UserType` takes
+  `Coder`, `Artist`, `Designer`, `Tester`, `Publisher`, `SelfTest` or
+  `EndUser`, which suggests per-discipline builds or settings that were
+  dropped.
+- **Enumerations for the car-combat game** (all `cEnumTable`s in the
+  executable): AI behaviours for `Agent:Create` / `Agent:SetBehaviour`
+  (`Idle`, `SimpleVehicle`, `SimpleTail`, `VehicleEvade`, `VehicleRace`,
+  `CharacterRace`, `VehicleRam`, `NavigateToPoint`, `NVidiaChase`; the last
+  is probably left over from a chase demo for NVIDIA); agent tuning messages
+  for `Agent:Message` (`FRONTAL_Aggression`, `FRONTAL_Morale`,
+  `FRONTAL_Perception_LookDist`, ..., `FRONTAL_Race_LeadDistance`,
+  `FRONTAL_Weapons_Enable`, `CEREBELLUM_FirePrimary`); character weapons
+  (`Handgun`, `Shotgun`, `AK47`, `RocketLauncher`); vehicle guns (`LMGUN`,
+  `HMGUN`, `MLAUNCHER`, `MINIGUN`; this table is not used by any code);
+  projectile guidance (`Ballistic`, `DumbFire`, `HugTerrain`, `WireGuided`,
+  `FireAndForget`), fuses (`AnyImpact`, `SmartImpact`, `Proximity`, `Timed`,
+  `Remote`), visuals (`Invisible`, `Tracer`, `ModelAndSmoke`,
+  `ModelFlameAndSmoke`, `Model`) and damage (`(pure impact)`, `Bullet`,
+  `LeadShot`, `Explosion`); and network peer states for multiplayer
+  (`Waiting for Net ID`, `Lobby`, `Loading Game`, `Loading Frontend`,
+  `Loaded Game`, `Playing Game`, `Paused`, `Dying`), printed as
+  "Peer State: %s".
 - **Weapons load at runtime.** `LoadWeapons` and `ParseWeaponBlueprint` run
   during level load (seen in xemu), so the car-combat weapon blueprints are
   parsed even though no weapon can be used.

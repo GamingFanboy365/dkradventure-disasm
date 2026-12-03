@@ -1356,3 +1356,4 @@
 000BE780 cObjectVehicle__LoosenAllComponents func    # debug action LoosenAllComponents
 001F5E60 Profiler_DumpToFile func        # debug action DumpProfile
 001F5040 Profiler_Reset func             # debug action ResetProfile (called for both profilers)
+00112240 NetPeer_PrintState func         # 'Peer State: %s' from the peer-state table (Waiting for Net ID, Lobby, ...)
