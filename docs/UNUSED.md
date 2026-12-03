@@ -334,6 +334,37 @@ Both worlds ship an "AID 1.05" file holding one track named
 weapon shop; NRhino's has four, forming a loop about 50 units across. Both
 look like test exports rather than real racing lines.
 
+### SRhino models not placed in the level
+`Worlds/SRhino/Models/` holds 173 models (by base name). Only 85 of them are
+named in the level's instance model table
+(`Mission1/Instances/models.xml`, `Filename=".\SmallModels\<name>.clm"`).
+The other 88 are named by no other file in the three archives and by
+nothing in the executable. Most come with a `.pingu` (visible model) and a
+`.kdt` (collision). The Reno suburb pieces have a `.row` ("WAHOO 1.03", the
+format of the large landscape pieces) instead of a `.pingu`. `Plane_Wreck`
+has only its collision (42 triangles). They are Damage Inc. desert
+scenery that the Rhino demo dropped:
+
+| Group | Unplaced models |
+|---|---|
+| Car-combat arena | `Deathmatch_Fence`, `Deathmatch_Fence_B`, `Deathmatch_Gates`, `perimeterfence`, `barricade_2`, `AmmoBox_Sml`, `AmmoBox_Sml_G`, `JerryCan` |
+| Bandit camp | `BanditCamp_01`, `BanditCamp_02`, `Bandit_Base`, `BC_Bridge`, `Tent_01`, `Tent_02`, `Shanty_Hut`, `Skull_Banner` |
+| Town | `Reno_Suburbs_A`/`_B`/`_Com`, `renosub_Buis`/`_East`/`_South`/`_mid`, `VMART`, `diner`, `Church`, `fire_hydrant`, `swingsnslides`, `Building_Residential`, `Building_Residential_generic`, `Building_Generic02`, `Smallbuilding`, `collapsed_Shop`, `collapsed_building_ramp`, `shop_ramp` |
+| Ruins | `ruin`, `semiruin`, `ruins_multicorner`, `Generic_Ruin`, `RubblePile`, `Canyon_Building02` |
+| Industry | `OilRefinery_01`, `Wind_Turbine_Base`, `Wind_Turbine_Blades`, `windmill`, `mediumpylon`, `Pair_Smallpylon`, `FalloutPod`, `ControlCenter-1`, `ControlCenter-2`, `BC_Hanger-1`, `Hanger_Walkinable`, `CompoundWall_Complete-1`, `Compound_Slope`, `Compound_Tower`, `Compound_Tower1a`, `CorrigatedSheet`, `metalsheetsection`, `modular`, `justdabase` |
+| Bridges and rail | `Bridge_Broken`, `Bridge_Concrete`, `Bridge_Section`, `Bridge_SmlConcrete`, `Bridge_SmlConcrete_W`, `heavydutybridge`, `trainbridge`, `Railroad_Crossing`, `Plank_Gantry` |
+| Wrecks | `PaddleSteamer_Broke`, `Plane_Wreck`, `suv_wreck`, `corpse_male_01`, `fizzucked` (a wrecked plane, judging by its textures: `buggeredmetal1`, `planegraffs`, `insignia1`, `cockpitwindow_4bit`; possibly the visible model for `Plane_Wreck`) |
+| Terrain and plants | `tree1`–`tree4`, `boulder`, `huge-rocks01`, `Rocks_Scattered`, `bigarch_smoothed`, `fence_10mv1`–`fence_10mv3` |
+| Test pieces | `lego-10x10x10`, `lego-20x10x10` (blocks sized by name), `GEN_Crate_Collision` (only a `.hsc` hull, like NRhino's) |
+
+Some are older versions of models that *are* placed: `ControlCenter-1`/`-2`
+(placed: `ControlCenter`), `BC_Hanger-1` (`BC_Hanger`),
+`CompoundWall_Complete-1` (`CompoundWall_Complete`), `Wind_Turbine_Base` +
+`_Blades` (`Wind_Turbine_B`) and `corpse_male_01` (`corpse_male_02_hang`).
+The placed set is itself car-game scenery (`Racetrack_Grandstand`,
+`Gas_Station`, `Salvage_Yard`, `MachineGun_Nest`, `Carpark_Multi`,
+`Burnt_Bus`, `Reno_Watchtower`, ...).
+
 ---
 
 ## 3. Unused Diddy Kong Racing Adventure content
