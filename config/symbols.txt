@@ -1777,3 +1777,5 @@
 001FD0B0 NIP__Session__OnEnum func  # 'entry: enum %s[%d] = %s'
 001FD0D0 NIP__Session__OnString func  # 'entry: string %s[%d] = %s'
 000570D0 cWorldEffectManager__RegisterEffectTweaks func  # FX manager, smoke stacks and trails: their Effects tweak groups
+00043E00 IKManager_FindVehicleSetup func  # (name): searches g_pIKManager's per-vehicle IK setups by vehicle name
+0003A870 cCharacterAnimation__UseVehicleIK func  # applies a vehicle IK setup to the character (Lua_Agent_AttachToVehicle, cObjectAgent__DriveVehicle)

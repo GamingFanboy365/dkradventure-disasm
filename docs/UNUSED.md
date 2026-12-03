@@ -71,6 +71,10 @@ One more check sits in the vehicle's per-frame bone posing
 wheels (2 and 3) are turned about the X axis, with the angle negated,
 instead of about Z like every other wheel, a fix for that one model's
 bone orientation.
+The scripted character-animation state also names a car: one of its
+handlers (`cCharacterAnimStateScripted` slot 9) looks up the **`Mustang`**'s
+driving IK setup by name (`IKManager_FindVehicleSetup("Mustang")`) and applies
+it, without checking which vehicle the character is in.
 
 ### Weapons (`archive.imp:/Weapons/`)
 50 weapon models (`.pingu`) plus blueprint and FX XML, all unused:
