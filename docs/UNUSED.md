@@ -437,6 +437,41 @@ only `water`).
 
 ---
 
+### Textures that nothing uses
+
+Of the 1,153 textures (`.bog`, by name) in the three archives, these are
+named by no model, layout, sprite sheet, script, XML file or the
+executable. Terrain colour maps are left out where the code builds their
+names (`<field>` from the `.heat`, plus `<field>Small`).
+
+- **Terrain light maps**: every field of both worlds has a `<field>_light`
+  and `<field>_lightSmall` (64 textures). The `.heat` only names the colour
+  map, and the code only appends `Small`, so these are never loaded. They
+  are greyscale and nearly white (brightness 153-255): baked lighting or
+  shadow maps for a terrain shading pass that is not used.
+- **The Four Horsemen skins**: `horsemen.rom` uses one skin,
+  `horseman_pest_256x256` (Pestilence), found in NRhino's model textures.
+  The death, famine and war skins (`horseman_*` in NRhino, plus a plural
+  `horsemen_*` copy of all four next to the model) are never used.
+- **More character skins** in NRhino's model textures: `sampson`, `sawney`,
+  `mechanic`, `newhorseman`, `standardmale_01`/`_02`, `civvie_male_01v1`.
+- **SRhino buildings that are not on the disc**: the town's textures
+  include `bowlorama_4bit` and `bowling_4bit` (a bowling alley),
+  `sheriff_sign_4bit` / `sheriff_wall_4bit`, `auto_repairs_4bit`,
+  `gasoline_4bit`, `church_surface_4bit`, `garage_door_4bit`,
+  `reno_greentile`, `reno_generator`, `temple_window_4bit` and about 35
+  more, none of them used by any model in the archives (placed or not).
+- **Tyre overlays** for surfaces the demo does not have:
+  `uni_tyreoverlay_{dust,grass,mud,snow,wet}palette`.
+- **Front end**: `metallicalogo` (the engine's name), `xtreme_screen`,
+  `sundial_small` and `1background`.
+- **Sky domes**: `clouds_night_4bit`/`_8bit`, `day_henry_8bt`,
+  `desert-hills-4bit`, `du_sky02`, `nvidia_001_2048x256`.
+- Smaller leftovers: weapon texture sheets (`weapon_tsheet*`), sprite
+  shadows (`shadowrect`, `shadowround`, `simpleshadow`), `tracer4bit`,
+  `dandilion8bit`, `envsun`, `defaultenvmap`, the `*_grey` terrain detail
+  textures and a US flag (`usflag_4bit`).
+
 ## 4. Unused script (Lua) functions
 
 The engine exposes 85 functions to Lua across nine libraries, and the scripts
