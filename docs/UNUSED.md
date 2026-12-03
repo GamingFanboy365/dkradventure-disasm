@@ -648,7 +648,9 @@ asset fails to load), `clip.bog`, `Seethru.bog`, `white.bog`, and
 - `archive.imp:/Strings/Strings.cpp` and `Strings.h`: C++ source files
   shipped by mistake in the archive. The six language string tables beside
   them (`text_en_GB/en_US/de/fr/it/es.txt`) each contain only a single `NONE`
-  entry; localisation was never started.
+  entry; localisation was never started. The loader's path,
+  `Strings/text_%s.txt`, is still in `.rdata`, but no code refers to it,
+  so the tables are not even opened.
 - **Assertion text without the asserts.** About 500 strings in `.rdata`
   are referenced by nothing: the messages of asserts and debug logs that
   were compiled out of this build but whose text the linker kept. Besides
