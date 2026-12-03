@@ -297,7 +297,7 @@
 0015FE20 luaO_pushfstring func
 0015FF10 addinfo func              # '%s:%d: %s'
 0015FF90 luaG_runerror func
-0015FFC0 lua_resume func           # 'cannot resume dead coroutine'
+0015FFC0 resume func               # ldo static resume(): 'cannot resume dead coroutine'; run through luaD_rawrunprotected by lua_resume
 00160120 lua_yield func            # 'attempt to yield across metamethod/C-call boundary'
 001602D0 luaM_realloc func         # 'memory allocation error: block too big'
 001608F0 ezgetc func               # lundump.c: 'unexpected end of file in %s'
@@ -1574,3 +1574,11 @@
 00169370 luaL_addvalue func  # lauxlib: copy into the buffer if it fits, else push and adjuststack
 00169DA0 luaI_classend func  # lstrlib: "malformed pattern (missing `]')", "(ends with `%')"
 0016A080 max_expand func  # lstrlib: singlematch loop (matchbracketclass / match_class), then match backwards
+00160080 lua_resume func  # ldo: luaD_rawrunprotected(resume); on error luaF_close, seterrorobj, restore allowhook and the CallInfo size
+0015C630 luaF_close func  # lfunc: close open upvalues down to a stack level
+0015DF00 luaC_collectgarbage func  # lgc: mark, luaC_sweep (udata, strings, rootgc), checkSizes, callGCTM
+0015B170 luaV_tonumber func  # lvm: numbers as is, strings through atof
+0015A1F0 luaO_log2 func  # lobject: byte table at 0x2F3977
+0015A250 luaO_rawequalObj func  # lobject: same tag, then compare by type
+0015F5F0 call_binTM func  # lvm: metamethod from p1 or p2 (G->tmname), callTMres
+0015B3F0 call_orderTM func  # lvm: both operands must have the same metamethod, callTMres, result is the truth value
