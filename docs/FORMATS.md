@@ -155,6 +155,52 @@ top of the base texture; OBJ export uses the base only. Render flags seen:
 plus `0x40` and `0x800` bits not identified yet.
 Still unknown: header word 4 and the unused vertex slots.
 
+## Large landscape pieces (`.row`, "WAHOO 1.03")
+
+The `Wahoo` namespace (`cWahooData`, `cWahooManager`, the "Wahoos" profiler
+scope) draws big static scenery: town blocks, bridges, the deathmatch arena,
+water, pylon wires. They are placed by `Instances/Wahoos.xml` and loaded by
+`Wahoo_LoadModelFiles` next to a `.kdt` of the same name (collision). The
+layout below comes from the loader (`cWahooData` ctor and `Init`, which
+walks the file with the same sizes) and parses **all 21 `.row` files
+exactly to their last byte**.
+
+```
+0x00  char[12]   "WAHOO 1.03"
+0x0C  u32        ARGB colour (close to the model's main colour)
+0x10  u32        texture count T
+0x14  u32        second texture list count (0 in every file)
+0x18  u32        0x24-byte record count (0 in every file)
+0x1C  u32        node count N
+0x20  T x 140    texture entries as in .pingu: char[128] name + 3 u32 (1, 1, 0)
+      N x node (pre-order binary tree):
+        +0x00 u32      mesh count M (0 = inner node, followed by its two children)
+        +0x04 u32      0x4C-byte record count (0 in every file)
+        +0x08 f32      bounding-sphere radius
+        +0x0C f32[3]   bounding-sphere centre
+        +0x18 f32[3]   bounding-box minimum
+        +0x24 f32[3]   bounding-box maximum
+        +0x30 u32      uninitialised (leftover memory)
+        M x mesh:
+          +0x00 u32[10] [0] render flags (0, or 2 = alpha-tested), [1] base
+                        texture, [2], [3] overlay layers (-1 = none),
+                        [4] strip count S, [5] vertex count V, [6..9] -1
+          +0x28 u32[S]  vertices per strip
+          then  V x 52  vertices: position f32[3], normal f32[3], UV f32[2],
+                        overlay UV f32[2], u32[2] 0, ARGB colour
+```
+
+The nodes form a bounding-volume hierarchy: every inner node's box holds
+both children's boxes (all 6,242 nodes checked), the leaves (with meshes)
+are one more than the inner nodes in every file, and every vertex lies
+inside its leaf's sphere. Strips are consecutive and wound like `.pingu`
+(48,919 of 48,921 triangles face the way their vertex normals point). The
+overlay UVs are non-zero, and the vertex alpha differs from `FF`, only on
+meshes with an overlay layer, so the alpha is the overlay's blend weight.
+
+`python3 tools/assets.py models extracted/ out/` also exports these
+(`<name>_row.obj`).
+
 ## Skinnable models (`.rom`, "ROM 1.32")
 
 Used for characters and animals (skinned), skydomes and many props. The
@@ -458,6 +504,7 @@ archive index). Every layer and object ID of each `.fex` is also in its `.feb`.
 | `.skel` / `.bas` | skeleton / skeleton binding |
 | `.pingu` | model (the `Pingu` namespace) |
 | `.rom` | render object / mesh |
+| `.row` | large landscape piece (`WAHOO 1.03`, decoded above) |
 | `.bog` | texture |
 | `.bed` | sprite/font atlas descriptor (decoded above) |
 | `.ker` | font kerning |

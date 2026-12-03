@@ -365,6 +365,15 @@ The placed set is itself car-game scenery (`Racetrack_Grandstand`,
 `Gas_Station`, `Salvage_Yard`, `MachineGun_Nest`, `Carpark_Multi`,
 `Burnt_Bus`, `Reno_Watchtower`, ...).
 
+The large pieces (`.row`, see [FORMATS.md](FORMATS.md#large-landscape-pieces-row-wahoo-103))
+tell the same story. SRhino's `wahoos.xml` places nine of its seventeen:
+`Reno_Hub`, `Reno_Suburbs_Ent`, `Reno_Suburbs_Ind`, `Building_Test_D`, the
+bridges and **`Deathmatch_Arena`** (at x 1980, z 3425), so the car-combat
+town and arena are still in the Rhino world. `Reno_Suburbs_A`/`_B`/`_Com`,
+the four `renosub_*` blocks and `Bridge_SmlConcrete_W` are not placed. In
+`Worlds/Generic/`, `PylonWires` is placed by neither world (NRhino places
+only `water`).
+
 ---
 
 ## 3. Unused Diddy Kong Racing Adventure content
@@ -632,7 +641,8 @@ asset fails to load), `clip.bog`, `Seethru.bog`, `white.bog`, and
       (see [Vehicles](#vehicles-archiveimpvehicles)).
 - [x] Check the veggie/foliage tables for the NRhino plants listed as unplaced
       (they are not there; see [section 3](#3-unused-diddy-kong-racing-adventure-content)).
-- [ ] Work out the `.bac`, `.bog`, `.rom` and `.pingu` formats so the unused
-      models and animations can be previewed.
+- [x] Work out the `.bac`, `.bog`, `.rom` and `.pingu` formats so the unused
+      models and animations can be previewed (all four parse every file in
+      the archives; see [FORMATS.md](FORMATS.md) and `tools/assets.py`).
 - [ ] Test on hardware or an emulator what a missing environment archive does
       (Rhino / ATVX / Mad Max buttons).

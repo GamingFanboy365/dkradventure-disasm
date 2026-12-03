@@ -1666,3 +1666,4 @@
 002100F0 Xapi_IsBootDeviceCdrom func  # NtOpenSymbolicLinkObject/NtQuerySymbolicLinkObject, compares the target with '\Device\Cdrom0'
 00210203 Xapi_ReadContentMeta func  # opens 't:\$u\contentmeta.xbx' and reads its 0x44-byte header
 0020FE3E Xapi_FormatUtilityPath func  # _snprintf 't:\$u\%s'; SetLastError(ERROR_INSUFFICIENT_BUFFER) when it does not fit
+001DAFA0 Wahoo__cWahooFile__Setup func  # (.row data): header, two 0x8C texture lists, 0x24-byte records, then sums the leaf meshes of the node tree (0x34 node, 0x28 + 4*strips + 52*verts per mesh, 0x4C records)

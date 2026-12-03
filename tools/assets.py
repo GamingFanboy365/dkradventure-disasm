@@ -11,8 +11,8 @@ textures   every .bog (BOG 1.01) becomes a .dds; with --png also a .png
            complete DDS file; all textures in this game are DXT1 or DXT5,
            which the Xbox stores unswizzled, so the DDS is usable as is.
 
-models     every .pingu (PINGU 1.03) and .rom (ROM 1.32) becomes an .obj +
-           .mtl.  Textures are referenced as <name>.png, so run
+models     every .pingu (PINGU 1.03), .rom (ROM 1.32) and .row (WAHOO 1.03,
+           large landscape pieces) becomes an .obj + .mtl.  Textures are referenced as <name>.png, so run
            `textures --png` into the same output folder first.  Skinned
            .rom models (characters, animals) are exported in their rest pose;
            bone indices/weights are not written (OBJ has no skinning).
@@ -195,6 +195,48 @@ def parse_rom(data):
     return {"radius": None, "bbox": bbox, "textures": textures, "meshes": meshes}
 
 
+WAHOO_MAGIC = b"WAHOO 1.03"
+WAHOO_NODE = 0x34     # u32 meshes, u32 0, f32 radius, f32[3] centre, f32[3] min, f32[3] max, u32 junk
+WAHOO_VERTEX = 52     # pos f32[3], normal f32[3], uv f32[2], uv2 f32[2], u32[2] 0, ARGB colour
+
+
+def parse_row(data):
+    """Same result shape as parse_pingu.  A .row is a bounding-volume tree
+    stored in pre-order: inner nodes have no meshes and two children, leaves
+    have meshes.  The meshes of all leaves are returned in file order."""
+    if not data.startswith(WAHOO_MAGIC):
+        raise ValueError("not a WAHOO 1.03 file")
+    _colour, ntex, ntex2, nextra, nnodes = struct.unpack_from("<5I", data, 0x0C)
+    textures = [data[0x20 + TEX_ENTRY * t:0x20 + TEX_ENTRY * t + 128].split(b"\0")[0].decode("latin-1")
+                for t in range(ntex)]
+    o = 0x20 + TEX_ENTRY * (ntex + ntex2) + 0x24 * nextra
+    meshes = []
+    bbox = None
+    for _ in range(nnodes):
+        nmesh, nrec = struct.unpack_from("<2I", data, o)
+        if bbox is None:
+            bbox = (struct.unpack_from("<3f", data, o + 0x18), struct.unpack_from("<3f", data, o + 0x24))
+        o += WAHOO_NODE
+        for _m in range(nmesh):
+            hdr = struct.unpack_from("<10i", data, o)
+            nstrips, nverts = hdr[4], hdr[5]
+            o += 0x28
+            strips = list(struct.unpack_from(f"<{nstrips}I", data, o))
+            o += 4 * nstrips
+            verts = []
+            for _v in range(nverts):
+                verts.append((struct.unpack_from("<3f", data, o), struct.unpack_from("<3f", data, o + 12),
+                              struct.unpack_from("<2f", data, o + 24)))
+                o += WAHOO_VERTEX
+            meshes.append({"texture": hdr[1] if hdr[1] >= 0 else None,
+                           "layers": [t for t in hdr[2:4] if t >= 0],
+                           "flags": hdr[0], "strips": strips, "verts": verts})
+        o += 0x4C * nrec
+    if o != len(data):
+        raise ValueError(f"parse ended at {o:#x}, file is {len(data):#x}")
+    return {"radius": None, "bbox": bbox, "textures": textures, "meshes": meshes}
+
+
 def strip_triangles(start, length):
     """Triangle-strip indices -> triangles, alternating winding, no degenerates."""
     tris = []
@@ -246,11 +288,11 @@ def models(src, dst):
     for d, _, files in os.walk(src):
         for fn in files:
             low = fn.lower()
-            if not (low.endswith(".pingu") or low.endswith(".rom")):
+            if not low.endswith((".pingu", ".rom", ".row")):
                 continue
             path = os.path.join(d, fn)
             rel = os.path.relpath(path, src)
-            parser = parse_pingu if low.endswith(".pingu") else parse_rom
+            parser = {".pingu": parse_pingu, ".rom": parse_rom, ".row": parse_row}[os.path.splitext(low)[1]]
             try:
                 model = parser(open(path, "rb").read())
             except (ValueError, struct.error) as e:
@@ -259,7 +301,7 @@ def models(src, dst):
                 continue
             if not model["meshes"]:
                 continue
-            ext = "" if low.endswith(".pingu") else "_rom"   # Foo.pingu and Foo.rom often coexist
+            ext = {".pingu": "", ".rom": "_rom", ".row": "_row"}[os.path.splitext(low)[1]]   # Foo.pingu and Foo.rom often coexist
             out = os.path.join(dst, os.path.splitext(rel)[0] + ext + ".obj")
             os.makedirs(os.path.dirname(out), exist_ok=True)
             write_obj(model, out, fn)
