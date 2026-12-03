@@ -1409,3 +1409,15 @@
 000373A0 CharacterWeapon_Name func       # unreferenced: name from g_enumCharacterWeapon
 000EACE0 Serialise_CharacterWeaponType func  # from ParseWeaponBlueprint
 00052E00 MetallicaFX__CreateBlueprintByType func  # 'Type' (MultiEffect, ParticleEmitter, Flash, Fire) -> new blueprint
+# Vehicle-model checks: compare the controlled vehicle's blueprint name (+8 -> +0x58, hashed) with a fixed name
+00044A40 VehicleIs_Van func  # 'Van'; camera code (func_0001CA10) adjusts the offset for vans and pickups
+00044AE0 VehicleIs_Pickup func  # 'Pickup'
+00044B80 VehicleIs_Mustang func  # 'Mustang'; unreferenced (no call, no pointer)
+00044C20 VehicleIs_DirtBikeXT func  # 'DirtBikeXT'; ikComDriving__Process, driving anim state
+00044CC0 VehicleIs_ATVXT func  # 'ATVXT'
+00044D60 VehicleIs_BuggyXT func  # 'BuggyXT'
+00044E00 VehicleIs_HumveeXT func  # 'HumveeXT'; unreferenced
+00078A10 cGameWorldDescription__Serialise func  # mNumPlayers, mTrackName; next to cGameWorldDescription__dtor; unreferenced
+0010D100 cScriptTrigger__Serialise func  # Serialise_Trigger + OnEnter/OnExit script names; unreferenced
+00012AB0 Serialise_CameraPosOffsets func  # FrontPosOffset/RearPosOffset (range -20..20); unreferenced copy, the camera-settings loader inlines it
+00094C50 cStateMachine__GetName_Default func  # returns "Unnamed SM"

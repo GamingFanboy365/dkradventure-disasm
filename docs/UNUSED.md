@@ -49,6 +49,12 @@ The vehicle `Type` in `VehicleLists.xml` comes from a 13-entry table
 Only some of these have models on the disc; hovercraft, airboat, tank,
 half-track and flier are names only.
 
+The code still special-cases individual car-game vehicles by name
+(`VehicleIs_*`, 0x44A40–0x44E00): the driving IK and the driving animation
+state check for `DirtBikeXT`, `ATVXT` and `BuggyXT`, and the camera moves
+differently behind a `Van` or `Pickup`. Checks for `Mustang` and `HumveeXT`
+also exist but nothing calls them.
+
 ### Weapons (`archive.imp:/Weapons/`)
 50 weapon models (`.pingu`) plus blueprint and FX XML, all unused:
 
@@ -469,6 +475,15 @@ multi-platform.
   (`Waiting for Net ID`, `Lobby`, `Loading Game`, `Loading Frontend`,
   `Loaded Game`, `Playing Game`, `Paused`, `Dying`), printed as
   "Peer State: %s".
+- **Unreferenced code in general.** The linker kept functions nothing
+  uses: a scan of every call, jump and absolute pointer in the executable
+  finds about 13,700 functions (about 650 KB) that are never reached. Most
+  are out-of-line copies of small inline helpers (constructors, destructors,
+  serialisers that are also inlined), so "unreferenced" alone does not mean
+  "cut content". The ones that do point at dropped features are listed in
+  this file (for example `LoadUserXml`, `VehicleIs_Mustang`, the
+  `Yoke_InputCode*` name functions and `cGameWorldDescription__Serialise`,
+  which reads a `mTrackName` and `mNumPlayers` that nothing else uses).
 - **Weapons load at runtime.** `LoadWeapons` and `ParseWeaponBlueprint` run
   during level load (seen in xemu), so the car-combat weapon blueprints are
   parsed even though no weapon can be used.
