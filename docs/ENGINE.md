@@ -31,8 +31,8 @@ each hand-written name). Namespaces are Climax's own engine modules; see
    `cAppBase_Load`, `cAppBase_MainLoop` measures the frame time (clamped
    to 1/120–0.1 s), runs `NetUpdate`, then the state machine and app
    updates, until the state stack is empty. `cAppBase_Shutdown` (console log,
-   freeing the subsystems) never runs in practice: the demo has no way to
-   quit.
+   freeing the subsystems) did not run in any of the recorded xemu
+   sessions.
 
 ## State machine
 

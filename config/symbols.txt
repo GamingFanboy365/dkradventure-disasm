@@ -1455,7 +1455,7 @@
 0009A640 cAppBase_Run func  # Bass::cMainThread slot 1: init, cAppBase_Load, main loop, shutdown
 0004BCB0 cAppBase_InitHostFlags func  # IsCDHost(); from cAppBase/cApp ctors and cAppBase_Run
 00098E60 cAppBase_MainLoop func  # per frame: delta time clamped to 1/120..0.1 s, NetUpdate, state machine Update, app Update; runs until the state stack is empty
-0009A310 cAppBase_Shutdown func  # never runs (the game has no exit path): writes the console log, frees subsystems, resets the extension paths to /Init and /Sprites
+0009A310 cAppBase_Shutdown func  # not seen running in xemu: writes the console log, frees subsystems, resets the extension paths to /Init and /Sprites
 # Behaviour templates, camera property helpers, front-end
 001128F0 Serialise_BehaviourMsg_EffectAtPoint func  # Serialise_BehaviourMessage + 'Effect', 'Point'; from LoadBehaviourTemplates
 001129F0 Serialise_BehaviourMsg_EffectAtPoints func  # 'Effect', 'Points'
