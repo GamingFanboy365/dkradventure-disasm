@@ -1795,3 +1795,6 @@
 000A5C30 cDebugPanelManager__AddPanel func  # Agent/Vehicle.ShowDebugPanel
 000A3BC0 cDebugPanelManager__RemovePanel func  # Vehicle.HideDebugPanel, HideObjectDebugPanel
 0010CB80 cTriggerManager__FailMission func  # Mission.Fail, the FailMission debug action, the pause menu
+000B76C0 cMusicSFX__SetVolume func  # (volume clamped to 0..1, fade time): target at +0x408, rate at +0x404 (Sound.MusicFadeIn/Out/SetVolume)
+000BE4C0 Vehicle_SetPanelHealth func  # (panel, fraction 0..1): panel health = fraction x its maximum; refused once +0x8c is set (Vehicle.SetFront/Back/Left/RightHealth)
+000A4C30 cObjectAgent__ReleaseVehicle func  # hands the controlled vehicle (+0x1b0) back to the vehicle manager and clears its driver (Vehicle.Break)
