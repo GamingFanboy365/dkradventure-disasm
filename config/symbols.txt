@@ -1333,3 +1333,10 @@
 00021290 Vector3_MulTransposed33 func    # (out, v, m): out = transpose(m) * v (inverse rotation)
 000223A0 cString__Equals func            # (a, b): string equality, null treated as ""
 0013C2C0 Crayon__cTexture__LoadSurface func  # (name, flags) through the texture surface resource manager
+001D2060 CloseHandleAndReset func        # (&handle): CloseHandle, then -1
+00132A30 Utf8_EncodeChar func            # (buf, codepoint) -> bytes written
+00025A40 ClampRef func                   # (&value, &min, &max) -> pointer to the clamped float
+00021C10 cAABox__Union func              # grows this box to include another (min +0, max +0xC)
+00021380 SetCurrentTransform_2 func      # second copy of SetCurrentTransform
+000CFE70 MulCurrentTransform func        # (out, m): m * g_CurrentTransform rotation
+001C00E0 Heap_Alloc func                 # (size): 16-byte aligned block from a Heap_ctor heap
