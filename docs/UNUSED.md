@@ -444,6 +444,22 @@ only `water`).
 
 ---
 
+### Shaders that nothing loads (`archive.imp:/Shaders/`)
+
+The folder holds 74 compiled Xbox shaders (`.xvu` vertex, `.xpu` pixel). The
+executable loads 38 of them by name (`Shaders\Model*Light*`,
+`AnimModel*`, `Terrain`, `TerrainPS2Mimic`, `Bloom*`, `Gaussian*`,
+`Sprite{NoTexture,OneTexture,UV1}`, ...). The other 36 are named nowhere:
+
+- `VeggiePatchV` / `VeggiePatchP`: a shader path for the foliage patches,
+  which are drawn as sprites instead.
+- `TerrainDetailV`, `TerrainDetailP` and `TerrainDetailHighlightP`: a
+  separate terrain detail-texture pass, with a highlight variant.
+- `TextureBlendV` / `TextureBlendP`, `Billboard`, `SkyVS`, `diffuselight`.
+- A family of sprite shaders: `SpriteVS1`-`4`, `SpriteUV2`-`4`, the
+  `Transform` and `Lights0` variants of `SpriteUV1`-`4`, `SpritePS` and
+  `Spritep` (only plain `SpriteUV1` is loaded).
+
 ### Textures that nothing uses
 
 Of the 1,153 textures (`.bog`, by name) in the three archives, these are
