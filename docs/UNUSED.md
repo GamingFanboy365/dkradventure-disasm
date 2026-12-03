@@ -184,7 +184,9 @@ The XBE still contains working state classes and UI layouts for:
 
 - **Weapon dealer**: buy/sell transactions, "left trunk"/"right trunk" weapon
   slots, ammo. The prompts tell you to press *triangle* to cancel, which is
-  PlayStation wording (`LAYER_WEAPON_DEALER_SCREEN`).
+  PlayStation wording (`LAYER_WEAPON_DEALER_SCREEN`). Triggers can still
+  carry a map marker of type `SalvageYard` or `WeaponDealer`
+  (`LoadTriggerMarker`).
 - **Garage**: vehicle list, current vehicle, selected vehicle specs
   (`cStateGarageScreen`, `LAYER_GARAGE_SCREEN`).
 - **LAN search/join** for network play (`Frontend/LanSearchJoin.fex`, the
@@ -359,7 +361,7 @@ is in [LUA_API.md](LUA_API.md). The notable unused ones:
 | `Game.StartWeaponShopScreen` | the leftover weapon dealer can be opened from script |
 | `Game.StartRaceConfigScreen` / `StopRaceConfigScreen` | a pre-race setup screen; `GetRaceConfigSetup` *is* used by the generic library |
 | `Game.UseVehicles`, `Game.MultiPlayerGame` | toggles for vehicles and multiplayer |
-| `Game.GetPOILevel` / `SetPOILevel` | "points of interest" with levels, probably mission markers |
+| `Game.GetPOILevel` / `SetPOILevel` | "points of interest" with levels; each POI has a type `Race`, `DeathMatch` or `BountyHunt` (`Serialise_PointOfInterest`), car-combat event types |
 | `Game.SetDayNumber` / `GetDayNumber` | a multi-day clock on top of the time-of-day cycle |
 | `Game.DoesNodeExist`, `Game.ResetCamera` | general helpers |
 | `Cutscene.Start` / `Cutscene.End` | an in-engine cutscene system, never used |
@@ -527,6 +529,9 @@ asset fails to load), `clip.bog`, `Seethru.bog`, `white.bog`, and
 - `SoundDatabase.xml` has separate `<PS2>`, `<PC>` and `<Xbox>` volume
   tables.
 - Weapon-dealer prompts use PlayStation button names (see above).
+- The front end's button names give both pads at once: `Circle-RED`,
+  `Square-BLUE`, `L1`, `R1`, `L2-BLACK`, `R2-WHITE` (PS2 shoulder buttons
+  mapped onto the Xbox black and white buttons).
 - The front end's controller-button sprite sheet
   (`Frontend/Textures/FE_ControllerButtons`) has only PlayStation buttons:
   `CROSS`, `CIRCLE`, `SQUARE`, `TRIANGLE`, plus the d-pad, yes/no and sound

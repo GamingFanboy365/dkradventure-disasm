@@ -80,7 +80,7 @@ field  := u32 field_hash  value
 | `5499DBCE` | path | u16 len + chars |
 | `A1593019` | offset in `.imp` | u64 |
 | `2BEAB2CB` | stored size | u64 |
-| `111D987D` | compression (`lzss` / `none`) | u16 len + chars |
+| `111D987D` | compression (`lzss` / `none`; the reader's table also knows `zlib` and `lzhuf`) | u16 len + chars |
 
 Once the root object closes, the rest of the file is uninitialised sector
 slack: random leftover memory, which the parser ignores.
