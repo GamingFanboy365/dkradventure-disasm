@@ -1224,3 +1224,12 @@
 001D33A0 Tooter__cSoundObjectSample__AttachCameraEffect func  # slot 0B: routes the voice through the camera effect's mix bins (reverb)
 001D3410 Tooter__cSoundObjectSample__DetachCameraEffect func  # slot 0C
 001D6700 Tooter__cSoundObjectStreamBase__SetFile func  # slot 0D: builds the stream path, adding .wav or .wma
+# Smash::cCollSkin interface (from cCollSkinSphere)
+00022DD0 Smash__cCollSkin__SetOwner func        # slot 1: +8
+001C31C0 Smash__cCollSkinSphere__StorePrevious func  # slot 3: swaps the current/previous transformed arrays and keeps the old bounds
+001C1570 Smash__cCollSkinSphere__Transform func # slot 4: (matrix, position) transforms every shape and rebuilds the bounds
+001C30C0 Smash__cCollSkinSphere__Load func      # slot 6: (file) reads the shapes; error 0xFFF0BDC1 on a short read
+001C1230 Smash__cCollSkinSphere__SetCount func  # slot 7: (n) allocates the shape arrays (not for shared skins)
+001C1300 Smash__cCollSkinSphere__SetSharedData func  # slot 8: (data, n) uses shapes owned by another skin
+001C1380 Smash__cCollSkinSphere__SetShapes func # slot 9: (array, n) SetCount + copy of 16-byte spheres
+001C13D0 Smash__cCollSkinSphere__Release func   # slot 0A: frees the arrays
