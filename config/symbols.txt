@@ -1649,3 +1649,20 @@
 00161BB0 lua_open func  # lstate: allocates the 0x58-byte lua_State, luaD_rawrunprotected(f_luaopen), close_state on failure
 001604B0 f_luaopen func  # lstate: global_State (0x90 bytes), registry and globals tables (luaH_new), luaS_resize(4); 'not enough memory'
 00161A50 close_state func  # lstate: luaF_close, sweeps every object (sweeplist/sweepstrings), frees the state
+001705B0 Oats_SanitiseGroupName func  # BeginGroup helpers (XML and BIN): empty -> 'NoName', each of ' :(),.<>' -> '_'
+00133F40 cString__ReplaceAnyOf func  # (chars, replacement): UTF-8 aware, replaces every character found in chars
+001F4DC0 cMemProfiler__ctor func  # sets g_pMemProfiler, two 0x100 name buffers, 'Root' LumberJack::cMemoryLogNode; from cAppBase_Load
+000A2B80 Lua_CacheObjectProxy func  # proxy table [0] = userdata -> object; stores object -> proxy in registry.gLuaObjects, created with __mode 'kv' (weak); skipped when object flag +0x44 & 8
+000A23C0 Lua_LineHook func  # lua_sethook callback: lua_getstack, prints 'CL %i' (current line) through LuaVM_Printf
+000AB650 Lua_Agent_New func  # Agent constructor bound by LuaClass_Agent__Register: Lua_Agent_Create, proxy table with userdata, Agent metatable, Lua_CacheObjectProxy
+00037CF0 ikArm_SelectWeaponPose func  # by held weapon name: 'Shotgun' -> pose 4, 'AK47' -> 2, else 3 (func_00037C10); from ikMainArm
+001E29A0 TweakVar_RegisterAction func  # ':%s:action:%s ' node string
+0022BC00 StaticInit_Tweak_NetDumpPeerListPeriod func  # IntTweakNode 'Net/DumpPeerListPeriod'
+0022BC20 StaticInit_Tweak_NetDumpPeerList func  # BoolTweakNode 'Net/DumpPeerList'
+0022BC40 StaticInit_Tweak_NetDumpPeerAllocatorPeriod func  # IntTweakNode 'Net/DumpPeerAllocatorPeriod'
+0022BC60 StaticInit_Tweak_NetDumpPeerAllocator func  # BoolTweakNode 'Net/DumpPeerAllocator'
+0022A8B0 StaticInit_NoneString func  # cString at 0x330DE0 = '(none)'
+0021059C Xapi_SetupTitleUtilityDrive func  # from XapiInitProcess: checks the boot device is \Device\Cdrom0, builds 't:\$u\' paths, reads contentmeta.xbx
+002100F0 Xapi_IsBootDeviceCdrom func  # NtOpenSymbolicLinkObject/NtQuerySymbolicLinkObject, compares the target with '\Device\Cdrom0'
+00210203 Xapi_ReadContentMeta func  # opens 't:\$u\contentmeta.xbx' and reads its 0x44-byte header
+0020FE3E Xapi_FormatUtilityPath func  # _snprintf 't:\$u\%s'; SetLastError(ERROR_INSUFFICIENT_BUFFER) when it does not fit
