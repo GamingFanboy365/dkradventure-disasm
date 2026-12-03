@@ -180,6 +180,13 @@ gun, minigun, missile launcher), `CarWeapons`, `CharacterWeapons`,
 `CharacterItems` (binoculars, medikit, wrench), `Health`/`HealthArmour` and
 `Target`.
 
+`HUD/HUD.fpj`, `HUD.fex` and `HUD.feb` are a front-end project for the HUD
+(`LAYER_HUD_BASE` with an `ID_HUD_RADAR` compass and an `ID_HUD_HEALTH`
+car health/armour bar), made in the same editor as the menus
+(`C:\Projects\METALLICA\Resource\Generic`). Nothing loads it: the
+executable never names it, and the in-game HUD is built in code from
+`Setup/HUD.xml` (`LoadHUD`).
+
 ### Debug page sprites (`Init/DebugPage.bed`)
 Every archive's `Init/` folder carries the sprite sheet of an in-game debug
 window: `Close`, `Minimise`, `Maximise`, `More`, `Pointer`, `Pickup`,
