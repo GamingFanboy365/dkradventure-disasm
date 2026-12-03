@@ -62,7 +62,7 @@ probably **not** work as-is with the patched executable:
 
 | Switch | Effect (from the code) |
 |---|---|
-| `SalesPitch="No"` | shows the **developer** level select (Nevada, Colorado, San Fransico, Test Level) instead of the sales-pitch one. None of those levels exist on the disc, so this is for looking at, not playing. |
+| `SalesPitch="No"` | shows the **developer** level select (Nevada, Colorado, San Fransico, Test Level) instead of the sales-pitch one. None of those levels exist on the disc, so this is for looking at, not playing. It also turns on the car-combat HUD (weapons, vehicle health and armour) and loads a different set of vehicle models (see [UNUSED.md](UNUSED.md#vehicles-archiveimpvehicles)). |
 | `SkipFrontend` | skip the menus and load `Environment` directly |
 | `EnableTweakVars` and the `Tweak*` group switches | the live tweak-variable system (cameras, effects, lighting, sound, animation, wheels, projectiles) |
 | `<HUD>` attributes | on-screen debug output: `DrawFPS`, `DrawDebugPanels`, `DrawProfiler`, `TerrainStats`, `DrawSafeArea`, `DrawWorldTime`, `DrawLuaInfo`, `DrawProxyPoolUtilisation`, `VehicleParamGraphs` |

@@ -37,6 +37,17 @@ These are not just files on the disc: running the demo in xemu shows
 `LoadVehicleModels` and `ParseVehicleList` executing during level load, so
 the car-combat vehicles are loaded into memory even though nothing in the
 demo ever uses them (see [DEBUG.md](DEBUG.md#coverage-which-code-actually-runs)).
+Which models `LoadVehicleModels` loads depends on the `SalesPitch` switch
+(on by default) and the level:
+
+| Setting | Models loaded |
+|---|---|
+| `SalesPitch` on, SRhino ("Sony") | `Mustang` |
+| `SalesPitch` on, any other level | `HumveeXT`, `DirtBikeXT`, `BuggyXT`, `ATVXT` |
+| `SalesPitch` off | `Mustang`, `Beetle`, `Ricer`, `Monster`, `Rig`, `Buggy`, `Hearse` |
+
+The other vehicles on the disc (`Armtruck`, `Compact`, `Humvee`, `Pickup`,
+`SUV`, `Van`) are never loaded by this function.
 
 `VehicleLists.xml` gives each vehicle armour levels (0–4) and per-level
 swappable body parts (doors, wings, bonnet, ...) that get knocked off as it
@@ -564,8 +575,11 @@ asset fails to load), `clip.bog`, `Seethru.bog`, `white.bog`, and
 
 - [ ] Find the level-select dispatch in the disassembly and see whether the
       missing levels can be reached (and what happens when you pick one).
-- [ ] Check whether `SalesPitch="Yes"` changes anything besides the menu
-      layer.
+- [x] Check whether `SalesPitch="Yes"` changes anything besides the menu
+      layer. It does: with it off, `LoadHUD` also creates the car-combat
+      HUD (`cHUDCarWeapons`, and `cHUDPlayerHealth` with vehicle health and
+      armour bars), and `LoadVehicleModels` loads a different set of cars
+      (see [Vehicles](#vehicles-archiveimpvehicles)).
 - [ ] Check the veggie/foliage tables for the NRhino plants listed as unplaced.
 - [ ] Work out the `.bac`, `.bog`, `.rom` and `.pingu` formats so the unused
       models and animations can be previewed.
