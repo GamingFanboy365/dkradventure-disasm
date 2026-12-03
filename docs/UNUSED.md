@@ -412,7 +412,11 @@ switches it sets for a dev-kit boot:
 
 There are also debug pad bindings on controller 2 / F-keys:
 `PickupVehicle`, `HitVehicle`, `ExplodeVehicle`. All three only make sense in
-the car-combat game.
+the car-combat game. The executable knows 26 such actions (reloading
+vehicle blueprints, weapons, materials, cameras and character files, saving
+tuned handling, smoke stacks and effects, failing or completing the mission,
+memory and profiler dumps, ...); see
+[DEBUG.md](DEBUG.md#debug-hotkeys).
 
 ### `Game.xml` (loose on disc)
 Holds PC renderer settings (1024×768 windowed, VSync and anti-aliasing notes)

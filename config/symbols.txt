@@ -1340,3 +1340,19 @@
 00021380 SetCurrentTransform_2 func      # second copy of SetCurrentTransform
 000CFE70 MulCurrentTransform func        # (out, m): m * g_CurrentTransform rotation
 001C00E0 Heap_Alloc func                 # (size): 16-byte aligned block from a Heap_ctor heap
+# Debug.xml <Buttons>: six slots bind a debug action (enum table at 0x31B6C8) to a controller input
+0031B6C8 g_DebugActionNames              # {0 None, 1 ReloadVehicleBPs, ... 26 ToggleProfile}
+0004DB80 cDebugConfig__CheckAction func  # (action, state): finds the slot bound to the action (+0x20 Pad1LStick_F1 .. +0x34 Pad2Start_F6) and tests that input with Yoke__cDeviceManager__IsPressed
+0004EE10 cDebugConfig__ActionPressed func  # (action): CheckAction(action, 1)
+0004EE20 cDebugConfig__CheckAction3 func # (action): CheckAction(action, 3)
+00054A40 cMaterialDatabase__Reload func  # debug action ReloadMaterials
+000A5850 cObjectLists__Dump func         # debug action DumpObjectManager
+000C8C40 cVehicleManager__SaveHandling func  # debug action SaveVehicleHandling
+0005FB90 cSmokeStackConfig__Save func    # debug action SaveSmokeStacks
+00056050 MetallicaFX__cFX_Manager__SaveEffects func  # debug action SaveEffects
+0001E770 cCharacterDatabase__ReloadMovement func     # debug action CharacterMovement
+0001FCD0 cCharacterDatabase__ReloadAnimations func   # debug action CharacterAnimation
+0001FD50 cCharacterDatabase__ReloadSubAnimations func  # debug action CharacterSubAnimation
+000BE780 cObjectVehicle__LoosenAllComponents func    # debug action LoosenAllComponents
+001F5E60 Profiler_DumpToFile func        # debug action DumpProfile
+001F5040 Profiler_Reset func             # debug action ResetProfile (called for both profilers)

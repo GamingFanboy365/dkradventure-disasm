@@ -67,8 +67,40 @@ probably **not** work as-is with the patched executable:
 | `EnableTweakVars` and the `Tweak*` group switches | the live tweak-variable system (cameras, effects, lighting, sound, animation, wheels, projectiles) |
 | `<HUD>` attributes | on-screen debug output: `DrawFPS`, `DrawDebugPanels`, `DrawProfiler`, `TerrainStats`, `DrawSafeArea`, `DrawWorldTime`, `DrawLuaInfo`, `DrawProxyPoolUtilisation`, `VehicleParamGraphs` |
 | `<Lines>` attributes | debug line drawing per system: agents, characters, vehicles, splines, triggers, cameras, ... |
-| `<Buttons>` | debug button bindings on controller 2 (`PickupVehicle`, `HitVehicle`, `ExplodeVehicle`) |
+| `<Buttons>` | six debug hotkeys, each bound to one of 26 actions (see [Debug hotkeys](#debug-hotkeys)) |
 | `LoadThreaded` | background loading; one error message says it must be `No` for some debug features |
+
+### Debug hotkeys
+
+`<Buttons>` has six slots, named after the controller input and the PC
+function key they stand for: `Pad1LStick_F1`, `Pad1RStick_F2` (clicking the
+sticks on controller 1), `Pad2LStick_F3`, `Pad2RStick_F4`, `Pad2Select_F5`
+and `Pad2Start_F6` (controller 2). Each takes an action name from the table
+at `0x31B6C8` (`g_DebugActionNames`); `cDebugConfig__CheckAction` tests the
+bound input. Most actions are handled in the per-frame world update
+(`LoadGameWorld`):
+
+| Action | Handler |
+|---|---|
+| `ReloadVehicleBPs` | `cVehicleManager__LoadBlueprints`, then the wheel bones again |
+| `LoosenAllComponents` | `cObjectVehicle__LoosenAllComponents` |
+| `RepairArmourCycle` | `cObjectVehicle__SetArmourLevel` |
+| `Screenshot` | `SaveScreenshot` (in `cStateGameWorld::Update`) |
+| `DumpProfile`, `ResetProfile`, `ToggleProfile` | `Profiler_DumpToFile`, `Profiler_Reset` |
+| `DumpMemoryLog` | writes the memory log; opens the console with "You must set LoadThreaded to No in Debug.xml" if loading is threaded |
+| `DumpHeapBlocks` | the allocator's block dump |
+| `CharacterSloMo` | in the character's update |
+| `ReloadCameras` | in the camera manager |
+| `ReloadWeapons`, `ReloadMaterials` | `LoadWeapons`, `cMaterialDatabase__Reload` |
+| `CycleTerrainMap` | in the terrain-stats debug HUD |
+| `CharacterMovement`, `CharacterAnimation`, `CharacterSubAnimation` | reload the character setup files |
+| `SaveVehicleHandling`, `SaveSmokeStacks`, `SaveEffects` | write the tuned values back out |
+| `ExplodeVehicle`, `HitVehicle`, `PickUpVehicle` | damage or pick up a vehicle; `PickUpVehicle` also switches to the `Free_World` camera |
+| `FailMission`, `CompleteMission` | end the current mission |
+| `DumpObjectManager` | `cObjectLists__Dump` |
+
+The reload and save actions only make sense with a PC host (`IsCDHost()`
+false), where the files can change while the game runs.
 
 ### Live vehicle tuning
 
