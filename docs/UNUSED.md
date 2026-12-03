@@ -50,8 +50,9 @@ Only some of these have models on the disc; hovercraft, airboat, tank,
 half-track and flier are names only.
 
 The code still special-cases individual car-game vehicles by name
-(`VehicleIs_*`, 0x44A40–0x44E00): the driving IK and the driving animation
-state check for `DirtBikeXT`, `ATVXT` and `BuggyXT`, and the camera moves
+(`VehicleIs_*`, 0x44900–0x44E00): the driving IK and the driving animation
+state check for `Monster`, `DirtBikeXT`, `ATVXT` and `BuggyXT` (a separate
+check for `Rig` exists as well), and the camera moves
 differently behind a `Van` or `Pickup`. Checks for `Mustang` and `HumveeXT`
 also exist but nothing calls them.
 
@@ -485,6 +486,10 @@ multi-platform.
   this file (for example `LoadUserXml`, `VehicleIs_Mustang`, the
   `Yoke_InputCode*` name functions and `cGameWorldDescription__Serialise`,
   which reads a `mTrackName` and `mNumPlayers` that nothing else uses).
+- **A `LOO 1.00` node-list file.** `cNodeList__LoadLOOFile` opens a file,
+  checks for a `LOO 1.00` header and reads a list of named entries
+  (0x80 bytes each, 32-character names). Nothing calls it and no file on the
+  disc has that header.
 - **Weapons load at runtime.** `LoadWeapons` and `ParseWeaponBlueprint` run
   during level load (seen in xemu), so the car-combat weapon blueprints are
   parsed even though no weapon can be used.
