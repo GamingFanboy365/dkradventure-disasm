@@ -1233,3 +1233,10 @@
 001C1300 Smash__cCollSkinSphere__SetSharedData func  # slot 8: (data, n) uses shapes owned by another skin
 001C1380 Smash__cCollSkinSphere__SetShapes func # slot 9: (array, n) SetCount + copy of 16-byte spheres
 001C13D0 Smash__cCollSkinSphere__Release func   # slot 0A: frees the arrays
+00147DA0 Dyne1__cBody__ApplyImpulse func      # slot 1: (impulse, offset) -> AddImpulseAtPoint + UpdateVelocities
+00144FE0 Dyne1__cBody__AddImpulseAtPoint func # linear momentum (+0x100) += impulse; angular (+0x10C) += offset x impulse
+00147270 Dyne1__cBody__UpdateVelocities func  # momenta -> velocities (+0x1C..) via mass and inertia
+00145380 Dyne1__cBody__AddScaledForce func    # slot 2: (scale, vector) accumulates into +0x204
+0014D350 Dyne1__cBody__Reset func             # slot 8: clears forces, momenta and velocities (cPhysicalVehicle ctor)
+00147DC0 Dyne1__cBody__StopMotion func        # slot 0x11: clears forces and momenta, recomputes velocities
+001453F0 Dyne1__cBody__GetTransform func      # slot 0x10: copies the matrix (+0x10..)
