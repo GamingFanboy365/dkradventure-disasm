@@ -1494,3 +1494,17 @@
 0032D1DC g_pIkSingleton  # set by ikSingleton__ctor (InitEnvironmentArchive); byte +2 forces character slow motion
 00048C60 ikSingleton__ctor func  # 'ikSingleton' mem-profiler scope in InitEnvironmentArchive; sets g_pIkSingleton
 00048C90 ikSingleton__dtor func  # clears g_pIkSingleton
+# Lua 5.0 core, matched to the 5.0 sources by their error strings
+0016B450 luaL_typerror func  # lauxlib: "%s expected, got %s" -> luaL_argerror
+0016B490 tag_error func  # lauxlib: luaL_typerror(L, narg, lua_typename(L, tag)) inlined
+00169D40 check_capture func  # lstrlib: "invalid capture index"
+00169D70 capture_to_close func  # lstrlib: "invalid pattern capture"
+00162820 errorlimit func  # lparser: "too many %s (limit=%d)"; unreferenced copy
+00163DA0 new_localvar func  # lparser: checklimit "local variables"; unreferenced copy
+001643F0 listfield func  # lparser: expr, then checklimit "items in a constructor"; unreferenced copy
+00162540 luaK_checkstack func  # lcode: "function or expression too complex"; unreferenced copy
+00162580 luaK_reserveregs func  # lcode: luaK_checkstack inlined, then freereg += n
+001608D0 unexpectedEOZ func  # lundump: "unexpected end of file in %s"
+0016FDE0 cLuaVM__ReleaseChildStates func  # frees every child state in the list at +0x3C and clears the 'ChildState' registry entries
+00160970 ezread func  # lundump: luaZ_read, "unexpected end of file in %s" on a short read
+001609A0 LoadBlock func  # lundump: byte-swapped via ezgetc when S->swap, else ezread
