@@ -1320,3 +1320,9 @@
 0016F680 LuaVM_Printf func         # (vm, fmt, ...) through the VM's output callback, if enabled (script errors, lua_debug)
 00135740 cString__ctor_copy func   # owned copy of another cString
 00172650 DebugTrace_Stub func      # empty: (level, fmt, ...) trace calls compiled out (58 call sites, mostly Oats)
+00132050 cString__ctor_shallow func  # copies the three words (pointer, length, flags) without duplicating
+00135700 cString__ctor_dup func      # owned copy of a C string
+00058310 ARGBOverbrightToColour func # packed bytes / 128 -> floats (inverse of ColourToARGBOverbright)
+0003CDC0 ik_Alloc func               # (size) 16-byte aligned from the IK heap
+0003BDA0 ikPtrArray_Push func        # placement-new a pointer at the end of a fixed array
+001BAB00 Savage_BindShaders func     # vertex shader through ShaderCache_GetVertexShader, then the pixel shader
