@@ -304,7 +304,7 @@
 00160D30 TestSize func             # 'virtual machine mismatch in %s'
 00160D60 LoadHeader func           # '%s too new / too old'
 00161DD0 LoadUpvalues func         # 'bad nupvalues in %s'
-00161F09 LoadConstants func        # 'bad constant type (%d) in %s'
+00161E90 LoadConstants func        # lundump: sizek (Proto+0x28), 8-byte TObjects; 'bad constant type (%d) in %s'; then the nested protos via LoadFunction
 00162070 LoadFunction func         # 'bad code in %s'
 00162140 luaU_undump func          # 'binary string'
 001612C0 luaX_syntaxerror func
@@ -570,8 +570,8 @@
 000F0B90 cConsole_RegisterCommand func     # 'Failed to register cmd %s, variable list is full'
 000F0D40 cConsole_RegisterVariable func    # 'Failed to register variable %s, variable list is full'
 00185F10 StringTable_Lookup func           # '! Not In String Table !'
-00214021 acos func                         # CRT math, 'acos' for _matherr
-002140ED asin func                         # CRT math, 'asin' for _matherr
+00214018 acos func                         # CRT math: loads the double argument, then the x87 body shared with _CIacos (acos_common); 'acos' for _matherr
+002140E4 asin func                         # CRT math: loads the double argument, then the x87 body shared with _CIasin (asin_common); 'asin' for _matherr
 # --- file loaders around a named serialiser ---
 0017B260 Oats__cSerialiseXML__dtor func       # called after Close by every XML loader
 0001E680 LoadCharacterMovementFile func       # -> LoadCharacterMovementXml
@@ -1681,3 +1681,12 @@
 0006AE60 cStateFrontEnd__GetGameModePtr func  # +0x14: the main menu writes 1 (single player) or 2 (multiplayer)
 00094AA0 cGameSM__QueueRequest func  # (op, state): appends {op, state} at +0x4C (count +0x9C); op 3 = push, 4 = pop, 0 = used for the loading screen, 5 = clear the queue
 00072630 cStateLayer__StartGame func  # queues pop, cStateLoadingScreen (op 0), cStateUnloadFrontEnd (push); from the main menu and the level select
+00160C50 LoadLines func  # lundump: Proto+0x14 lineinfo, +0x30 sizelineinfo, via LoadVector
+00160BC0 LoadCode func  # lundump: Proto+0xC code, +0x2C sizecode, via LoadVector
+00161D10 LoadLocals func  # lundump: 12-byte LocVar {varname LoadString, startpc, endpc}
+001609F0 LoadVector func  # lundump: (b, n, size): luaZ_read of n*size bytes, byte-swapped through ezgetc when S->swap
+001647D0 check_conflict func  # lparser: from assignment; OP_MOVE of a conflicting local to a fresh register (reserveregs: 'function or expression too complex')
+00160690 luaS_freeall func  # lstring: frees the string hash table (luaM_freearray inlined with the lmem.cpp tracker); from close_state
+0015D860 auxgetinfo func  # ldebug: lua_getinfo's option switch: funcinfo ('S'), currentline, nups, getfuncname ('global', ...)
+00214021 acos_common func  # CRT: x87 acos body; acos falls into it, _CIacos jumps to it
+002140ED asin_common func  # CRT: x87 asin body; asin falls into it, _CIasin jumps to it

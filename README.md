@@ -20,13 +20,13 @@ Adventure**, a GameCube Diddy Kong Racing sequel that was never made.
 ## Progress
 
 <!-- progress:start -->
-**Overall completion: 37.50%** `████████░░░░░░░░░░░░`
+**Overall completion: 37.55%** `████████░░░░░░░░░░░░`
 
 | Area | Classified | Named | Class known | Completion | Functions named |
 |---|---|---|---|---|---|
-| Game code (.text) | 99.82% | 40.02% | 11.11% | **45.57%** | 6,083 / 24,723 |
+| Game code (.text) | 99.82% | 40.08% | 11.11% | **45.63%** | 6,092 / 24,722 |
 | XDK libraries | 83.24% | 10.57% | 0.00% | **10.57%** | 533 / 3,977 |
-| **All code** | 95.76% | 33.23% | 8.55% | **37.50%** | 6,616 / 28,700 |
+| **All code** | 95.76% | 33.28% | 8.55% | **37.55%** | 6,625 / 28,699 |
 | **Code that runs** (seen in xemu) | — | 47.20% | 10.55% | **52.48%** | 2,278 / 5,738 |
 
 *Code that runs* = functions observed executing in xemu (`config/coverage.txt`, from `tools/coverage.py`). 
