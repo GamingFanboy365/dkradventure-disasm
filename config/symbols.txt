@@ -1508,3 +1508,24 @@
 0016FDE0 cLuaVM__ReleaseChildStates func  # frees every child state in the list at +0x3C and clears the 'ChildState' registry entries
 00160970 ezread func  # lundump: luaZ_read, "unexpected end of file in %s" on a short read
 001609A0 LoadBlock func  # lundump: byte-swapped via ezgetc when S->swap, else ezread
+001624F0 luaK_concat func  # lcode: append jump list l2 to *l1 (luaK_fixjump inlined: "control structure too long")
+0015DE40 sweeplist func  # lgc: free unmarked objects in a list, returns the count
+0015DE80 sweepstrings func  # lgc: sweeplist over the string table buckets
+0015DDA0 freeobj func  # lgc: called by sweeplist for each dead object
+0015AF80 luaH_getstr func  # ltable: string-key lookup (tag 4), luaO_nilobject when missing
+002F3284 luaO_nilobject  # the shared nil TObject
+001601E0 luaX_errorline func  # llex: "%s:%d: %s near `%s'" then throw
+00163AE0 lparser_next func  # lparser next(): lookahead or luaX_lex; TK_EOS = 0x11F
+001649C0 luaK_dischargevars func  # lcode: switch on expkind 5..12 (VLOCAL -> VNONRELOC = 11, ...)
+00164D40 luaK_exp2nextreg func  # lcode: dischargevars, freeexp, reserveregs(1) (MAXSTACK 250), exp2reg
+00159A20 reallymarkobject func  # lgc: set mark bit, switch on GC type 5..9
+0015C9F0 callGCTM func  # lgc: allowhook = 0, runs __gc for each object in tmudata
+0015C910 checkSizes func  # lgc: shrink the string table (luaS_resize) and buffer when under a quarter used
+0015CB10 luaC_collectgarbage func  # lgc: mark (GCState on the stack), sweep, checkSizes, callGCTM
+0015C890 propagatemarks func  # lgc: pops the gray list, traversetable / traverseclosure / ...
+0015C710 traversetable func  # lgc
+00159CB0 traverseclosure func  # lgc
+0015A110 LuaMem_Realloc func  # lmem.cpp line 35: g_pLuaHeap realloc (slot 0x3C) with file/line for the memory log
+0015A150 LuaMem_Alloc func  # lmem.cpp line 35: same call with a NULL block
+0015A190 LuaMem_Free func  # lmem.cpp line 52: g_pLuaHeap free (slot 0x40)
+00158970 lua_getstack func  # ldebug: walks CallInfo (0x18 bytes) back by level, counting tail calls
