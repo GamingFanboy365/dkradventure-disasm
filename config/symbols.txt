@@ -1315,3 +1315,8 @@
 001E9C60 rtti__cResourceManager_VcB1ModelDataBase_B1Model__VcB1ModelIdentifier_2__Bass__AddRef func
 001E9CA0 rtti__cResourceManager_VcB1ModelDataBase_B1Model__VcB1ModelIdentifier_2__Bass__Release func
 001E9CE0 rtti__cResourceManager_VcB1ModelDataBase_B1Model__VcB1ModelIdentifier_2__Bass__ReleaseHandle func
+0013AD30 Crayon__cRenderManager__SetRenderer func  # (renderer): ends the current one (slot 4), begins the new one (slot 3), then slot 5; same renderer -> slot 5 only
+001A3680 Plancake__cDisplayCommonBase__AddProperty func  # (name, ...) appends to the property list used by .fex layouts ('mVisible', 'mAlpha', 'mRect', ...)
+0016F680 LuaVM_Printf func         # (vm, fmt, ...) through the VM's output callback, if enabled (script errors, lua_debug)
+00135740 cString__ctor_copy func   # owned copy of another cString
+00172650 DebugTrace_Stub func      # empty: (level, fmt, ...) trace calls compiled out (58 call sites, mostly Oats)
