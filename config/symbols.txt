@@ -1787,3 +1787,11 @@
 000189E0 cCameraManagerViewport__SerialiseCameras func  # Cameras group, one entry per camera
 001E6020 Lego__cComplexObjectManager__LoadObject func  # opens the object .xml and reads its ComplexObject group
 00196BB0 Plancake__cDOGridText__BuildKeys func  # on-screen keyboard grid: letters plus caps, symb, back, enter
+000A47E0 LuaArg_GetPosition func  # an object proxy or a named point of interest -> position and orientation (Ruler.*, MoveTo, TurnTo, Agent.Create)
+0009FF10 LuaArg_GetVector3 func  # table field holding {x, y, z}
+000A2700 LuaArg_GetPointOfInterest func  # string field -> cPointsOfInterest__FindByName
+0009FE60 LuaArg_GetColour func  # table field holding {a, r, g, b} (HUD.FadeIn/FadeOut, CreateKeyLocation, SetRadarColour)
+000A2840 Input_GetDeviceValue func  # Yoke__cDeviceManager__GetValue wrapper (Game.IsAnyKeyPressed, IsRightStickPressed)
+000A5C30 cDebugPanelManager__AddPanel func  # Agent/Vehicle.ShowDebugPanel
+000A3BC0 cDebugPanelManager__RemovePanel func  # Vehicle.HideDebugPanel, HideObjectDebugPanel
+0010CB80 cTriggerManager__FailMission func  # Mission.Fail, the FailMission debug action, the pause menu
