@@ -199,7 +199,7 @@ in the game's own code. A second session went through the options screens and
 the pause menu. A third ran the developer build straight into SRhino with
 every `Debug.xml` overlay, debug-line and tweak switch set to `Yes` (profiler,
 terrain stats, Lua info, safe area, ...), plus the pause menu: the merged
-`config/coverage.txt` now lists **5,645 functions** (counted against the
+`config/coverage.txt` now lists **5,643 functions** (counted against the
 current function list; earlier counts included function starts that were
 really constants such as `0x20000` landing inside other instructions).
 

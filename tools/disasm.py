@@ -465,6 +465,25 @@ class Disassembler:
                 self.funcs.discard(f)
                 self.labels.add(f)
                 dropped += 1
+        # switch cases and branch targets after a return: reached only by a
+        # jump table or conditional jumps from the code just before them
+        ptr_vals = set(self.scan_code_pointers())
+        order = sorted(self.funcs)
+        prev_start = None
+        for f in order:
+            xr = self.xrefs.get(f)
+            if prev_start is None or f in keep or f in ptr_vals or not xr or \
+                    not all(prev_start <= r < f and r in self.insns for r in xr):
+                prev_start = f
+                continue
+            kinds = {self.insns[r][1] for r in xr}
+            via_table = any(self.insns[r][1] == "jmp" and "*4" in self.insns[r][2] for r in xr)
+            if via_table or all(k.startswith("j") and k != "jmp" for k in kinds):
+                self.funcs.discard(f)
+                self.labels.add(f)
+                dropped += 1
+            else:
+                prev_start = f
         log(f"  dropped {dropped} fall-through function starts")
 
     def find_strings(self):
