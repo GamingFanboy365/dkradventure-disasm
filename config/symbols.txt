@@ -234,7 +234,9 @@
 0007D340 CreateHUDAndCameraPresets func    # cHUD ctor, CreateCameraPresets, '/Init'
 0010A700 LoadWahoos func                   # /Instances/Wahoos.xml, WahooCollisionHeap
 0007E330 Environment_LoadPhysicalWorld func  # 'Environment::LoadPhysicalWorld', '.heat', 'TerrainManager::LoadLandscape'
-0010D160 LoadTriggersXml func              # NumTriggers, MissionTrigger, ScreenTrigger, ScriptTrigger, OnEnter/OnExit
+0010D160 cTriggerManager__DisableTrigger func  # (trigger, 0): looks the trigger up by its index (+0x94); Lua_Trigger_Disable
+0010D180 LoadTriggersXml func              # NumTriggers, MissionTrigger, ScreenTrigger, ScriptTrigger, OnEnter/OnExit; tail of cTriggerManager__Load
+0010CE20 cTriggerManager__DeactivateTrigger func  # clears flag 0x10, moves the trigger off the active list
 00033D20 Serialise_CharacterAnimation func # CharacterAnimation.xml: FileName, BlendType, foot up/down events
 00064250 Serialise_EnvBox func             # EnvBoxType, ParticleSystem, Min/MaxSpawnRadius/Height
 00194360 Plancake_SerialiseSprite func     # mHotspotX/Y, mRotation, mColourTL/TR/BL/BR
@@ -1697,3 +1699,13 @@
 0021038C Xapi_FindDashboard func  # tries 'd:\dashupdate.xbe', 'y:\xboxdash.xbe', 'y:\XODash\xonlinedash.xbe'; unreferenced
 0007FFF0 cGameWorldBuilder__Run func  # OddJob::cJob slot 1: tail-jumps to cGameWorldBuilder__Build with g_pGameWorldResources
 000999F0 cEnvReloader__Run func  # OddJob::cJob slot 1: tail-jumps to cMissionResources__Reload with g_pMissionResources
+0006F6C0 cFrontEndBuilder__LoadLayers func  # Frontend/Frontend.fpj, then LAYER_MAIN_MENU (Main.fex), SinglePlayer, Multiplayer, Options, LanSearchJoin, Connecting, Error
+00051E40 cWorldEffectManager__CreateTextures func  # render targets BloomFilter, EnvMapTexture, FireTexture, ShadowTexture
+000FBA70 cFieldInstances__ctor func  # (field): opens <field>.bin (the Instances/ placement file) and reads its 28-byte header
+000F8AB0 Serialise_SurfaceTypeSounds func  # SurfaceTypes: surface name -> wheel sound, with a 'Default' entry
+000F84B0 Serialise_SurfaceTypeSoundMap func  # the map body: Serialise_WheelSound per entry
+000F61B0 SurfaceTypeSoundMap_Find func  # case-insensitive name lookup
+000F8B10 Serialise_BulletImpactSurfaces func  # BulletImpacts/Surfaces: surface name -> impact sound, with a 'Default' entry
+000F8570 Serialise_BulletImpactSurfaceMap func  # the map body: Serialise_BulletImpactSound per entry
+000E67B0 Serialise_BulletImpactSound func  # name + Serialise_SoundSampleParams
+000F5390 BulletImpactSurfaceMap_Find func  # case-insensitive name lookup
