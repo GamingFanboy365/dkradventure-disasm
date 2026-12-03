@@ -1400,3 +1400,12 @@
 00327D40 g_enumXboxButton              # XB_BUTTON_*
 00327D4C g_enumDeviceAxis              # DEVICE_AXIS_*
 00328058 g_enumObjectComponentType     # Animated, Dynamic
+# Unreferenced (no code or data points at them)
+001E1160 Yoke_InputCodeToString func     # unreferenced: XB_BUTTON_* / DEVICE_AXIS_* name for an input code
+001E1290 Yoke_InputCodeFromString func   # unreferenced: case-insensitive lookup in the XB_BUTTON_* / DEVICE_AXIS_* tables
+001E2470 cEnumTable_ValueToName_2 func   # (value) second copy, used by Yoke_InputCodeToString
+0010C120 LoadInventoryItemByType func    # unreferenced: Binoculars / Medikit / Wrench -> Serialise_InventoryItem
+00186C80 FrontEndButton_Name func        # unreferenced: name from g_enumFrontEndButton
+000373A0 CharacterWeapon_Name func       # unreferenced: name from g_enumCharacterWeapon
+000EACE0 Serialise_CharacterWeaponType func  # from ParseWeaponBlueprint
+00052E00 MetallicaFX__CreateBlueprintByType func  # 'Type' (MultiEffect, ParticleEmitter, Flash, Fire) -> new blueprint
