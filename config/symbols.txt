@@ -7277,3 +7277,18 @@
 000C15E0 cObjectVehicle__GetIKTarget func  # (point id 0..9, ..., out part index, out position, out direction): where a character's hands/feet go on the vehicle: door handles on either side (sign -1/+1, through the door's opening angle), steering wheel, seat and the blueprint's grab points; false when the vehicle has no such point. Used by the IK walking/driving/arm code
 000B86B0 cObjectVehicle__IsUnavailable func  # (probable) true when the vehicle's health (+0x49C -> +0x84) is at or below the threshold or it already has a driver (+0x5CC -> +0x10); skipped by the IK vehicle search
 00043FA0 IKManager_FindNearestVehicle func  # (probable) nearest usable vehicle in g_pIKManager's vehicle list to the agent (start distance 1e9), skipping cObjectVehicle__IsUnavailable; also sets up a static 'Monster' name string; SimpleVehicle behaviour and the character animation update
+001C91B0 ArchiveFileEntry__MatchesName func  # (name): CRC-32 of the lower-cased name compared with the entry's hash (+8); entries are 12 bytes: offset, size (low 28 bits) + flags, name CRC
+001C9260 ArchiveDirectory__FindChild func  # (path, in/out position): matches the next path component (up to / or \) against the subdirectory names (+0x28 count, +0x2C array); returns the subdirectory or 0
+001C9420 ArchiveDirectory__FindFile func  # (path): walks the directories with ArchiveDirectory__FindChild, then searches the directory's file entries (+0x20 count, +0x24 array) by name CRC; error 2 (not found) or 0x15 in +4
+001C9340 ArchiveDirectory__FindDirectory func  # (path): same walk for a directory path (trailing separator dropped); error 2 when absent; Store__cFileSystemArchive__PrefetchDirectory
+001C9500 FileHandlePool__Acquire func  # first free of the 8-byte slots (+0xC array, +8 count), marks it used; error 0xFFF0BDC3 in +4 when none are left
+001CB580 Store__cFileSystemArchive__OpenFromPrefetch func  # (path, ...): when the file's byte range lies inside a directory that has been prefetched into memory, opens it as a Store::cFSProxyFile over that buffer
+001CC400 Store__cFileSystemArchive__OpenFile func  # (path, mode, async): finds the entry, tries Store__cFileSystemArchive__OpenFromPrefetch, otherwise creates a 0x48-byte Store::cArchivedFile (wrapped in Store::cFileLzss when compressed)
+001BFF30 Heap_AddRegion func  # (memory, size, ...): runs the heap's region callbacks (+0x1C list), links a 16-byte region header (+0 list) and inserts the rest as one free block
+001BFF90 Heap_AllocAligned func  # (size, alignment): first free block that fits the size (rounded to 16) at the alignment; splits off the space before and after
+001C01C0 Heap_AllocAlignedHigh func  # (probable) (size, alignment): like Heap_AllocAligned but places the block at the top end of the last free block that fits
+001C0410 Heap_InitFromParent func  # (parent heap, size, ..., flag): new heap number (g_HeapCount), copies the parent's callbacks, takes its memory from the parent with Heap_Alloc and adds it as the region
+001C0630 Slag__cDerivedHeapInterface__PushHeap func  # (size): allocates a 0x24-byte heap carved from the current one, makes it current (+0x24 stack) and runs its push callbacks; vfunc_01
+001C06A0 Slag__cDerivedHeapInterface__PopHeap func  # runs the pop callbacks, makes the previous heap current again and frees the popped heap (Heap_ReleaseAll + delete); vfunc_02 and Heap_dtor
+001C0740 Slag__cDerivedHeapInterface__Init func  # (heap): stores the heap and creates the interface's mutex (+0x1BC) inside it
+001C0C80 Heap_ctor_FromParent func  # (parent, size, ...): Heap_InitFromParent plus the embedded cDerivedHeapInterface (+0x28); no caller
