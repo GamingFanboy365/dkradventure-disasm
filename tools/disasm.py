@@ -382,7 +382,7 @@ class Disassembler:
         """Disassemble unreached gaps that start like functions."""
         added = True
         rounds = 0
-        while added and rounds < 8:
+        while added and rounds < 64:
             added = False
             rounds += 1
             seeds = []
