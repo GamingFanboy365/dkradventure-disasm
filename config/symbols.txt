@@ -4585,3 +4585,24 @@
 000EA180 cTurretWeapon__IsReady func  # deployed (state 2) and refire delay is zero
 000F19E0 cObjectWeapon__Fire func  # slot 0x27: muzzle transform, spawns the projectile, muzzle flash and recoil
 000F24D0 cTurretWeapon__Fire func  # fires only when IsReady
+0018CDF0 Plancake__cDOString__DrawText func  # called by Draw: measures, wraps and aligns the lines, then draws them through the font renderer
+000650D0 Quark__cRendererFlutter__RenderParticles func  # called by the renderer's slot 3: one camera-facing quad per particle
+001B42D0 Quark__cRendererSparkStreak__RenderParticles func  # called by the renderer's slot 3: screen-space streaks from each particle's velocity
+001505D0 Dyne1__cCar__Configure func  # copies the 0x88-byte handling block and builds the response curves (Abacus::cBinCurve1D)
+0001CA10 cCharacterAnimation__UpdateSeatedPose func  # called by Update: places the character in its vehicle seat (van and pickup offsets) and leans with the motion
+001DD820 Wahoo__cWahooData__BuildTreeNode func  # recursive
+001DE6D0 Wahoo__cWahooData__BuildTree func  # called by the constructor
+001DB3B0 Wahoo__cProjectionTarget__DrawNode func  # recursive: frustum test per node, called by Draw
+0018F890 Plancake__cDSSprite__DrawSprite func  # sets the render state and draws the sprite or a gradient quad
+000C6250 cObjectVehicle__UpdateWheelBones func  # called by PreRender: steers and spins the wheel bones for each wheel layout
+00065FE0 MetallicaFX__cSmokeStackViewManager__Render func  # called by cWorldEffectManager::RenderLate: draws the smoke views as blended sprites
+00089B00 cHUDPlayerHealth__DrawBars func  # called by Draw
+0003EA20 ik_ProbeGround func  # finds the ground under a point: bounding-box overlap test, then a terrain triangle query
+00016470 cCharacterAnimation__UpdateGroundContact func  # called by Update: probes the ground under the character and stores the contact
+001AE760 Plancake__cDOStretchSprite__RebuildLayout func  # recomputes the stretched pieces from the size, borders and aspect values
+000481D0 ikMainAnimalLeg__PlaceFootprint func  # called by Process: bounds around the foot, terrain lookup, then a decal
+0006CAA0 Decal__cDecalManager__AddDecal func  # builds a 4-vertex decal on the terrain
+001007C0 Terrain__cTerrainDynamicInstance__PreRenderNode func  # recursive, called by PreRender
+00156EB0 Goblin__cSpriteRenderer__AddRotatedQuad func  # sprite corners rotated by FastSin/FastCos
+0003D140 ikMainArm__Solve func  # called by Process: elbow angle by acos, rotates the upper and lower arm bones
+00041390 ikMainLeg__PlaceFoot func  # probes the ground and solves the knee angle
