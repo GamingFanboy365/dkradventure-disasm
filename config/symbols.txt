@@ -7350,3 +7350,16 @@
 00013B50 CameraNode_DebugDraw func  # (probable) (colour): sphere at the node's position and a line along its direction
 00015950 CameraSubjects_ComputeCentre func  # (reference position): averages the positions of up to four subject objects (+0..+0xC) into +0x14, counts them (+0x10) and remembers the first (+0x24); cCameraBase__Update
 00015A30 CameraFrame_Lerp func  # (out, t): interpolates three vectors (+0x0C/+0x30, +0x18/+0x3C, +0x24/+0x00 pairs) of a two-frame camera blend; cCameraPropertyDriving__Update
+000DAB80 TrackNodeArray__Resize func  # (count, flags): array of 0x84-byte track nodes (element ctor 000D8EF0); TrackNet_ReadTrack
+000DACB0 TrackSegmentArray__Resize func  # (count, flags): array of 0xE0-byte track segments (element ctor 000D8D50); TrackNet_ReadTrack
+000DA270 TrackSegment__LinkNext func  # fills the segment's next-segment list (+0xD4/+0xD8) from the segments leaving its end node (node +0x74/+0x78)
+000DA310 TrackSegment__LinkPrevious func  # fills the previous-segment list (+0xCC/+0xD0) from the segments entering its start node (node +0x6C/+0x70)
+000DA3C0 TrackRoute__Init func  # (probable) (first segment): walks the chain of segments from the first one, storing each segment's distance along the route (+0x40) and back-pointer (+0xC8); total length +8, count +0xC
+000DA410 TrackRoute__CollectNodes func  # (probable) sizes the route's two lists to the start and end nodes' segment counts and fills them with those segments' routes
+0002CA30 TrackNodeArray__Resize_2 func  # copy of TrackNodeArray__Resize, only reached from the uncalled loader copy (TrackNet_LoadAIDFile_2)
+0002CB00 TrackSegmentArray__Resize_2 func  # copy of TrackSegmentArray__Resize, only reached from the uncalled loader copy
+0002AAA0 TrackSegment__LinkNext_2 func  # copy of TrackSegment__LinkNext, only reached from the uncalled loader copy
+0002AB40 TrackSegment__LinkPrevious_2 func  # copy of TrackSegment__LinkPrevious, only reached from the uncalled loader copy
+0002AC40 TrackRoute__Init_2 func  # copy of TrackRoute__Init, only reached from the uncalled loader copy
+0002AC90 TrackRoute__CollectNodes_2 func  # copy of TrackRoute__CollectNodes, only reached from the uncalled loader copy
+0002A8D0 TrackNet_ReadNodes_2 func  # node reader of the uncalled loader copy; 32 bytes shorter than TrackNet_ReadNodes (a slightly different node layout: fields at +0x1C/+0x64 instead of +0x24/+0x28), so probably an older version of the format

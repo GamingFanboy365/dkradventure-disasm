@@ -436,9 +436,13 @@ weapon shop; NRhino's has four, forming a loop about 50 units across. Both
 look like test exports rather than real racing lines.
 
 The executable holds the `.aid` loader twice. `Wittgenstein::cTrackNet::Load`
-calls the copy at `TrackNet_LoadAIDFile`; an identical second copy
-(`TrackNet_LoadAIDFile_2`, with its own parse, segment and tree-building
-functions) sits in the character code and nothing calls it.
+calls the copy at `TrackNet_LoadAIDFile`; a second copy
+(`TrackNet_LoadAIDFile_2`, with its own parse, segment, linking and
+tree-building functions) sits in the character code and nothing calls it.
+Every helper of the copy is byte-for-byte the same size as its counterpart
+except the node reader (`TrackNet_ReadNodes_2`), which is 32 bytes shorter and
+stores some node fields at other offsets. The copy was probably compiled
+against an older layout of the track node.
 
 ### SRhino models not placed in the level
 `Worlds/SRhino/Models/` holds 173 models (by base name). Only 85 of them are
