@@ -4655,3 +4655,53 @@
 00074520 cStateWeaponDealerScreen__RefreshSlots func  # fills the weapon slot texts ('EMPTY' for free slots)
 00074C20 cStateGarageScreen__SetSlotText func  # sets one garage slot text (the vehicle name, or 'EMPTY'); called by Activate
 00095F30 Oats__cSerialiseTweakVar__BuildPath func  # tweak path of the current group; indexed groups get a '%02d.' prefix
+0022D760 D3DDevice_BeginStateBig_thunk func  # jump to D3DDevice_BeginStateBig
+0022FE40 D3DResource_GetType_thunk func  # jump to D3DResource_GetType
+002305F0 D3D_KickOffAndWaitForIdle_thunk func  # jump to D3D_KickOffAndWaitForIdle
+00230850 D3DResource_AddRef_thunk func  # jump to D3DResource_AddRef
+00233B00 D3DDevice_AddRef_thunk func  # jump to D3DDevice_AddRef
+00234230 Get2DSurfaceDesc_thunk func  # jump to Get2DSurfaceDesc
+002342C0 Get2DSurfaceDesc_thunk_2 func  # jump to Get2DSurfaceDesc
+00242D40 D3DDevice_SetLight_thunk func  # jump to D3DDevice_SetLight
+00242D50 D3DDevice_LightEnable_thunk func  # jump to D3DDevice_LightEnable
+00251C48 D3DDevice_EndStateBlock_thunk func  # jump to D3DDevice_EndStateBlock
+0027AAB0 CMcpxAPU_ServiceDeferredCommandsLow_thunk func  # jump to CMcpxAPU_ServiceDeferredCommandsLow
+0027AD01 XAudioCreatePcmFormat_thunk func  # jump to XAudioCreatePcmFormat
+0027AD06 XAudioCreateAdpcmFormat_thunk func  # jump to XAudioCreateAdpcmFormat
+002CE88C XInitDevices_thunk func  # jump to XInitDevices
+002BBF3E XNetXnAddrToInAddr func  # public XNet entry: loads the stack object and jumps to the implementation; WSANOTINITIALISED when the stack is down
+002BBFE0 XNetGetTitleXnAddr func  # polled by the network start-up until the address is ready
+002BC015 socket_thunk func  # public Winsock entry points: each loads the stack object (dat_0033249C) into ecx and jumps to the member function; order as in winsockx.h
+002BC020 closesocket func
+002BC02B shutdown func
+002BC036 ioctlsocket_thunk func
+002BC041 setsockopt func
+002BC050 getsockopt func  # no caller
+002BC05F getsockname func  # no caller
+002BC06A getpeername func  # no caller
+002BC075 bind_thunk func
+002BC080 connect func  # no caller
+002BC08B listen_thunk func
+002BC096 accept func  # used by the NServer listen socket
+002BC0A1 select func
+002BC0B0 WSAGetOverlappedResult func  # no caller
+002BC0BF WSACancelOverlappedIO func  # no caller
+002BC0CA recv_thunk func
+002BC0D5 WSARecv func  # no caller
+002BC0E4 recvfrom func
+002BC0F3 WSARecvFrom func  # no caller
+002BC102 send_thunk func
+002BC10D WSASend func  # no caller
+002BC11C sendto func
+002BC12B WSASendTo func  # no caller
+002BD916 htons func  # byte swap; used for the listen port
+002BD92E ntohs func
+002BC88B WSAGetLastError func  # jump to GetLastError
+002BC890 WSASetLastError func  # jump to SetLastError
+002BC8A2 WSACloseEvent func  # jump to CloseHandle
+002BC8BA __WSAFDIsSet func  # (socket, fd_set)
+0025651C XGBuffer_GetBufferPointer func  # returns the data pointer of an XGBuffer
+0025A1FC XGBuffer_Release func  # frees the data and the object when the count reaches zero
+0025E78E XGAssembleShader func  # 11 arguments; used by LoadPixelShader and LoadVertexShader to assemble shader source text
+0025F554 XGBytesPerPixelFromFormat func  # D3DFORMAT -> 4, 2, 1 or 0
+00251480 D3DXGetFVFVertexSize func  # used by cDebugLines::Render
