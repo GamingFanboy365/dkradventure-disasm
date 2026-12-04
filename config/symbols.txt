@@ -537,7 +537,7 @@
 0001F270 cObjectCharacter__Init func  # cObject slot 0x10: post-create setup (character builds its IK, others chain to cObjectPhysical)
 # --- third batch from referenced strings ---
 001CDA70 ArchiveIndex_SerialiseDirectory func  # Directory / File / Path objects of the .bin index -> ArchiveIndex_SerialiseFile
-00051E30 CreateEffectTextures func         # BloomFilter, EnvMapTexture, FireTexture, ShadowTexture
+00051E30 cWindManager__dtor func  # only clears g_pWindManager
 000665D0 LoadCritterSystems func           # Critters.xml: CritterSystem group
 00067310 LoadTrailEffects func             # 'Effects' -> ParseTrailsSetup
 001B1A60 CreateParticleInitialiser func    # by Name: 'Initialiser', 'INVALID'
@@ -581,11 +581,11 @@
 0001FDD0 LoadCharacterAnimationFiles func     # -> LoadCharacterAnimationXml + LoadCharacterSubAnimationXml
 0004DB00 RegisterDebugConfigTweaks func       # 'DebugConfig' through cSerialiseTweakVar -> cDebugConfig_Serialise
 0004EE30 LoadUserXml func                     # '/User.xml'
-00062240 LoadFireEffects func                 # -> ParseFireEffect
+00062240 cSmokeStackConfig__dtor func  # removes the fire effect tweaks (ParseFireEffect through a mode 2 serialiser) and clears g_pSmokeStackConfig
 000622B0 LoadSmokeStackEffects func           # 'SmokeStack' -> ParseFireEffect
 000C4D90 LoadVehicleHandling func             # -> ParseVehicleHandling
-000CD0C0 LoadVehicleRenderParams func         # RenderParams: MultiPassFadeStart/End, FresnelMin/Max
-000F2290 LoadProjectileBlueprints func        # 'Projectiles' -> Serialise_ProjectileBlueprint
+000CD0C0 cVehicleManager__dtor func  # removes each vehicle's handling tweaks and the RenderParams group (MultiPassFadeStart/End, FresnelMin/Max), then frees the vehicle tables
+000F2290 cProjectileDatabase__RemoveTweaks func  # removes the 'Projectiles' tweak group (serialiser mode 2) and frees the blueprint array
 000F2820 LoadSoundDatabaseXml func            # 'Sound' -> ParseSoundDatabase
 0009A6A0 LoadTribes func                      # Tribes, maxTribes, Tribe, Name
 0009AA10 LoadTribeHostility func              # Tribes: Tribe, Name, Hostility
@@ -730,7 +730,7 @@
 0016E850 addquoted func                    # lstrlib.c: %q, escapes '\000'
 0016C8E0 luaB_newproxy func                # lbaselib.c: 'boolean or proxy expected'
 0016D2C0 auxupvalue func                   # ldblib.c: lua_getupvalue / lua_setupvalue
-000F09B0 cConsole_WriteLogFile func        # 'Console.txt'
+000F09B0 cConsole__dtor func  # dumps the buffer to 'Console.txt' (cConsole__Dump), then frees the entries, commands and variables
 000EEEA0 cConsole_ListVariables func       # '%d Registered cvars'
 000EEE30 cConsole_ListCommands func        # '%d Registered Commands'
 00174C00 HTML_WriteTitle func              # TITLE
@@ -798,7 +798,7 @@
 0007D8F0 cStateMultiplayerMain__ShowConnecting func  # sets ID_STR_Connecting
 00077300 cStateWeaponDealerScreen__RefreshBuyButton func  # from HandleMessage; ID_BUY text via cEnumTable_ValueToName
 0008F0D0 LoadNodeListXml func  # from LoadWorldManagers: NodeList / noOfNodes / Node groups
-00054540 RegisterSkidmarkTweaks func  # SerialiseTweakVar group "Effects", bool "Render Skidmarks"
+00054540 MetallicaFX__cSkidmarkManager__dtor func  # removes the "Render Skidmarks" tweak (serialiser mode 2) on debug setups, then frees the skidmark lists
 00047DF0 CreateExplosionEffect func  # looks up Explosion01_Fire and Explosion01_Smoke particle systems
 001554A0 LoadHaloMaterial func  # serialises group "B1Halo": Texture, ZedBias (float range) and creates the texture
 0006D520 Serialise_PointOfInterest func  # from Serialise_PlayerProfile: field "POI%s"
@@ -1754,9 +1754,9 @@
 0019FBA0 Plancake__cDSAspectModifier__SetProperty func  # (name, value): applies one changed property: mJustify, mModifier
 00062F60 MetallicaFX__cTrailManager__Serialise func  # 'Render Trails' switch + Trails list
 00054350 MetallicaFX__cFX_Manager__Serialise func  # 'Render Managed FX' switch + effect list
-00066D30 MetallicaFX__cTrailManager__RegisterTweaks func  # Effects tweak group
-00066B60 MetallicaFX__cSmokeStackViewManager__RegisterTweaks func  # Effects tweak group, 'Render Smoke Stacks'
-00055F50 MetallicaFX__cFX_Manager__RegisterTweaks func  # Effects tweak group
+00066D30 MetallicaFX__cTrailManager__dtor func  # removes the trail tweaks (serialiser mode 2) and frees the trail lists
+00066B60 MetallicaFX__cSmokeStackViewManager__dtor func  # removes the "Render Smoke Stacks" tweak (serialiser mode 2) and frees the views
+00055F50 MetallicaFX__cFX_Manager__dtor func  # returns the live effects to the pool, removes the Effects tweak group (serialiser mode 2) and frees the storage
 00088B00 cHUDCarWeapons__LoadTextures func  # CarWeapons
 00077400 cStateGarageScreen__SetSpecsTitle func  # '%s Specifications'
 00073400 cStateGarageScreen__SetCurrentVehicleText func  # 'Current Vehicle: %s'
@@ -1776,7 +1776,7 @@
 001FD090 NIP__Session__OnEnumString func  # 'entry: enum %s  %d = %s'
 001FD0B0 NIP__Session__OnEnum func  # 'entry: enum %s[%d] = %s'
 001FD0D0 NIP__Session__OnString func  # 'entry: string %s[%d] = %s'
-000570D0 cWorldEffectManager__RegisterEffectTweaks func  # FX manager, smoke stacks and trails: their Effects tweak groups
+000570D0 cWorldEffectManager__DestroyEffects func  # deletes the reins, beam, decal, skidmark, weapon FX, FX, trail and smoke stack managers (UnloadGameWorldResources and the destructor)
 00043E00 IKManager_FindVehicleSetup func  # (name): searches g_pIKManager's per-vehicle IK setups by vehicle name
 0003A870 cCharacterAnimation__UseVehicleIK func  # applies a vehicle IK setup to the character (Lua_Agent_AttachToVehicle, cObjectAgent__DriveVehicle)
 00073650 cStateChangeVehicleScreen__BuildVehicleList func  # HumveeXT, BuggyXT, ATVXT, DirtBikeXT
@@ -4085,3 +4085,28 @@
 00050640 Quark__cParticleLayout__HasField32_2 func  # identical to Quark__cParticleLayout__HasField32
 00068DC0 Quark__cParticleLayout__HasField32_3 func  # identical to Quark__cParticleLayout__HasField32
 001B7B90 Quark__cParticleLayout__HasField32_4 func  # identical to Quark__cParticleLayout__HasField32
+00081860 DestroyGameWorldManagers func  # from cStateUnloadGameWorld::Update: removes the projectile, weapon and character tweaks, then deletes every world singleton (managers, databases, renderers) and clears its global
+0032E438 g_pProjectileDatabase  # projectile blueprints ('Projectiles' tweak group)
+000F2230 cProjectileDatabase__dtor func  # DestroyGameWorldManagers
+000F2C50 cWeaponManager__dtor func  # DestroyGameWorldManagers
+0001F7D0 cCharacterDatabase__dtor func  # DestroyGameWorldManagers
+0001EDF0 cCameraNodeManager__dtor func  # DestroyGameWorldManagers
+0010CD60 cTriggerManager__dtor func  # DestroyGameWorldManagers
+00099B00 cMissionResources__dtor func  # DestroyGameWorldManagers
+000964D0 cMissionManager__dtor func  # DestroyGameWorldManagers
+000902E0 cPointsOfInterest__dtor func  # DestroyGameWorldManagers
+00051FE0 cChavManager__dtor func  # DestroyGameWorldManagers
+00114030 cBehaviourTemplateListFactory__dtor func  # DestroyGameWorldManagers
+001E5B80 cComplexObjectManager__dtor func  # DestroyGameWorldManagers
+0005AB10 MetallicaFX__cSkidmarkManager__scalar_deleting_dtor func
+00058BA0 cSmokeStackConfig__scalar_deleting_dtor func
+00083420 cVehicleManager__scalar_deleting_dtor func
+000834C0 cWindManager__scalar_deleting_dtor func
+0009BD30 cConsole__scalar_deleting_dtor func
+000247A0 cArray__scalar_deleting_dtor func  # cArray__FreeIfOwned, then operator delete
+0003A470 cCharacterAnimSubState__scalar_deleting_dtor func
+00070A90 Heap_scalar_deleting_dtor func  # Heap_dtor, then operator delete
+00083530 ikSingleton__scalar_deleting_dtor func
+000E3890 cEnumTable__scalar_deleting_dtor func
+001A7970 Plancake__cDataRegisterItem__scalar_deleting_dtor func
+0007E5E0 cEnvironment__RemoveTweaks func  # UnloadGameWorldResources: removes the Environment tweak group (serialiser mode 2)

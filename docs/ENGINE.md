@@ -23,7 +23,7 @@ each hand-written name). Namespaces are Climax's own engine modules; see
 5. Shared setup files are read through the `Oats` serialisers:
    `LoadGameXml`, `LoadSampleBanksXml`, `LoadSoundDatabase`,
    `LoadCharacterAnimationFiles`, `LoadCharacterMovementFile`,
-   `LoadVehicleHandling`, `LoadProjectileBlueprints`, `LoadWeaponFx`,
+   `LoadVehicleHandling`, `LoadProjectileDatabase`, `LoadWeaponFx`,
    `LoadEffectsSetup`, `LoadHUD`, ...
 6. `Sound_InitDirectSound` (DirectSound, `Sound\dsstdfx.bin`, a streaming
    thread) and `Input_PollGamepads` (XInput) come up with the app.
