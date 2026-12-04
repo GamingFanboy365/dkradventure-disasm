@@ -1900,3 +1900,12 @@
 00021D30 cTransform__Set func  # (position, 3x3 orientation)
 00024260 cIntArray__ctor_copy func  # copies a counted array of 32-bit values
 000246D0 Float_Wrap func  # (value pointer, min, max): wraps the value into [min, max)
+000461C0 BoundingBox_Overlap func  # (a, b): boxes {min, max} overlap on all three axes (collision broad phase)
+00021C90 BoundingBox_ContainsPoint func  # (point, box): strictly inside min/max on all three axes
+00175AB0 SkipWhitespace func  # (text): pointer past spaces, tabs and line breaks
+00131DB0 StrCopyBounded func  # (dest, src, size): copies up to size bytes, terminates only if there is room (strncpy-style)
+00129A70 cKeyTrack__FindKeyAfter func  # (time): first 12-byte key (+0x20, count +0x3c) whose time is greater, -1 if none
+00129AB0 cKeyTrack__FindKeyAtOrBefore func  # (time): last key whose time is not greater, -1 if none
+00140530 cPushBufferWriter__Begin func  # (vertex count, primitive): D3DDevice_BeginPush for count x stride dwords and writes the draw header
+00140180 cVertexBuffer__SetStream func  # (stream, stride): D3DDevice_SetStreamSource with this buffer
+001A5680 Plancake__cDataRegister__Clear func  # deletes every registered item
