@@ -7363,3 +7363,23 @@
 0002AC40 TrackRoute__Init_2 func  # copy of TrackRoute__Init, only reached from the uncalled loader copy
 0002AC90 TrackRoute__CollectNodes_2 func  # copy of TrackRoute__CollectNodes, only reached from the uncalled loader copy
 0002A8D0 TrackNet_ReadNodes_2 func  # node reader of the uncalled loader copy; 32 bytes shorter than TrackNet_ReadNodes (a slightly different node layout: fields at +0x1C/+0x64 instead of +0x24/+0x28), so probably an older version of the format
+0002EB20 cCharacterAnimStateDriving__method_0002EB20 func  # twin of method_0002EAC0 (same calls, different pose angles); both called from cCharacterAnimStateDriving__Enter
+00035EE0 ikControl__FreeArrays func  # frees the two owned arrays at +4/+8 (each: delete[] data, delete header); called by ikControl__dtor
+0009E810 cFontManager__scalar_deleting_dtor func  # dtor body, delete[] +4, clears g_pFontManager, deletes self when flag & 1
+0009F2E0 LumberJack__cDebugLogNode__DestroySingleton func  # destroys and deletes the node held at 0032FE6C, then clears it
+001358F0 DebugPrintfV func  # va_list form of DebugPrintf; used by LuaVM_Printf
+00135600 cString__FormatV func  # (fmt, va_list): formats into the string; used by DebugPrintf/DebugPrintfV/cString__Format/FatalError
+00142430 SetVertexShaderConstants_Hr func  # same as SetVertexShaderConstants but returns 0 (HRESULT form); no caller
+00146740 TextParser_ReadVector3XZY func  # reads three floats into x, z, y order; used by Dyne1_ParseCarParams
+00191E50 Plancake__cDOString__Serialise_2 func  # identical-shape copy of cDOString::Serialise for another display-object class (no direct caller)
+001C05E0 Slag__cDerivedHeapInterface__CreateMutex func  # allocates the 4-byte mutex handle from the parent heap and creates it (+0x1BC)
+001F7FA0 LumberJack__cCPUProfiler__AttachToPath func  # copy of TweakNode::AttachToPath used by the CPU profiler tree
+00211633 XFormatUtilityDrive_N func  # copy of XFormatUtilityDrive that opens \??\N: instead of \??\Z: (no caller)
+000EADE0 WeaponPool_ReleaseWeapon func  # release callback of the 'Weapons' pool (same body as TurretPool_ReleaseTurret): leaves object list 0xB, releases weapon FX (+0x3F4)
+000E97D0 WeaponPool_GetWeaponAge func  # age callback of the 'Weapons' pool: constant when +0x330 set, else +0x3EC
+0002B7A0 LowerBound16_ByKey_2 func  # identical copy of LowerBound16_ByKey
+0002CA00 SortedMap16__LowerBound func  # lower_bound over the map's 16-byte entries (+8 data, +4 count); no caller
+0002C9D0 SortedMap16__LowerBound_2 func  # copy using LowerBound16_ByKey_2; no caller
+0002D390 SortedMap16__Find func  # lower_bound, returns end() unless the key matches; no caller
+0002D330 SortedMap16__Find_2 func  # copy using LowerBound16_ByKey_2; no caller
+0002DC80 SortedMap16__Contains func  # falls back to a linear search (func_00029A20) when the sorted array is empty (+0x24)
