@@ -5145,3 +5145,25 @@
 00202F50 SNTO_ReadNode func  # recursive reader for a node tree whose chunks start with the tag 'SNTO'
 001577F0 Goblin__cSpriteRenderer__AddWorldSprite func  # projects a world-space sprite through the current camera before adding it
 001F4370 cMemProfileNode__SumRecursive func  # clears this node's totals, then adds up its children
+001575B0 Goblin__cSpriteRenderer__AddWorldSpriteRotated func
+000BE860 cVehicleConfig__ctor func  # one entry of the vehicle list read by ParseVehicleList
+001DDD40 Wahoo__cProjectionTarget__Cull func  # frustum from the render target, Wahoo_CullNodeRecursive, then a sort of what survived
+00105B30 Odeon__cProjectionDesc__ctor_copy func  # used by every Project implementation (character, vehicle, Pingu shadow and impostor)
+000FC580 cEnvironment__UpdateSunDirection func  # sun angles from the time of day
+00102DD0 Terrain_DestroyPoolManagers func  # tree node, render chunk, veggie and dynamic instance pools
+000F17C0 cObjectWeapon__SpawnProjectile func  # called from cObjectWeapon__Fire
+000F1010 cSoundManager__FreeTables func
+00123960 Quaternion_SlerpTo func  # clamps the dot product, falls back to Quaternion_Lerp for near-equal rotations
+001858A0 ColourPicker_CellColour func  # (column, row): the colour of one palette cell; column 0xF is the grey ramp
+001E1710 Yoke__cDeviceManager__GetPressTime func  # (device, control mask)
+001E1520 Yoke__cDeviceManager__GetButtonValue func  # (device, control mask)
+001E1920 Yoke__cDeviceManager__GetAxisValue func  # (device, control mask)
+0011A2B0 MetallicaFX__cSkidmarkManager__Render func  # under the 'Render Skidmarks' profile scope
+00181D50 Pingu__cPinguData__CreateMeshes func
+000F8F40 TerrainChunk_IntersectTriangle func
+000E7650 cDistSortFXPool__SortByDistance func
+000D8AA0 TrackNet_ReadNodes func
+00202CF0 cBoxTree__Build func  # from the 'STO' data
+00202A90 cBoxTree__ComputeNodeBounds func
+001C4100 Smash__cKDTree__CollectOverlapping func  # recursive box-overlap query
+002067A0 cBoxTree__FindAtPoint func  # recursive point query
