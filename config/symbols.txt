@@ -2312,3 +2312,94 @@
 0017F160 Oats__cHashMapIterator__Next func  # next node, moving on to the next non-empty bucket
 000853C0 cPooledList__AllocNode32 func  # (value): free node with a 32-byte payload copy (session manager lists)
 00117370 cPooledIntList__AllocNode_4 func  # identical to cPooledIntList__AllocNode (sigslot connection lists)
+00021340 Vector3_Cross func  # (out, a, b)
+00079660 Colour_ARGBToFloats func  # (ecx = 0xAARRGGBB, eax = out): four floats, each byte / 255
+001059D0 cColour__SetFromFloatsScaled func  # (a, r, g, b, scale): like cColour__SetFromFloats with the colour channels multiplied by the scale
+001234F0 Matrix33_FromYawPitch func  # (out, yaw, pitch): FastSin / FastCos, skipped for a zero angle
+000228E0 WrapAngleTwoPi func  # brings an angle into 0 .. 2 pi by adding or subtracting 2 pi
+00161990 luaI_registerlocalvar func  # Lua 5.0 lparser.c: grows Proto.locvars and records the name
+0017F750 Oats__cStringMap__Find_2 func  # identical to Oats__cStringMap__Find (another value type)
+0019B300 Plancake__cHashMapIterator__Next func  # identical to Oats__cHashMapIterator__Next
+001BFA60 Heap_InsertFreeBlock func  # (block, size): optional 0xFEEDFEED fill (0x33176D), then address-ordered insert into the free list with merging
+001FD470 NServer_ReadNumber func  # (out value, out terminator): skips whitespace, collects digits, '.' and '-' (255 at most), atoi; also returns the character that ended it
+000399D0 cPointerArray__EraseAt func  # (element pointer): moves the following entries down and drops the count
+00025D20 cMatrix33__Assign_2 func  # identical to cMatrix33__Assign
+00038400 cMatrix33__Copy_2 func  # identical to cMatrix33__Copy
+000CFBD0 cMatrix33__Copy_3 func  # identical to cMatrix33__Copy
+000E3690 cMatrix33__Copy_4 func  # identical to cMatrix33__Copy
+00155D40 cMatrix33__Copy_5 func  # identical to cMatrix33__Copy
+0005A080 cPooledIntList__AllocNode_5 func  # identical to cPooledIntList__AllocNode
+00068D40 cPooledIntList__AllocNode_6 func  # identical to cPooledIntList__AllocNode
+00068E60 cPooledIntList__AllocNode_7 func  # identical to cPooledIntList__AllocNode
+00085510 cPooledIntList__AllocNode_8 func  # identical to cPooledIntList__AllocNode
+00085570 cPooledIntList__AllocNode_9 func  # identical to cPooledIntList__AllocNode
+000ABD00 cPooledIntList__AllocNode_10 func  # identical to cPooledIntList__AllocNode
+000ABDB0 cPooledIntList__AllocNode_11 func  # identical to cPooledIntList__AllocNode
+000ABE10 cPooledIntList__AllocNode_12 func  # identical to cPooledIntList__AllocNode
+000ABEC0 cPooledIntList__AllocNode_13 func  # identical to cPooledIntList__AllocNode
+0010EB50 cPooledIntList__AllocNode_14 func  # identical to cPooledIntList__AllocNode
+0013E100 cPooledIntList__AllocNode_15 func  # identical to cPooledIntList__AllocNode
+001434E0 cPooledIntList__AllocNode_16 func  # identical to cPooledIntList__AllocNode
+001A0830 cPooledIntList__AllocNode_17 func  # identical to cPooledIntList__AllocNode
+00206470 cPooledIntList__AllocNode_18 func  # identical to cPooledIntList__AllocNode
+0002B660 cPooledList__Erase_2 func  # identical to cPooledList__Erase
+0005A120 cPooledList__Erase_3 func  # identical to cPooledList__Erase
+000698B0 cPooledList__Erase_4 func  # identical to cPooledList__Erase
+00069BF0 cPooledList__Erase_5 func  # identical to cPooledList__Erase
+00086EB0 cPooledList__Erase_6 func  # identical to cPooledList__Erase
+00086F50 cPooledList__Erase_7 func  # identical to cPooledList__Erase
+000ACC50 cPooledList__Erase_8 func  # identical to cPooledList__Erase
+000ACCE0 cPooledList__Erase_9 func  # identical to cPooledList__Erase
+000ACDA0 cPooledList__Erase_10 func  # identical to cPooledList__Erase
+000ADC80 cPooledList__Erase_11 func  # identical to cPooledList__Erase
+000D9920 cPooledList__Erase_12 func  # identical to cPooledList__Erase
+00107C10 cPooledList__Erase_13 func  # identical to cPooledList__Erase
+0010F0A0 cPooledList__Erase_14 func  # identical to cPooledList__Erase
+0010F140 cPooledList__Erase_15 func  # identical to cPooledList__Erase
+00117630 cPooledList__Erase_16 func  # identical to cPooledList__Erase
+00126F10 cPooledList__Erase_17 func  # identical to cPooledList__Erase
+0013E750 cPooledList__Erase_18 func  # identical to cPooledList__Erase
+00143920 cPooledList__Erase_19 func  # identical to cPooledList__Erase
+001AAA50 cPooledList__Erase_20 func  # identical to cPooledList__Erase
+001AAAB0 cPooledList__Erase_21 func  # identical to cPooledList__Erase
+00202440 cPooledList__Erase_22 func  # identical to cPooledList__Erase
+00206570 cPooledList__Erase_23 func  # identical to cPooledList__Erase
+00208690 cPooledList__Erase_24 func  # identical to cPooledList__Erase
+002086F0 cPooledList__Erase_25 func  # identical to cPooledList__Erase
+0005ADA0 cPooledList__EraseRange_7 func  # identical to cPooledList__EraseRange
+0006A590 cPooledList__EraseRange_8 func  # identical to cPooledList__EraseRange
+000D9980 cPooledList__EraseRange_9 func  # identical to cPooledList__EraseRange
+001089E0 cPooledList__EraseRange_10 func  # identical to cPooledList__EraseRange
+00117DC0 cPooledList__EraseRange_11 func  # identical to cPooledList__EraseRange
+00143AA0 cPooledList__EraseRange_12 func  # identical to cPooledList__EraseRange
+001ABB60 cPooledList__EraseRange_13 func  # identical to cPooledList__EraseRange
+001ABBF0 cPooledList__EraseRange_14 func  # identical to cPooledList__EraseRange
+002025C0 cPooledList__EraseRange_15 func  # identical to cPooledList__EraseRange
+002065D0 cPooledList__EraseRange_16 func  # identical to cPooledList__EraseRange
+002089D0 cPooledList__EraseRange_17 func  # identical to cPooledList__EraseRange
+00208A80 cPooledList__EraseRange_18 func  # identical to cPooledList__EraseRange
+000CE930 cMatrix44__Copy_3 func  # identical to cMatrix44__Copy
+00123D20 cMatrix44__Copy_4 func  # identical to cMatrix44__Copy
+00046880 cMatrix44__GetRotation33_2 func  # identical to cMatrix44__GetRotation33
+00126A30 cPooledPairList__AllocNode_2 func  # identical to cPooledPairList__AllocNode
+0011DC00 cMatrix33__SetFromQuaternion_2 func  # identical to cMatrix33__SetFromQuaternion
+00132980 Utf8_DecodeChar_2 func  # identical to Utf8_DecodeChar
+00136710 cString__dtor_2 func  # identical to cString__dtor
+0017F1B0 Oats__cHashMapIterator__Next_2 func  # identical to Oats__cHashMapIterator__Next
+0017F2A0 Oats__cHashMapIterator__Next_3 func  # identical to Oats__cHashMapIterator__Next
+00180080 Oats__cStringMap__Clear_2 func  # identical to Oats__cStringMap__Clear
+0017F990 Oats__cStringMap__Find_3 func  # identical to Oats__cStringMap__Find
+001801A0 Oats__cPointerMap__Clear_2 func  # identical to Oats__cPointerMap__Clear
+0019BB90 Oats__cPointerMap__Clear_3 func  # identical to Oats__cPointerMap__Clear
+001E9D40 cMatrix44__GetTransposed_2 func  # identical to cMatrix44__GetTransposed
+001C6C90 Smash__cCollPairTable__Set_3 func  # identical to Smash__cCollPairTable__Set
+001C6D10 Smash__cCollPairTable__Set_4 func  # identical to Smash__cCollPairTable__Set
+0003A660 WrapAnglePi func  # brings an angle into -pi .. pi
+001BFB30 Heap_Free func  # (block): the size sits 16 bytes before the block; Heap_InsertFreeBlock
+001BFB50 Heap_Reset func  # returns every region of the heap to the free list
+0003C780 ikJoint__operator_delete func  # Heap_Free on the heap at [0x32DEE4] +0x24
+0009DF40 QuickSortPointers func  # (array, low, high, less): recursive quicksort of a pointer array with a comparison callback (AI target lists)
+0009B6B0 cString__CodePointAt func  # (index): decoded UTF-8 character at a character index
+00103AD0 cColourF__Saturate func  # clamps four floats to 0 .. 1
+00050340 EnumTable_FindValue func  # (value): entry of an 8-byte (value, name) table, or 0; Oats enum serialisers
+000592F0 cFixedString256__ctor func  # cString over the 256-byte buffer that follows it at +0xc
