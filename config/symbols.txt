@@ -4254,7 +4254,7 @@
 0017CB50 cList__PushFront_thunk_11 func  # a single jump to cList__PushFront
 0017CBF0 cList__PushFront_thunk_12 func  # a single jump to cList__PushFront
 0017CCD0 cList__PushFront_thunk_13 func  # a single jump to cList__PushFront
-00192070 cGameWorldViewport__Serialise_thunk func  # a single jump to cGameWorldViewport__Serialise
+00192070 Plancake__cDisplayObject__Serialise_thunk func  # a single jump to Plancake__cDisplayObject__Serialise
 00198940 cList__SwapNodes_thunk_2 func  # a single jump to cList__SwapNodes
 00198D80 cList__PushFront_thunk_14 func  # a single jump to cList__PushFront
 001A7AA0 Plancake__cDisplayObject__dtor_thunk_3 func  # a single jump to Plancake__cDisplayObject__dtor
@@ -5060,3 +5060,26 @@
 00208BB0 rtti__signal_base3_PA_NAAVcAddr_Net__AAVcInputPacket_2_Vsingle_threaded_sigslot__sigslot__slot_disconnect func
 00208C60 rtti__signal_base4_PA_NAAVcAddr_Net__PAXIVsingle_threaded_sigslot__sigslot__slot_duplicate func
 00208D60 rtti__signal_base4_PA_NAAVcAddr_Net__PAXIVsingle_threaded_sigslot__sigslot__slot_disconnect func
+00078440 Plancake__cDisplayStrategy__GetOwner func  # slot 7: the display object at +0x48
+00078430 Plancake__cDisplayStrategy__GetOwner_c func  # slot 8
+00078410 Plancake__cDisplayStrategy__Activate func  # slot 0x10 (on/off): what the strategy does when triggered (show an object, start a transition, set focus, emit a signal, switch layer)
+00078420 Plancake__cDisplayStrategy__Reset func  # slot 0x11
+00078450 Plancake__cDisplayStrategy__SetAspect func  # slot 0x12 (aspect mode)
+00078470 Plancake__cDisplayStrategy__OnNavigate func  # slot 0x14 (input): returns 1 when handled
+00078480 Plancake__cDisplayStrategy__OnFocusGained func  # slot 0x15
+00078490 Plancake__cDisplayStrategy__OnFocusLost func  # slot 0x16
+000784A0 Plancake__cDisplayStrategy__OnShown func  # slot 0x17
+000784C0 Plancake__cDisplayStrategy__Attach func  # slot 0x19 (owner)
+0019D4A0 Plancake__cDSTransitionAlpha__ApplyTransition func  # slot 0x1B (t 0..1), pure in cDSTransition
+001AD4A0 Plancake__cDSTransitionPlacement__ApplyTransition func
+001AD640 Plancake__cDSTransitionSpriteColour__ApplyTransition func
+0019EFA0 Plancake__cDSActivate__Trigger func  # (on/off): activates the sibling strategies
+00190A00 Plancake__cDisplayObject__Serialise func  # slot 1
+001855C0 Plancake__cDisplayCommonBase__GetLayer_c func  # slot 9: asks the parent; cDisplayLayer returns itself
+001855A0 Plancake__cDisplayCommonBase__GetLayer func  # slot 0xA
+000783D0 Plancake__cDisplayCommonBase__OnEvent func  # slot 0xB (event): display objects pass it on to their strategies
+00078400 Plancake__cDisplayStrategy__SetEnabled func  # slot 0xF: flag at +0x38; disabled strategies are skipped
+00077C90 Plancake__cDisplayObject__GetParent func  # slot 7: owner of the list this object sits in
+00077CA0 Plancake__cDisplayObject__GetParent_c func  # slot 8
+00184FD0 Plancake__cDisplayObject__SetPosition func  # slot 0x1B (x, y) at +0x78; tells the layer
+00185010 Plancake__cDisplayObject__SetSize func  # slot 0x1C (width, height) at +0x80; tells the layer
