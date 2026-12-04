@@ -4606,3 +4606,19 @@
 00156EB0 Goblin__cSpriteRenderer__AddRotatedQuad func  # sprite corners rotated by FastSin/FastCos
 0003D140 ikMainArm__Solve func  # called by Process: elbow angle by acos, rotates the upper and lower arm bones
 00041390 ikMainLeg__PlaceFoot func  # probes the ground and solves the knee angle
+001F6220 Profiler_DrawNode func  # recursive: one row per profile node and its children
+001F6970 Profiler_Draw func  # called by cHUDDebugProfiler::Draw
+001F76D0 ProfileNode__FindByName func  # recursive search by node name
+001F53B0 ProfileNode__BeginFrame func  # recursive: flips the node's two-frame sample buffers and clears the new one
+001F5E30 Profiler_BeginFrame func  # resets the node tree and stamps the frame start time; callback set by LumberJack::cProfiler's constructor
+00128930 D3D_ApplyRenderStateBlock func  # sets every D3D render state from a saved block; no caller
+00127C60 Boom__cBloomFilter__DrawPass func  # one blur/combine pass: shaders, pixel shader constant, source texture, full-screen quad
+00129350 Boom_DrawQuad4UV func  # 4 inline vertices of 0x30 bytes (position and four texture coordinates)
+00129190 Boom_DrawQuad3UV func  # 4 inline vertices of 0x28 bytes (position and three texture coordinates)
+0004BE90 cAgentInputStream__ReadPad func  # called by slot 2: sticks, triggers and buttons through Yoke::cDeviceManager
+0018C600 Plancake__cDisplayObject__FindByNameRecursive func  # searches this object, its children and its state lists
+0017A050 Serialise_DynamicHierarchyNode func  # recursive: '_DYN_CREATE_' groups create child objects by class id
+000FA610 cSkyScattering__ComputeColour func  # (out, eye, point): view direction against the sun direction with a Henyey-Greenstein phase term, extinction by distance
+000FC1B0 cSkyScattering__Update func  # called by cEnvironment::Update: samples the scattering for the sun, sky and ambient colours and saturates them
+001D1A60 cLandscape__SetShaderConstants func  # frustum and lighting constants for the terrain vertex shader
+00054DE0 cWorldMarkerRenderable__Draw func  # render callback of cWorldMarkerRenderable: textured quad facing the camera
