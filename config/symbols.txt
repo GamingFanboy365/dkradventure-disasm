@@ -5469,3 +5469,31 @@
 00223BE0 CovStdio__DeleteFile func
 00223C10 CovStdio__MakeDirectory func
 00223C40 CovStdio__RemoveDirectory func
+002272FC _openfile func  # CRT: parses the mode string, then _sopen
+00227464 _getstream func  # CRT: finds or allocates a free FILE
+00227586 _sopen_lk func  # CRT: CreateFileA with the access/share/creation flags from oflag
+0022781C _open func
+00227871 _sopen func
+002278C6 _chsize_lk func
+002279E9 _chsize func
+00227A80 _setmode_lk func
+00227AEC _setmode func
+00226BDB IsBadReadPtr func  # touches each page inside an SEH frame
+00226C40 IsBadWritePtr func
+002266CE MultiByteToWideChar func  # XAPI: through RtlAnsiStringToUnicodeString; unreferenced
+00226789 WideCharToMultiByte func  # XAPI: through RtlUnicodeStringToAnsiString; unreferenced
+00216666 _local_unwind2 func  # CRT exsup: runs the __finally handlers down to the given try level
+002166CE _abnormal_termination func
+0021C400 _CallSettingFrame func  # CRT trnsctrl: calls a funclet with the function's frame pointer
+0021B969 __DestructExceptionObject func
+0021A65A _woutput_write_string func
+00216BD3 TranslatorGuardHandler func  # CRT trnsctrl
+00216D94 _CallCatchBlock2 func
+0021B7E5 __TypeMatch func  # CRT frame.cpp: does the thrown type match this catch handler
+0021B9E0 __CxxRegisterExceptionObject func
+0021BAA6 __CxxUnregisterExceptionObject func
+00217732 _mtinitlocks func
+00216644 _unwind_handler func  # CRT exsup: the handler _local_unwind2 installs
+002166F1 _NLG_Notify1 func
+002166FA _NLG_Notify func
+00216A1A _CallMemberFunction0 func
