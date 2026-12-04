@@ -5108,3 +5108,19 @@
 0017A770 DynamicHierarchy_ReadNode func  # recursive: class name, object, children
 0017AF40 DynamicHierarchy_Read func
 0017A6D0 DynamicHierarchy_AddClassEntry func
+0011F610 cPolynomial__FindRootInInterval func  # Horner evaluation at both ends (degree at +0, coefficients at +4), then bisection
+0011F7D0 cPolynomial__FindRootsRecursive func
+0011FB50 cPolynomial__FindRoots func
+0011F450 cPolynomial__Divide func  # (divisor, out quotient)
+0011FEA0 cRandom__NextGaussian func  # polar Box-Muller over the 30-bit generator state at +0
+00120710 Matrix33_LookAt func  # (out, from, to, out ok): identity and ok = 0 when the points coincide
+00120670 Matrix33_LookAtYUp func  # (out, from, to)
+001212F0 cFrustum__SetSidePlanes func  # four planes at +0x20.. from the corner points and the eye
+00121530 cFrustum__SetFromCorners func  # called from cFrustum__UpdatePlanes
+001228A0 cPolynomial__SolveCubic func  # only for degree 3; returns the number of real roots
+00122B50 cPolynomial__SolveQuartic func  # only for degree 4; uses SolveCubic for the resolvent
+00122EE0 cPolynomial__Solve func  # any degree: finds a root, divides it out and repeats
+0011EE60 OrientedBox_DistanceToPoint func  # 0 when the point is inside
+0011E700 Abacus__cMatrixMN__GaussEliminate func  # full pivoting, with row and column permutation arrays
+00120140 cMatrix33__Orthonormalise func  # iterative; used to clean up accumulated rotation matrices
+00123400 cMatrix33__GetOrthonormalised func  # (out): copy, then Orthonormalise
