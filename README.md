@@ -23,16 +23,16 @@ Adventure**, a GameCube Diddy Kong Racing sequel that was never made.
 ## Progress
 
 <!-- progress:start -->
-**Overall completion: 96.72%** `███████████████████░`
+**Overall completion: 97.01%** `███████████████████░`
 
 | Area | Classified | Named | Class known | Completion | Functions named |
 |---|---|---|---|---|---|
-| Game code (.text) | 99.87% | 96.26% | 0.32% | **96.42%** | 20,904 / 24,076 |
-| XDK libraries | 99.15% | 98.13% | 0.00% | **98.13%** | 3,349 / 4,010 |
-| **All code** | 99.70% | 96.59% | 0.27% | **96.72%** | 24,253 / 28,086 |
-| **Code that runs** (seen in xemu) | — | 99.55% | 0.22% | **99.66%** | 5,432 / 5,641 |
+| Game code (.text) | 99.87% | 96.60% | 0.32% | **96.76%** | 21,322 / 24,076 |
+| XDK libraries | 99.15% | 98.19% | 0.00% | **98.19%** | 3,386 / 4,010 |
+| **All code** | 99.70% | 96.88% | 0.26% | **97.01%** | 24,708 / 28,086 |
+| **Code that runs** (seen in xemu) | — | 99.57% | 0.22% | **99.68%** | 5,438 / 5,641 |
 
-Of the named functions, 4,622 (2.68% of all code) are trivial stubs and accessors with mechanical names that only describe the body (`nullsub_`, `ReturnZero_`, `GetMember10_`, `SetMember4_`, `CtorZero8_`, ...).
+Of the named functions, 5,049 (2.92% of all code) are trivial stubs and accessors with mechanical names that only describe the body (`nullsub_`, `ReturnZero_`, `GetMember10_`, `SetMember4_`, `CtorZero8_`, `JmpTo_`, ...).
 
 *Code that runs* = functions observed executing in xemu (`config/coverage.txt`, from `tools/coverage.py`). 
 *Classified* = code-section bytes that are either decoded instructions or data the code refers to (padding excluded); the rest is still unknown. *Named* = function bytes with a real name. *Class known* = the class a function belongs to is known (virtual functions from RTTI, other methods from `this` calls), but not what it does. *Completion* = named + ½ class-known, by bytes. Regenerate with `make progress`.

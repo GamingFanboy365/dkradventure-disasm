@@ -43,7 +43,10 @@ MECHANICAL = re.compile(r"^(nullsub|ReturnThis|ReturnZero|ReturnOne|ReturnTrue|R
                         r"GetMember(Ptr|Float|Byte|Word)?[0-9A-F]+|SetMember(Byte|Float)?[0-9A-F]+|"
                         r"ClearMember[0-9A-F]+|CtorZero[48]|CtorFromArg|CopyMember0ToArg|"
                         r"GetElementPtr[0-9A-F]+|GetDwordElementPtr|GetGlobal_\w+|ClearGlobal_\w+|"
-                        r"SetGlobalToThis_\w+)_[0-9A-F]{8}$")
+                        r"SetGlobalToThis_\w+|StoreMemberPtrToArg[0-9A-F]+|GetMemberPlus[0-9A-F]+_[0-9A-F]+|"
+                        r"GetIndirect[0-9A-F]+_[0-9A-F]+|JmpTo_\w+|GetGlobalFloat_\w+|ReturnConst[0-9A-F]+|"
+                        r"ReturnThisIgnoreArg|ReturnArg|IncMember[0-9A-F]+|DecMember[0-9A-F]+|GetCountedArrayEnd|"
+                        r"GetElement[0-9A-F]+|GetInlineElement[0-9A-F]+)_[0-9A-F]{8}$")
 
 LABEL = re.compile(r"^(?:glabel )?([A-Za-z_][A-Za-z0-9_]*):?$")
 
@@ -171,7 +174,7 @@ def main():
     out.append("")
     out.append(f"Of the named functions, {len(mech):,} ({mech_bytes / all_bytes * 100:.2f}% of all code) are "
                "trivial stubs and accessors with mechanical names that only describe the body "
-               "(`nullsub_`, `ReturnZero_`, `GetMember10_`, `SetMember4_`, `CtorZero8_`, ...).")
+               "(`nullsub_`, `ReturnZero_`, `GetMember10_`, `SetMember4_`, `CtorZero8_`, `JmpTo_`, ...).")
     out.append("")
     out.append("*Code that runs* = functions observed executing in xemu "
                "(`config/coverage.txt`, from `tools/coverage.py`). ")

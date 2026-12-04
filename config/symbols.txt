@@ -14191,7 +14191,6 @@
 001EC100 B1ModelTextureArray__scalar_deleting_dtor func  # destroys the count-prefixed texture array (+4) via its vector deleting dtor (flag 3), then operator delete when bit 0 is set (probable)
 0018CC40 Plancake__cDisplayObjectList__InitialiseAll func  # (arg): calls slot 6 (Plancake__cDisplayObject__Initialise) on every child (list +4, nodes at -0x60); Plancake__cDisplayObject__Initialise
 0018C1E0 Plancake__cDisplayObjectList__CallVfunc03 func  # calls slot 3 on every child (list +4, node -0x60); Plancake__cDisplayObject__vfunc_03 recursing into the children (probable)
-0018CBE0 Plancake__cDisplayObjectList__CallVfunc26 func  # (arg): calls slot 0x26 (owner +0x14, arg) on every child; Plancake__cDisplayObject__vfunc_26 recursing into the children (probable)
 00199120 Plancake__cFenderDocument__ForEachLayer func  # (this-adjust, member function, object): calls (object + adjust)->fn(layer) for each layer of the +0x120 list (next +0xFC); Plancake__cFenderDocument__Load (probable)
 001A88E0 cVariant__GetAsFloat func  # value as a float on the FPU stack: type 3 int (fild), 4 unsigned (fild + 2^32 fix-up when negative), 5 float, otherwise 0.0; Plancake__cDOWatchBar__Update / Plancake__cDOWatchDial__Update (probable)
 0019BB60 Plancake__cHashMapIterator__PostIncrement func  # (out): copies the current iterator (+0/+4/+8) into out after advancing this with Plancake__cHashMapIterator__Next (iterator++); Plancake__cDisplayObject__IsReferencedBy (probable)
@@ -19099,3 +19098,460 @@
 00132B10 Utf8_PrevSequenceLength func  # (end pointer): number of bytes of the UTF-8 character just before it (1 + continuation bytes 10xxxxxx); counterpart of Utf8_SequenceLength; no callers (probable)
 00136650 cString__GetByteLength func  # strlen of the text pointer (+0), 0 when null; callers Oats__cXMLElement__Parse (after ReadValue) and Plancake__cDOTextEntry__HandleInput (after cString__Truncate) (probable)
 00136790 cString__IsRootedPath func  # (cString*): skips leading whitespace (Utf8_SkipWhitespace; null text -> the empty string dat_00330FA8) and returns 1 when it starts with '\' or '/'; no callers (probable)
+00127080 Bass__cGlobalStack__scalar_deleting_dtor func  # was Bass__cGlobalStack__vfunc_02; vtable slot 2: restores the cGlobalStack vftable, clears g_pGlobalStack, Core__cAllocStack__dtor, then operator_delete when flag bit 1 is set
+001304E0 cVector4__LengthSquared func  # leaves x*x + y*y + z*z + w*w of the 4 floats at this on the FPU stack; same shape as cVector3__LengthSquared; no callers (probable)
+00130800 Coffee__cRenderable__RemoveFromParent func  # (renderable): clears its parent (+0x10), cList__Remove of its link (+4) from the parent's child list (+0x14) and marks the parent dirty (+0x24 = 1) - Coffee__cRenderable__Hide without the null check or remembering the parent in +0x2C; no callers (probable)
+001269B0 DwordArray_Find func  # (array*, value*): linear search over the dwords at array->+8 (count +4); returns a pointer to the first equal element or the end pointer; no callers (probable)
+00118160 cPairArray__ctor_4 func  # (capacity, unused): same body as cPairArray__ctor (00117B80) - capacity +0, count +4 = 0, data +8 = new[capacity * 8] - but pops a second, unused argument (ret 8); no callers (probable)
+001185A0 cSortedPtrSet__LowerBound func  # (key): cSortedPtrSet_LowerBound(data +8, data + count(+4) * 8, key, flag byte +0xC, &key) - same call cSortedPtrSet__Find makes; no callers (probable)
+00118B00 sigslot__has_slots__signal_connect func  # (sender): cSortedPtrSet__InsertUnique of {sender, 0} into the sender set at this+4; called from the signal connect template (rtti__connection0_..._new) right after it builds the connection, as sigslot has_slots::signal_connect (probable)
+001172D0 cHashedName__GetHash_3 func  # lazily computes and caches (+0xC) Crc32_String(name +0 or the empty string, 0, 0xDEAFD00D); same code as cHashedName__GetHash (0009DEB0); no callers
+00117C70 cHashedName__GetHash_4 func  # same as cHashedName__GetHash_2 (0009EF40): the +0xC CRC cache, reloading the cached value before returning; no callers
+00118310 cNetPacker__WriteVector3 func  # (x, y, z): three cNetPacker__WriteFloat calls; 3-component twin of cNetPacker__WriteVector4 (probable)
+0011AE00 D3DDevice__DrawPrimitive func  # HRESULT wrapper (type, start vertex, primitive count): vertex count = count * table dat_002EF408[type] + dat_002EF40C[type], then D3DDevice_DrawVertices(type, start, vertices), returns S_OK - the XDK inline DrawPrimitive; no callers (probable)
+00186F00 Plancake__cDisplayLayer__IsVisible func  # was Plancake__cDisplayLayer__vfunc_1A; slot 0x1A, whose base (Plancake__cDisplayObject__vfunc_1A) returns mVisible +0x70: a layer reports 1 while g_pDisplayManager +0x188 == 1 (the mode several editor paths test), else +0x70 (probable)
+0018E980 Plancake__cDisplayObject__OnAttach func  # was Plancake__cDisplayObject__vfunc_26; slot 0x26 (parent, root): the base only forwards root to its children (+0x8C list); invoked as child->slot26(list owner +0x14, ...) by cDisplayObjectList__AddNamed and the cDisplayManager/cDOButton/cDOTextEntry/cDOKeyboardTextEntry ctors after linking a child, and cDOStretchSprite overrides it to rebuild its layout (probable)
+0018CBE0 Plancake__cDisplayObjectList__OnAttach func  # was Plancake__cDisplayObjectList__CallVfunc26; (root): calls slot 0x26 OnAttach(owner +0x14, root) on every child; the recursion of Plancake__cDisplayObject__OnAttach (probable)
+00184840 Plancake__cDisplayObject__AttachTo func  # (parent): this->slot 0x26 OnAttach(parent, parent), the same call the ctors make after adding a child; no callers (probable)
+001855E0 Plancake__cDisplayObject__SetActive func  # (active): unless the object is removed (state +0x30 == 2, Plancake__cDisplayObject__MarkRemoved) sets state = active ? 0 : 1; no callers (probable)
+00185600 Plancake__cDisplayObject__IsInactive func  # state +0x30 is 1 (inactive) or 2 (removed); companion of SetActive / MarkRemoved next to it; no callers (probable)
+00193EA0 Plancake__cDisplayManager__DestroyAllObjects func  # Plancake__cDisplayObjectList__dtor on the root object's (+0x10) child list (+0x8C), then tail-jumps to Plancake__cDisplayManager__ClearDeleteQueue; no callers (probable)
+000A8FB0 cQuaternion__DivideInPlace_2 func  # identical body to cQuaternion__DivideInPlace (same instructions and call targets); copy (twin)
+00023090 Struct56__Copy_2 func  # identical body to Struct56__Copy (same instructions and call targets); copy (twin)
+000D8CF0 ForEach_CallMember_2 func  # identical body to ForEach_CallMember (same instructions and call targets); copy (twin)
+00029B30 cArray16__SetCapacity_2 func  # identical body to cArray16__SetCapacity (same instructions and call targets); copy (twin)
+00155CA0 CountedArray__DeleteObjectsAt4_6 func  # identical body to CountedArray__DeleteObjectsAt4 (same instructions and call targets); copy (twin)
+001EBF50 CountedArray__DeleteObjectsAt4_7 func  # identical body to CountedArray__DeleteObjectsAt4 (same instructions and call targets); copy (twin)
+001F8490 MetallicaFX__cTrailView__AddToRenderList_2 func  # identical body to MetallicaFX__cTrailView__AddToRenderList (same instructions and call targets); copy (twin)
+000AA6A0 Struct40__Copy_2 func  # identical body to Struct40__Copy (same instructions and call targets); copy (twin)
+0019F250 Plancake__cDSActivateOnFocus__OnFocusGained_2 func  # identical body to Plancake__cDSActivateOnFocus__OnFocusGained (same instructions and call targets); copy (twin)
+001F7530 TweakVar__cPathCursor__dtor_2 func  # identical body to TweakVar__cPathCursor__dtor (same instructions and call targets); copy (twin)
+002070E0 Net__cAddr__SetIpPort_2 func  # identical body to Net__cAddr__SetIpPort (same instructions and call targets); copy (twin)
+00227A64 _commit_finally_2 func  # identical body to _commit_finally (same instructions and call targets); copy (twin)
+000114D0 GetGlobalFloat_dat_002D4D70_000114D0 func  # mechanical: returns the float dat_002D4D70
+000114E0 GetGlobalFloat_dat_002D4D74_000114E0 func  # mechanical: returns the float dat_002D4D74
+0001B0E0 JmpTo_cCharacterAnimation__UpdateStates_0001B0E0 func  # mechanical: jmp cCharacterAnimation__UpdateStates (thunk)
+00021480 GetIndirect5C_34_00021480 func  # mechanical: returns the dword at (this+0x5C)->+0x34
+00023370 GetGlobalFloat_dat_0031A1D4_00023370 func  # mechanical: returns the float dat_0031A1D4
+000235F0 ReturnConst14_000235F0 func  # mechanical: returns 0x14
+00023D90 GetIndirect4_C8_00023D90 func  # mechanical: returns the dword at (this+0x4)->+0xC8
+00023F50 GetIndirect4_C8_00023F50 func  # mechanical: returns the dword at (this+0x4)->+0xC8
+000241A0 GetIndirect4_C8_000241A0 func  # mechanical: returns the dword at (this+0x4)->+0xC8
+000241C0 GetIndirect0_0_000241C0 func  # mechanical: returns the dword at (this+0x0)->+0x0
+000242D0 GetElement10_000242D0 func  # mechanical: returns (this+0x10)[arg] (dword array)
+00024300 GetElement4_00024300 func  # mechanical: returns (this+0x4)[arg] (dword array)
+00025020 ReturnThisIgnoreArg_00025020 func  # mechanical: returns this (one stack arg ignored)
+00025450 GetMemberPlus0_8_00025450 func  # mechanical: returns (dword at this+0x0) + 0x8
+00025460 GetMemberPlus8_8_00025460 func  # mechanical: returns (dword at this+0x8) + 0x8
+00025B00 GetInlineElement0_00025B00 func  # mechanical: returns the dword at this+0x0+4*arg
+00025B40 GetInlineElement84_00025B40 func  # mechanical: returns the dword at this+0x84+4*arg
+000273E0 StoreMemberPtrToArg4_000273E0 func  # mechanical: *arg = this+0x4, returns arg
+000274B0 GetMemberPlus0_8_000274B0 func  # mechanical: returns (dword at this+0x0) + 0x8
+00027680 GetElement70_00027680 func  # mechanical: returns (this+0x70)[arg] (dword array)
+00027690 GetElement70_00027690 func  # mechanical: returns (this+0x70)[arg] (dword array)
+000276C0 GetElement78_000276C0 func  # mechanical: returns (this+0x78)[arg] (dword array)
+000276D0 GetElement78_000276D0 func  # mechanical: returns (this+0x78)[arg] (dword array)
+00028310 GetElement18_00028310 func  # mechanical: returns (this+0x18)[arg] (dword array)
+00028340 GetElement20_00028340 func  # mechanical: returns (this+0x20)[arg] (dword array)
+00028810 GetElementC_00028810 func  # mechanical: returns (this+0xC)[arg] (dword array)
+00029410 StoreMemberPtrToArg4_00029410 func  # mechanical: *arg = this+0x4, returns arg
+00029430 GetCountedArrayEnd_00029430 func  # mechanical: returns (this+8) + 4 * (this+4): end of a {count, data} dword array
+00029450 GetCountedArrayEnd_00029450 func  # mechanical: returns (this+8) + 4 * (this+4): end of a {count, data} dword array
+00029480 StoreMemberPtrToArg4_00029480 func  # mechanical: *arg = this+0x4, returns arg
+000294A0 StoreMemberPtrToArg4_000294A0 func  # mechanical: *arg = this+0x4, returns arg
+000294B0 StoreMemberPtrToArg4_000294B0 func  # mechanical: *arg = this+0x4, returns arg
+000295D0 GetMemberPlus0_8_000295D0 func  # mechanical: returns (dword at this+0x0) + 0x8
+000295E0 GetMemberPlus8_8_000295E0 func  # mechanical: returns (dword at this+0x8) + 0x8
+00029600 GetMemberPlus0_8_00029600 func  # mechanical: returns (dword at this+0x0) + 0x8
+00029630 GetMemberPlus0_8_00029630 func  # mechanical: returns (dword at this+0x0) + 0x8
+00029640 GetMemberPlus0_8_00029640 func  # mechanical: returns (dword at this+0x0) + 0x8
+0002A8A0 GetMemberPlus0_8_0002A8A0 func  # mechanical: returns (dword at this+0x0) + 0x8
+0002AE40 JmpTo_Track__FindNearestNode_2_0002AE40 func  # mechanical: jmp Track__FindNearestNode_2 (thunk)
+0002AE50 JmpTo_Track__FindNearestSegment_2_0002AE50 func  # mechanical: jmp Track__FindNearestSegment_2 (thunk)
+0002AE90 GetElementC_0002AE90 func  # mechanical: returns (this+0xC)[arg] (dword array)
+0002DA30 JmpTo_Track__FindSegmentAtPoint_0002DA30 func  # mechanical: jmp Track__FindSegmentAtPoint (thunk)
+0002E600 GetElement730_0002E600 func  # mechanical: returns (this+0x730)[arg] (dword array)
+0002E610 GetElement750_0002E610 func  # mechanical: returns (this+0x750)[arg] (dword array)
+0002E640 GetGlobalFloat_dat_002D4D6C_0002E640 func  # mechanical: returns the float dat_002D4D6C
+0002E8F0 GetIndirect5C_38_0002E8F0 func  # mechanical: returns the dword at (this+0x5C)->+0x38
+0002E900 GetIndirect5C_3C_0002E900 func  # mechanical: returns the dword at (this+0x5C)->+0x3C
+0002E9B0 GetIndirectC_4_0002E9B0 func  # mechanical: returns the dword at (this+0xC)->+0x4
+00038EF0 ReturnArg_00038EF0 func  # mechanical: returns its first stack argument
+00038F00 ReturnArg_00038F00 func  # mechanical: returns its first stack argument
+00038F10 ReturnArg_00038F10 func  # mechanical: returns its first stack argument
+00038F20 ReturnArg_00038F20 func  # mechanical: returns its first stack argument
+00038F30 ReturnArg_00038F30 func  # mechanical: returns its first stack argument
+00038F40 ReturnArg_00038F40 func  # mechanical: returns its first stack argument
+00039060 GetElement4_00039060 func  # mechanical: returns (this+0x4)[arg] (dword array)
+000390B0 GetCountedArrayEnd_000390B0 func  # mechanical: returns (this+8) + 4 * (this+4): end of a {count, data} dword array
+00039830 StoreMemberPtrToArg4_00039830 func  # mechanical: *arg = this+0x4, returns arg
+00039840 GetMemberPlus0_8_00039840 func  # mechanical: returns (dword at this+0x0) + 0x8
+00039E40 StoreMemberPtrToArg8_00039E40 func  # mechanical: *arg = this+0x8, returns arg
+0003A610 GetGlobalFloat_dat_002D73B0_0003A610 func  # mechanical: returns the float dat_002D73B0
+000465C0 GetElementC_000465C0 func  # mechanical: returns (this+0xC)[arg] (dword array)
+00046670 GetInlineElement428_00046670 func  # mechanical: returns the dword at this+0x428+4*arg
+00046680 GetIndirect8_4_00046680 func  # mechanical: returns the dword at (this+0x8)->+0x4
+00046A60 GetCountedArrayEnd_00046A60 func  # mechanical: returns (this+8) + 4 * (this+4): end of a {count, data} dword array
+00046A80 GetCountedArrayEnd_00046A80 func  # mechanical: returns (this+8) + 4 * (this+4): end of a {count, data} dword array
+00046B30 GetCountedArrayEnd_00046B30 func  # mechanical: returns (this+8) + 4 * (this+4): end of a {count, data} dword array
+0004FE90 GetIndirect0_0_0004FE90 func  # mechanical: returns the dword at (this+0x0)->+0x0
+0004FEF0 ReturnConst4_0004FEF0 func  # mechanical: returns 0x4
+0004FF00 ReturnConst4_0004FF00 func  # mechanical: returns 0x4
+0004FF10 ReturnConst4_0004FF10 func  # mechanical: returns 0x4
+000509F0 ReturnThisIgnoreArg_000509F0 func  # mechanical: returns this (one stack arg ignored)
+00057E10 GetInlineElement34_00057E10 func  # mechanical: returns the dword at this+0x34+4*arg
+00059930 StoreMemberPtrToArg4_00059930 func  # mechanical: *arg = this+0x4, returns arg
+00059A70 StoreMemberPtrToArg4_00059A70 func  # mechanical: *arg = this+0x4, returns arg
+00059AD0 StoreMemberPtrToArg4_00059AD0 func  # mechanical: *arg = this+0x4, returns arg
+00059AE0 GetMemberPlus8_8_00059AE0 func  # mechanical: returns (dword at this+0x8) + 0x8
+00059BE0 GetMemberPlus0_8_00059BE0 func  # mechanical: returns (dword at this+0x0) + 0x8
+0005A740 StoreMemberPtrToArg8_0005A740 func  # mechanical: *arg = this+0x8, returns arg
+0005B790 GetGlobalFloat_dat_002D4D70_0005B790 func  # mechanical: returns the float dat_002D4D70
+0005B7A0 GetGlobalFloat_dat_002D58A8_0005B7A0 func  # mechanical: returns the float dat_002D58A8
+0005B7B0 GetGlobalFloat_dat_002D58B4_0005B7B0 func  # mechanical: returns the float dat_002D58B4
+0005B7C0 GetGlobalFloat_dat_002D4DB8_0005B7C0 func  # mechanical: returns the float dat_002D4DB8
+00067490 GetMemberPlusC_20_00067490 func  # mechanical: returns (dword at this+0xC) + 0x20
+00068130 ReturnConst4_00068130 func  # mechanical: returns 0x4
+00068800 StoreMemberPtrToArg4_00068800 func  # mechanical: *arg = this+0x4, returns arg
+00068810 GetMemberPlus0_8_00068810 func  # mechanical: returns (dword at this+0x0) + 0x8
+00068890 StoreMemberPtrToArg4_00068890 func  # mechanical: *arg = this+0x4, returns arg
+000688A0 GetMemberPlus0_8_000688A0 func  # mechanical: returns (dword at this+0x0) + 0x8
+000714C0 GetMemberPlus10_28_000714C0 func  # mechanical: returns (dword at this+0x10) + 0x28
+000714F0 GetMemberPlus2C_28_000714F0 func  # mechanical: returns (dword at this+0x2C) + 0x28
+000724F0 GetInlineElement4_000724F0 func  # mechanical: returns the dword at this+0x4+4*arg
+00072500 GetInlineElement4_00072500 func  # mechanical: returns the dword at this+0x4+4*arg
+00072520 GetInlineElement18_00072520 func  # mechanical: returns the dword at this+0x18+4*arg
+00077EF0 GetMemberPlus0_8_00077EF0 func  # mechanical: returns (dword at this+0x0) + 0x8
+00077F10 GetElement4_00077F10 func  # mechanical: returns (this+0x4)[arg] (dword array)
+000784F0 GetMemberPlus0_8_000784F0 func  # mechanical: returns (dword at this+0x0) + 0x8
+000827E0 IncMember8_000827E0 func  # mechanical: ++(this+0x8)
+00082810 IncMemberC_00082810 func  # mechanical: ++(this+0xC)
+000846D0 StoreMemberPtrToArg4_000846D0 func  # mechanical: *arg = this+0x4, returns arg
+00084720 StoreMemberPtrToArg4_00084720 func  # mechanical: *arg = this+0x4, returns arg
+00084740 StoreMemberPtrToArg4_00084740 func  # mechanical: *arg = this+0x4, returns arg
+000847D0 GetCountedArrayEnd_000847D0 func  # mechanical: returns (this+8) + 4 * (this+4): end of a {count, data} dword array
+000847F0 GetMemberPlus0_8_000847F0 func  # mechanical: returns (dword at this+0x0) + 0x8
+00084810 StoreMemberPtrToArg4_00084810 func  # mechanical: *arg = this+0x4, returns arg
+00084980 StoreMemberPtrToArg4_00084980 func  # mechanical: *arg = this+0x4, returns arg
+00084990 GetMemberPlus0_8_00084990 func  # mechanical: returns (dword at this+0x0) + 0x8
+00084B20 GetMemberPlus0_8_00084B20 func  # mechanical: returns (dword at this+0x0) + 0x8
+00084B50 GetMemberPlus0_8_00084B50 func  # mechanical: returns (dword at this+0x0) + 0x8
+00084B90 StoreMemberPtrToArg4_00084B90 func  # mechanical: *arg = this+0x4, returns arg
+00084BA0 GetMemberPlus0_8_00084BA0 func  # mechanical: returns (dword at this+0x0) + 0x8
+00084E30 GetMemberPlus0_8_00084E30 func  # mechanical: returns (dword at this+0x0) + 0x8
+00084E60 GetMemberPlus0_8_00084E60 func  # mechanical: returns (dword at this+0x0) + 0x8
+000867B0 StoreMemberPtrToArg8_000867B0 func  # mechanical: *arg = this+0x8, returns arg
+00086A30 GetMemberPlus0_8_00086A30 func  # mechanical: returns (dword at this+0x0) + 0x8
+00086A90 GetMemberPlus0_8_00086A90 func  # mechanical: returns (dword at this+0x0) + 0x8
+00092960 IncMember28_00092960 func  # mechanical: ++(this+0x28)
+00093440 GetMemberPlus0_8_00093440 func  # mechanical: returns (dword at this+0x0) + 0x8
+00093720 StoreMemberPtrToArg4_00093720 func  # mechanical: *arg = this+0x4, returns arg
+00093740 GetMemberPlus0_8_00093740 func  # mechanical: returns (dword at this+0x0) + 0x8
+00093920 StoreMemberPtrToArg4_00093920 func  # mechanical: *arg = this+0x4, returns arg
+00094F30 GetGlobalFloat_dat_002D4D6C_00094F30 func  # mechanical: returns the float dat_002D4D6C
+00096BE0 JmpTo_cHUDReticule__PlaceAtWeaponAim_00096BE0 func  # mechanical: jmp cHUDReticule__PlaceAtWeaponAim (thunk)
+000AA640 ReturnArg_000AA640 func  # mechanical: returns its first stack argument
+000AA650 ReturnArg_000AA650 func  # mechanical: returns its first stack argument
+000AA660 ReturnArg_000AA660 func  # mechanical: returns its first stack argument
+000AA670 ReturnArg_000AA670 func  # mechanical: returns its first stack argument
+000AB4C0 GetInlineElement38_000AB4C0 func  # mechanical: returns the dword at this+0x38+4*arg
+000B8320 GetInlineElement3C_000B8320 func  # mechanical: returns the dword at this+0x3C+4*arg
+000B8330 GetInlineElement1B0_000B8330 func  # mechanical: returns the dword at this+0x1B0+4*arg
+000CEFC0 ReturnConst4_000CEFC0 func  # mechanical: returns 0x4
+000CFE40 GetInlineElement484_000CFE40 func  # mechanical: returns the dword at this+0x484+4*arg
+000CFE50 GetInlineElement484_000CFE50 func  # mechanical: returns the dword at this+0x484+4*arg
+000CFE60 GetInlineElement4DC_000CFE60 func  # mechanical: returns the dword at this+0x4DC+4*arg
+000D2590 GetIndirect14_13C_000D2590 func  # mechanical: returns the dword at (this+0x14)->+0x13C
+000D25A0 GetIndirect14_140_000D25A0 func  # mechanical: returns the dword at (this+0x14)->+0x140
+000D2600 GetMemberPlus14_38_000D2600 func  # mechanical: returns (dword at this+0x14) + 0x38
+000D7F00 GetMemberPlus0_8_000D7F00 func  # mechanical: returns (dword at this+0x0) + 0x8
+000D7F10 GetMemberPlus8_8_000D7F10 func  # mechanical: returns (dword at this+0x8) + 0x8
+000D8060 GetGlobalFloat_dat_0031FE68_000D8060 func  # mechanical: returns the float dat_0031FE68
+000D8320 GetCountedArrayEnd_000D8320 func  # mechanical: returns (this+8) + 4 * (this+4): end of a {count, data} dword array
+000D86E0 GetElementC_000D86E0 func  # mechanical: returns (this+0xC)[arg] (dword array)
+000D8740 GetCountedArrayEnd_000D8740 func  # mechanical: returns (this+8) + 4 * (this+4): end of a {count, data} dword array
+000D8760 StoreMemberPtrToArg4_000D8760 func  # mechanical: *arg = this+0x4, returns arg
+000D8770 GetMemberPlus0_8_000D8770 func  # mechanical: returns (dword at this+0x0) + 0x8
+000D8A70 GetCountedArrayEnd_000D8A70 func  # mechanical: returns (this+8) + 4 * (this+4): end of a {count, data} dword array
+000D8F80 GetElement70_000D8F80 func  # mechanical: returns (this+0x70)[arg] (dword array)
+000D8FB0 GetElement78_000D8FB0 func  # mechanical: returns (this+0x78)[arg] (dword array)
+000D9860 JmpTo_Track__FindNearestNode_000D9860 func  # mechanical: jmp Track__FindNearestNode (thunk)
+000D9870 JmpTo_Track__FindNearestSegment_000D9870 func  # mechanical: jmp Track__FindNearestSegment (thunk)
+000DBED0 GetGlobalFloat_dat_002D4D70_000DBED0 func  # mechanical: returns the float dat_002D4D70
+000DBEE0 GetGlobalFloat_dat_002D4D70_000DBEE0 func  # mechanical: returns the float dat_002D4D70
+000E2E40 ReturnConst4_000E2E40 func  # mechanical: returns 0x4
+000E39A0 GetCountedArrayEnd_000E39A0 func  # mechanical: returns (this+8) + 4 * (this+4): end of a {count, data} dword array
+000E39D0 StoreMemberPtrToArg4_000E39D0 func  # mechanical: *arg = this+0x4, returns arg
+000E3AC0 GetCountedArrayEnd_000E3AC0 func  # mechanical: returns (this+8) + 4 * (this+4): end of a {count, data} dword array
+000E3AF0 GetMemberPlus0_8_000E3AF0 func  # mechanical: returns (dword at this+0x0) + 0x8
+000E3B90 GetIndirect4_C8_000E3B90 func  # mechanical: returns the dword at (this+0x4)->+0xC8
+000E3CB0 GetIndirect4_C8_000E3CB0 func  # mechanical: returns the dword at (this+0x4)->+0xC8
+000E3E50 GetElement20_000E3E50 func  # mechanical: returns (this+0x20)[arg] (dword array)
+000E3FC0 StoreMemberPtrToArg4_000E3FC0 func  # mechanical: *arg = this+0x4, returns arg
+000E3FE0 StoreMemberPtrToArg4_000E3FE0 func  # mechanical: *arg = this+0x4, returns arg
+000E41D0 GetIndirect4_C8_000E41D0 func  # mechanical: returns the dword at (this+0x4)->+0xC8
+000E4580 GetMemberPlus0_8_000E4580 func  # mechanical: returns (dword at this+0x0) + 0x8
+000E45E0 GetMemberPlus0_8_000E45E0 func  # mechanical: returns (dword at this+0x0) + 0x8
+000E9520 StoreMemberPtrToArg4_000E9520 func  # mechanical: *arg = this+0x4, returns arg
+000E9530 GetInlineElement8_000E9530 func  # mechanical: returns the dword at this+0x8+4*arg
+000E9540 GetInlineElement8_000E9540 func  # mechanical: returns the dword at this+0x8+4*arg
+000E95D0 GetInlineElement84_000E95D0 func  # mechanical: returns the dword at this+0x84+4*arg
+000E95E0 GetInlineElement1C4_000E95E0 func  # mechanical: returns the dword at this+0x1C4+4*arg
+000E9DF0 GetGlobalFloat_dat_002D5524_000E9DF0 func  # mechanical: returns the float dat_002D5524
+000F4F20 GetCountedArrayEnd_000F4F20 func  # mechanical: returns (this+8) + 4 * (this+4): end of a {count, data} dword array
+000F4F40 GetCountedArrayEnd_000F4F40 func  # mechanical: returns (this+8) + 4 * (this+4): end of a {count, data} dword array
+000F8670 JmpTo_CharacterSoundArray__Free_000F8670 func  # mechanical: jmp CharacterSoundArray__Free (thunk)
+000F8680 JmpTo_WheelSurfacePatchArray__Free_000F8680 func  # mechanical: jmp WheelSurfacePatchArray__Free (thunk)
+000F8690 JmpTo_EngineSoundPatchArray__Free_000F8690 func  # mechanical: jmp EngineSoundPatchArray__Free (thunk)
+00103D50 GetInlineElement334_00103D50 func  # mechanical: returns the dword at this+0x334+4*arg
+001049A0 ReturnThisIgnoreArg_001049A0 func  # mechanical: returns this (one stack arg ignored)
+00104F30 JmpTo_Lego__cComplexObjectDef__GetComponent_00104F30 func  # mechanical: jmp Lego__cComplexObjectDef__GetComponent (thunk)
+00105280 GetMemberPlus70_28_00105280 func  # mechanical: returns (dword at this+0x70) + 0x28
+001052E0 GetInlineElement18_001052E0 func  # mechanical: returns the dword at this+0x18+4*arg
+00105EE0 StoreMemberPtrToArg4_00105EE0 func  # mechanical: *arg = this+0x4, returns arg
+001060A0 StoreMemberPtrToArg4_001060A0 func  # mechanical: *arg = this+0x4, returns arg
+001060C0 GetIndirect4_C_001060C0 func  # mechanical: returns the dword at (this+0x4)->+0xC
+001060D0 GetMemberPlus0_8_001060D0 func  # mechanical: returns (dword at this+0x0) + 0x8
+00108EA0 GetIndirect1EC_38_00108EA0 func  # mechanical: returns the dword at (this+0x1EC)->+0x38
+00108FE0 IncMember70_00108FE0 func  # mechanical: ++(this+0x70)
+00108FF0 IncMember6C_00108FF0 func  # mechanical: ++(this+0x6C)
+0010D740 GetGlobalFloat_dat_002D4D6C_0010D740 func  # mechanical: returns the float dat_002D4D6C
+0010E2E0 GetMemberPlus18_28_0010E2E0 func  # mechanical: returns (dword at this+0x18) + 0x28
+0010E5D0 StoreMemberPtrToArg4_0010E5D0 func  # mechanical: *arg = this+0x4, returns arg
+0010E600 StoreMemberPtrToArg4_0010E600 func  # mechanical: *arg = this+0x4, returns arg
+0010E770 GetMemberPlus0_8_0010E770 func  # mechanical: returns (dword at this+0x0) + 0x8
+0010E7C0 GetMemberPlus0_8_0010E7C0 func  # mechanical: returns (dword at this+0x0) + 0x8
+0010EFC0 GetMemberPlus0_8_0010EFC0 func  # mechanical: returns (dword at this+0x0) + 0x8
+0010F010 GetMemberPlus0_8_0010F010 func  # mechanical: returns (dword at this+0x0) + 0x8
+001161A0 ReturnThisIgnoreArg_001161A0 func  # mechanical: returns this (one stack arg ignored)
+00116560 JmpTo_Lego__cComplexObjectDef__FindComponent_00116560 func  # mechanical: jmp Lego__cComplexObjectDef__FindComponent (thunk)
+00116FE0 GetCountedArrayEnd_00116FE0 func  # mechanical: returns (this+8) + 4 * (this+4): end of a {count, data} dword array
+00117220 StoreMemberPtrToArg4_00117220 func  # mechanical: *arg = this+0x4, returns arg
+00117AD0 GetCountedArrayEnd_00117AD0 func  # mechanical: returns (this+8) + 4 * (this+4): end of a {count, data} dword array
+00117FE0 JmpTo_cPairArray__EraseRange_00117FE0 func  # mechanical: jmp cPairArray__EraseRange (thunk)
+001267E0 StoreMemberPtrToArg4_001267E0 func  # mechanical: *arg = this+0x4, returns arg
+001267F0 GetMemberPlus0_8_001267F0 func  # mechanical: returns (dword at this+0x0) + 0x8
+00126800 GetMemberPlus0_8_00126800 func  # mechanical: returns (dword at this+0x0) + 0x8
+00126840 GetCountedArrayEnd_00126840 func  # mechanical: returns (this+8) + 4 * (this+4): end of a {count, data} dword array
+00128CA0 GetIndirect4_40_00128CA0 func  # mechanical: returns the dword at (this+0x4)->+0x40
+00128CB0 GetIndirect4_44_00128CB0 func  # mechanical: returns the dword at (this+0x4)->+0x44
+001298E0 GetElement8_001298E0 func  # mechanical: returns (this+0x8)[arg] (dword array)
+0012EF70 JmpTo_cSkeleton__Free_0012EF70 func  # mechanical: jmp cSkeleton__Free (thunk)
+0012F5D0 JmpTo_AnimTrackTable__Load_0012F5D0 func  # mechanical: jmp AnimTrackTable__Load (thunk)
+00130220 GetInlineElement28_00130220 func  # mechanical: returns the dword at this+0x28+4*arg
+00133AD0 JmpTo_Utf8_FindSubStringNoCase_00133AD0 func  # mechanical: jmp Utf8_FindSubStringNoCase (thunk)
+001379D0 ReturnThisIgnoreArg_001379D0 func  # mechanical: returns this (one stack arg ignored)
+00137F00 JmpTo_QuarkFieldMap__Free_00137F00 func  # mechanical: jmp QuarkFieldMap__Free (thunk)
+00137F20 JmpTo_QuarkFieldMap__Reserve_00137F20 func  # mechanical: jmp QuarkFieldMap__Reserve (thunk)
+00138F20 GetInlineElement4_00138F20 func  # mechanical: returns the dword at this+0x4+4*arg
+0013CE60 GetIndirect4_48_0013CE60 func  # mechanical: returns the dword at (this+0x4)->+0x48
+0013CE70 GetIndirect4_1C_0013CE70 func  # mechanical: returns the dword at (this+0x4)->+0x1C
+0013DBD0 StoreMemberPtrToArg4_0013DBD0 func  # mechanical: *arg = this+0x4, returns arg
+0013DC90 StoreMemberPtrToArg4_0013DC90 func  # mechanical: *arg = this+0x4, returns arg
+0013DCB0 StoreMemberPtrToArg4_0013DCB0 func  # mechanical: *arg = this+0x4, returns arg
+0013DCC0 StoreMemberPtrToArg4_0013DCC0 func  # mechanical: *arg = this+0x4, returns arg
+0013DCD0 GetMemberPlus0_8_0013DCD0 func  # mechanical: returns (dword at this+0x0) + 0x8
+0013DD00 GetMemberPlus0_8_0013DD00 func  # mechanical: returns (dword at this+0x0) + 0x8
+0013E1F0 StoreMemberPtrToArg4_0013E1F0 func  # mechanical: *arg = this+0x4, returns arg
+0013E5B0 StoreMemberPtrToArg8_0013E5B0 func  # mechanical: *arg = this+0x8, returns arg
+0013E640 StoreMemberPtrToArg8_0013E640 func  # mechanical: *arg = this+0x8, returns arg
+0013E700 JmpTo_cPairArray__EraseAt_0013E700 func  # mechanical: jmp cPairArray__EraseAt (thunk)
+00140250 GetGlobalFloat_dat_002F12D8_00140250 func  # mechanical: returns the float dat_002F12D8
+00142650 ReturnThisIgnoreArg_00142650 func  # mechanical: returns this (one stack arg ignored)
+00142710 IncMember28C_00142710 func  # mechanical: ++(this+0x28C)
+001430E0 StoreMemberPtrToArg4_001430E0 func  # mechanical: *arg = this+0x4, returns arg
+00143150 StoreMemberPtrToArg4_00143150 func  # mechanical: *arg = this+0x4, returns arg
+00143190 GetMemberPlus0_8_00143190 func  # mechanical: returns (dword at this+0x0) + 0x8
+001431C0 StoreMemberPtrToArg4_001431C0 func  # mechanical: *arg = this+0x4, returns arg
+001431F0 StoreMemberPtrToArg4_001431F0 func  # mechanical: *arg = this+0x4, returns arg
+001435C0 StoreMemberPtrToArg8_001435C0 func  # mechanical: *arg = this+0x8, returns arg
+00143680 StoreMemberPtrToArg8_00143680 func  # mechanical: *arg = this+0x8, returns arg
+001515C0 ReturnArg_001515C0 func  # mechanical: returns its first stack argument
+001517E0 GetElement10_001517E0 func  # mechanical: returns (this+0x10)[arg] (dword array)
+001701F0 StoreMemberPtrToArg4_001701F0 func  # mechanical: *arg = this+0x4, returns arg
+00170560 GetMemberPlus58_4_00170560 func  # mechanical: returns (dword at this+0x58) + 0x4
+0017C5F0 DecMember284_0017C5F0 func  # mechanical: --(this+0x284)
+0017C6B0 GetElement8_0017C6B0 func  # mechanical: returns (this+0x8)[arg] (dword array)
+0017D080 StoreMemberPtrToArg4_0017D080 func  # mechanical: *arg = this+0x4, returns arg
+0017DC30 GetCountedArrayEnd_0017DC30 func  # mechanical: returns (this+8) + 4 * (this+4): end of a {count, data} dword array
+0017DF60 GetMemberPlus8_8_0017DF60 func  # mechanical: returns (dword at this+0x8) + 0x8
+0017DFD0 StoreMemberPtrToArg4_0017DFD0 func  # mechanical: *arg = this+0x4, returns arg
+0017DFE0 StoreMemberPtrToArg4_0017DFE0 func  # mechanical: *arg = this+0x4, returns arg
+0017E0B0 GetMemberPlus8_8_0017E0B0 func  # mechanical: returns (dword at this+0x8) + 0x8
+0017E0D0 StoreMemberPtrToArg4_0017E0D0 func  # mechanical: *arg = this+0x4, returns arg
+0017E130 GetMemberPlus8_8_0017E130 func  # mechanical: returns (dword at this+0x8) + 0x8
+0017E170 StoreMemberPtrToArg4_0017E170 func  # mechanical: *arg = this+0x4, returns arg
+0017E1F0 GetMemberPlus8_8_0017E1F0 func  # mechanical: returns (dword at this+0x8) + 0x8
+0017E240 StoreMemberPtrToArg4_0017E240 func  # mechanical: *arg = this+0x4, returns arg
+0017E250 StoreMemberPtrToArg4_0017E250 func  # mechanical: *arg = this+0x4, returns arg
+0017E2B0 GetMemberPlus8_8_0017E2B0 func  # mechanical: returns (dword at this+0x8) + 0x8
+0017E330 GetMemberPlus8_8_0017E330 func  # mechanical: returns (dword at this+0x8) + 0x8
+0017E480 GetMemberPlus8_8_0017E480 func  # mechanical: returns (dword at this+0x8) + 0x8
+0017EDB0 GetMemberPlus8_8_0017EDB0 func  # mechanical: returns (dword at this+0x8) + 0x8
+0017EDE0 GetMemberPlus8_8_0017EDE0 func  # mechanical: returns (dword at this+0x8) + 0x8
+0017EDF0 GetMemberPlus8_8_0017EDF0 func  # mechanical: returns (dword at this+0x8) + 0x8
+0017EE00 GetMemberPlus8_8_0017EE00 func  # mechanical: returns (dword at this+0x8) + 0x8
+0017EE50 GetMemberPlus8_8_0017EE50 func  # mechanical: returns (dword at this+0x8) + 0x8
+0017EEA0 GetMemberPlus8_8_0017EEA0 func  # mechanical: returns (dword at this+0x8) + 0x8
+0017EF10 GetMemberPlus8_8_0017EF10 func  # mechanical: returns (dword at this+0x8) + 0x8
+0017F8A0 JmpTo_cHashBucketArray__SetCapacity_5_0017F8A0 func  # mechanical: jmp cHashBucketArray__SetCapacity_5 (thunk)
+00180FA0 GetMemberPlus10_C_00180FA0 func  # mechanical: returns (dword at this+0x10) + 0xC
+00180FD0 GetMemberPlus10_1C_00180FD0 func  # mechanical: returns (dword at this+0x10) + 0x1C
+00181000 GetMemberPlus10_24_00181000 func  # mechanical: returns (dword at this+0x10) + 0x24
+00181020 GetMemberPlus10_18_00181020 func  # mechanical: returns (dword at this+0x10) + 0x18
+001830D0 GetIndirect0_C_001830D0 func  # mechanical: returns the dword at (this+0x0)->+0xC
+00183100 GetIndirect0_10_00183100 func  # mechanical: returns the dword at (this+0x0)->+0x10
+00183110 GetIndirect0_14_00183110 func  # mechanical: returns the dword at (this+0x0)->+0x14
+00183440 IncMember38_00183440 func  # mechanical: ++(this+0x38)
+00183460 IncMember3C_00183460 func  # mechanical: ++(this+0x3C)
+00183990 GetElementC_00183990 func  # mechanical: returns (this+0xC)[arg] (dword array)
+00183AB0 StoreMemberPtrToArg4_00183AB0 func  # mechanical: *arg = this+0x4, returns arg
+00183FE0 StoreMemberPtrToArg8_00183FE0 func  # mechanical: *arg = this+0x8, returns arg
+001848F0 GetElement8_001848F0 func  # mechanical: returns (this+0x8)[arg] (dword array)
+00185650 IncMember40_00185650 func  # mechanical: ++(this+0x40)
+00186F80 GetIndirect10_9C_00186F80 func  # mechanical: returns the dword at (this+0x10)->+0x9C
+00188EA0 GetInlineElement0_00188EA0 func  # mechanical: returns the dword at this+0x0+4*arg
+00198020 GetGlobalFloat_dat_002F7B88_00198020 func  # mechanical: returns the float dat_002F7B88
+00198B70 ReturnConst3_00198B70 func  # mechanical: returns 0x3
+00198B90 ReturnConst5_00198B90 func  # mechanical: returns 0x5
+00198BA0 ReturnConst5_00198BA0 func  # mechanical: returns 0x5
+00198FA0 StoreMemberPtrToArg4_00198FA0 func  # mechanical: *arg = this+0x4, returns arg
+0019A100 GetCountedArrayEnd_0019A100 func  # mechanical: returns (this+8) + 4 * (this+4): end of a {count, data} dword array
+0019A360 GetMemberPlus8_8_0019A360 func  # mechanical: returns (dword at this+0x8) + 0x8
+0019B1E0 GetMemberPlus8_8_0019B1E0 func  # mechanical: returns (dword at this+0x8) + 0x8
+0019B9A0 JmpTo_cHashBucketArray__SetCapacity_6_0019B9A0 func  # mechanical: jmp cHashBucketArray__SetCapacity_6 (thunk)
+001A11B0 GetElement1C_001A11B0 func  # mechanical: returns (this+0x1C)[arg] (dword array)
+001A1280 IncMember24_001A1280 func  # mechanical: ++(this+0x24)
+001A1C70 JmpTo_cStringTable__Unload_001A1C70 func  # mechanical: jmp cStringTable__Unload (thunk)
+001A7D00 GetIndirectF8_0_001A7D00 func  # mechanical: returns the dword at (this+0xF8)->+0x0
+001A8C80 StoreMemberPtrToArg4_001A8C80 func  # mechanical: *arg = this+0x4, returns arg
+001A8CE0 StoreMemberPtrToArg4_001A8CE0 func  # mechanical: *arg = this+0x4, returns arg
+001A8CF0 GetMemberPlus0_8_001A8CF0 func  # mechanical: returns (dword at this+0x0) + 0x8
+001A8D00 GetMemberPlus8_8_001A8D00 func  # mechanical: returns (dword at this+0x8) + 0x8
+001A8D10 GetMemberPlus0_8_001A8D10 func  # mechanical: returns (dword at this+0x0) + 0x8
+001A8D40 GetMemberPlus0_8_001A8D40 func  # mechanical: returns (dword at this+0x0) + 0x8
+001A8E60 StoreMemberPtrToArg4_001A8E60 func  # mechanical: *arg = this+0x4, returns arg
+001A8FA0 StoreMemberPtrToArg4_001A8FA0 func  # mechanical: *arg = this+0x4, returns arg
+001A8FC0 StoreMemberPtrToArg4_001A8FC0 func  # mechanical: *arg = this+0x4, returns arg
+001A8FF0 GetMemberPlus0_8_001A8FF0 func  # mechanical: returns (dword at this+0x0) + 0x8
+001A9040 GetMemberPlus0_8_001A9040 func  # mechanical: returns (dword at this+0x0) + 0x8
+001B04D0 ReturnConst4_001B04D0 func  # mechanical: returns 0x4
+001B65E0 ReturnThisIgnoreArg_001B65E0 func  # mechanical: returns this (one stack arg ignored)
+001B6800 ReturnConst4_001B6800 func  # mechanical: returns 0x4
+001B6810 ReturnConst4_001B6810 func  # mechanical: returns 0x4
+001B7B00 ReturnConst4_001B7B00 func  # mechanical: returns 0x4
+001B9670 JmpTo_cParticleSystemLibrary__Reserve_001B9670 func  # mechanical: jmp cParticleSystemLibrary__Reserve (thunk)
+001BF0B0 ReturnConst5_001BF0B0 func  # mechanical: returns 0x5
+001BF440 GetIndirect8_0_001BF440 func  # mechanical: returns the dword at (this+0x8)->+0x0
+001C6570 GetIndirect0_7C_001C6570 func  # mechanical: returns the dword at (this+0x0)->+0x7C
+001C6710 GetInlineElement0_001C6710 func  # mechanical: returns the dword at this+0x0+4*arg
+001C68A0 ReturnArg_001C68A0 func  # mechanical: returns its first stack argument
+001C68B0 ReturnArg_001C68B0 func  # mechanical: returns its first stack argument
+001C68C0 ReturnArg_001C68C0 func  # mechanical: returns its first stack argument
+001C7D00 GetIndirect10_10_001C7D00 func  # mechanical: returns the dword at (this+0x10)->+0x10
+001CE600 JmpTo_cExtensionPaths__Lookup_001CE600 func  # mechanical: jmp cExtensionPaths__Lookup (thunk)
+001CEF90 ReturnThisIgnoreArg_001CEF90 func  # mechanical: returns this (one stack arg ignored)
+001CFA20 StoreMemberPtrToArg4_001CFA20 func  # mechanical: *arg = this+0x4, returns arg
+001CFA90 StoreMemberPtrToArg4_001CFA90 func  # mechanical: *arg = this+0x4, returns arg
+001CFAA0 StoreMemberPtrToArg4_001CFAA0 func  # mechanical: *arg = this+0x4, returns arg
+001D0230 JmpTo_ExtensionPathMap__Free_001D0230 func  # mechanical: jmp ExtensionPathMap__Free (thunk)
+001D0340 JmpTo_ExtensionPathMap__Reserve_001D0340 func  # mechanical: jmp ExtensionPathMap__Reserve (thunk)
+001D06A0 JmpTo_ExtensionPathMap__Erase_001D06A0 func  # mechanical: jmp ExtensionPathMap__Erase (thunk)
+001D8C90 StoreMemberPtrToArg4_001D8C90 func  # mechanical: *arg = this+0x4, returns arg
+001D8DB0 StoreMemberPtrToArg4_001D8DB0 func  # mechanical: *arg = this+0x4, returns arg
+001DEAC0 GetIndirect0_10_001DEAC0 func  # mechanical: returns the dword at (this+0x0)->+0x10
+001DEAF0 GetIndirect0_14_001DEAF0 func  # mechanical: returns the dword at (this+0x0)->+0x14
+001DEB20 GetIndirect0_18_001DEB20 func  # mechanical: returns the dword at (this+0x0)->+0x18
+001DEB30 GetIndirect0_1C_001DEB30 func  # mechanical: returns the dword at (this+0x0)->+0x1C
+001DEBD0 ReturnThisIgnoreArg_001DEBD0 func  # mechanical: returns this (one stack arg ignored)
+001DEEF0 IncMember48_001DEEF0 func  # mechanical: ++(this+0x48)
+001DF3A0 GetCountedArrayEnd_001DF3A0 func  # mechanical: returns (this+8) + 4 * (this+4): end of a {count, data} dword array
+001DF580 GetInlineElement2C_001DF580 func  # mechanical: returns the dword at this+0x2C+4*arg
+001DF890 GetElementC_001DF890 func  # mechanical: returns (this+0xC)[arg] (dword array)
+001DF9E0 GetCountedArrayEnd_001DF9E0 func  # mechanical: returns (this+8) + 4 * (this+4): end of a {count, data} dword array
+001DFA50 StoreMemberPtrToArg4_001DFA50 func  # mechanical: *arg = this+0x4, returns arg
+001DFAE0 StoreMemberPtrToArg4_001DFAE0 func  # mechanical: *arg = this+0x4, returns arg
+001E0540 GetElement4C_001E0540 func  # mechanical: returns (this+0x4C)[arg] (dword array)
+001E0600 StoreMemberPtrToArg8_001E0600 func  # mechanical: *arg = this+0x8, returns arg
+001E2500 GetInlineElement318_001E2500 func  # mechanical: returns the dword at this+0x318+4*arg
+001E64F0 GetIndirect4_C_001E64F0 func  # mechanical: returns the dword at (this+0x4)->+0xC
+001E6510 GetCountedArrayEnd_001E6510 func  # mechanical: returns (this+8) + 4 * (this+4): end of a {count, data} dword array
+001E6700 GetCountedArrayEnd_001E6700 func  # mechanical: returns (this+8) + 4 * (this+4): end of a {count, data} dword array
+001E6820 JmpTo_Lego__cComplexObjectDef__FindComponent_001E6820 func  # mechanical: jmp Lego__cComplexObjectDef__FindComponent (thunk)
+001E6850 GetIndirect0_0_001E6850 func  # mechanical: returns the dword at (this+0x0)->+0x0
+001E6880 GetIndirect0_18_001E6880 func  # mechanical: returns the dword at (this+0x0)->+0x18
+001E6890 GetIndirect0_1C_001E6890 func  # mechanical: returns the dword at (this+0x0)->+0x1C
+001E68A0 GetIndirect0_20_001E68A0 func  # mechanical: returns the dword at (this+0x0)->+0x20
+001E68B0 GetIndirect0_24_001E68B0 func  # mechanical: returns the dword at (this+0x0)->+0x24
+001E6950 GetIndirect0_14_001E6950 func  # mechanical: returns the dword at (this+0x0)->+0x14
+001E6960 GetIndirect0_10_001E6960 func  # mechanical: returns the dword at (this+0x0)->+0x10
+001E6970 GetIndirect0_18_001E6970 func  # mechanical: returns the dword at (this+0x0)->+0x18
+001E6980 GetIndirect0_20_001E6980 func  # mechanical: returns the dword at (this+0x0)->+0x20
+001E6990 GetIndirect0_C_001E6990 func  # mechanical: returns the dword at (this+0x0)->+0xC
+001E69A0 GetIndirect0_1C_001E69A0 func  # mechanical: returns the dword at (this+0x0)->+0x1C
+001E9410 StoreMemberPtrToArg4_001E9410 func  # mechanical: *arg = this+0x4, returns arg
+001E9800 StoreMemberPtrToArg8_001E9800 func  # mechanical: *arg = this+0x8, returns arg
+001F0720 ReturnConst4_001F0720 func  # mechanical: returns 0x4
+001F0780 ReturnConst100_001F0780 func  # mechanical: returns 0x100
+001F0B70 GetCountedArrayEnd_001F0B70 func  # mechanical: returns (this+8) + 4 * (this+4): end of a {count, data} dword array
+001F0B90 GetCountedArrayEnd_001F0B90 func  # mechanical: returns (this+8) + 4 * (this+4): end of a {count, data} dword array
+001F0BB0 GetCountedArrayEnd_001F0BB0 func  # mechanical: returns (this+8) + 4 * (this+4): end of a {count, data} dword array
+001F1BF0 ReturnConst19_001F1BF0 func  # mechanical: returns 0x19
+001F1F70 JmpTo_LANSessionList__Clear_001F1F70 func  # mechanical: jmp LANSessionList__Clear (thunk)
+001F7E10 JmpTo_cFixedPool__FreeBlocks_001F7E10 func  # mechanical: jmp cFixedPool__FreeBlocks (thunk)
+002001C0 GetCountedArrayEnd_002001C0 func  # mechanical: returns (this+8) + 4 * (this+4): end of a {count, data} dword array
+002022A0 StoreMemberPtrToArg4_002022A0 func  # mechanical: *arg = this+0x4, returns arg
+002022B0 GetMemberPlus0_8_002022B0 func  # mechanical: returns (dword at this+0x0) + 0x8
+00202900 ReturnThisIgnoreArg_00202900 func  # mechanical: returns this (one stack arg ignored)
+00204610 GetCountedArrayEnd_00204610 func  # mechanical: returns (this+8) + 4 * (this+4): end of a {count, data} dword array
+00204640 StoreMemberPtrToArg4_00204640 func  # mechanical: *arg = this+0x4, returns arg
+00204660 StoreMemberPtrToArg4_00204660 func  # mechanical: *arg = this+0x4, returns arg
+00204680 GetCountedArrayEnd_00204680 func  # mechanical: returns (this+8) + 4 * (this+4): end of a {count, data} dword array
+002046A0 GetCountedArrayEnd_002046A0 func  # mechanical: returns (this+8) + 4 * (this+4): end of a {count, data} dword array
+002046B0 GetMemberPlus0_8_002046B0 func  # mechanical: returns (dword at this+0x0) + 0x8
+002046E0 GetMemberPlus0_8_002046E0 func  # mechanical: returns (dword at this+0x0) + 0x8
+00207260 JmpTo_Net__cAddr__Read_00207260 func  # mechanical: jmp Net__cAddr__Read (thunk)
+00207270 JmpTo_Net__cAddr__Write_00207270 func  # mechanical: jmp Net__cAddr__Write (thunk)
+00208030 ReturnConst8_00208030 func  # mechanical: returns 0x8
+00208390 StoreMemberPtrToArg4_00208390 func  # mechanical: *arg = this+0x4, returns arg
+002083B0 StoreMemberPtrToArg4_002083B0 func  # mechanical: *arg = this+0x4, returns arg
+002083C0 GetMemberPlus0_8_002083C0 func  # mechanical: returns (dword at this+0x0) + 0x8
+00208410 GetMemberPlus0_8_00208410 func  # mechanical: returns (dword at this+0x0) + 0x8
+0021E39A JmpTo_iswctype_0021E39A func  # mechanical: jmp iswctype (thunk)
+00233B50 GetIndirect30_0_00233B50 func  # mechanical: returns the dword at (this+0x30)->+0x0
+0023B260 ReturnConst80000000_0023B260 func  # mechanical: returns 0x80000000
+002528D0 ReturnConst80004001_002528D0 func  # mechanical: returns 0x80004001
+002528D6 ReturnConst80004001_002528D6 func  # mechanical: returns 0x80004001
+002528DC ReturnConst80004001_002528DC func  # mechanical: returns 0x80004001
+002611A8 ReturnThisIgnoreArg_002611A8 func  # mechanical: returns this (one stack arg ignored)
+0026162F GetInlineElement20_0026162F func  # mechanical: returns the dword at this+0x20+4*arg
+002616EF GetInlineElement4_002616EF func  # mechanical: returns the dword at this+0x4+4*arg
+002621BC GetMemberPlus0_4_002621BC func  # mechanical: returns (dword at this+0x0) + 0x4
+002621F0 GetMemberPlus0_4_002621F0 func  # mechanical: returns (dword at this+0x0) + 0x4
+00262203 GetMemberPlus0_4_00262203 func  # mechanical: returns (dword at this+0x0) + 0x4
+0026222B GetMemberPlus0_4_0026222B func  # mechanical: returns (dword at this+0x0) + 0x4
+0026223A GetMemberPlus8_4_0026223A func  # mechanical: returns (dword at this+0x8) + 0x4
+00262241 GetMemberPlus0_4_00262241 func  # mechanical: returns (dword at this+0x0) + 0x4
+00262254 GetMemberPlus0_4_00262254 func  # mechanical: returns (dword at this+0x0) + 0x4
+00262267 GetMemberPlus0_4_00262267 func  # mechanical: returns (dword at this+0x0) + 0x4
+00262293 GetMemberPlus0_4_00262293 func  # mechanical: returns (dword at this+0x0) + 0x4
+002622A6 GetMemberPlus0_4_002622A6 func  # mechanical: returns (dword at this+0x0) + 0x4
+002622CE GetMemberPlus0_4_002622CE func  # mechanical: returns (dword at this+0x0) + 0x4
+002622EC GetMemberPlus0_4_002622EC func  # mechanical: returns (dword at this+0x0) + 0x4
+0026232E GetMemberPlus0_4_0026232E func  # mechanical: returns (dword at this+0x0) + 0x4
+00274301 JmpTo_XGAsm_PP_HashEntry__Free_00274301 func  # mechanical: jmp XGAsm_PP_HashEntry__Free (thunk)
+0027A7F2 JmpTo_CIrql_Lower_0027A7F2 func  # mechanical: jmp CIrql_Lower (thunk)
+0027A846 JmpTo_DSound_RestoreFloatingPointState_0027A846 func  # mechanical: jmp DSound_RestoreFloatingPointState (thunk)
+00281DEC JmpTo_CStdFileStream_Close_00281DEC func  # mechanical: jmp CStdFileStream_Close (thunk)
+002820E7 JmpTo_CStdFileStream_Close_002820E7 func  # mechanical: jmp CStdFileStream_Close (thunk)
+00282FA7 GetIndirect10_0_00282FA7 func  # mechanical: returns the dword at (this+0x10)->+0x0
+00283960 JmpTo_DSound_RemoveEntryList_00283960 func  # mechanical: jmp DSound_RemoveEntryList (thunk)
+0028BC0D JmpTo_CAc97Channel_Terminate_0028BC0D func  # mechanical: jmp CAc97Channel_Terminate (thunk)
+0028BE24 GetIndirect10_4_0028BE24 func  # mechanical: returns the dword at (this+0x10)->+0x4
+0028BE2B ReturnConst100_0028BE2B func  # mechanical: returns 0x100
+0028BE31 ReturnConst300_0028BE31 func  # mechanical: returns 0x300
+0028BE3B ReturnConst2000_0028BE3B func  # mechanical: returns 0x2000
+0028BE41 ReturnConstF458_0028BE41 func  # mechanical: returns 0xF458
+002BC1A6 JmpTo_XNet_NicStart_002BC1A6 func  # mechanical: jmp XNet_NicStart (thunk)
+002C2647 JmpTo_XNet_NicTimer_002C2647 func  # mechanical: jmp XNet_NicTimer (thunk)
+002C330A JmpTo_XNet_EnetRecv_002C330A func  # mechanical: jmp XNet_EnetRecv (thunk)
