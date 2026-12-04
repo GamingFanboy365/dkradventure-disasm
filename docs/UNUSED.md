@@ -891,8 +891,8 @@ multi-platform.
 - **Software Doppler and distance roll-off.** The Tooter sound layer has
   `Tooter_ApplyDoppler` (pitch from the source and listener speeds along
   the line between them) and `Tooter_ApplyDistanceRolloff` (linear volume
-  fall-off between a minimum and maximum distance). Neither is referenced;
-  3D sounds use DirectSound's own positioning instead.
+  fall-off between a minimum and maximum distance). Neither is referenced,
+  presumably because DirectSound's 3D voices do this in hardware.
 - **An older instanced-scenery renderer.** `FieldInstanceBatches` and
   `InstanceBatch` load and draw per-field instance batches with a distance
   fade. They are an older version of the `cFieldInstances` code that the
