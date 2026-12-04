@@ -4374,3 +4374,12 @@
 0014D7B0 Dyne1__cCar__BlendHandling func  # slot 0x15: each handling value = low + (high - low) * (1 - factor at +0x684)
 000B8AA0 cPhysicalVehicle__EnableCollision func  # slot 0x16: Smash__cCollidable__Enable
 000C3DC0 cPhysicalVehicle__SetControls func  # slot 0x17 (input, dt): copies steering, throttle, brake and handbrake from the driver's input block, or releases them when the input is flagged idle
+0006D9B0 MetallicaFX__cTrailRenderable__Draw func  # referenced by the trail renderable: trail texture and blend state per trail type (table at 0x31C990), then a tri-strip with colours interpolated along the trail (Vector4_Lerp)
+000F0260 cObjectProjectileRenderable__Draw func  # referenced by the projectile renderable: projects the tracer's two ends and draws a camera-facing quad
+00063260 MetallicaFX__cSmokeStackViewManager__DrawView func  # draws one view's smoke stacks as sprites into its render target (cRenderTargetStack__Push)
+001EADD0 B1Model__DrawAnimModel func  # shared by the character and animated-model renderables and impostors: shader set, textures, vertex stream and the bone matrices as vertex shader constants, per mesh
+0010B770 Terrain__cChunkListSavageProjectionTarget__Draw func  # from ProjectOnto: clamped projector texture, then the terrain chunks under the projection as tri-strips
+001DE080 Wahoo__cProjectionTarget__Draw func  # from ProjectOnto: culls the model's sections against the projector frustum and draws them with the projection matrix
+000CCBF0 VehiclePool_InitVehicle func  # callback stored by CreateVehicleResourcePools: names the vehicle, applies its handling, places the body, registers its extension path and adds it to the object lists
+000F2FA0 ProjectilePool_InitProjectile func  # callback stored by CreateWeaponObjectList: sets a pooled projectile up from its blueprint (bounds, weapon FX)
+000C5CB0 cObjectVehicle__SetupArmourNodes func  # (armour level): looks the armour and component nodes up by name in the model hierarchy and rebuilds the bounds (SetArmourLevel, VehiclePool_InitVehicle)
