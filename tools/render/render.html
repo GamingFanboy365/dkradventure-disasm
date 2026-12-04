@@ -1,0 +1,94 @@
+<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;background:#000}</style>
+<script type="importmap">{"imports":{"three":"/tools/render/node_modules/three/build/three.module.js","three/addons/":"/tools/render/node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<script type="module">
+import * as THREE from 'three';
+import {OBJLoader} from 'three/addons/loaders/OBJLoader.js';
+import {MTLLoader} from 'three/addons/loaders/MTLLoader.js';
+const W = 768, H = 576;
+const renderer = new THREE.WebGLRenderer({antialias: true, preserveDrawingBuffer: true});
+renderer.setSize(W, H); renderer.setPixelRatio(1);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+document.body.appendChild(renderer.domElement);
+function bgTexture(top, bottom) {
+  const c = document.createElement('canvas'); c.width = 2; c.height = 256;
+  const g = c.getContext('2d'), gr = g.createLinearGradient(0, 0, 0, 256);
+  gr.addColorStop(0, top); gr.addColorStop(1, bottom); g.fillStyle = gr; g.fillRect(0, 0, 2, 256);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+const BG = bgTexture('#8fb8d8', '#e8dcc0');
+async function loadObj(url, mtlUrl) {
+  const dir = url.substring(0, url.lastIndexOf('/') + 1);
+  const ol = new OBJLoader();
+  if (mtlUrl) {
+    try {
+      const ml = new MTLLoader(); ml.setResourcePath(dir);
+      const mats = await ml.loadAsync(mtlUrl); mats.preload(); ol.setMaterials(mats);
+    } catch (e) {}
+  }
+  return await ol.loadAsync(url);
+}
+function prep(obj, plain) {
+  obj.traverse(o => {
+    if (!o.isMesh) return;
+    const ms = Array.isArray(o.material) ? o.material : [o.material];
+    const out = ms.map(m => {
+      if (plain || !m.map) {
+        return new THREE.MeshStandardMaterial({color: plain ? 0xb0b8c0 : (m.color || 0xcccccc),
+          roughness: 0.8, metalness: 0.0, side: THREE.DoubleSide, flatShading: !!plain});
+      }
+      m.map.colorSpace = THREE.SRGBColorSpace;
+      return new THREE.MeshLambertMaterial({map: m.map, side: THREE.DoubleSide, alphaTest: 0.4,
+        transparent: false});
+    });
+    o.material = Array.isArray(o.material) ? out : out[0];
+    if (!o.geometry.attributes.normal) o.geometry.computeVertexNormals();
+  });
+}
+function lights(scene, size) {
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x80705a, 1.6));
+  const d = new THREE.DirectionalLight(0xffffff, 2.2); d.position.set(0.6, 1.0, 0.8).multiplyScalar(size * 4);
+  scene.add(d);
+}
+// view: 'q' 3/4 front, 'b' 3/4 back, 't' top-down
+window.renderScene = async function (items, view, opts = {}) {
+  const scene = new THREE.Scene(); scene.background = BG;
+  const group = new THREE.Group();
+  for (const it of items) {
+    try {
+      const o = await loadObj(it.obj, it.mtl); prep(o, it.plain);
+      if (it.wire) {
+        o.traverse(m => { if (m.isMesh) {
+          const w = new THREE.LineSegments(new THREE.WireframeGeometry(m.geometry),
+            new THREE.LineBasicMaterial({color: 0x203040, transparent: true, opacity: 0.35}));
+          m.add(w); } });
+      }
+      group.add(o);
+    } catch (e) {}
+  }
+  scene.add(group);
+  const box = new THREE.Box3().setFromObject(group);
+  if (box.isEmpty()) return null;
+  const c = box.getCenter(new THREE.Vector3()), s = box.getSize(new THREE.Vector3());
+  const r = Math.max(s.length() / 2, 1e-3);
+  lights(scene, r);
+  let cam;
+  if (view === 't') {
+    const half = Math.max(s.x, s.z) / 2 * 1.05;
+    cam = new THREE.OrthographicCamera(-half * W / H, half * W / H, half, -half, -r * 10, r * 10);
+    cam.position.set(c.x, c.y + r * 2, c.z); cam.up.set(0, 0, -1); cam.lookAt(c);
+  } else {
+    cam = new THREE.PerspectiveCamera(35, W / H, r / 100, r * 100);
+    const dir = view === 'b' ? new THREE.Vector3(-0.8, 0.5, -1.0) : new THREE.Vector3(0.9, 0.55, 1.0);
+    if (opts.aerial) dir.set(0.4, 1.1, 0.9);
+    dir.normalize();
+    const dist = r / Math.sin(THREE.MathUtils.degToRad(35 / 2)) * 1.05;
+    cam.position.copy(c).addScaledVector(dir, dist); cam.lookAt(c);
+  }
+  renderer.render(scene, cam);
+  const url = renderer.domElement.toDataURL('image/jpeg', 0.88);
+  group.traverse(o => { if (o.geometry) o.geometry.dispose(); });
+  return {png: url, size: [s.x, s.y, s.z]};
+};
+window.ready = true;
+</script></body></html>
