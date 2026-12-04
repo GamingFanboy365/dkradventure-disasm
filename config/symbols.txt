@@ -2024,3 +2024,18 @@
 0021A2E4 _commit func  # CRT: flushes the descriptor's OS buffers
 0021A39E _ioinit func  # CRT: unreferenced; allocates the first 32 descriptors (0x500 bytes)
 0021A403 _ioterm func  # CRT: unreferenced; frees the descriptor table blocks
+00216E0F _CxxThrowException func  # CRT: RaiseException(0xE06D7363, 1, 3, {0x19930520, object, throw info})
+00216B0C _CallSETranslator func  # CRT (EH): runs the structured-exception translator under a guard frame (magic 0x123 returns the continuation address)
+00216CFF _CreateFrameInfo func  # CRT (EH): links a frame-info record into the thread's list (+0x84)
+00216D27 _IsExceptionObjectToBeDestroyed func  # CRT (EH): 0 if a live frame still uses the object
+00216D48 _FindAndUnlinkFrame func  # CRT (EH): removes a frame-info record, _inconsistency if it is missing
+0021C370 terminate func  # CRT: the thread's terminate handler (+0x68), then KeBugCheck(0xC0000144)
+0021C3AC unexpected func  # CRT: the thread's unexpected handler (+0x6c), then terminate
+0021C3C4 _inconsistency func  # CRT: the inconsistency handler at 0x32C568, then terminate
+0021B857 __CxxUnhandledExceptionFilter func  # CRT: a C++ exception (0xE06D7363) nobody caught -> terminate
+0021CC7E _fptrap func  # CRT: _amsg_exit(2), floating point not loaded
+0021CC87 _NMSG_WRITE func  # CRT: runtime-error number -> message table at 0x32C610 (19 entries) -> OutputDebugStringA
+00215A7A srand func  # CRT: per-thread seed (+0x14)
+00215A87 rand func  # CRT: seed * 0x343FD + 0x269EC3, bits 16..30
+0021825D __fpecode func  # CRT: &per-thread floating-point exception code (+0x5c)
+00218266 __pxcptinfoptrs func  # CRT: &per-thread exception-information pointer (+0x58)
