@@ -7248,3 +7248,16 @@
 000F54A0 cConsoleLine__Reset func  # empty text and colour (1, 1, 1, 1) at +0x10C; cConsole__ctor and the scroll-back code
 000F49E0 cConsoleLine__operator_assign func  # text plus the four colour floats at +0x10C
 000F7E60 cConsoleLineArray__Resize func  # (count, flags): array of 0x11C-byte console lines; cConsole__ctor
+000C0640 VehiclePool_FreeVehicle func  # (vehicle): deactivates it (vfunc +0x38) and returns it to the 'ObjVehicles' pool; agents' vehicle release paths
+000C43B0 cVehicleArmour__Reset func  # (setup): panel maxima from the vehicle manager's armour table plus the armour-level bonus, panel values from the setup's fractions (clamped 0..1), reattaches every wheel, clears the wreck state and sets health from the setup (PlaceAtSpawn, SetArmourLevel)
+000C2410 cObjectVehicleComponent__ResetToMount func  # puts the part back at its mount point on the vehicle body (identity rotation, body orientation, mount offset), updates its collision skin and clears its wobble state
+000C4BF0 cVehicleSpawn__operator_assign func  # (probable) copies a vehicle spawn record (Serialise_VehicleSpawn): three weapon-name strings, type/engine strings, armour level, health and panel fractions; the garage screen
+000C4F40 Serialise_VehicleLights func  # (serialiser): for each of the vehicle's lights (+0x4C count, +0x48 array) opens the group named by VehicleLight_GetBlueprintName and reads its halo (Serialise_B1Halo); LoadVehicleModels
+000C5030 VehicleModels_CreateEnvMap func  # (probable) creates the 0x390-byte cEnvMapBackBuffer used for vehicle reflections, tints it white and adds it to every game-world viewport's render list; LoadVehicleModels
+000C2920 cObjectWheel__Render func  # (probable) frustum-tests the wheel at its own transform (+0x4A8/+0x4B4), stores visibility at +0x444 and draws its Pingu model; cObjectVehicle__Render
+000C5700 cVehicleRenderComp__Render func  # (probable) frustum-tests the render comp (centre +0x68), stores visibility at +0x158 and draws its Pingu model; cObjectVehicle__Render
+000B5A00 PlayerProfile_GiveWeapons func  # (agent): adds the profile's ten weapon names (+0xE4, 0x28 apart) to the agent's weapon inventory, then takes the selected one (+0x224) into the character's hand; LuaSetupPlayers
+000BF200 cObjectVehicle__EmitWheelSurfaceParticles func  # per wheel in contact, at random by the surface's rate (+0x14): a particle at the wheel position thrown back from the car; from the vehicle effects update
+000BEC70 cObjectVehicle__EmitDamageSmoke func  # (probable) particle at a point on the body (bonnet) with probability falling with health (+0x84 / +0x88)
+000BF060 cObjectVehicle__EmitExhaust func  # (probable) particle from an exhaust point (cObjectVehicle__GetExhaustPoint) at a rate following engine load (+0x238 / +0x22C)
+000BB1E0 cObjectVehicle__GetExhaustPoint func  # (probable) (out position, out direction): picks one of the blueprint's emitter points (+0x36C / +0x3D4 blocks, chosen by vehicle type or at random); false when the blueprint has none
