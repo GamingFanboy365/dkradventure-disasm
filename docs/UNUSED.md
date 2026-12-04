@@ -818,6 +818,52 @@ multi-platform.
 - **Debug options menu**: `LAYER_OPTIONS_DEBUG` / `ID_DEBUG_OPTIONS`.
 - **XML memory log**, with a message saying it can't be written on CD builds.
 - **Build version string**: `Build version v%d.%02d`.
+- **A front-end layout editor** (`Plancake::cDisplayManagerEditor`). The
+  menu system has a full WYSIWYG editor for its screen layouts: zoom and pan
+  (`StepZoom`, `SetZoom`, `ScreenToView` / `ViewToScreen`), a preview mode,
+  nine drag handles around the selected object (`Plancake_SelectHandles_*`),
+  snapping to a grid and to other objects' edges (`BuildSnapList`,
+  `Plancake_SnapRectForHandle`), mouse placing, moving and resizing
+  (`OnMouseDown`, `OnMouseMove`, `BeginPlaceObject` / `EndPlaceObject`,
+  resizing that can scale the children), undo and redo lists, and outlines
+  drawn around every object (`Plancake_DrawObjectOutline`). Layouts are
+  saved back with `cFenderDocument::Save` as XML or binary. The editor's
+  constructor is never referenced, and `Save` has no caller, so the
+  editor cannot be opened in this build; the layouts were evidently edited
+  in the running game with a mouse, probably on the PC version of the engine.
+- **A kerning-table writer.** `Font::cKerningTable::Save` writes a `.ker`
+  file (version 1.1, a 191 x 191 byte table) and mirrors the loader exactly.
+  Nothing calls it; fonts were kerned with a tool built from the same code.
+- **A `BOX 1.00` box-list file.** Beside the `LOO 1.00` loader above,
+  `cBoxList::LoadBOXFile` reads a list of named boxes (0x7C bytes each,
+  64-character names). It has no caller and no file on the disc has the
+  header.
+- **Debug object spawner.** `Debug_SpawnRandomObjectsAroundViewport(count,
+  radius)` drops objects of three random types at random distances and
+  headings around the main camera's target, after checking the object pool
+  has room. Nothing calls it.
+- **Agent marker in the game viewport.** `cGameWorldViewport::DrawAgentMarker`
+  draws a sprite and a debug quad at an agent's position; the sprite is
+  loaded by the viewport's constructor but the draw function is never called.
+- **IK debugging.** `ikMountMesh::DebugDraw` draws the skinned contact
+  triangles of a rider's mount mesh with their normals; it and
+  `ikMountMesh::FindTriangle` have no callers.
+- **An older copy of the track and path code.** The code at
+  `0x22000`-`0x2E800` is an earlier version of the `Track`, `TrackNet` and
+  AI path (`Wittgenstein::cPath`, `cPathPosition`) code found at
+  `0xD7000`-`0xE1000`: its path class keeps a 16-byte sorted map and its
+  path position is 0x14 bytes. None of it is called.
+- **Unused maths and geometry helpers**: a quartic equation solver
+  (`cPolynomial::SolveQuartic`, beside the cubic solver that is used), a
+  k-d tree builder for collision skins (`Smash::cCollSkinKDTree::Build`), a
+  coloured debug cube model (`Savage::cSavageModel::BuildColouredCube`), a
+  wireframe icosphere for the debug line renderer
+  (`cDebugLines::AddIcosphere`), relative path helpers
+  (`Path_ResolveRelative`, `Path_MakeRelative`), and a second copy of the
+  Dyne1 body-body and body-world collision responders.
+- **Streamed sound banks.** `StreamBankList` would load a list of streamed
+  sound banks, but its constructor is never called and the
+  `StreamBanks.xml` it expects is not on the disc.
 
 ### Init placeholders (`/Init/`, in every archive)
 `DebugPage`, `missing.bog` / `Missing.rom` / `Missing.pingu` (shown when an
