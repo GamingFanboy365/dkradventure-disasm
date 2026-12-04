@@ -5167,3 +5167,24 @@
 00202A90 cBoxTree__ComputeNodeBounds func
 001C4100 Smash__cKDTree__CollectOverlapping func  # recursive box-overlap query
 002067A0 cBoxTree__FindAtPoint func  # recursive point query
+000D25B0 Wittgenstein__cCerebellum__GetPosition func  # forwards to the agent at +0x14
+000D25C0 Wittgenstein__cCerebellum__GetOrientation func
+000D25D0 Wittgenstein__cCerebellum__GetVelocity func
+000D25E0 Wittgenstein__cCerebellum__GetSpeed func
+000E1F20 Wittgenstein__cPathFinder_TargetBased__Steer func  # direction to the target plus obstacle avoidance; called from Execute
+000DF660 Wittgenstein__cNavigator__SteerTowards func  # (point)
+000DC880 Wittgenstein__cPathFinder_TargetBased__GetDirectionTo func  # (object): normalised offset from the agent
+000DEE10 Wittgenstein__cPathFinder_TargetBased__AvoidObstacles func
+000DCBF0 Wittgenstein__cPathFinder_TargetBased__EvaluateObstacle func  # (out, object)
+00052800 cWorldEffectManager__EmitImpactParticles func  # called when a projectile hits; random spread
+000A5940 cDebugPanel__ProjectToScreen func
+000A3940 cDebugPanel__DrawBackground func
+0004C1C0 cAgentInputStream__ReadBindings func  # fills the control record from the bound buttons (IsPressed) and axes (GetValue)
+0001BA30 cCameraGenScript__ApplyRoadShake func  # camera shake scaled by the vehicle's summed suspension offsets (+0x554) and the property at +0x184
+000190B0 cCameraPropertyDriving__ComputeTarget func
+00018510 cCameraGenScript__UpdateTargetPosition func  # by target mode (+0xD4, 0..4)
+00145B90 Dyne1__cCar__ConstrainVelocityToAxis func  # keeps only the velocity component along the axis at +0x6A0
+00147BA0 Dyne1__cBody__ComputeContactImpulse func  # called from ResolveContacts
+000958F0 cTrgtFind_PlyrOnFoot__SwitchTarget func  # picks the candidate with the smallest angle in the pushed direction
+00207A00 Net__cNetCore__DispatchDatagram func  # splits a received datagram into its length-prefixed messages
+0013A790 Crayon__cTextureManager__SetRenderTargetTexture func  # surface level 0 of colour and depth textures, then the viewport
