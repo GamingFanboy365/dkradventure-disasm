@@ -861,6 +861,21 @@ multi-platform.
   (`cDebugLines::AddIcosphere`), relative path helpers
   (`Path_ResolveRelative`, `Path_MakeRelative`), and a second copy of the
   Dyne1 body-body and body-world collision responders.
+- **Manual gear changes.** The Dyne1 car physics has `ShiftUp` and
+  `ShiftDown` for its gearbox (one gear up or down from the current target,
+  starting a timed shift) and `cCar::SetDriveState`, which picks between
+  two engine rates. None of the three is referenced, so cars only ever
+  change gear automatically. They may simply be engine API the game never
+  needed rather than a cut option.
+- **Unused animation blending modes.** Four evaluators of the animation
+  blend tree are never installed: additive blending
+  (`AnimBlendOp_EvalAdditive`), per-bone mask selection
+  (`AnimBlendOp_EvalMaskSelect`), world-matrix output
+  (`AnimBlendOp_EvalWorldMatrices`) and a matrix-space crossfade
+  (`AnimBlendOp_EvalMatrixLerp` with `MatrixPose_LerpMasked`, referenced only
+  by its own uncalled setup function). The other blend types are used; their
+  out-of-line setup functions lack callers only because the game inlines
+  them.
 - **Streamed sound banks.** `StreamBankList` would load a list of streamed
   sound banks, but its constructor is never called and the
   `StreamBanks.xml` it expects is not on the disc.
