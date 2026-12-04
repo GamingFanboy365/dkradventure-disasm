@@ -5696,3 +5696,26 @@
 0025ECD6 XGSetPushBufferHeader func  # XTLID 0D:0010
 0025EC5A XGSetVolumeTextureHeader func  # XTLID 0D:0014
 0025E7C2 XGSpliceVertexShaders func  # XTLID 0D:0015
+0021208F XGetContentInstallLocation func  # XTLID 01:0012; reads the metadata file, then calls the FromIDs form
+0021203D XGetContentInstallLocationFromIDs func  # XTLID 01:0013; sprintf of title id and offering id into a directory name
+00212340 XInstallContentSignatures func  # XTLID 01:0014
+0021250E XRemoveContent func  # XTLID 01:0016; DeleteFileA on the metadata file, then XapiNukeDirectory
+00212551 XLoadContentSignatures func  # XTLID 01:0017 (probable); reads the metadata file and checks its SHA-1
+00212758 XLocateSignatureByName func  # XTLID 01:0018 (probable); RtlCompareString over the file table, then by index
+002126E4 XLocateSignatureByIndex func  # XTLID 01:001D
+00212948 XCalculateContentSignature func  # XTLID 01:001F; SHA-1 over the data
+002129E0 XCloseContentSignatures func  # XTLID 01:0020; XMemFree
+0021230F XInstallContentSignaturesEx func  # XTLID 01:001B (probable); builds the path, then copies and re-signs the metadata
+002126B9 XLoadContentSignaturesEx func  # XTLID 01:001C (probable); builds the path, then XLoadContentSignatures
+002120F7 Xapi_CopyAndSignContentMetadata func  # XTLID 01:001A; SDK name not identified
+00212356 Xapi_WriteContentMetadata func  # XTLID 01:0015; SDK name not identified. Builds a signed metadata file
+00213127 XQueryValue func  # XTLID 01:0030; ExQueryNonVolatileSetting with the Win32 error conversion
+002CE850 XPeekDevices func  # XTLID 01:0034 (probable, by position between XGetDeviceChanges and XGetDeviceEnumerationStatus)
+002C8E9A XNetOpenConfigVolume func  # XTLID 04:003E (probable name); NtOpenFile on \Device\Harddisk0\partition0
+002C8F2F XNetLoadConfigSector func  # XTLID 04:003F (probable name); NtReadFile of one config sector, then a checksum test
+002C8FE6 XNetSaveConfigSector func  # XTLID 04:0040 (probable name)
+002C8EE8 XNetCloseConfigVolume func  # XTLID 04:0041 (probable name); NtClose
+002C911F XNetLoadConfigParams func  # XTLID 04:0042 (probable name)
+002C9089 XNetSaveConfigParams func  # XTLID 04:0043 (probable name)
+002C91B9 XNetConfig func  # XTLID 04:0044 (probable name); load, merge, save
+002C9223 XNetGetConfigStatus func  # XTLID 04:0045 (probable name)
