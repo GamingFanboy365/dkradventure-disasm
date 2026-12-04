@@ -1994,3 +1994,15 @@
 00217626 _cftog func  # CRT: %g: chooses e or f style from the exponent and precision
 0021CAE0 _fptostr func  # CRT: rounds the digit string to the requested precision
 00217403 _shift func  # CRT: memmove inside the number buffer
+00215DAD _lock_file func  # CRT: (FILE*): _iob entries use lock 0x10+index, others the FILE's own critical section
+00215DDC _lock_file2 func  # CRT: (index, FILE*)
+00215DFF _unlock_file func  # CRT
+00215E2E _unlock_file2 func  # CRT
+0021DD2F _lock_fhandle func  # CRT: initialises the descriptor's critical section on first use (under lock 0xa)
+0021DDCF _unlock_fhandle func  # CRT
+0021DDF1 _alloc_osfhnd func  # CRT: first free descriptor, growing __pioinfo in blocks of 32 (lock 0xb)
+00213ED1 type_info__dtor func  # CRT: frees the cached undecorated name under the type-info lock (0xe)
+00219F17 _freeptd func  # CRT: frees the per-thread buffers (strtok, asctime, ...) and the block
+0021D6ED __updatetmbcinfo func  # CRT: refreshes the thread's multibyte code-page info under lock 0xd
+0021D87B _setmbcp func  # CRT: sets the multibyte code page (-4 = current ANSI), lock 0xd
+0032BE10 _iob  # CRT: stdio FILE table (32 bytes each)
