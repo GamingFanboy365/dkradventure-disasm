@@ -8431,8 +8431,8 @@
 00280779 DSound_GetWaveFormatSize func  # 16 for WAVE_FORMAT_PCM, else 18 + cbSize
 00280792 ImaAdpcm_NextStepIndex func  # step index + index table entry (0028C1C0), clamped to 0..88
 002807B5 ImaAdpcm_IsValidStepIndex func  # 0 <= index < 89
-002809BA DSound_PcmFormatToWaveFormat func  # fills a PCM WAVEFORMAT from the internal format (channels, bits, rate) (probable)
-002809E3 DSound_IsValidPcmFormat func  # PCM tag, 1/2/4/6 channels, 8/16 bits, consistent block align (probable)
+002809BA DSound_ConvertPcmFormat func  # (out internal format, WAVEFORMATEX): tag 1, channels, bits, rate, block align
+002809E3 DSound_IsValidPcmFormat func  # PCM tag (unless the tag check is skipped), 1/2/4/6 channels, 8/16 bits, consistent block align
 0027AAFE XWaveFileCreateMediaObject_Open func  # CWaveFile_Open on the object's file (+0xC)
 0027AB13 XWaveFileCreateMediaObjectEx_Open func  # CWaveFile_Open with a caller-supplied handle
 0027AB28 XFileCreateMediaObject_Open func  # CStdFileStream_Open on the object's stream (+0xC)
@@ -8900,3 +8900,19 @@
 001EECE0 Net__cDOManager__SendObjectAcks func  # (peer): builds a type 0xD packet with each object's last received sequence (host: per-peer state via vfunc +0x10; client: +0x44) and appends it to the peer's aggregator (+0x50) (probable)
 001EE850 Net__cDOManager__ClearReceivedFlags func  # clears the per-peer received flags (vfunc +0x10 state byte) of the host objects (+0x41c..) or the +0x48 flag of the client objects; Net__cWorker__Update before processing (probable)
 001ED390 Net__cSession__FindPeerByAddr func  # (addr): peer in the list +0x22c (count +0x228) whose address (+0x50) matches, else 0; used by the DO manager packet slots
+00280A5F DSound_ConvertAdpcmFormat func  # (out internal format, WAVEFORMATEX): tag 0x69 (Xbox ADPCM), channels, 4 bits, rate, block align
+00280AF6 DSound_ConvertExtensibleFormat func  # WAVE_FORMAT_EXTENSIBLE: compares the sub-format GUID (0029F978 PCM / 0029F968 ADPCM) and converts accordingly
+00281D70 DSound_ConvertWaveFormat func  # dispatch on wFormatTag: 1 PCM, 0x69 ADPCM, 0xFFFE extensible
+00280A86 DSound_IsValidAdpcmFormat func  # tag 0x69, cbSize 2, 1-2 channels, rate 188..192000, 4 bits, 64-sample blocks
+00280B3F DSound_IsValidExtensibleFormat func  # tag 0xFFFE, cbSize 22, then the PCM/ADPCM check for the sub-format GUID
+00281DB3 DSound_IsValidWaveFormat func  # dispatch on wFormatTag like DSound_ConvertWaveFormat (no direct caller)
+002816D7 XboxAdpcm_CalcBlockAlign func  # (channels, samples per block): bytes per block (4-byte header per channel + 4-bit samples)
+00281740 XboxAdpcm_CreateFormat func  # (channels, rate, samples per block, out): fills an ADPCM WAVEFORMATEX (tag 0x69, 4 bits, cbSize 2)
+002817DC XboxAdpcm_IsValidFormat func  # tag 0x69, cbSize 2, 1-2 channels, 4 bits, block align matching the samples per block
+002821FD CImaAdpcmCodec_Initialize func  # (format, encode?): copies the format and picks the mono/stereo encode or decode routine from the table at 0028C290
+00281822 ImaAdpcm_EncodeSample func  # (sample, &predicted, step): 4-bit nibble with sign bit 8 and magnitude bits 4/2/1
+00281889 ImaAdpcm_DecodeSample func  # (nibble, predicted, step): applies the delta and clamps to 16 bits
+002818E4 CImaAdpcmCodec_EncodeMono func  # PCM16 -> ADPCM, one channel (reached through the codec routine table)
+002819BF CImaAdpcmCodec_EncodeStereo func  # PCM16 -> ADPCM, two interleaved channels
+00281B21 CImaAdpcmCodec_DecodeMono func  # ADPCM -> PCM16, one channel
+00281C19 CImaAdpcmCodec_DecodeStereo func  # ADPCM -> PCM16, two channels
