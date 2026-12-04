@@ -5124,3 +5124,21 @@
 0011E700 Abacus__cMatrixMN__GaussEliminate func  # full pivoting, with row and column permutation arrays
 00120140 cMatrix33__Orthonormalise func  # iterative; used to clean up accumulated rotation matrices
 00123400 cMatrix33__GetOrthonormalised func  # (out): copy, then Orthonormalise
+00140AF0 Crayon__cTexture__InitFromSurface func  # builds a D3D texture header around an existing surface (XGSetTextureHeader, D3DResource_Register)
+000CB750 cVehicleWeaponSet__Init func  # (spawn description): clears the slots and looks each named weapon up in the weapon database
+00132660 Utf8_FormatDouble func  # called from Utf8_FormatArgument; writes 'NaN' for not-a-number
+00181100 Pingu__cPinguData__Bind func  # points the mesh, material and strip tables into the loaded file and builds the bounding box
+00141710 Crayon__cOcclusionTester__Update func  # reads the last visibility test result and issues the next test quad
+000C9A90 cObjectVehicle__PlaceAtSpawn func  # start transform, physics init, smoke effects
+001362F0 Oats_SplitList func  # splits a separated attribute string into items
+001D62A0 Tooter__cSoundObjectSample__StartVoice func  # gets a DirectSound buffer, applies mix bins and volume, plays
+001C25C0 Smash__cKDTree__FixupNode func  # recursive: turns child indices (-1 = none) into pointers
+000E98F0 cObjectAgentAI__FireAt func  # (target): used by the UseVehiclePrimary and UseCharacterPrimary actions
+000B20C0 cLightingEventData__Lerp func  # (a, b, t): five Vector4 colours interpolated into this
+001E3F00 TweakVar_RegisterColour func  # one float tweak variable per channel under the colour's name
+000FC940 Landscape_RenderInstance func  # frustum test, then the Pingu model's opaque and alpha passes
+00187350 Plancake_DrawModel func  # resource type 2 = B1 model, otherwise a Pingu model
+0018AFB0 Plancake_LoadModel func  # picks the loader by file extension ('pingu' or a B1 model)
+00207BF0 Net__cPacketAggregator__Append func  # (packet): adds a message to the outgoing datagram, flushing first when it would not fit
+00207900 Net__cPacketAggregator__Flush func
+001EDC20 Net__cDOManager__SendToPeers func  # (packet): to every peer when hosting, else to the host
