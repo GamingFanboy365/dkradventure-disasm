@@ -4725,3 +4725,78 @@
 00116850 Lego__cBehaviour__Activate func  # slot 0: the behaviour's one-shot action (start an effect, wake a body, emit water)
 00116870 Lego__cBehaviour__Update func  # slot 2: per-frame work (cBehaviourRotation turns its node)
 00116880 Lego__cBehaviour__scalar_deleting_dtor func  # slot 3
+00052020 MetallicaFX__cFX_EffectBase__SetIntensity func  # slot 1: scale factor at +0x48, clamped to at least 1e-5
+000517B0 MetallicaFX__cFX_EffectBase__SetPlacement func  # slot 2 (position, 3x3 orientation, velocity)
+00055BC0 MetallicaFX__cFX_Flash__Draw func  # slot 4 (pure in the base); the other effects have an empty Draw
+00058470 MetallicaFX__cFX_Fire__Draw func
+000597E0 MetallicaFX__cFX_ParticleEmitter__Draw func
+0005AFC0 MetallicaFX__cFX_MultiEffect__Draw func
+00117480 cNetPacker__WriteBits func  # (value, bit count): appends to the bit stream at +0x88 (bit position +0x8C, byte count +0x90)
+00117550 cNetPacker__ReadBits func  # (destination, bit count)
+00118260 cNetPacker__WriteInt func  # 32 bits, a byte at a time
+00118220 cNetPacker__WriteFloat func
+001181E0 cNetPacker__ReadInt func
+001181B0 cNetPacker__ReadFloat func
+00114D80 cNetVehicleSyncPacket__Pack func  # slot 1
+00114F20 cNetVehicleSyncPacket__Unpack func  # slot 2
+001125B0 cNetVehicleSyncPacket__SelfTest func  # slot 3: copies itself, unpacks its own buffer and compares the result with the copy
+00117770 cNetVehicleSyncPacket__Equals func
+00114FB0 cNetDamageSyncPacket__Pack func
+00115030 cNetDamageSyncPacket__Unpack func
+001125F0 cNetDamageSyncPacket__SelfTest func
+001150B0 cNetWeaponSyncPacket__Pack func
+00115110 cNetWeaponSyncPacket__Unpack func
+00112630 cNetWeaponSyncPacket__SelfTest func
+000A8190 cObjectAgent__Spawn func  # slot 0x1F (spawn info): joins object list 0x11, activates its vehicle and character; returns 1
+000A8A00 cObjectAgent__Despawn func  # slot 0x20: leaves the object lists
+000A0AC0 cObjectAgent__GetVelocity func  # slot 0x21: the vehicle body's velocity, or the character's facing times its speed
+0009F700 cObjectAgent__GetSpeed func  # slot 0x22
+001ED250 Net__cTaskManager__AddTask func  # slot 1
+001EFB10 Net__cTaskManager__RemoveTask func  # slot 2
+001EE1C0 Net__cTaskManager__Reset func  # slot 3: resets every task
+001EEEA0 Net__cTaskManager__Update func  # slot 4: pumps cNetCore, then advances the tasks by the time that passed
+001EE240 Net__cTaskManager__GetTaskError func  # slot 5: state of the first task that is neither idle (0) nor running (1), or null
+001ED280 Net__cSession__AddTask func
+001EFCE0 Net__cSession__RemoveTask func
+001EEEE0 Net__cSession__Reset func  # also clears the peer names and the object manager
+001EEFC0 Net__cSession__Leave func  # slot 6: tells the host (0xF) or every peer (0x10), then resets
+001EF050 Net__cSession__Start func  # slot 7 (flags, player slots): bit 0 = host
+001ED3D0 Net__cSession__GetSlotCounts func  # slot 8 (out used, out free)
+001ED930 Net__cSessionPeer__ReadInfo func  # slot 2 of Net::cPacketPeer: state, id, player count, address and player names from a packet
+001EDA30 Net__cSessionPeer__WriteInfo func  # slot 3
+001ED700 Net__cSessionPeer__Reset func  # slot 4
+00110570 cNetPeer__ReadInfo func
+0010FD50 cNetPeer__WriteInfo func
+0010FCA0 cNetPeer__Reset func
+001D55C0 Tooter__cSoundObjectCollection__AddObject func  # slot 0xE (object, list mask): bit 0 = update list, bit 1 = owned list
+001D5690 Tooter__cSoundObjectCollection__DeleteAll func  # slot 0x11
+001D5D10 Tooter__cSoundObjectPool__Grow func  # slot 0x12 (count): creates cSoundObjectSample voices until the pool holds that many
+001D5800 Tooter__cSoundObjectPool__FindFreeSample func  # first voice whose state is not playing/pausing
+001D5DC0 Tooter__cSoundObjectPool__Play2D func  # slot 0x14 (bank, wave, four mix values)
+001D5E20 Tooter__cSoundObjectPool__Play3D func  # slot 0x16 (bank, wave, volume, pitch, position)
+001D2DB0 Tooter__cSoundObjectPool__Play2DDefault func  # slot 0x13: Play2D with both scale factors 1.0
+001D2DE0 Tooter__cSoundObjectPool__Play3DDefault func  # slot 0x15
+001D3300 Tooter__cSoundObjectSample__SetWave func  # (bank, wave, mode, group); only while stopped
+001D8A50 Tooter__cSoundObject__SetParams2D func  # four floats at +4..+0x10; sets the matching dirty bits at +0x38
+000E9580 Tooter__cSoundObject__SetParams3D func  # (volume, pitch, position)
+0006A490 Quark__cPerParticleRenderer_Flutter__Render func  # slot 3 (particle iterator): BeginRender, RenderParticles for each block, EndRender
+001B79B0 Quark__cPerParticleRenderer_SimpleFaceme__Render func
+001B96B0 Quark__cPerParticleRenderer_SparkStreak__Render func
+00060CA0 Quark__cRendererFlutter__BeginRender func  # slot 4: render states, renderer and texture
+0005D510 Quark__cRendererFlutter__EndRender func  # slot 5
+001B3AC0 Quark__cRendererSimpleFaceme__BeginRender func
+001B3B90 Quark__cRendererSimpleFaceme__EndRender func
+001B4210 Quark__cRendererSparkStreak__BeginRender func
+001B4920 Quark__cRendererSparkStreak__EndRender func
+00099F20 cTrgtFind_PlyrOnFoot__Select func  # slot 0 of cTargetFinder::cFunctor (candidates, count): sorts by distance, keeps the first and its aim point
+00096CE0 cTrgtFind_AIOnFoot__Select func
+00096D40 cTrgtFind_AIInVehicle__Select func
+000A8FF0 cTrgtFind_PlyrInVehicle__Select func
+00153F50 Gabe__cLightScreenData__GetVisibility func  # slot 2: 0..1 from the occlusion test; the timer variant fades towards it
+000A8F30 cItemSelect__Cycle func  # slot 2 (inventory): steps to the next weapon slot (of 3) that has ammunition
+000A8F20 cItemSelect__Use func  # slot 1 (agent, inventory): fires the selected weapon slot if it has ammunition, else cycles
+00095AE0 cTrgtFind_PlyrOnFoot__OnMessage func  # slot 1: message 0x6000000 changes the target
+0009CD40 cTrgtFind_PlyrOnFoot__scalar_deleting_dtor func
+0009CD60 cTrgtFind_AIOnFoot__scalar_deleting_dtor func
+0009CD80 cTrgtFind_AIInVehicle__scalar_deleting_dtor func
+00153F20 Gabe__cLightScreenData__Reset func  # slot 1
