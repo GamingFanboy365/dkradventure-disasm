@@ -90,6 +90,52 @@ it, without checking which vehicle the character is in.
 - `Copy of WeaponBlueprints.xml`: an accidentally shipped Windows Explorer
   "Copy of" duplicate of the weapon definitions.
 
+`WeaponBlueprints.xml` defines 17 weapons. `LoadWeapons` parses it on every
+level load (`ParseWeaponBlueprint`), but nothing in either level hands a
+weapon out. The flags decide where a weapon can go: on foot, on a vehicle
+hard point, on a turret, one-handed, or out of the window in a drive-by.
+
+| Weapon | Model | Ammo | Use | Launch | Clip |
+|---|---|---|---|---|---|
+| `Handgun` | `handgun` | `Handgun45mm` | on foot, one-handed, drive-by | DirectFire | 12 |
+| `Shotgun` | `shotgun` | `ShotgunLeadShot` | on foot | DirectFire | 7 |
+| `AK47` | `AK47_2mag` | `AK479mm` | on foot | DirectFire | 60 |
+| `HeavyMachineGun` ("Heavy Machine Gun") | `M2HBmachinegun` | `HeavyMachinGun50mm` | hard point | DirectFire | 100 |
+| `MiniGun` | `miniGUNbase` + spinning `miniGUNbarrel` | `MiniGun50mm` | hard point | DirectFire | 200 |
+| `LightMachineGun` | `lightmachinegun` | `LightMachineGun9mm` | hard point | DirectFire | 100 |
+| `MissileLauncher` | `missilebase` + `missilebox` | `Missile` | hard point | DirectFire | 8 |
+| `MineLauncher` | `minebase` | `Mine` | hard point | Dropped | 8 |
+| `Mortar` | `mortar` | `MortarShell` | on foot | HighArc | 15 |
+| `RocketLauncher` | `rocketlauncher` | `Missile` | on foot, hard point, turret | DirectFire | 8 |
+| `tempMortar`, `tempCarRLauncher`, `tempCannon`, `tempFlamer`, `tempHeavyMachineGun`, `tempLightMachineGun`, `tempMissileLauncher` | the `temp*` models | mostly `Missile` | hard point (all but `tempMortar`), on foot (all but `tempLightMachineGun`) | DirectFire (`tempMortar`: HighArc) | 8 to 100 |
+
+`RocketLauncher` and four of the placeholders have HUD icon 200, far past the
+icons the other weapons use (0 to 3). `tempCannon` and `tempFlamer` fire
+missiles; the placeholders look like stand-ins for testing mounts.
+
+The "Copy of" file is an **older version**: it has no `temp*` weapons, gives
+the mine launcher a moving part (`mine_barrel.pingu`), and starts with a
+`PeaShooter` (`standardgun.pingu`, ammo `PeaShooter9mm`, clip size -1, i.e.
+unlimited) that can't be used on foot, on a hard point or on a turret.
+
+**Models that no blueprint uses.** Of the 50 models, 27 appear in neither
+blueprint file, nor in `ProjectileBlueprints.xml` (which uses `missile` and
+`mine`), nor anywhere in the executable:
+
+- hand weapons: `aug`, `deserteagle`, `mp5`, `uzi`, `sawnoff`, `m60`,
+  `flamethrower`, `missilelauncher`;
+- thrown weapons: `grenade`, `molotov`, `c4`;
+- the `NV` variants (`NVlightmachinegun`, `NVminiGUNbase`, `NVminiGUNbarrel`,
+  `NVmissilebase`, `NVmissilebox`) and `missilebase-1`;
+- other mounts: `autogunbase` + `autogunbarrel`, `minihowizt_base` +
+  `minihowizt_barrel`, `mount`, `collar`, `caw`;
+- `bullet`, `turretbase_test`, `turretmplate_test`.
+
+The weapon inventory code has a helper for cycling to the next on-foot weapon,
+which the character's weapon switch uses. Two variants for hard-point
+weapons (one skipping `Dropped` weapons such as the mine launcher) are never
+called.
+
 ### Pick-up items (`archive.imp:/Items/`)
 `Binoculars`, `Medikit` (`HealthPack`) and `Wrench` (repair), each with a
 model and collision.

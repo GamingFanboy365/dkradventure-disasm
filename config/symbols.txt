@@ -1826,3 +1826,11 @@
 0003D8A0 cCharacter__CreateHeldWeapon func  # (name, rounds): builds the weapon object, sets its owner and ammo, keeps it at +0x4c (Agent.EquipWeapon)
 0003F770 cCharacter__FindAttachedWeapon func  # (weapon type): attached object of kind 9 whose type (+0x54) matches
 0032D1D4 g_pWeaponManager  # weapon database / factory
+000371B0 cWeaponInventory__Pickup func  # (name, weapons, rounds): adds picked-up weapons and loose rounds to an existing entry (agent message handler)
+000371E0 cWeaponInventory__HasAmmo func  # (name): at least one weapon and a clip or loaded rounds (item-select screen)
+000374D0 cWeaponInventory__ReturnWeapon func  # (name, rounds): puts one weapon back with its remaining rounds (unequip, agent break-up)
+000372E0 cWeaponInventory__ReturnWeapon_2 func  # unreferenced identical copy of ReturnWeapon
+00038840 cWeaponInventoryEntry__ReturnWeapon func  # unreferenced: (rounds) = Add(1, 0, rounds)
+00037550 cWeaponInventory__NextOnFootWeapon func  # (in/out name): cycles from the current weapon to the next one with ammo whose record has CanUseOnFoot (+0x116)
+000375D0 cWeaponInventory__NextHardPointWeapon func  # unreferenced: same, CanMountOnHardPt (+0x114)
+00037650 cWeaponInventory__NextHardPointWeaponNotDropped func  # unreferenced: same, CanMountOnHardPt and Launch (+0x11c) not Dropped
