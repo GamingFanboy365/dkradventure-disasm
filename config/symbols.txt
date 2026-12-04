@@ -4381,7 +4381,7 @@
 0010B770 Terrain__cChunkListSavageProjectionTarget__Draw func  # from ProjectOnto: clamped projector texture, then the terrain chunks under the projection as tri-strips
 001DE080 Wahoo__cProjectionTarget__Draw func  # from ProjectOnto: culls the model's sections against the projector frustum and draws them with the projection matrix
 000CCBF0 VehiclePool_InitVehicle func  # callback stored by CreateVehicleResourcePools: names the vehicle, applies its handling, places the body, registers its extension path and adds it to the object lists
-000F2FA0 ProjectilePool_InitProjectile func  # callback stored by CreateWeaponObjectList: sets a pooled projectile up from its blueprint (bounds, weapon FX)
+000F2FA0 WeaponPool_InitWeapon func  # init callback of the 'Weapons' pool (CreateWeaponObjectList): sets a pooled weapon up from its blueprint, finds its projectile blueprint, ammo and weapon FX
 000C5CB0 cObjectVehicle__SetupArmourNodes func  # (armour level): looks the armour and component nodes up by name in the model hierarchy and rebuilds the bounds (SetArmourLevel, VehiclePool_InitVehicle)
 000DBD30 TrackNet_LoadAIDFile func  # opens the file, checks the 'AID 1.05' header, parses its tracks
 000DBC00 TrackNet_ParseTracks func  # one 0x48-byte track object per track in the file
@@ -7469,3 +7469,18 @@
 000E0250 ReverbEffects__Destroy func  # detaches the two reverb camera effects (+4, +8) via the shared set; cSoundManager__dtor
 000E0170 ReverbEffects__ctor func  # small and large reverb camera effects registered with the shared set; cSoundManager__ctor; keeps this at 003300CC
 000E02C0 SoundSetHolder__Load func  # (owner): stores it (+0x58) and loads the named sound set (+0x1C) into the shared set; cSoundManager__LoadObjectSounds
+000EB1A0 ProjectilePool_InitProjectile func  # init callback of the 'ProjectilesOpaque'/'ProjectilesAlpha' pools: blueprint (+0x48), weapon FX (+0x4AC), bounds from the model
+000EB2E0 ProjectilePool_ReleaseProjectile func  # release callback: leaves object list 0xB and detaches the trail (+0x508)
+000E9CC0 ProjectilePool_GetProjectileAge func  # age callback: always the constant at 002D4D6C
+000E9E00 cTurretWeapon__SetMountOffset func  # (offset): +0x5A8..+0x5B0; cVehicleWeaponSet__Init/Mount
+000EA1B0 cTurretWeapon__Deploy func  # state 0 -> 1 (+0x574) with the blueprint's deploy speed (+0x70)
+000EA1E0 cTurretWeapon__Retract func  # state 2 -> 3 with the negated speed; snaps the deploy angle into range
+000EA260 cTurretWeapon__UpdateDeploy func  # (dt): advances the deploy angle while deployed (state 2), wrapping it
+000EA380 cTurretWeapon__IsStowed func  # state 0 or 3
+000E98A0 cObjectWeapon__GetMuzzleOffset func  # the override vector at +0x3E0 when it is non-zero, else one of the two blueprint offsets (+0x394/+0x3B8, by +0x338)
+000ECC20 cWeaponBlueprint__ctor func  # element constructor of cWeaponBlueprintArray (0x14C bytes): five name strings and defaults
+000ECD90 cWeaponBlueprint__dtor func  # releases the two model refs (+0x144/+0x148) and the five strings
+000EDF70 cProjectileBlueprint__ctor func  # element constructor of cProjectileBlueprintArray (0xB4 bytes): three name strings and defaults
+000EE340 cTurretBlueprint__dtor func  # releases the two model refs (+0x84/+0x88) and both strings
+000EBA90 cTurretBlueprint__ReleaseModelInstances func  # releases the instance handles (+8) of the two models (+0x84/+0x88); cVehicleManager__dtor
+000CEE30 cTurretBlueprint__vector_deleting_dtor func  # (no direct caller)
