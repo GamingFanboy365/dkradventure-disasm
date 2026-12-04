@@ -5433,3 +5433,39 @@
 00060960 MetallicaFX__cRope__Integrate func  # unreferenced; inlined in cRope::Update
 00051B60 cWorldEffectManager__SpawnDebris func  # called from cObjectProjectile__SpawnImpactEffects
 000BEAB0 cObjectVehicle__SpawnDebris func  # called from the vehicle effects update
+002096FA QueryPerformanceFrequency func  # XAPI: always 733,333,333 (0x2BB5C755)
+00209899 ResumeThread func
+0020F29A CancelWaitableTimer func
+00214FE8 _finite func
+00214FFD _isnan func
+00215206 strcmp func
+00226D6B _ftell_lk func
+00226ECD ftell func
+00226F0E _fseek_lk func
+00226F9D fseek func
+00226FE6 _fsopen func
+00227042 fopen func  # _fsopen(name, mode, _SH_DENYNO)
+00227055 _fread_lk func
+0022714D fread func
+00227199 _fwrite_lk func
+002272B0 fwrite func
+00227BA2 remove func
+00227BCA _unlink func
+00227BCF _mkdir func
+00227BF9 _rmdir func
+00238390 Direct3DCreate8 func  # returns 1 on Xbox: there is only one adapter object
+002BC79E XNetCleanup func
+002BC7AB WSACleanup func
+002A1F5E WmaCreateInMemoryDecoder func  # (callback, context, yieldRate = 1000, format, out)
+002A1FDF WmaCreateDecoder func  # (fileName, file, async, lookahead, maxPackets, yieldRate = 1000, format, out)
+002A1F02 WMADEC_CreateFileObject func  # (description, out): 0x94-byte media object from a description holding the file name and a 0x28000-byte buffer size; SDK name not identified
+002239B0 CovStdio__OpenRead func  # fopen, then the size from fseek/ftell; these ten make up the plain-file back end of the Covenant library, never referenced
+00223A20 CovStdio__CloseRead func
+00223A50 CovStdio__Seek func
+00223A90 CovStdio__Read func
+00223AD0 CovStdio__OpenWrite func
+00223B70 CovStdio__CloseWrite func
+00223BA0 CovStdio__Write func
+00223BE0 CovStdio__DeleteFile func
+00223C10 CovStdio__MakeDirectory func
+00223C40 CovStdio__RemoveDirectory func

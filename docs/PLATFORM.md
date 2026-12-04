@@ -32,7 +32,7 @@ another machine has to provide.
 | `RtlNtStatusToDosError` | 1 |
 | `RtlRaiseException` | 1 |
 
-## XAPI and C runtime (76)
+## XAPI and C runtime (90)
 
 | Function | Used by |
 |---|---|
@@ -65,6 +65,7 @@ another machine has to provide.
 | `CreateMutexA` | 2 |
 | `CreateThread` | 2 |
 | `QueryPerformanceCounter` | 2 |
+| `QueryPerformanceFrequency` | 2 |
 | `ReadFile` | 2 |
 | `SetFilePointer` | 2 |
 | `SetThreadPriority` | 2 |
@@ -72,7 +73,10 @@ another machine has to provide.
 | `XNetGetEthernetLinkStatus` | 2 |
 | `XNetStartup` | 2 |
 | `fclose` | 2 |
+| `fopen` | 2 |
+| `fseek` | 2 |
 | `iscntrl` | 2 |
+| `CancelWaitableTimer` | 1 |
 | `CreateDirectoryA` | 1 |
 | `CreateEventA` | 1 |
 | `CreateWaitableTimerA` | 1 |
@@ -84,6 +88,7 @@ another machine has to provide.
 | `GetProcessHeap` | 1 |
 | `RemoveDirectoryA` | 1 |
 | `ResetEvent` | 1 |
+| `ResumeThread` | 1 |
 | `RtlAllocateHeap` | 1 |
 | `SetEvent` | 1 |
 | `SetThreadPriorityBoost` | 1 |
@@ -97,10 +102,18 @@ another machine has to provide.
 | `_chkstk` | 1 |
 | `_controlfp` | 1 |
 | `_errno` | 1 |
+| `_finite` | 1 |
+| `_isnan` | 1 |
+| `_mkdir` | 1 |
+| `_rmdir` | 1 |
 | `_setjmp3` | 1 |
+| `_unlink` | 1 |
 | `exit` | 1 |
 | `fflush` | 1 |
+| `fread` | 1 |
 | `frexp` | 1 |
+| `ftell` | 1 |
+| `fwrite` | 1 |
 | `islower` | 1 |
 | `ispunct` | 1 |
 | `isupper` | 1 |
@@ -109,11 +122,12 @@ another machine has to provide.
 | `memchr` | 1 |
 | `srand` | 1 |
 | `sscanf` | 1 |
+| `strcmp` | 1 |
 | `strcspn` | 1 |
 | `strpbrk` | 1 |
 | `strtoul` | 1 |
 
-## Direct3D 8 (84)
+## Direct3D 8 (85)
 
 | Function | Used by |
 |---|---|
@@ -201,6 +215,7 @@ another machine has to provide.
 | `D3D_SetPushBufferSize` | 2 |
 | `Direct3D_CreateDevice` | 2 |
 | `Get2DSurfaceDesc_thunk` | 2 |
+| `Direct3DCreate8` | 1 |
 
 ## D3DX (1)
 
@@ -265,10 +280,17 @@ another machine has to provide.
 | `XAudioCreateAdpcmFormat_thunk` | 1 |
 | `XFileCreateMediaObjectAsync` | 1 |
 
-## XNet / Winsock (21)
+## WMA decoder (1)
 
 | Function | Used by |
 |---|---|
+| `WMADEC_CreateFileObject` | 2 |
+
+## XNet / Winsock (23)
+
+| Function | Used by |
+|---|---|
+| `WSACleanup` | 5 |
 | `WSAGetLastError` | 5 |
 | `XNetXnAddrToInAddr` | 4 |
 | `htons` | 4 |
@@ -284,6 +306,7 @@ another machine has to provide.
 | `recvfrom` | 2 |
 | `sendto` | 2 |
 | `shutdown` | 2 |
+| `XNetCleanup` | 1 |
 | `accept` | 1 |
 | `listen_thunk` | 1 |
 | `ntohs` | 1 |
