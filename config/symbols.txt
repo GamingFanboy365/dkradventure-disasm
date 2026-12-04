@@ -5382,3 +5382,18 @@
 001FD5B0 NServer_ParseListMessage func  # quoted name -> OnList
 001FD610 NServer_ParseStartListMessage func  # quoted name -> OnStartList
 001FD670 NServer_ParseEndListMessage func  # quoted name -> OnEndList
+00174D50 Oats__cHTMLWriter__WriteText func  # appends an Oats::cXMLText node
+00171640 Oats__cHTMLWriter__WriteLineBreak func  # 'BR'
+00171660 Oats__cHTMLWriter__BeginStyle func  # (style): tag from the table STRONG, EM, CENTRE, LEFT, RIGHT, U, DEL, SUP, SUB, UL, OL
+00171B50 Oats__cHTMLWriter__BeginTableRow func  # 'TR'
+00174E30 Oats__cHTMLWriter__WriteTextF func  # printf-style
+00174E70 Oats__cHTMLWriter__WriteParagraph func  # (align, text)
+00174EA0 Oats__cHTMLWriter__WriteStyled func  # (style, text)
+00174EE0 Oats__cHTMLWriter__WriteStyledF func  # (style, format, ...)
+00174FF0 Oats_XMLFindChildOrNext func  # (parent, previous, name): first child, or the next sibling after 'previous'
+00175020 Oats__cXMLElement__RemoveAttribute func
+00094ED0 NippleServer_Start func  # off-disc only: XNetStartup, then one tweak-server session on TCP port 100
+001FD560 NServer_ParsePathMessage func  # 'P': quoted path prefix, kept for the '%s%s' names that follow
+001FF500 NServer__cServer__Start func  # (port): WSAStartup, initialises every session, opens the listen socket
+001FF490 NServer__cServer__ctor func  # (maxSessions)
+001FE810 NServer__cServer__AddSession func

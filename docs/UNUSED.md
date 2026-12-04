@@ -780,8 +780,32 @@ multi-platform.
   time!`, `******** Warning: non-linear archive access is BAAAAD ********`,
   `Lazy saver files are identical`, and the options `noassert`, `nocopy` and
   `hash`.
-- **Tweak-variable system** (`TweakVar::*`, `NServer::TweakInterface`): live
-  editing of values, probably from a PC over the network.
+- **Tweak-variable system** (`TweakVar::*`, `NServer::*`, `NIP::Session`):
+  live editing of values from a PC over the network. Off-disc
+  (`IsCDHost()` false) `cAppBase_Load` calls `NippleServer_Start`, which
+  starts XNet and opens a TCP listen socket on **port 100** for one session
+  (`init - server listening on port %d`); on a disc boot the server is never
+  created. The protocol is text: each message starts with a type letter and
+  names are single-quoted with backslash escapes. From the PC:
+  `P` sets a path prefix, `L` asks for the list of variables under a path,
+  `T` / `D` / `N` mark the start, end and length of a list, and `E` / `S`
+  carry one value with its type name (`NServer_ParseMessage`,
+  `Unknown message type: %c - skipping this message`). The game answers
+  through `NServer::SessionTweakInterface`, which has one call per value
+  kind (bool `B`, float `F`, integer `I`, enumerations with their value
+  names, strings), each as a single value or a list, with or without a
+  range. `TweakVar::BlimeyTweakSystem` is the game side: it finds the node
+  by path and calls the node's setter. A second front end,
+  `NServer::Loader`, reads the same values from a file and feeds every
+  registered tweak system; `NIP::Session`'s own handlers only print what
+  they receive (`entry: float: %s[%d] = %f`, ...).
+- **An HTML report writer.** `Oats::cSerialiseHTML` is a fourth serialiser
+  beside the XML, binary and tweak-variable ones, built on
+  `Oats::cHTMLWriter` (headings `H%ld`, paragraphs with `ALIGN`, links,
+  tables with `THEAD` / `TBODY` / `TR`, and the styles `STRONG`, `EM`,
+  `CENTRE`, `LEFT`, `RIGHT`, `U`, `DEL`, `SUP`, `SUB`, `UL`, `OL`). Its
+  constructor has no caller, so nothing can be written as HTML in this
+  build.
 - **Profilers**: `LumberJack::cCPUProfiler`, `cGPUProfiler`,
   `cHUDDebugProfiler`.
 - **Debug options menu**: `LAYER_OPTIONS_DEBUG` / `ID_DEBUG_OPTIONS`.
