@@ -4320,3 +4320,32 @@
 0021A032 GetCurrentThreadId_thunk_2 func  # a single jump to GetCurrentThreadId
 0021C5B0 GetProcessHeap_thunk func  # a single jump to GetProcessHeap
 0021E33A fputwc_thunk func  # a single jump to fputwc
+0021FEB0 CovBase__ClearErrorChain func  # clears the error code (+0x10) of this object and of every wrapped object along +0xc; the recursion is unrolled 256 levels deep; no caller
+0021F0E0 cPointWeldTree__Insert func  # (node slot, point, axis): finds a stored point within the tolerance (+0x10) on all three axes or appends the point (12-byte entries at +4, doubling capacity) and a new 16-byte tree node; only calls itself
+002048A0 cBoxTreeNode__Build func  # (items, ..., depth): takes the union of the items' boxes (+0x40), then splits them between two new 0x28-byte child nodes around the box centre, recursively
+00139560 Screenshot_WriteTGA func  # (file name): 18-byte TGA header (type 2, 32 bits, width/height from the texture), then the locked surface level 0 row by row; from SaveScreenshot
+00152200 cFont__BuildGlyphTable func  # from LoadKerningFile: one 0x1c-byte entry per character code (atol, 0-255) with its rectangle and advance, plus the overall bounds
+001C56B0 Smash__cBoxTree__BuildNode func  # (items, first, count, leaf size, ...): union of the 0x5c-byte items' boxes (+0x40); a leaf when the count fits, otherwise splits along the longest axis and recurses
+002003B0 TweakParser__NextToken func  # (esi = parser, eax = out buffer): skips whitespace and '#' comments to the end of the line, then collects one token character by character from the stream at +4
+001DFC50 Wahoo_QuickSortByKey func  # (array, low, high): quicksort of 12-byte entries on the float at +4
+000433F0 ik_SolveTwoBone func  # (target): two-bone chain (bone indices at +0x58/+0x5c/+0x60) bent with the cosine rule (_CIacos), writing the two joint matrices
+0005BCC0 MetallicaFX__cSmokeStack__UpdateLife func  # slot 1 (dt): empties the live particle list, counts the remaining life (+0x34) down, clears the active flag (+0x30) at zero, then slot 3
+0005BD90 MetallicaFX__cSmokeStack_Fire__UpdateLife func  # slot 1: empties the live list and refreshes the bounds
+0005F020 MetallicaFX__cSmokeStack_FireWall__UpdateLife func  # slot 1 (dt): start delay (+0x38), life and the shrinking wall length
+00066400 MetallicaFX__cSmokeStack_Fire__UpdateParticles func  # slot 2 (dt): spawns up to the emission budget, updates each particle and relinks the live ones
+000638D0 MetallicaFX__cSmokeStack_FireWall__UpdateParticles func  # slot 2 (dt): grows the wall along its direction, then updates the particles
+00061CB0 MetallicaFX__cSmokeStack_Explosion__UpdateParticles func  # slot 2 (dt)
+0005FA50 MetallicaFX__cSmokeStack_Trail__UpdateParticles func  # slot 2 (dt): follows the owner's position (+0x2150), runs slot 5 on all 64 particles (0x84 bytes each) and links the live ones
+0005E020 MetallicaFX__cSmokeStack_Fire__UpdateBounds func  # slot 3: centre (+0x20) and radius (+0x2c) from the two end points (+8, +0x14)
+0005F980 MetallicaFX__cSmokeStack_Trail__UpdateBounds func  # slot 3: the same after reading the owner's position
+0005E710 MetallicaFX__cSmokeStack_FireWall__SpawnParticle func  # slot 4 (particle, dt)
+0005EB20 MetallicaFX__cSmokeStack_FireWall__PlaceParticle func  # slot 5 (particle, ...): random position along the wall vector (+0x58), then velocity and size
+0005EED0 MetallicaFX__cSmokeStack_FireWall__UpdateParticle func  # slot 6 (life, particle, dt): ages and moves one particle, respawning it through slot 5 while the stack is alive; false when it is dead
+0005F350 MetallicaFX__cSmokeStack_Explosion__SpawnParticle func  # slot 4 (particle, dt)
+0005F750 MetallicaFX__cSmokeStack_Explosion__UpdateParticle func  # slot 5 (life, particle, dt)
+00061EC0 MetallicaFX__cSmokeStack_Trail__SpawnParticle func  # slot 4 (particle, dt)
+0005F840 MetallicaFX__cSmokeStack_Trail__UpdateParticle func  # slot 5 (life, particle, dt): respawn countdown (+0x7c), ageing, random early death as the stack runs out
+0005E200 MetallicaFX__cSmokeStack_Fire__SpawnParticle func  # (particle, ...): non-virtual counterpart of the other classes' slot 4
+0005E670 MetallicaFX__cSmokeStack_Fire__UpdateParticle func  # (particle, dt): returns whether the particle is still alive
+0005DB00 MetallicaFX__cSmokeParticle__SetRandomAtlasCell func  # picks one cell of the 4x4 sprite sheet at random and writes its four UV corners (+0x50..+0x6c)
+0005DA10 MetallicaFX__cSmokeParticle__UpdateAlpha func  # fade in and out from age (+0x24) over life (+0x28) into the alpha bytes +0x4b and +0x4f
