@@ -7339,3 +7339,14 @@
 001CCC70 ExtensionPathMap__Clear func  # releases every entry's directory and name strings and frees the array
 001D0530 ArchiveDirectory__vector_deleting_dtor func  # (flags): 0x38-byte directories: subdirectories (+0x28) recursively, file entry array (+0x24), name string
 001CC730 Store__cFileSystemArchive__Close func  # closes the index file and every open handle, then deletes the directory tree; the archive's destructor
+00017290 cCharacterDatabase__FindMovementIndex func  # (name): index of the 0x74-byte movement setup (+0x73C, count +0x738) with that name, else -1; LoadSkeletonPools uses the character entry's 'Movement'
+00017310 cCharacterDatabase__FindAnimationSetIndex func  # (probable) (skeleton name): index into the 0x24-byte animation sets (+0x744, count +0x740), else -1
+00017390 cCharacterDatabase__FindSubAnimationSetIndex func  # (probable) (skeleton name): index into the 0x24-byte sub-animation sets (+0x74C, count +0x748), else -1
+00017410 cCharacterDatabase__FindSkeletonIndex func  # (skeleton name): index of the 0x2E8-byte skeleton (+0x780, count +0x77C), else -1
+00018870 cCameraManagerBase__FindCamera func  # (name): walks the camera list for the camera with that name (+0x10)
+00018A80 cCameraManagerViewport__LoadCameras func  # (save flag): opens /Setup/CameraManager.xml and serialises every camera preset through cCameraManagerViewport__SerialiseCameras
+00016C00 Agent_SwitchToNextOnFootWeapon func  # (probable) puts the held weapon back into the inventory, takes the next on-foot weapon and gives it to the character's hand
+0001AD50 cObjectAgent__PutAwayHeldWeapon func  # (probable) leaves object list 0x23, returns the held weapon to the inventory and frees it, resets the holding animation; cObjectAgent__Break
+00013B50 CameraNode_DebugDraw func  # (probable) (colour): sphere at the node's position and a line along its direction
+00015950 CameraSubjects_ComputeCentre func  # (reference position): averages the positions of up to four subject objects (+0..+0xC) into +0x14, counts them (+0x10) and remembers the first (+0x24); cCameraBase__Update
+00015A30 CameraFrame_Lerp func  # (out, t): interpolates three vectors (+0x0C/+0x30, +0x18/+0x3C, +0x24/+0x00 pairs) of a two-frame camera blend; cCameraPropertyDriving__Update
