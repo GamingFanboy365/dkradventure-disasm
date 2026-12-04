@@ -864,7 +864,7 @@ multi-platform.
 - **On-foot combat HUD and controls.** Code from the car-combat game for
   a player who leaves the vehicle is still linked in but never called:
   `cHUDPlayerHealth` draws the character's health (`CHEALTH_FILL`) and armour
-  (`CARMOUR_FILL`) bars, and both sprites are loaded at boot. The armour bar
+  (`CARMOUR_FILL`) bars, and `LoadSprites` still loads both sprites. The armour bar
   is a copy of the health bar that still reads the health value.
   `cObjectAgentLocal` has a weapon-switch button handler that cycles
   through the on-foot weapons (`cWeaponInventory::NextOnFootWeapon`) and an
