@@ -484,6 +484,18 @@ the four `renosub_*` blocks and `Bridge_SmlConcrete_W` are not placed. In
 `Worlds/Generic/`, `PylonWires` is placed by neither world (NRhino places
 only `water`).
 
+### Vegetation patches that are never drawn
+Each world's `Instances/veggies.xml` lists the vegetation sprites
+("veggie patches"), and each vegetation group in a field's instance file
+starts with the index of the patch it uses (`cFieldInstances::LoadVeggies`
+looks it up in the patch table). That index is 0 in all 79,042 vegetation
+instances of both worlds, so only `VeggiePatch0` is ever drawn:
+`lightbrown-shrub_8bit` in SRhino, `nrhino-palm` in NRhino. SRhino's other
+seven patches are never used: `brown-shrub_8bit`, `grass-clump_8bit`,
+`yucca-shrub_8bit`, three sprites called `1`, `2` and `3`, and `health`. The
+four plant textures are on the disc in both worlds' `Textures/` folders.
+NRhino's second patch is the same palm at full brightness.
+
 ### Files in older formats that nothing loads
 Three file types are exports from an earlier pipeline that the executable
 no longer reads (details in [FORMATS.md](FORMATS.md#older-exports-nothing-loads-bum-shm-params)):

@@ -443,7 +443,12 @@ SRhino). The 9 x 9 grid spans the node, so a 16-unit leaf has 2-unit spacing.
 `python3 tools/assets.py terrain extracted/ out/` writes every field as an
 `.obj` in world coordinates with its colour map, plus a 16-bit heightmap of
 each world (`<World>_heightmap.png`, 2 units per pixel, scale in the `.txt`).
-With `--objects` the placed models are written too (`<field>_objects.obj`).
+With `--objects` the placed models are written too (`<field>_objects.obj`),
+and the vegetation as crossed quads (`<field>_veggies.obj`). In the game each
+plant is a camera-facing sprite (`VeggieBatch::AddSprite`) 3 x its scale wide
+and high, with its bottom edge at the stored position (the batch pivot is
+(0, -1)); plants within range are drawn one by one, sorted by distance, and
+the rest fade out in batches.
 
 ### Instances (`Instances/<field>.bin`)
 Objects placed on each field. All 544 files (both worlds, base and mission
@@ -457,7 +462,7 @@ u32[7]  counts: static, dynamic, vegetation groups, vegetation total,
         (row-vector form: world = local x R + position), f32[9] (a second
         matrix, usually the same rotation), f32 tint RGBA, u32 0
 count[4] x 112 bytes: same as above with one more u32
-vegetation groups: u32 0, u32 n, then n x (f32 position[3], f32 scale)
+vegetation groups: u32 patch index (always 0), u32 n, then n x (f32 position[3], f32 scale)
 mission groups x 8 bytes, then mission items x 64 bytes (only in
         Mission1/Instances/)
 ```
@@ -465,12 +470,11 @@ mission groups x 8 bytes, then mission items x 64 bytes (only in
 Vegetation: `Instances/veggies.xml` lists the plant sprites (`VeggiePatchN`:
 `Type="0"`, a texture, a tint). Each entry in a `.bin` is a position (on the
 ground, to a few centimetres) and a random scale (0.4-1.0 in SRhino, 0.1-0.6
-in NRhino). Which sprite a group uses is not in its header (the first word is
-always 0, like `Type`): SRhino fields hold up to six groups with entry counts
-falling from the first group on (22,389 / 11,288 / 4,777 / 504 / 2 / 1) and
-never an empty one, so "group n = patch n" is possible but unproven. NRhino
-has two patches, both `nrhino-palm`. SRhino's patch list also has three
-sprites called `1`, `2`, `3` and one called `health`.
+in NRhino). A group's first word is the index of its patch
+(`cFieldInstances::LoadVeggies` reads `patches[word]`); it is 0 in every
+group, so all vegetation uses `VeggiePatch0` (see
+[UNUSED.md](UNUSED.md#vegetation-patches-that-are-never-drawn)). The loader
+skips a group when the veggie pool has too few free nodes left.
 
 `models.xml` names collision files (`.\SmallModels\Watertower.clm`); the
 visible model is the `.pingu` with the same base name (all but

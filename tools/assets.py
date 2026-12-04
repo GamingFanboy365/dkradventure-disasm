@@ -30,7 +30,9 @@ terrain    every world (a folder with a .heat file and Fields/) becomes one
            and <World>_heightmap.txt with its scale.  --objects also writes
            <field>_objects.obj: the static and dynamic models placed on that
            field (Instances/<field>.bin + Instances/models.xml), with their
-           textures; vegetation and the complex objects are not included.
+           textures, and <field>_veggies.obj: the vegetation sprites as
+           crossed quads (the game draws them as camera-facing sprites).
+           The complex objects are not included.
 
 sprites    every sprite atlas (.bed) is cut into one .png per named sprite
            (fonts: one per character, glyph_<code>.png), taken from the
@@ -776,6 +778,44 @@ def _write_objects(path, placed, world, pingus, cache, out_dir, Image):
         f.writelines(lines)
 
 
+def _veggie_patches(wdir):
+    """Sprite texture of each VeggiePatchN in the world's Instances/veggies.xml."""
+    import re
+    xml = os.path.join(wdir, "Instances", "veggies.xml")
+    if not os.path.exists(xml):
+        return {}
+    t = open(xml, "rb").read().decode("latin-1")
+    return {int(i): f for i, f in re.findall(r'<VeggiePatch(\d+)[^>]*Filename="([^"]+)"', t)}
+
+
+def _write_veggies(path, veg, patches, world):
+    """Vegetation as two crossed upright quads per plant.  The game draws each
+    one as a camera-facing sprite (VeggieBatch::AddSprite): 3 x scale wide and
+    high, with its bottom edge at the stored position."""
+    lines = ["# vegetation sprites as crossed quads (tools/assets.py)\nmtllib objects.mtl\n",
+             "vt 0 0\nvt 1 0\nvt 1 1\nvt 0 1\n"]
+    base = 1
+    current = None
+    for patch, x, y, z, scale in veg:
+        tex = patches.get(patch)
+        if not tex:
+            continue
+        if tex != current:
+            world["materials"].add(tex)
+            world["alpha"].add(tex)
+            lines.append(f"usemtl {tex}\n")
+            current = tex
+        s = 3.0 * scale
+        h = s / 2
+        for dx, dz in ((h, 0.0), (0.0, h)):
+            lines.append("v %.3f %.3f %.3f\nv %.3f %.3f %.3f\nv %.3f %.3f %.3f\nv %.3f %.3f %.3f\n" % (
+                x - dx, y, z - dz, x + dx, y, z + dz, x + dx, y + s, z + dz, x - dx, y + s, z - dz))
+            lines.append(f"f {base}/1 {base + 1}/2 {base + 2}/3 {base + 3}/4\n")
+            base += 4
+    with open(path, "w") as f:
+        f.writelines(lines)
+
+
 def terrain(src, dst, objects=False):
     worlds = []
     for d, _, fs in os.walk(src):
@@ -801,7 +841,8 @@ def terrain(src, dst, objects=False):
         gd = int((ext["mMapMaxZUnits"] - ext["mMapMinZUnits"]) / cell) + 1
         hmap = [[None] * gw for _ in range(gd)]
         objinfo = _world_objects(wdir, src) if objects else None
-        world_state = {"materials": set()}
+        world_state = {"materials": set(), "alpha": set()}
+        patches = _veggie_patches(wdir) if objects else {}
         model_cache = {}
         for fd in fields:
             tq, td = files.get(fd["name"] + ".tqt"), files.get(fd["name"] + ".tdt")
@@ -858,6 +899,9 @@ def terrain(src, dst, objects=False):
                     if placed:
                         _write_objects(os.path.join(out, fd["name"] + "_objects.obj"), placed,
                                        world_state, objinfo[2], model_cache, out, Image)
+                    if inst["veg"] and patches:
+                        _write_veggies(os.path.join(out, fd["name"] + "_veggies.obj"), inst["veg"],
+                                       patches, world_state)
             total += 1
         if objects and objinfo and world_state["materials"]:
             texfiles = {}
@@ -867,7 +911,8 @@ def terrain(src, dst, objects=False):
                         texfiles.setdefault(f.lower()[:-4], os.path.join(d, f))
             with open(os.path.join(out, "objects.mtl"), "w") as m:
                 for t in sorted(world_state["materials"]):
-                    m.write(f"newmtl {t}\nKd 1 1 1\nmap_Kd tex_{t}.png\n\n")
+                    m.write(f"newmtl {t}\nKd 1 1 1\nmap_Kd tex_{t}.png\n")
+                    m.write(f"map_d tex_{t}.png\n\n" if t in world_state["alpha"] else "\n")
                     p = texfiles.get(t.lower())
                     if p and Image:
                         _, _, dds = bog_info(open(p, "rb").read())

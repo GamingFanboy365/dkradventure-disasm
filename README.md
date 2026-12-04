@@ -166,5 +166,5 @@ Names are applied in this priority order:
   XbSymbolDatabase has a signature.
 - Assets (`tools/assets.py`): textures, both model formats, skinned
   characters with animations (glTF), sound banks (WAV), terrain with placed
-  objects (OBJ, heightmaps), collision meshes, convex hulls and sprite
-  atlases are done; still open: vegetation billboards.
+  objects and vegetation (OBJ, heightmaps), collision meshes, convex hulls
+  and sprite atlases are done.
