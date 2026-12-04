@@ -676,6 +676,13 @@ class Disassembler:
         self.funcs = {f for f in self.funcs if f in on_path}
         del on_path
         self.drop_fallthrough_starts()
+        # a "function" that is a lone int3 is alignment padding some pointer or
+        # sweep happened to land on (named entries are kept)
+        pad = [f for f in self.funcs if self.insns[f][1] == "int3"
+               and f not in self.user_names and f not in self.lib_names]
+        for f in pad:
+            self.funcs.discard(f)
+            del self.insns[f]
         self.find_strings()
         self.sorted_insns = sorted(self.insns)
         self.sorted_funcs = sorted(self.funcs)

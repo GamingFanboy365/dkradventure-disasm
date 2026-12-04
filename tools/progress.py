@@ -38,6 +38,13 @@ def tier(name):
     return "named"
 
 
+# names generated from a trivial body (see README); they count as named
+MECHANICAL = re.compile(r"^(nullsub|ReturnThis|ReturnZero|ReturnOne|ReturnTrue|ReturnFalse|"
+                        r"GetMember(Ptr|Float|Byte|Word)?[0-9A-F]+|SetMember(Byte|Float)?[0-9A-F]+|"
+                        r"ClearMember[0-9A-F]+|CtorZero[48]|CtorFromArg|CopyMember0ToArg|"
+                        r"GetElementPtr[0-9A-F]+|GetDwordElementPtr|GetGlobal_\w+|ClearGlobal_\w+|"
+                        r"SetGlobalToThis_\w+)_[0-9A-F]{8}$")
+
 LABEL = re.compile(r"^(?:glabel )?([A-Za-z_][A-Za-z0-9_]*):?$")
 
 
@@ -158,6 +165,13 @@ def main():
             n, c, comp = pcts(ex, tot)
             out.append(f"| **Code that runs** (seen in xemu) | — | {n:.2f}% | {c:.2f}% | **{comp:.2f}%** "
                        f"| {ex['count_named']:,} / {ex['count']:,} |")
+    mech = [f for f in funcs if MECHANICAL.match(f["name"])]
+    mech_bytes = sum(int(f["size"]) for f in mech)
+    all_bytes = sum(int(f["size"]) for f in funcs)
+    out.append("")
+    out.append(f"Of the named functions, {len(mech):,} ({mech_bytes / all_bytes * 100:.2f}% of all code) are "
+               "trivial stubs and accessors with mechanical names that only describe the body "
+               "(`nullsub_`, `ReturnZero_`, `GetMember10_`, `SetMember4_`, `CtorZero8_`, ...).")
     out.append("")
     out.append("*Code that runs* = functions observed executing in xemu "
                "(`config/coverage.txt`, from `tools/coverage.py`). ")
