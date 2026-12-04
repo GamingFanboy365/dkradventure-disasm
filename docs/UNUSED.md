@@ -975,6 +975,21 @@ multi-platform.
   `SetFogColour`); `NServer_LoadTweakFile`, which reads a tweak-variable
   file for the network tweak server; and `LoadAllInventoryItemModels` /
   `ReleaseAllInventoryItemModels` for the three on-foot items.
+- **On-foot damage.** `cObjectCharacter::ApplyDamage` subtracts a scaled
+  amount from a character's health (+0x68, the value the on-foot HUD health
+  bar reads) and clamps it at 0. Nothing calls it: on foot, the player can't
+  be hurt.
+- **More leftovers with no callers:**
+  - `Dyne1::cCar::GetGroundSlipFactor`: a 0..1 slip intensity from the wheel
+    slip, sideways speed and a third car value, only with wheels on the
+    ground; it looks like a source for skid or rumble effects.
+  - `cObjectLists::DumpObjectsWithoutGridEntry`: a debug dump of every
+    object missing from the world grid, a variant of the object-manager dump
+    action.
+  - `cTrigger::SetFlag4` / `SetFlag8`: setters for trigger flag bits 2 and
+    3, which no code ever tests.
+  - `cCerebellum::SetSteerDirection`: the AI's "steer in a direction" mode;
+    see the steering bug in [GAME.md](GAME.md#bugs-found-in-the-code).
 - **Impostors (billboards of distant models).** The Odeon renderer has a
   complete impostor system: `cImpostorManager` keeps a set of render-target
   slots, ranks impostors by priority each frame, renders a model into its

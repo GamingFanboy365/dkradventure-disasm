@@ -129,6 +129,11 @@ engine and data is left over from a different Climax project; see
 - **Music file name ignored.** `cSoundObjectStream::Load` replaces the file
   name the script asked for with `d:\Sound\music\ddkr2.wma` (see
   [UNUSED.md](UNUSED.md)).
+- **AI direction steering uses x twice.** In direction mode,
+  `cCerebellum::UpdateSteering` builds the heading as (x, 0, x) from the
+  stored direction (+0x74), instead of (x, 0, z). The z value (+0x7C) is only
+  added once as a bias and then cleared. Nothing in the demo calls
+  `SetSteerDirection`, so the AI never uses this mode.
 - **Time of day frozen.** `cGameTimeManager::Update` sets the clock to 14.0
   every frame, so the start times and day cycle the level scripts ask for
   never happen (see
