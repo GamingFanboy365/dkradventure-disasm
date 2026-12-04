@@ -7292,3 +7292,17 @@
 001C06A0 Slag__cDerivedHeapInterface__PopHeap func  # runs the pop callbacks, makes the previous heap current again and frees the popped heap (Heap_ReleaseAll + delete); vfunc_02 and Heap_dtor
 001C0740 Slag__cDerivedHeapInterface__Init func  # (heap): stores the heap and creates the interface's mutex (+0x1BC) inside it
 001C0C80 Heap_ctor_FromParent func  # (parent, size, ...): Heap_InitFromParent plus the embedded cDerivedHeapInterface (+0x28); no caller
+00331778 g_CollisionPoints  # 256 collision points of 0x4C bytes (+0 position, +0x28/+0x2C material data, +0x40/+0x44 the two collidables, +0x48 number of points in the group that starts here); +4 capacity. Filled by the detectors, read by the response functors
+001C3F20 CollisionPoints__ctor func  # allocates the 256 0x4C-byte points, marks both collidable slots 0xDEADBEEF and zeroes the group counts
+00039710 CollisionGroup__GetOwner func  # (0 or 1): the object owning collidable 0 or 1 of the group's first point (+0x40/+0x44 -> +8)
+00039730 CollisionGroup__GetCount func  # number of points in the group (+0x48 of its first point)
+00039740 CollisionGroup__GetPoint func  # (i): address of the group's i-th point
+001C6AE0 CollisionPoints_Get func  # (index): address of a point in g_CollisionPoints
+001C6AB0 CollisionGroup__Reset func  # group index and next index 0, count of the first point 0
+001C6B00 CollisionGroup__Reset_2 func  # identical copy of CollisionGroup__Reset
+001C6B30 CollisionGroup__Next func  # moves the group index past the current group when it is not empty
+001C2EA0 CollisionGroup__Close func  # moves past the current group and starts an empty one after it
+001C3E70 CollisionGroup__AddPoint func  # (collidable a, collidable b): appends a point to g_CollisionPoints, closing the current group first when its pair differs; fails when the pool is full. Every sphere detector
+001C2E00 CollisionGroup__SwapSides func  # swaps the two collidables and the two contact positions of every point in the group, so the responder sees them in its own order
+001C5380 CollisionResponse_DispatchAll func  # (probable) for each group: looks the responder up in the type x type table (the object at 00331788, 8-byte entries: functor, swap flag), swaps the sides if asked and calls it; returns the number of points handled
+001C4050 CollisionResponse_DispatchGroup func  # (probable) the same for a single group; false when no responder is registered for the pair. No caller
