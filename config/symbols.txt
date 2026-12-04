@@ -5359,7 +5359,7 @@
 0005D4C0 MetallicaFX__cAnimalReins__SetHandPoint func  # (position, weight, index); called from cObjectAgentLocal__UpdateReins
 0005D0B0 MetallicaFX__cRope__ResetNodeMasses func
 00060990 MetallicaFX__cRope__SolveConstraints func  # iteration count from the IK singleton
-000686E0 MetallicaFX__cRope__IntegrateNode func
+000686E0 MetallicaFX__cVerletSystem__IntegrateNode func  # shared by the reins rope and the physics-particle clusters; 0x28 bytes per node
 0006B1E0 MetallicaFX__cBeamManager__DestroyBeam func
 000702A0 MetallicaFX__cBeamManager__FindType func  # by hashed name; 0x40 bytes per beam type
 00069120 MetallicaFX__cBeamManager__FindTypeByName func  # (C string)
@@ -5414,3 +5414,22 @@
 00151F50 Font__cKerningTable__Free func  # 191 rows
 001799E0 DynamicCreateManager__CreateObject func  # (class name, ...): looks the class up and calls its factory
 000DDA30 Wittgenstein__cPathNode__CanReach func  # (node, depth): recursive search through the links
+0002B7F0 LowerBound16_ByKey func  # binary search over 16-byte entries keyed by their first dword
+000D38B0 Wittgenstein__cExecutableContainer__FindBehaviour func  # (id): recursive through nested containers
+00141BE0 Crayon_ResetRenderState func  # default render states, called at the start of each state's frame
+00153020 Font__cFont__Unload func
+000BBE80 cObjectWheel__UpdateMotion func  # (dt), per wheel from cObjectVehicle__ExecuteMove: follows the body while attached (+0x278); can break off with a random spin, then flies freely
+000C21F0 cObjectWheel__SetTransformFromVehicle func  # body transform times the wheel's local offset and steering/spin rotation
+000D1010 Dyne1_CarParams_Assign func  # member-wise copy of the whole handling block
+000D0100 Dyne1_BodyParams_Assign func  # the first 0x54 bytes (body part)
+00062380 MetallicaFX__cPhysicsParticles__Spawn func  # (position, direction, type): picks a random cluster and spawns one piece scaled by +8
+00062410 MetallicaFX__cPhysicsParticles__Update func  # every cluster; called from cWorldEffectManager__Update
+00064150 MetallicaFX__cPhysicsParticles__Destroy func  # called from DestroyGameWorldManagers
+0005FCB0 MetallicaFX__cVerletCluster__SpawnPiece func  # four nodes per piece, with an initial velocity
+00060630 MetallicaFX__cVerletCluster__Update func  # reset masses, integrate, collide with the ground, then rebuild the bounds and the quads
+00060210 MetallicaFX__cVerletCluster__CollideWithGround func  # one cEnvironment__ProbeSurface per live node
+000601D0 MetallicaFX__cVerletCluster__Integrate func
+0005CE20 MetallicaFX__cVerletCluster__ResetNodeMasses func
+00060960 MetallicaFX__cRope__Integrate func  # unreferenced; inlined in cRope::Update
+00051B60 cWorldEffectManager__SpawnDebris func  # called from cObjectProjectile__SpawnImpactEffects
+000BEAB0 cObjectVehicle__SpawnDebris func  # called from the vehicle effects update
