@@ -2272,3 +2272,43 @@
 0010F2C0 cPooledList__EraseRange_6 func  # trigger lists
 0002A040 cPooledIntList__AllocNode_2 func
 000D8A00 cPooledIntList__AllocNode_3 func
+00021740 cMatrix33__MultiplyInPlace func  # (m): this = this * m
+00123630 cMatrix33__SetRotationAxis func  # (axis, angle): rotation about an arbitrary unit axis (FastSin / FastCos)
+00058EB0 Vector4_Lerp func  # (out, a, b, t)
+00088950 cGameWorldViewport__GetHUD func  # +0xfc; every Lua HUD call starts here
+00136060 cString__AppendPath func  # (part): replaces the text if the part starts with a slash, otherwise joins the two with a separator (profiler scope names)
+00138ED0 Crayon__cTexture__SetWrapModes func  # (u, v) -> +0xc / +0x10; used after loading model, terrain and skid-mark textures
+00177720 Oats__cXMLElement__SetAttribute func  # (name, value): replaces the value or appends a new cXMLAttribute
+00175A70 Oats__cXMLDocument__SetError func  # (esi = document, eax = error id): error flag, id and the message from the table at 0x324218
+001BA060 Savage__cSavageRenderer__SetShaderSet func  # +0x2a0
+00202770 BoundingBox_Contains func  # (outer, inner): inner lies fully inside outer
+000823F0 cRect__ContainsPoint func  # (x pointer, y pointer); the width and height may be negative
+001319A0 Unicode_ToUpper func  # (code point): upper case for a-z, Latin-1 and Latin Extended-A small letters (lua_string_upper, font renderer)
+00131C00 Mem_FillPattern func  # (dest, 32-bit pattern, bytes): fills memory with a repeating four-byte pattern (heap debug fill)
+00132AE0 Utf8_SequenceLength func  # (pointer): number of bytes in the character, from the lead byte
+00146610 TextParser_ReadVector3 func  # (cursor, out): three tokens through atof; 0 if the text ends first
+00189B70 Plancake__cDrawState__DrawGradientQuad func  # (x, y, w, h, four corner colours): alpha scaled by the state's +0x10
+00189DF0 Plancake__cDrawState__SetFontColour func  # (r, g, b, a, alpha scale): both colours of g_pFontRenderer, alpha times the state's +0x10
+001C0F00 Heap_InitMain func  # first operator new: takes 0x3000000 bytes (48 MB) from the process heap and builds the main heap in it
+00331770 g_MainHeapInitialised  # set by Heap_InitMain
+001C8270 Path_StripExtension func  # (cString): truncates at the last dot unless a slash or backslash comes first
+001E3510 TweakVar_Unregister func  # (name): creates the tweak system on first use, then removes the variable
+001E5370 TweakSystem__RemoveVar func  # (path): deletes the node's value (+0x2c) and prunes empty groups
+001E5180 TweakSystem__FindNode func  # (path): walks the path parts down from the root (+0x360)
+001E5200 TweakSystem__PruneEmptyNodes func  # (path): deletes childless nodes upwards, stopping at the root
+003320D0 g_pTweakSystem  # BlimeyTweakSystem TweakVar, 0x398 bytes, created on demand
+00021BA0 cBoundingBox__GetCentre func  # (out): (min + max) * 0.5
+00025D70 cMatrix33__Copy func  # copies nine floats
+00040130 Debug_DrawLine func  # (a, b, colour): forwards to g_pDebugLines when g_pDebugConfig +0x16 is set; no caller
+00115B50 Net__cInputPacket__ReadU32 func  # four bytes through ReadBytes
+00147F20 Dyne_AllocContact func  # (body a, body b): next 0x7c-byte contact from the pool at 0x323BC8; 0 when the frame's limit (0x323BCC) is reached
+00323BC8 g_ContactPool  # 0x7c-byte contacts; +4 limit, +8 free count, +0xc next index
+00331110 g_ContactCount  # contacts taken this step (Dyne_AllocContact)
+001C0A70 Heap_dtor func  # pops child heaps, closes the handle at +0x1e4, restores the base vtables and releases every block
+001C0060 Heap_ReleaseAll func  # runs the shutdown callbacks (+0x18), reports each remaining block to the leak callbacks (+0x1c), then frees the blocks
+0017F8B0 Oats__cStringMap__Find func  # (out iterator, key): StringHash31 modulo the bucket count, then StrCompare along the bucket's list
+0017F6C0 Oats__cStringMap__Clear func  # unlinks every node, destroys its key string and returns it to the pool at +0x14
+0017FB50 Oats__cPointerMap__Clear func  # the same for a map without string keys
+0017F160 Oats__cHashMapIterator__Next func  # next node, moving on to the next non-empty bucket
+000853C0 cPooledList__AllocNode32 func  # (value): free node with a 32-byte payload copy (session manager lists)
+00117370 cPooledIntList__AllocNode_4 func  # identical to cPooledIntList__AllocNode (sigslot connection lists)
