@@ -23,14 +23,14 @@ Adventure**, a GameCube Diddy Kong Racing sequel that was never made.
 ## Progress
 
 <!-- progress:start -->
-**Overall completion: 98.14%** `████████████████████`
+**Overall completion: 98.22%** `████████████████████`
 
 | Area | Classified | Named | Class known | Completion | Functions named |
 |---|---|---|---|---|---|
-| Game code (.text) | 99.87% | 98.02% | 0.23% | **98.13%** | 22,028 / 24,075 |
-| XDK libraries | 99.15% | 98.19% | 0.00% | **98.19%** | 3,386 / 4,010 |
-| **All code** | 99.70% | 98.04% | 0.19% | **98.14%** | 25,414 / 28,085 |
-| **Code that runs** (seen in xemu) | — | 99.73% | 0.15% | **99.81%** | 5,478 / 5,641 |
+| Game code (.text) | 99.87% | 98.14% | 0.15% | **98.21%** | 22,174 / 24,075 |
+| XDK libraries | 99.15% | 98.26% | 0.00% | **98.26%** | 3,416 / 4,010 |
+| **All code** | 99.70% | 98.16% | 0.13% | **98.22%** | 25,590 / 28,085 |
+| **Code that runs** (seen in xemu) | — | 99.99% | 0.01% | **99.99%** | 5,635 / 5,641 |
 
 Of the named functions, 5,048 (2.92% of all code) are trivial stubs and accessors with mechanical names that only describe the body (`nullsub_`, `ReturnZero_`, `GetMember10_`, `SetMember4_`, `CtorZero8_`, `JmpTo_`, ...).
 
@@ -157,10 +157,11 @@ Names are applied in this priority order:
 
 ## Next steps
 
-- What is left unnamed is about 4,000 functions (around 107 KB), mostly small
-  helpers in game code without strings or named callers, and about 430
-  `Class__method_*` / `Class__vfunc_*` functions whose class is known but
-  not their purpose. `config/coverage.txt` shows which of them actually run.
+- What is left is about 2,300 unnamed functions and 200 `Class__method_*` /
+  `Class__vfunc_*` placeholders, almost all small helpers that nothing calls
+  (out-of-line copies of inlined code). Of the code seen running in xemu
+  (`config/coverage.txt`), only six small placeholders remain: setters whose
+  fields nothing reads.
 - Lua 5.0 core (`0x157000`-`0x172000`): almost fully named; a few dozen
   small `lcode.c`/`lgc.c`/`ltable.c` internals remain.
 - XDK internals (D3D, DirectSound, XGraphics, WMA decoder, XNet) are named

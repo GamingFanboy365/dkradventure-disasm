@@ -129,3 +129,7 @@ engine and data is left over from a different Climax project; see
 - **Music file name ignored.** `cSoundObjectStream::Load` replaces the file
   name the script asked for with `d:\Sound\music\ddkr2.wma` (see
   [UNUSED.md](UNUSED.md)).
+- **Time of day frozen.** `cGameTimeManager::Update` sets the clock to 14.0
+  every frame, so the start times and day cycle the level scripts ask for
+  never happen (see
+  [UNUSED.md](UNUSED.md#the-day-cycle-is-switched-off)).

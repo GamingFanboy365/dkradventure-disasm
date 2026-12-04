@@ -508,6 +508,20 @@ seven patches are never used: `brown-shrub_8bit`, `grass-clump_8bit`,
 four plant textures are on the disc in both worlds' `Textures/` folders.
 NRhino's second patch is the same palm at full brightness.
 
+### The day cycle is switched off
+Both level scripts set up a moving clock: `SRhinoScript.lua` calls
+`Game.SetGameTime(06.30)` ("Level starts at 06:30"), `Game.SetTimeCycle(1)`
+("Time does indeed pass") and `Game.SetTimeUpdateRate(10)`; NRhino starts at
+09.30 with rate 2 (its comment still says 10). The engine has the pieces for
+a day: `SunLight` maps the time between its sunrise and sunset hours (4.0 and
+20.0) onto the sun's arc, and the shared `Pause.UntilGameTime` /
+`Pause.WaitGT` script helpers wait for clock times. But in this build
+`cGameTimeManager::Update`, called every frame, is a single instruction that
+stores 14.0 into the clock (the constructor sets 12.0). Whatever the script
+sets is overwritten on the next frame, so both levels are always at 14:00
+and the time-cycle flag and update rate have no effect. Note also that the
+scripts write times as decimal hours, so `06.30` is really 06:18.
+
 ### Files in older formats that nothing loads
 Three file types are exports from an earlier pipeline that the executable
 no longer reads (details in [FORMATS.md](FORMATS.md#older-exports-nothing-loads-bum-shm-params)):
