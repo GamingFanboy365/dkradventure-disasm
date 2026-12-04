@@ -5116,8 +5116,8 @@
 00122EE0 cPolynomial__Solve func  # any degree: finds a root, divides it out and repeats
 0011EE60 OrientedBox_DistanceToPoint func  # 0 when the point is inside
 0011E700 Abacus__cMatrixMN__GaussEliminate func  # full pivoting, with row and column permutation arrays
-00120140 cMatrix33__Orthonormalise func  # iterative; used to clean up accumulated rotation matrices
-00123400 cMatrix33__GetOrthonormalised func  # (out): copy, then Orthonormalise
+00120140 cMatrix33__Invert func  # in place: Gauss-Jordan elimination with partial pivoting against an identity matrix (was named Orthonormalise)
+00123400 cMatrix33__GetInverse func  # (out): copy, then cMatrix33__Invert; used for the inverse inertia tensor and the free camera
 00140AF0 Crayon__cTexture__InitFromSurface func  # builds a D3D texture header around an existing surface (XGSetTextureHeader, D3DResource_Register)
 000CB750 cVehicleWeaponSet__Init func  # (spawn description): clears the slots and looks each named weapon up in the weapon database
 00132660 Utf8_FormatDouble func  # called from Utf8_FormatArgument; writes 'NaN' for not-a-number
@@ -12800,7 +12800,7 @@
 000BB5F0 cObjectVehicle__PivotLinkedWheelBone func  # was cObjectVehicle__method_000BB5F0; (bone, angle): rotation X by (angle - bone offset +0x54) * scale +0x58 and the base angle +0x5C, so a linkage bone follows the angle returned by cObjectVehicle__PivotWheelBoneBySuspension / SteerTiltedWheelBone; cObjectVehicle__UpdateWheelBones (probable)
 00147AA0 Dyne1__cBody__ComputeImpulseMagnitude func  # was Dyne1__cBody__method_00147AA0; (offset r, normal n, value): denominator = invMass (+0x11C) + n . ((invInertia (+0x168) (r x n)) x r); returns value / denominator, 0 when it is below epsilon; scalar form of Dyne1__cBody__ComputeImpulseMatrix; Dyne1__cBody__ResolveContacts (probable)
 00146DC0 Dyne1__cBody__SetProperties func  # was Dyne1__cBody__method_00146DC0; (body description): mass +0x3C -> +0x118 and 1/mass +0x11C, inertia tensor (Dyne1__cBody__SetInertiaTensor), two friction/restitution vectors +0x198/+0x18C with an isotropy flag +0x1A4, then +0x1B0/+0x1AC/+0x1DC/+0x1E0/+0x1F8; called by Dyne1__cBody__ctor, Dyne1__cCar__Configure, cObjectWeapon/cObjectWheel ctors, cObjectProjectile__Init, Terrain__cTerrainDynamicInstance__Setup (probable)
-00145180 Dyne1__cBody__SetInertiaTensor func  # was Dyne1__cBody__method_00145180; (3x3): stores the body inertia tensor at +0x120 and its inverse at +0x144 (cMatrix33__GetOrthonormalised, whose body is a Gauss-Jordan inverse); only Dyne1__cBody__SetProperties
+00145180 Dyne1__cBody__SetInertiaTensor func  # was Dyne1__cBody__method_00145180; (3x3): stores the body inertia tensor at +0x120 and its inverse at +0x144 (cMatrix33__GetInverse); only Dyne1__cBody__SetProperties
 00147010 Dyne1__cBody__SetMomenta func  # was Dyne1__cBody__method_00147010; (linear, angular): stores the momenta (+0x1C/+0x28) and derives linear velocity = momentum * invMass (+0x68), angular velocity = world inverse inertia (+0x168) * angular momentum (+0x74) and speed (+0x80); Dyne1__cBody__SetState, cObjectVehicle__ExecuteMove
 00146F50 Dyne1__cBody__SetPositionOrientation func  # was Dyne1__cBody__method_00146F50; (position, quaternion): +0x10 position, +0x34 quaternion, +0x44 matrix (cMatrix33__SetFromQuaternion), Dyne1__cBody__UpdateWorldInertia, then angular velocity (+0x74) from the angular momentum; Dyne1__cBody__SetState, VehiclePool_InitVehicle
 00146EC0 Dyne1__cBody__UpdateWorldInertia func  # was Dyne1__cBody__method_00146EC0; world inverse inertia (+0x168) = R (+0x44) * body inverse inertia (+0x144) * R^T (cMatrix33__GetTransposed, two cMatrix33__Multiply); Dyne1__cBody__Integrate, Reset, SetPositionOrientation
@@ -18169,3 +18169,4 @@
 002CFF60 GetMemberByteA1_002CFF60 func  # mechanical: returns the byte at this+0xA1
 002CFF67 GetMemberPtrA4_002CFF67 func  # mechanical: returns this+0xA4
 002D309E GetGlobal_dat_00332B2C_002D309E func  # mechanical: returns dat_00332B2C
+001F9FC0 Odeon__cImpostorManager__CreateSlotImages func  # for each of the +4 atlas slots (12-byte records at +8): new cImpostorImage (0x25C) and a CreateImpostorTexture of the slot's size (+0x25C table, 8 bytes each); auto-named as a cImpostorImage factory before; no direct callers (probable)

@@ -908,6 +908,13 @@ multi-platform.
 - **Streamed sound banks.** `StreamBankList` would load a list of streamed
   sound banks, but its constructor is never called and the
   `StreamBanks.xml` it expects is not on the disc.
+- **Impostors (billboards of distant models).** The Odeon renderer has a
+  complete impostor system: `cImpostorManager` keeps a set of render-target
+  slots, ranks impostors by priority each frame, renders a model into its
+  slot and draws the slot as a camera-facing sprite. Both model formats have
+  an impostor wrapper (`cB1ModelImpostor`, `cB1AnimModelImpostor`,
+  `cPinguImpostor`). Nothing constructs the manager or any of the wrappers,
+  and none of this code ran in xemu.
 
 ### Init placeholders (`/Init/`, in every archive)
 `DebugPage`, `missing.bog` / `Missing.rom` / `Missing.pingu` (shown when an
