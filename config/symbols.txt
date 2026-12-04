@@ -1869,3 +1869,16 @@
 00132E30 cList__InsertBefore func  # (position node or 0 = append at the end, new node)
 0013F940 cVertexBuffer__Lock func  # (offset, size, out pointer, flags, already locked): pointer into the vertex buffer data
 00131DF0 StrCopyN func  # (dest, src, max): copies at most max characters and terminates
+001331B0 cString__CharPointer func  # (character index, negative = from the end): pointer to that UTF-8 character
+001519F0 ParseFloatPair func  # (text, out[2]): two numbers from the tokeniser, 0 if either is missing
+001A1C30 Plancake__cProperty__IsNamed func  # (name, case-sensitive): compares with the property's name at +8 (every SetProperty)
+00021F80 VectorDestructorIterator func  # MSVC `vector destructor iterator': fn(ecx = element) for n elements, last to first
+001D2040 cMutex__ctor func  # CreateMutexA(NULL, FALSE, NULL)
+000E9790 cSoundParams__ctor func  # defaults: volume 1, pitch 1, minimum distance 8, maximum distance 100
+00134140 Utf8_IsNumber func  # (text): only digits, spaces and '.'
+00140590 cPushBufferWriter__End func  # writes the closing no-op command and calls D3DDevice_EndPush (fonts, sprites, debug lines)
+00140640 cVertexHeap__Free func  # (block): unlinks an allocated block and returns its size to the heap (model data and terrain renderer destructors)
+0011BBE0 Abacus__cBinCurve1D__SetRange func  # (min, max): bin width and its inverse from the bin count
+0011ED00 Abacus__cBinCurve1D__Init func  # (bin count, ...): allocates the bins, then sets the range
+0013C850 cRenderTargetStack__Push func  # (target): pushes it and makes it current (bloom, env-map back buffer, clipped display objects)
+0013C880 cRenderTargetStack__Pop func  # restores the previous render target
