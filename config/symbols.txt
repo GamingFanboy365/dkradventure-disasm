@@ -1754,8 +1754,8 @@
 0019FBA0 Plancake__cDSAspectModifier__SetProperty func  # (name, value): applies one changed property: mJustify, mModifier
 00062F60 MetallicaFX__cTrailManager__Serialise func  # 'Render Trails' switch + Trails list
 00054350 MetallicaFX__cFX_Manager__Serialise func  # 'Render Managed FX' switch + effect list
-00066D30 MetallicaFX__cTrailManager__dtor func  # removes the trail tweaks (serialiser mode 2) and frees the trail lists
-00066B60 MetallicaFX__cSmokeStackViewManager__dtor func  # removes the "Render Smoke Stacks" tweak (serialiser mode 2) and frees the views
+00066D30 MetallicaFX__cTrailManager__Shutdown func  # removes the trail tweaks (serialiser mode 2) and frees the trail lists
+00066B60 MetallicaFX__cSmokeStackViewManager__Shutdown func  # removes the "Render Smoke Stacks" tweak (serialiser mode 2) and frees the views
 00055F50 MetallicaFX__cFX_Manager__dtor func  # returns the live effects to the pool, removes the Effects tweak group (serialiser mode 2) and frees the storage
 00088B00 cHUDCarWeapons__LoadTextures func  # CarWeapons
 00077400 cStateGarageScreen__SetSpecsTitle func  # '%s Specifications'
@@ -5719,3 +5719,518 @@
 002C9089 XNetSaveConfigParams func  # XTLID 04:0043 (probable name)
 002C91B9 XNetConfig func  # XTLID 04:0044 (probable name); load, merge, save
 002C9223 XNetGetConfigStatus func  # XTLID 04:0045 (probable name)
+
+# --- Singleton instance pointers and their out-of-line accessors ---
+0032D1F8 g_pBassSystem  # Bass::cSystemBase instance (stored by its constructor)
+0032E348 g_pJobManager  # OddJob::cJobManager instance
+00330FA4 g_pHeapInterface  # cHeapInterface instance
+0032E6A0 g_AppStateId  # 1 LoadFrontEnd, 2 FrontEnd, 3 LoadGameWorld, 4 GameWorld, 5 UnloadGameWorld (set by each state's Activate)
+00023160 cSingleton_RenderTargetStack__GetInstance func  # returns g_pRenderTargetStack
+0013CFF0 cSingleton_RenderTargetStack__ctor func  # stores this in g_pRenderTargetStack
+0013D000 cSingleton_RenderTargetStack__dtor func  # clears g_pRenderTargetStack
+00023170 cSingleton_DeviceManager__GetInstance func  # returns g_pDeviceManager
+000462B0 cSingleton_DeviceManager__GetInstance_2 func  # returns g_pDeviceManager
+001E2450 cSingleton_DeviceManager__ctor func  # stores this in g_pDeviceManager
+001E2460 cSingleton_DeviceManager__dtor func  # clears g_pDeviceManager
+000231B0 cSingleton_DebugLines__GetInstance func  # returns g_pDebugLines
+001F7160 cSingleton_DebugLines__ctor func  # stores this in g_pDebugLines
+001F7170 cSingleton_DebugLines__dtor func  # clears g_pDebugLines
+000231C0 cSingleton_ExtensionPaths__GetInstance func  # returns g_pExtensionPaths
+00058650 cSingleton_ExtensionPaths__GetInstance_2 func  # returns g_pExtensionPaths
+0009C720 cSingleton_ExtensionPaths__ctor func  # stores this in g_pExtensionPaths
+0009C730 cSingleton_ExtensionPaths__dtor func  # clears g_pExtensionPaths
+00023240 cSingleton_FileSystemSuper__GetInstance func  # returns g_pFileSystemSuper
+001CEEC0 cSingleton_FileSystemSuper__ctor func  # stores this in g_pFileSystemSuper
+001CEED0 cSingleton_FileSystemSuper__dtor func  # clears g_pFileSystemSuper
+00023310 cSingleton_ObjectLists__GetInstance func  # returns g_pObjectLists
+000926A0 cSingleton_ObjectLists__GetInstance_2 func  # returns g_pObjectLists
+000A9FC0 cSingleton_ObjectLists__ctor func  # stores this in g_pObjectLists
+000A9FD0 cSingleton_ObjectLists__dtor func  # clears g_pObjectLists
+000233A0 cSingleton_EnvironmentDatabase__GetInstance func  # returns g_pEnvironmentDatabase
+00082E50 cSingleton_EnvironmentDatabase__ctor func  # stores this in g_pEnvironmentDatabase
+00082E60 cSingleton_EnvironmentDatabase__dtor func  # clears g_pEnvironmentDatabase
+00084330 cSingleton_EnvironmentDatabase__GetInstance_2 func  # returns g_pEnvironmentDatabase
+000233B0 cSingleton_Environment__GetInstance func  # returns g_pEnvironment
+000830B0 cSingleton_Environment__ctor func  # stores this in g_pEnvironment
+000830C0 cSingleton_Environment__dtor func  # clears g_pEnvironment
+00023520 cSingleton_PhysicsLoop__GetInstance func  # returns g_pPhysicsLoop
+000A2210 cSingleton_PhysicsLoop__ClearInstance func  # clears g_pPhysicsLoop
+000AA070 cSingleton_PhysicsLoop__ctor func  # stores this in g_pPhysicsLoop
+000AA080 cSingleton_PhysicsLoop__dtor func  # clears g_pPhysicsLoop
+000235C0 cSingleton_CharacterDatabase__ctor func  # stores this in g_pCharacterDatabase
+000235D0 cSingleton_CharacterDatabase__dtor func  # clears g_pCharacterDatabase
+000235E0 cSingleton_CharacterDatabase__GetInstance func  # returns g_pCharacterDatabase
+00023630 cSingleton_MouseTrap__GetInstance func  # returns g_pMouseTrap
+0004FD90 cSingleton_MouseTrap__ctor func  # stores this in g_pMouseTrap
+0004FDA0 cSingleton_MouseTrap__dtor func  # clears g_pMouseTrap
+00092720 cSingleton_MouseTrap__GetInstance_2 func  # returns g_pMouseTrap
+00023650 cSingleton_CameraNodeManager__ctor func  # stores this in g_pCameraNodeManager
+00023660 cSingleton_CameraNodeManager__dtor func  # clears g_pCameraNodeManager
+000927B0 cSingleton_CameraNodeManager__GetInstance func  # returns g_pCameraNodeManager
+00023670 cSingleton_IKManager__GetInstance func  # returns g_pIKManager
+000462C0 cSingleton_IKManager__ctor func  # stores this in g_pIKManager
+000462D0 cSingleton_IKManager__dtor func  # clears g_pIKManager
+00023680 cSingleton_WeaponManager__GetInstance func  # returns g_pWeaponManager
+000F4250 cSingleton_WeaponManager__ctor func  # stores this in g_pWeaponManager
+000F4260 cSingleton_WeaponManager__dtor func  # clears g_pWeaponManager
+00023690 cSingleton_ChavManager__GetInstance func  # returns g_pChavManager
+00058B00 cSingleton_ChavManager__ctor func  # stores this in g_pChavManager
+00058B10 cSingleton_ChavManager__dtor func  # clears g_pChavManager
+000236A0 cSingleton_IkSingleton__GetInstance func  # returns g_pIkSingleton
+0004FCB0 cSingleton_IkSingleton__ctor func  # stores this in g_pIkSingleton
+0004FCC0 cSingleton_IkSingleton__dtor func  # clears g_pIkSingleton
+000236C0 cSingleton_IkProfile__GetInstance func  # returns g_pIkProfile
+0003E1B0 cSingleton_IkProfile__ClearInstance func  # clears g_pIkProfile
+000462F0 cSingleton_IkProfile__ctor func  # stores this in g_pIkProfile
+00046300 cSingleton_IkProfile__dtor func  # clears g_pIkProfile
+000236D0 cSingleton_DecalManager__GetInstance func  # returns g_pDecalManager
+00070F20 cSingleton_DecalManager__ctor func  # stores this in g_pDecalManager
+00070F30 cSingleton_DecalManager__dtor func  # clears g_pDecalManager
+000236E0 cSingleton_GameWorldResources__GetInstance func  # returns g_pGameWorldResources
+00083190 cSingleton_GameWorldResources__ctor func  # stores this in g_pGameWorldResources
+000831A0 cSingleton_GameWorldResources__dtor func  # clears g_pGameWorldResources
+000256D0 cSingleton_BassSystem__GetInstance func  # returns g_pBassSystem
+00125C40 cSingleton_BassSystem__ClearInstance func  # clears g_pBassSystem
+00126410 cSingleton_BassSystem__ctor func  # stores this in g_pBassSystem
+00126420 cSingleton_BassSystem__dtor func  # clears g_pBassSystem
+00126430 cSingleton_BassSystem__GetInstance_2 func  # returns g_pBassSystem
+000258C0 cSingleton_MemProfiler__GetInstance func  # returns g_pMemProfiler
+000937B0 cSingleton_MemProfiler__GetInstance_2 func  # returns g_pMemProfiler
+001F7180 cSingleton_MemProfiler__ctor func  # stores this in g_pMemProfiler
+001F7190 cSingleton_MemProfiler__dtor func  # clears g_pMemProfiler
+000258D0 cSingleton_DebugConfig__GetInstance func  # returns g_pDebugConfig
+00028CC0 cSingleton_DebugConfig__GetInstance_2 func  # returns g_pDebugConfig
+0009C760 cSingleton_DebugConfig__ctor func  # stores this in g_pDebugConfig
+0009C770 cSingleton_DebugConfig__dtor func  # clears g_pDebugConfig
+000258E0 cSingleton_AppResources__GetInstance func  # returns g_pAppResources
+00028CB0 cSingleton_AppResources__GetInstance_2 func  # returns g_pAppResources
+0009B9C0 cSingleton_AppResources__ctor func  # stores this in g_pAppResources
+0009B9D0 cSingleton_AppResources__dtor func  # clears g_pAppResources
+000258F0 cSingleton_PlayerProfile__GetInstance func  # returns g_pPlayerProfile
+00028CD0 cSingleton_PlayerProfile__GetInstance_2 func  # returns g_pPlayerProfile
+0009C7B0 cSingleton_PlayerProfile__ctor func  # stores this in g_pPlayerProfile
+0009C7C0 cSingleton_PlayerProfile__dtor func  # clears g_pPlayerProfile
+00025900 cSingleton_Landscape__GetInstance func  # returns g_pLandscape
+00104290 cSingleton_Landscape__ctor func  # stores this in g_pLandscape
+001042A0 cSingleton_Landscape__dtor func  # clears g_pLandscape
+00038CA0 cSingleton_LightManager__GetInstance func  # returns g_pLightManager
+00082A70 cSingleton_LightManager__GetInstance_2 func  # returns g_pLightManager
+00083AC0 cSingleton_LightManager__ctor func  # stores this in g_pLightManager
+00083AD0 cSingleton_LightManager__dtor func  # clears g_pLightManager
+00038CD0 cSingleton_MessageHandler__GetInstance func  # returns g_pMessageHandler
+00088BB0 cSingleton_MessageHandler__ClearInstance func  # clears g_pMessageHandler
+00092680 cSingleton_MessageHandler__ctor func  # stores this in g_pMessageHandler
+00092690 cSingleton_MessageHandler__dtor func  # clears g_pMessageHandler
+00038CE0 cSingleton_GameWorldViewportManager__GetInstance func  # returns g_pGameWorldViewportManager
+00083290 cSingleton_GameWorldViewportManager__ctor func  # stores this in g_pGameWorldViewportManager
+000832B0 cSingleton_GameWorldViewportManager__dtor func  # clears g_pGameWorldViewportManager
+00038D40 cSingleton_FX_Manager__GetInstance func  # returns g_pFX_Manager
+000588E0 cSingleton_FX_Manager__ctor func  # stores this in g_pFX_Manager
+000588F0 cSingleton_FX_Manager__dtor func  # clears g_pFX_Manager
+00046310 cSingleton_WahooManager__GetInstance func  # returns g_pWahooManager
+000830F0 cSingleton_WahooManager__GetInstance_2 func  # returns g_pWahooManager
+0010D9F0 cSingleton_WahooManager__ctor func  # stores this in g_pWahooManager
+0010DA00 cSingleton_WahooManager__dtor func  # clears g_pWahooManager
+0004FC60 cSingleton_RSManager__GetInstance func  # returns g_pRSManager
+0004FC70 cSingleton_SpriteRenderer__GetInstance func  # returns g_pSpriteRenderer
+0004FC80 cSingleton_SpriteRenderer__GetInstance_2 func  # returns g_pSpriteRenderer
+00157CC0 cSingleton_SpriteRenderer__ctor func  # stores this in g_pSpriteRenderer
+00157CD0 cSingleton_SpriteRenderer__dtor func  # clears g_pSpriteRenderer
+0004FCD0 cSingleton_ParticleSystemLibrary__GetInstance func  # returns g_pParticleSystemLibrary
+001B6510 cSingleton_ParticleSystemLibrary__ctor func  # stores this in g_pParticleSystemLibrary
+001B6520 cSingleton_ParticleSystemLibrary__dtor func  # clears g_pParticleSystemLibrary
+0004FF70 cSingleton_RenderManager__GetInstance func  # returns g_pRenderManager
+00082A60 cSingleton_RenderManager__GetInstance_2 func  # returns g_pRenderManager
+001428A0 cSingleton_RenderManager__ctor func  # stores this in g_pRenderManager
+001428B0 cSingleton_RenderManager__dtor func  # clears g_pRenderManager
+0004FF80 cSingleton_App__GetInstance func  # returns g_pApp
+0009C7D0 cSingleton_App__ctor func  # stores this in g_pApp
+0009C7E0 cSingleton_App__dtor func  # clears g_pApp
+00058640 cSingleton_TextureManager__GetInstance func  # returns g_pTextureManager
+0013D070 cSingleton_TextureManager__ctor func  # stores this in g_pTextureManager
+0013D080 cSingleton_TextureManager__dtor func  # clears g_pTextureManager
+000586A0 cSingleton_SavageRenderer__GetInstance func  # returns g_pSavageRenderer
+00183690 cSingleton_SavageRenderer__GetInstance_2 func  # returns g_pSavageRenderer
+001BF0E0 cSingleton_SavageRenderer__ctor func  # stores this in g_pSavageRenderer
+001BF0F0 cSingleton_SavageRenderer__dtor func  # clears g_pSavageRenderer
+000586B0 cSingleton_ParticleSystemFactory__GetInstance func  # returns g_pParticleSystemFactory
+001B6440 cSingleton_ParticleSystemFactory__ctor func  # stores this in g_pParticleSystemFactory
+001B6450 cSingleton_ParticleSystemFactory__dtor func  # clears g_pParticleSystemFactory
+000586E0 cSingleton_HandleTable__GetInstance func  # returns g_pHandleTable
+00137930 cSingleton_HandleTable__ctor func  # stores this in g_pHandleTable
+00137940 cSingleton_HandleTable__dtor func  # clears g_pHandleTable
+00058720 cSingleton_MaterialDatabase__ctor func  # stores this in g_pMaterialDatabase
+00058730 cSingleton_MaterialDatabase__dtor func  # clears g_pMaterialDatabase
+000926D0 cSingleton_MaterialDatabase__GetInstance func  # returns g_pMaterialDatabase
+00058800 cSingleton_WorldEffectManager__ctor func  # stores this in g_pWorldEffectManager
+00058810 cSingleton_WorldEffectManager__dtor func  # clears g_pWorldEffectManager
+00067870 cSingleton_WorldEffectManager__GetInstance func  # returns g_pWorldEffectManager
+00058830 cSingleton_LightingSequencer__GetInstance func  # returns g_pLightingSequencer
+000B7260 cSingleton_LightingSequencer__ctor func  # stores this in g_pLightingSequencer
+000B7270 cSingleton_LightingSequencer__dtor func  # clears g_pLightingSequencer
+00058840 cSingleton_WorldMarkerManager__ctor func  # stores this in g_pWorldMarkerManager
+00058850 cSingleton_WorldMarkerManager__dtor func  # clears g_pWorldMarkerManager
+00058860 cSingleton_WorldMarkerManager__GetInstance func  # returns g_pWorldMarkerManager
+00058890 cSingleton_DebugPanelManager__GetInstance func  # returns g_pDebugPanelManager
+000AA090 cSingleton_DebugPanelManager__ctor func  # stores this in g_pDebugPanelManager
+000AA0A0 cSingleton_DebugPanelManager__dtor func  # clears g_pDebugPanelManager
+00058930 cSingleton_FXPerlinNoise__ctor func  # stores this in g_pFXPerlinNoise
+00058940 cSingleton_FXPerlinNoise__dtor func  # clears g_pFXPerlinNoise
+00059500 cSingleton_FXPerlinNoise__ClearInstance func  # clears g_pFXPerlinNoise
+00067800 cSingleton_FXPerlinNoise__GetInstance func  # returns g_pFXPerlinNoise
+00058950 cSingleton_SmokeStackViewManager__GetInstance func  # returns g_pSmokeStackViewManager
+00067850 cSingleton_SmokeStackViewManager__ctor func  # stores this in g_pSmokeStackViewManager
+00067860 cSingleton_SmokeStackViewManager__dtor func  # clears g_pSmokeStackViewManager
+00058960 cSingleton_SkidmarkManager__ctor func  # stores this in g_pSkidmarkManager
+00058970 cSingleton_SkidmarkManager__dtor func  # clears g_pSkidmarkManager
+00058980 cSingleton_SkidmarkManager__GetInstance func  # returns g_pSkidmarkManager
+00058990 cSingleton_TrailManager__GetInstance func  # returns g_pTrailManager
+00067A10 cSingleton_TrailManager__ctor func  # stores this in g_pTrailManager
+00067A20 cSingleton_TrailManager__dtor func  # clears g_pTrailManager
+00058A00 cSingleton_WeaponFx_Manager__ctor func  # stores this in g_pWeaponFx_Manager
+00058A10 cSingleton_WeaponFx_Manager__dtor func  # clears g_pWeaponFx_Manager
+00058A20 cSingleton_WeaponFx_Manager__GetInstance func  # returns g_pWeaponFx_Manager
+00058A50 cSingleton_WindManager__ctor func  # stores this in g_pWindManager
+00058A60 cSingleton_WindManager__dtor func  # clears g_pWindManager
+00070FC0 cSingleton_WindManager__GetInstance func  # returns g_pWindManager
+00058A70 cSingleton_PhysicsParticles__GetInstance func  # returns g_pPhysicsParticles
+00067890 cSingleton_PhysicsParticles__ctor func  # stores this in g_pPhysicsParticles
+000678A0 cSingleton_PhysicsParticles__dtor func  # clears g_pPhysicsParticles
+00058AA0 cSingleton_AnimalReins__GetInstance func  # returns g_pAnimalReins
+000679B0 cSingleton_AnimalReins__ctor func  # stores this in g_pAnimalReins
+000679C0 cSingleton_AnimalReins__dtor func  # clears g_pAnimalReins
+00058AB0 cSingleton_BeamManager__ctor func  # stores this in g_pBeamManager
+00058AC0 cSingleton_BeamManager__dtor func  # clears g_pBeamManager
+00058AD0 cSingleton_BeamManager__GetInstance func  # returns g_pBeamManager
+00058AE0 cSingleton_CritterManager__GetInstance func  # returns g_pCritterManager
+000679D0 cSingleton_CritterManager__ctor func  # stores this in g_pCritterManager
+000679E0 cSingleton_CritterManager__dtor func  # clears g_pCritterManager
+00058AF0 cSingleton_FloaterManager__GetInstance func  # returns g_pFloaterManager
+00070F80 cSingleton_FloaterManager__ctor func  # stores this in g_pFloaterManager
+00070F90 cSingleton_FloaterManager__dtor func  # clears g_pFloaterManager
+000677D0 cSingleton_SmokeStackConfig__ctor func  # stores this in g_pSmokeStackConfig
+000677E0 cSingleton_SmokeStackConfig__dtor func  # clears g_pSmokeStackConfig
+000677F0 cSingleton_SmokeStackConfig__GetInstance func  # returns g_pSmokeStackConfig
+000679F0 cSingleton_EnvBoxManager__GetInstance func  # returns g_pEnvBoxManager
+00082DC0 cSingleton_EnvBoxManager__ctor func  # stores this in g_pEnvBoxManager
+00082DD0 cSingleton_EnvBoxManager__dtor func  # clears g_pEnvBoxManager
+00070EC0 cSingleton_DisplayManager__GetInstance func  # returns g_pDisplayManager
+00082A80 cSingleton_DisplayManager__GetInstance_2 func  # returns g_pDisplayManager
+001989D0 cSingleton_DisplayManager__ctor func  # stores this in g_pDisplayManager
+001989E0 cSingleton_DisplayManager__dtor func  # clears g_pDisplayManager
+00070ED0 cSingleton_Console__GetInstance func  # returns g_pConsole
+000F41B0 cSingleton_Console__ctor func  # stores this in g_pConsole
+000F41C0 cSingleton_Console__dtor func  # clears g_pConsole
+00070F10 cSingleton_JobManager__GetInstance func  # returns g_pJobManager
+00202050 cSingleton_JobManager__ctor func  # stores this in g_pJobManager
+00202060 cSingleton_JobManager__dtor func  # clears g_pJobManager
+00071050 cSingleton_GameTimeManager__GetInstance func  # returns g_pGameTimeManager
+0007A180 cSingleton_GameTimeManager__ClearInstance func  # clears g_pGameTimeManager
+00083100 cSingleton_GameTimeManager__ctor func  # stores this in g_pGameTimeManager
+00083110 cSingleton_GameTimeManager__dtor func  # clears g_pGameTimeManager
+00071060 cSingleton_FrontEndResources__ctor func  # stores this in g_pFrontEndResources
+00071070 cSingleton_FrontEndResources__dtor func  # clears g_pFrontEndResources
+00071080 cSingleton_FrontEndResources__GetInstance func  # returns g_pFrontEndResources
+000715C0 cSingleton_FrontEndResources__ClearInstance func  # clears g_pFrontEndResources
+00077DA0 cSingleton_FrontEndResources__GetInstance_2 func  # returns g_pFrontEndResources
+00071090 cSingleton_LayerManager__GetInstance func  # returns g_pLayerManager
+0009BBF0 cSingleton_LayerManager__ctor func  # stores this in g_pLayerManager
+0009BC00 cSingleton_LayerManager__dtor func  # clears g_pLayerManager
+0009CDD0 cSingleton_LayerManager__ClearInstance func  # clears g_pLayerManager
+000710A0 cSingleton_StateMultiplayerMain__ctor func  # stores this in g_pStateMultiplayerMain
+000710B0 cSingleton_StateMultiplayerMain__dtor func  # clears g_pStateMultiplayerMain
+00082C00 cSingleton_StateMultiplayerMain__GetInstance func  # returns g_pStateMultiplayerMain
+000710C0 cSingleton_GameDescription__GetInstance func  # returns g_pGameDescription
+0009BC10 cSingleton_GameDescription__ctor func  # stores this in g_pGameDescription
+0009BC20 cSingleton_GameDescription__dtor func  # clears g_pGameDescription
+00077930 cSingleton_FontManager__GetInstance func  # returns g_pFontManager
+0009C6E0 cSingleton_FontManager__ClearInstance func  # clears g_pFontManager
+00153880 cSingleton_FontManager__ctor func  # stores this in g_pFontManager
+00077940 cSingleton_FontRenderer__GetInstance func  # returns g_pFontRenderer
+000A9F50 cSingleton_FontRenderer__GetInstance_2 func  # returns g_pFontRenderer
+001538A0 cSingleton_FontRenderer__ctor func  # stores this in g_pFontRenderer
+001538B0 cSingleton_FontRenderer__dtor func  # clears g_pFontRenderer
+00077990 cSingleton_VehicleManager__GetInstance func  # returns g_pVehicleManager
+000CEF80 cSingleton_VehicleManager__ctor func  # stores this in g_pVehicleManager
+000CEF90 cSingleton_VehicleManager__dtor func  # clears g_pVehicleManager
+000779A0 cSingleton_SoundManager__GetInstance func  # returns g_pSoundManager
+000E2D10 cSingleton_SoundManager__ctor func  # stores this in g_pSoundManager
+000E2D20 cSingleton_SoundManager__dtor func  # clears g_pSoundManager
+000779B0 cSingleton_TriggerManager__GetInstance func  # returns g_pTriggerManager
+0010DC80 cSingleton_TriggerManager__ctor func  # stores this in g_pTriggerManager
+0010DC90 cSingleton_TriggerManager__dtor func  # clears g_pTriggerManager
+00082B70 cSingleton_Sky__GetInstance func  # returns g_pSky
+0011AE30 cSingleton_Sky__ctor func  # stores this in g_pSky
+0011AE40 cSingleton_Sky__dtor func  # clears g_pSky
+00082C10 cSingleton_NetData__ctor func  # stores this in g_pNetData
+00082C20 cSingleton_NetData__dtor func  # clears g_pNetData
+00082C30 cSingleton_NetData__GetInstance func  # returns g_pNetData
+00082C40 cSingleton_NetData__GetInstance_2 func  # returns g_pNetData
+00082CB0 cSingleton_NetInterface__GetInstance func  # returns g_pNetInterface
+000927E0 cSingleton_NetInterface__GetInstance_2 func  # returns g_pNetInterface
+00115F50 cSingleton_NetInterface__ctor func  # stores this in g_pNetInterface
+00115F60 cSingleton_NetInterface__dtor func  # clears g_pNetInterface
+00082CD0 cSingleton_SessionManager__GetInstance func  # returns g_pSessionManager
+00082CE0 cSingleton_SessionManager__GetInstance_2 func  # returns g_pSessionManager
+00116000 cSingleton_SessionManager__ctor func  # stores this in g_pSessionManager
+00116010 cSingleton_SessionManager__dtor func  # clears g_pSessionManager
+00082D10 cSingleton_NetGameData__GetInstance func  # returns g_pNetGameData
+00115F70 cSingleton_NetGameData__ctor func  # stores this in g_pNetGameData
+00115F80 cSingleton_NetGameData__dtor func  # clears g_pNetGameData
+00125440 cSingleton_PinguRenderer__GetInstance func  # returns g_pPinguRenderer
+001836A0 cSingleton_PinguRenderer__ctor func  # stores this in g_pPinguRenderer
+001836B0 cSingleton_PinguRenderer__dtor func  # clears g_pPinguRenderer
+00082EB0 cSingleton_PinguResourceManager__ctor func  # stores this in g_pPinguResourceManager
+00082ED0 cSingleton_PinguResourceManager__dtor func  # clears g_pPinguResourceManager
+00125450 cSingleton_PinguResourceManager__GetInstance func  # returns g_pPinguResourceManager
+001DF090 cSingleton_WahooRenderer__ctor func  # stores this in g_pWahooRenderer
+001DF0A0 cSingleton_WahooRenderer__dtor func  # clears g_pWahooRenderer
+001DF0B0 cSingleton_WahooRenderer__GetInstance func  # returns g_pWahooRenderer
+00083040 cSingleton_WahooResourceManager__ctor func  # stores this in g_pWahooResourceManager
+00083050 cSingleton_WahooResourceManager__dtor func  # clears g_pWahooResourceManager
+001DF130 cSingleton_WahooResourceManager__GetInstance func  # returns g_pWahooResourceManager
+00083120 cSingleton_SkyDome__GetInstance func  # returns g_pSkyDome
+00083140 cSingleton_SkyDome__GetInstance_2 func  # returns g_pSkyDome
+000926B0 cSingleton_SkyDome__ctor func  # stores this in g_pSkyDome
+000926C0 cSingleton_SkyDome__dtor func  # clears g_pSkyDome
+00083180 cSingleton_DebugProfiler__GetInstance func  # returns g_pDebugProfiler
+0010DC20 cSingleton_DebugProfiler__ctor func  # stores this in g_pDebugProfiler
+0010DC30 cSingleton_DebugProfiler__dtor func  # clears g_pDebugProfiler
+00083310 cSingleton_ProjectileDatabase__GetInstance func  # returns g_pProjectileDatabase
+000F43E0 cSingleton_ProjectileDatabase__ctor func  # stores this in g_pProjectileDatabase
+000F43F0 cSingleton_ProjectileDatabase__dtor func  # clears g_pProjectileDatabase
+000D7560 cSingleton_Maker__ctor func  # stores this in g_pMaker
+000D7570 cSingleton_Maker__dtor func  # clears g_pMaker
+000D7580 cSingleton_Maker__GetInstance func  # returns g_pMaker
+000E2D70 cSingleton_DrivableAreas__ctor func  # stores this in g_pDrivableAreas
+000E2D80 cSingleton_DrivableAreas__dtor func  # clears g_pDrivableAreas
+00083360 cSingleton_MissionResources__GetInstance func  # returns g_pMissionResources
+0009BCA0 cSingleton_MissionResources__ctor func  # stores this in g_pMissionResources
+0009BCB0 cSingleton_MissionResources__dtor func  # clears g_pMissionResources
+00128DF0 cSingleton_LoboRenderer__ctor func  # stores this in g_pLoboRenderer
+00128E00 cSingleton_LoboRenderer__dtor func  # clears g_pLoboRenderer
+00128E10 cSingleton_LoboRenderer__GetInstance func  # returns g_pLoboRenderer
+00128E20 cSingleton_LoboRenderer__GetInstance_2 func  # returns g_pLoboRenderer
+000833A0 cSingleton_BehaviourTemplateListFactory__ctor func  # stores this in g_pBehaviourTemplateListFactory
+000833B0 cSingleton_BehaviourTemplateListFactory__dtor func  # clears g_pBehaviourTemplateListFactory
+001044B0 cSingleton_BehaviourTemplateListFactory__GetInstance func  # returns g_pBehaviourTemplateListFactory
+00092400 cSingleton_PointsOfInterest__ctor func  # stores this in g_pPointsOfInterest
+00092410 cSingleton_PointsOfInterest__dtor func  # clears g_pPointsOfInterest
+0009BA00 cSingleton_PointsOfInterest__GetInstance func  # returns g_pPointsOfInterest
+00104100 cSingleton_ComplexObjectManager__GetInstance func  # returns g_pComplexObjectManager
+001E62D0 cSingleton_ComplexObjectManager__ctor func  # stores this in g_pComplexObjectManager
+001E62E0 cSingleton_ComplexObjectManager__dtor func  # clears g_pComplexObjectManager
+0009BCC0 cSingleton_TrackNet__GetInstance func  # returns g_pTrackNet
+000D7530 cSingleton_TrackNet__ctor func  # stores this in g_pTrackNet
+000D7540 cSingleton_TrackNet__dtor func  # clears g_pTrackNet
+00092790 cSingleton_MissionManager__GetInstance func  # returns g_pMissionManager
+0009BCD0 cSingleton_MissionManager__ctor func  # stores this in g_pMissionManager
+0009BCE0 cSingleton_MissionManager__dtor func  # clears g_pMissionManager
+000923C0 cSingleton_CPUProfiler__GetInstance func  # returns g_pCPUProfiler
+000923D0 cSingleton_CPUProfiler__GetInstance_2 func  # returns g_pCPUProfiler
+001F71E0 cSingleton_CPUProfiler__ctor func  # stores this in g_pCPUProfiler
+001F71F0 cSingleton_CPUProfiler__dtor func  # clears g_pCPUProfiler
+000923E0 cSingleton_GPUProfiler__GetInstance func  # returns g_pGPUProfiler
+000923F0 cSingleton_GPUProfiler__GetInstance_2 func  # returns g_pGPUProfiler
+001F7200 cSingleton_GPUProfiler__ctor func  # stores this in g_pGPUProfiler
+001F7210 cSingleton_GPUProfiler__dtor func  # clears g_pGPUProfiler
+00092590 cSingleton_StaticInstancePoolManager__GetInstance func  # returns g_pStaticInstancePoolManager
+00105410 cSingleton_StaticInstancePoolManager__ctor func  # stores this in g_pStaticInstancePoolManager
+00105420 cSingleton_StaticInstancePoolManager__dtor func  # clears g_pStaticInstancePoolManager
+000925C0 cSingleton_DynamicInstancePoolManager__GetInstance func  # returns g_pDynamicInstancePoolManager
+00105430 cSingleton_DynamicInstancePoolManager__ctor func  # stores this in g_pDynamicInstancePoolManager
+00105440 cSingleton_DynamicInstancePoolManager__dtor func  # clears g_pDynamicInstancePoolManager
+000925F0 cSingleton_VeggiePoolManager__GetInstance func  # returns g_pVeggiePoolManager
+00105450 cSingleton_VeggiePoolManager__ctor func  # stores this in g_pVeggiePoolManager
+00105460 cSingleton_VeggiePoolManager__dtor func  # clears g_pVeggiePoolManager
+00092640 cSingleton_RenderChunkPoolManager__GetInstance func  # returns g_pRenderChunkPoolManager
+001054E0 cSingleton_RenderChunkPoolManager__ctor func  # stores this in g_pRenderChunkPoolManager
+001054F0 cSingleton_RenderChunkPoolManager__dtor func  # clears g_pRenderChunkPoolManager
+00092650 cSingleton_CollSkinPoolManager__GetInstance func  # returns g_pCollSkinPoolManager
+00105500 cSingleton_CollSkinPoolManager__ctor func  # stores this in g_pCollSkinPoolManager
+00105510 cSingleton_CollSkinPoolManager__dtor func  # clears g_pCollSkinPoolManager
+00092F00 cSingleton_TreeNodePoolManager__GetInstance func  # returns g_pTreeNodePoolManager
+00105470 cSingleton_TreeNodePoolManager__ctor func  # stores this in g_pTreeNodePoolManager
+00105480 cSingleton_TreeNodePoolManager__dtor func  # clears g_pTreeNodePoolManager
+0004FEE0 cSingleton_FileSystemHost__GetInstance func  # returns g_pFileSystemHost
+0009B8C0 cSingleton_System__GetInstance func  # returns g_pSystem
+00126490 cSingleton_System__ctor func  # stores this in g_pSystem
+001264A0 cSingleton_System__dtor func  # clears g_pSystem
+0009BB00 cSingleton_TribeManager__ctor func  # stores this in g_pTribeManager
+0009BB10 cSingleton_TribeManager__dtor func  # clears g_pTribeManager
+0009BB20 cSingleton_TribeManager__GetInstance func  # returns g_pTribeManager
+0009BC30 cSingleton_LuaVM__GetInstance func  # returns g_pLuaVM
+00170130 cSingleton_LuaVM__ctor func  # stores this in g_pLuaVM
+00170140 cSingleton_LuaVM__dtor func  # clears g_pLuaVM
+0009BC80 cSingleton_NippleThread__ctor func  # stores this in g_pNippleThread
+0009BC90 cSingleton_NippleThread__dtor func  # clears g_pNippleThread
+000B7250 cSingleton_NetObjectManager__GetInstance func  # returns g_pNetObjectManager
+00116090 cSingleton_NetObjectManager__ctor func  # stores this in g_pNetObjectManager
+001160A0 cSingleton_NetObjectManager__dtor func  # clears g_pNetObjectManager
+000E2D50 cSingleton_NavigationMesh__ctor func  # stores this in g_pNavigationMesh
+000E2D60 cSingleton_NavigationMesh__dtor func  # clears g_pNavigationMesh
+00104060 cSingleton_TerrainRenderer__GetInstance func  # returns g_pTerrainRenderer
+00104070 cSingleton_TerrainRenderer__GetInstance_2 func  # returns g_pTerrainRenderer
+001D1D90 cSingleton_TerrainRenderer__ctor func  # stores this in g_pTerrainRenderer
+001D1DA0 cSingleton_TerrainRenderer__dtor func  # clears g_pTerrainRenderer
+00104360 cSingleton_MaterialLookupPoolManager__GetInstance func  # returns g_pMaterialLookupPoolManager
+001054C0 cSingleton_MaterialLookupPoolManager__ctor func  # stores this in g_pMaterialLookupPoolManager
+001054D0 cSingleton_MaterialLookupPoolManager__dtor func  # clears g_pMaterialLookupPoolManager
+001043F0 cSingleton_VeggieRenderer__ctor func  # stores this in g_pVeggieRenderer
+00104400 cSingleton_VeggieRenderer__dtor func  # clears g_pVeggieRenderer
+00104410 cSingleton_VeggieRenderer__GetInstance func  # returns g_pVeggieRenderer
+00115F20 cSingleton_NetCore__GetInstance func  # returns g_pNetCore
+00207FA0 cSingleton_NetCore__ctor func  # stores this in g_pNetCore
+00207FB0 cSingleton_NetCore__dtor func  # clears g_pNetCore
+00115FB0 cSingleton_FromHostDO__ctor func  # stores this in g_pFromHostDO
+00115FC0 cSingleton_FromHostDO__dtor func  # clears g_pFromHostDO
+00115FD0 cSingleton_FromHostDO__GetInstance func  # returns g_pFromHostDO
+00116040 cSingleton_ToHostClientDO__ctor func  # stores this in g_pToHostClientDO
+00116050 cSingleton_ToHostClientDO__dtor func  # clears g_pToHostClientDO
+00116060 cSingleton_ToHostClientDO__GetInstance func  # returns g_pToHostClientDO
+001F0740 cSingleton_DOManager__ctor func  # stores this in g_pDOManager
+001F0750 cSingleton_DOManager__dtor func  # clears g_pDOManager
+001F0760 cSingleton_DOManager__GetInstance func  # returns g_pDOManager
+001F0770 cSingleton_DOManager__GetInstance_2 func  # returns g_pDOManager
+0011ADC0 cSingleton_VertexShaderManager__GetInstance func  # returns g_pVertexShaderManager
+0011ADD0 cSingleton_VertexShaderManager__GetInstance_2 func  # returns g_pVertexShaderManager
+00142A20 cSingleton_VertexShaderManager__ctor func  # stores this in g_pVertexShaderManager
+00142A30 cSingleton_VertexShaderManager__dtor func  # clears g_pVertexShaderManager
+0011ADE0 cSingleton_PixelShaderManager__GetInstance func  # returns g_pPixelShaderManager
+001428E0 cSingleton_PixelShaderManager__ctor func  # stores this in g_pPixelShaderManager
+001428F0 cSingleton_PixelShaderManager__dtor func  # clears g_pPixelShaderManager
+0011AE50 cSingleton_SkyRenderer__ctor func  # stores this in g_pSkyRenderer
+0011AE60 cSingleton_SkyRenderer__dtor func  # clears g_pSkyRenderer
+0011AE70 cSingleton_SkyRenderer__GetInstance func  # returns g_pSkyRenderer
+00126470 cSingleton_EventManager__ctor func  # stores this in g_pEventManager
+00126480 cSingleton_EventManager__dtor func  # clears g_pEventManager
+00142AD0 cSingleton_EventManager__GetInstance func  # returns g_pEventManager
+001264B0 cSingleton_GlobalStack__ctor func  # stores this in g_pGlobalStack
+001264C0 cSingleton_GlobalStack__dtor func  # clears g_pGlobalStack
+00128D80 cSingleton_SpecularFilter__ctor func  # stores this in g_pSpecularFilter
+00128D90 cSingleton_SpecularFilter__dtor func  # clears g_pSpecularFilter
+001368E0 cSingleton_HeapInterface__GetInstance func  # returns g_pHeapInterface
+0013D0E0 cSingleton_TextureBoxResourceManager__ctor func  # stores this in g_pTextureBoxResourceManager
+0013D0F0 cSingleton_TextureBoxResourceManager__dtor func  # clears g_pTextureBoxResourceManager
+0013D100 cSingleton_TextureBoxResourceManager__GetInstance func  # returns g_pTextureBoxResourceManager
+0013D110 cSingleton_TextureSurfaceResourceManager__ctor func  # stores this in g_pTextureSurfaceResourceManager
+0013D120 cSingleton_TextureSurfaceResourceManager__dtor func  # clears g_pTextureSurfaceResourceManager
+0013D130 cSingleton_TextureSurfaceResourceManager__GetInstance func  # returns g_pTextureSurfaceResourceManager
+001A02A0 cSingleton_DataRegister__GetInstance func  # returns g_pDataRegister
+001A7CB0 cSingleton_DataRegister__ctor func  # stores this in g_pDataRegister
+001A7CC0 cSingleton_DataRegister__dtor func  # clears g_pDataRegister
+001CECE0 cSingleton_FileSystemDynMem__ctor func  # stores this in g_pFileSystemDynMem
+001CECF0 cSingleton_FileSystemDynMem__dtor func  # clears g_pFileSystemDynMem
+001CED00 cSingleton_FileSystemDynMem__GetInstance func  # returns g_pFileSystemDynMem
+001E8F80 cSingleton_B1ModelResourceManager__ctor func  # stores this in g_pB1ModelResourceManager
+001E8F90 cSingleton_B1ModelResourceManager__dtor func  # clears g_pB1ModelResourceManager
+001E8FA0 cSingleton_B1ModelResourceManager__GetInstance func  # returns g_pB1ModelResourceManager
+001FA190 cSingleton_ImpostorManager__ctor func  # stores this in g_pImpostorManager
+001FA1A0 cSingleton_ImpostorManager__dtor func  # clears g_pImpostorManager
+001FA1B0 cSingleton_ImpostorManager__GetInstance func  # returns g_pImpostorManager
+0009B990 cSingleton_DeviceManager__Destroy func  # deletes the g_pDeviceManager instance and clears the pointer
+0009D230 cSingleton_DebugLines__Destroy func  # deletes the g_pDebugLines instance and clears the pointer
+001F3650 cDebugLines__dtor func  # called by cSingleton_DebugLines__Destroy before operator delete
+0009BA30 cSingleton_FileSystemSuper__Destroy func  # deletes the g_pFileSystemSuper instance and clears the pointer
+0009D2C0 cSingleton_ObjectLists__Destroy func  # deletes the g_pObjectLists instance and clears the pointer
+000A6750 cObjectLists__dtor func  # called by cSingleton_ObjectLists__Destroy before operator delete
+000830D0 cSingleton_Environment__Destroy func  # deletes the g_pEnvironment instance and clears the pointer
+0009D320 cSingleton_PhysicsLoop__Destroy func  # deletes the g_pPhysicsLoop instance and clears the pointer
+00084A30 cSingleton_CharacterDatabase__Destroy func  # deletes the g_pCharacterDatabase instance and clears the pointer
+0009D3B0 cSingleton_MouseTrap__Destroy func  # deletes the g_pMouseTrap instance and clears the pointer
+0004C3F0 cMouseTrap__dtor func  # called by cSingleton_MouseTrap__Destroy before operator delete
+00084CC0 cSingleton_CameraNodeManager__Destroy func  # deletes the g_pCameraNodeManager instance and clears the pointer
+0009BBD0 cSingleton_IKManager__Destroy func  # deletes the g_pIKManager instance and clears the pointer
+00084BD0 cSingleton_WeaponManager__Destroy func  # deletes the g_pWeaponManager instance and clears the pointer
+00084A90 cSingleton_ChavManager__Destroy func  # deletes the g_pChavManager instance and clears the pointer
+00084AF0 cSingleton_IkSingleton__Destroy func  # deletes the g_pIkSingleton instance and clears the pointer
+0009D350 cSingleton_IkProfile__Destroy func  # deletes the g_pIkProfile instance and clears the pointer
+00059B20 cSingleton_DecalManager__Destroy func  # deletes the g_pDecalManager instance and clears the pointer
+00093450 cSingleton_GameWorldResources__Destroy func  # deletes the g_pGameWorldResources instance and clears the pointer
+0009D200 cSingleton_MemProfiler__Destroy func  # deletes the g_pMemProfiler instance and clears the pointer
+001F4E50 cMemProfiler__dtor func  # called by cSingleton_MemProfiler__Destroy before operator delete
+0009B9E0 cSingleton_AppResources__Destroy func  # deletes the g_pAppResources instance and clears the pointer
+0009F320 cSingleton_PlayerProfile__Destroy func  # deletes the g_pPlayerProfile instance and clears the pointer
+0009EA10 cPlayerProfile__dtor func  # called by cSingleton_PlayerProfile__Destroy before operator delete
+00084790 cSingleton_Landscape__Destroy func  # deletes the g_pLandscape instance and clears the pointer
+0009B910 cSingleton_LightManager__Destroy func  # deletes the g_pLightManager instance and clears the pointer
+0009D380 cSingleton_MessageHandler__Destroy func  # deletes the g_pMessageHandler instance and clears the pointer
+000832C0 cSingleton_GameWorldViewportManager__Destroy func  # deletes the g_pGameWorldViewportManager instance and clears the pointer
+000849A0 cSingleton_WahooManager__Destroy func  # deletes the g_pWahooManager instance and clears the pointer
+0010C7D0 cWahooManager__dtor func  # called by cSingleton_WahooManager__Destroy before operator delete
+0009B950 cSingleton_SpriteRenderer__Destroy func  # deletes the g_pSpriteRenderer instance and clears the pointer
+000598C0 cSingleton_ParticleSystemLibrary__Destroy func  # deletes the g_pParticleSystemLibrary instance and clears the pointer
+001B5F70 cParticleSystemLibrary__dtor func  # called by cSingleton_ParticleSystemLibrary__Destroy before operator delete
+0009B8F0 cSingleton_RenderManager__Destroy func  # deletes the g_pRenderManager instance and clears the pointer
+0009BA50 cSingleton_SavageRenderer__Destroy func  # deletes the g_pSavageRenderer instance and clears the pointer
+000586C0 cSingleton_ParticleSystemFactory__Destroy func  # deletes the g_pParticleSystemFactory instance and clears the pointer
+0009D3E0 cSingleton_HandleTable__Destroy func  # deletes the g_pHandleTable instance and clears the pointer
+00136DF0 cHandleTable__dtor func  # called by cSingleton_HandleTable__Destroy before operator delete
+0009BB90 cSingleton_MaterialDatabase__Destroy func  # deletes the g_pMaterialDatabase instance and clears the pointer
+000849D0 cSingleton_LightingSequencer__Destroy func  # deletes the g_pLightingSequencer instance and clears the pointer
+00058870 cSingleton_WorldMarkerManager__Destroy func  # deletes the g_pWorldMarkerManager instance and clears the pointer
+0009BBB0 cSingleton_DebugPanelManager__Destroy func  # deletes the g_pDebugPanelManager instance and clears the pointer
+000599C0 cSingleton_SmokeStackViewManager__Destroy func  # deletes the g_pSmokeStackViewManager instance and clears the pointer
+00065F80 MetallicaFX__cSmokeStackViewManager__dtor func  # called by cSingleton_SmokeStackViewManager__Destroy before operator delete
+0005B000 cSingleton_SkidmarkManager__Destroy func  # deletes the g_pSkidmarkManager instance and clears the pointer
+000599F0 cSingleton_TrailManager__Destroy func  # deletes the g_pTrailManager instance and clears the pointer
+00066CB0 MetallicaFX__cTrailManager__dtor func  # called by cSingleton_TrailManager__Destroy before operator delete
+00084A60 cSingleton_WindManager__Destroy func  # deletes the g_pWindManager instance and clears the pointer
+00058A80 cSingleton_PhysicsParticles__Destroy func  # deletes the g_pPhysicsParticles instance and clears the pointer
+00059AF0 cSingleton_AnimalReins__Destroy func  # deletes the g_pAnimalReins instance and clears the pointer
+00060C00 MetallicaFX__cAnimalReins__dtor func  # called by cSingleton_AnimalReins__Destroy before operator delete
+0005B6C0 cSingleton_BeamManager__Destroy func  # deletes the g_pBeamManager instance and clears the pointer
+0005B310 MetallicaFX__cBeamManager__dtor func  # called by cSingleton_BeamManager__Destroy before operator delete
+00059B50 cSingleton_CritterManager__Destroy func  # deletes the g_pCritterManager instance and clears the pointer
+00066580 MetallicaFX__cCritterManager__dtor func  # called by cSingleton_CritterManager__Destroy before operator delete
+00059B80 cSingleton_FloaterManager__Destroy func  # deletes the g_pFloaterManager instance and clears the pointer
+0006B410 cFloaterManager__dtor func  # called by cSingleton_FloaterManager__Destroy before operator delete
+00059990 cSingleton_SmokeStackConfig__Destroy func  # deletes the g_pSmokeStackConfig instance and clears the pointer
+0009B970 cSingleton_DisplayManager__Destroy func  # deletes the g_pDisplayManager instance and clears the pointer
+0009D260 cSingleton_Console__Destroy func  # deletes the g_pConsole instance and clears the pointer
+0009BA10 cSingleton_JobManager__Destroy func  # deletes the g_pJobManager instance and clears the pointer
+0009F050 cSingleton_FontManager__Destroy func  # deletes the g_pFontManager instance and clears the pointer
+001537C0 cFontManager__dtor func  # called by cSingleton_FontManager__Destroy before operator delete
+0009B930 cSingleton_FontRenderer__Destroy func  # deletes the g_pFontRenderer instance and clears the pointer
+000848A0 cSingleton_VehicleManager__Destroy func  # deletes the g_pVehicleManager instance and clears the pointer
+0009BAC0 cSingleton_SoundManager__Destroy func  # deletes the g_pSoundManager instance and clears the pointer
+00084C30 cSingleton_TriggerManager__Destroy func  # deletes the g_pTriggerManager instance and clears the pointer
+00105F40 cSingleton_Sky__Destroy func  # deletes the g_pSky instance and clears the pointer
+00118DB0 cSky__dtor func  # called by cSingleton_Sky__Destroy before operator delete
+00082C50 cSingleton_NetData__Destroy func  # deletes the g_pNetData instance and clears the pointer
+0009BB70 cSingleton_NetInterface__Destroy func  # deletes the g_pNetInterface instance and clears the pointer
+00116020 cSingleton_SessionManager__Destroy func  # deletes the g_pSessionManager instance and clears the pointer
+00115F90 cSingleton_NetGameData__Destroy func  # deletes the g_pNetGameData instance and clears the pointer
+00082E70 cSingleton_PinguRenderer__Destroy func  # deletes the g_pPinguRenderer instance and clears the pointer
+00082EF0 cSingleton_PinguResourceManager__Destroy func  # deletes the g_pPinguResourceManager instance and clears the pointer
+00083020 cSingleton_WahooRenderer__Destroy func  # deletes the g_pWahooRenderer instance and clears the pointer
+00083060 cSingleton_WahooResourceManager__Destroy func  # deletes the g_pWahooResourceManager instance and clears the pointer
+00083150 cSingleton_SkyDome__Destroy func  # deletes the g_pSkyDome instance and clears the pointer
+0009BB50 cSingleton_DebugProfiler__Destroy func  # deletes the g_pDebugProfiler instance and clears the pointer
+00084C00 cSingleton_ProjectileDatabase__Destroy func  # deletes the g_pProjectileDatabase instance and clears the pointer
+00083320 cSingleton_Maker__Destroy func  # deletes the g_pMaker instance and clears the pointer
+00083340 cSingleton_DrivableAreas__Destroy func  # deletes the g_pDrivableAreas instance and clears the pointer
+00084C60 cSingleton_MissionResources__Destroy func  # deletes the g_pMissionResources instance and clears the pointer
+00083380 cSingleton_LoboRenderer__Destroy func  # deletes the g_pLoboRenderer instance and clears the pointer
+00084D20 cSingleton_BehaviourTemplateListFactory__Destroy func  # deletes the g_pBehaviourTemplateListFactory instance and clears the pointer
+000846E0 cSingleton_PointsOfInterest__Destroy func  # deletes the g_pPointsOfInterest instance and clears the pointer
+00084750 cSingleton_ComplexObjectManager__Destroy func  # deletes the g_pComplexObjectManager instance and clears the pointer
+00084AC0 cSingleton_TrackNet__Destroy func  # deletes the g_pTrackNet instance and clears the pointer
+000D7340 Wittgenstein__cTrackNet__dtor func  # called by cSingleton_TrackNet__Destroy before operator delete
+00084C90 cSingleton_MissionManager__Destroy func  # deletes the g_pMissionManager instance and clears the pointer
+001041C0 cSingleton_StaticInstancePoolManager__Destroy func  # deletes the g_pStaticInstancePoolManager instance and clears the pointer
+001041F0 cSingleton_DynamicInstancePoolManager__Destroy func  # deletes the g_pDynamicInstancePoolManager instance and clears the pointer
+00104220 cSingleton_VeggiePoolManager__Destroy func  # deletes the g_pVeggiePoolManager instance and clears the pointer
+00104390 cSingleton_RenderChunkPoolManager__Destroy func  # deletes the g_pRenderChunkPoolManager instance and clears the pointer
+001043B0 cSingleton_CollSkinPoolManager__Destroy func  # deletes the g_pCollSkinPoolManager instance and clears the pointer
+001042D0 cSingleton_TreeNodePoolManager__Destroy func  # deletes the g_pTreeNodePoolManager instance and clears the pointer
+0009BC40 cSingleton_LuaVM__Destroy func  # deletes the g_pLuaVM instance and clears the pointer
+001160B0 cSingleton_NetObjectManager__Destroy func  # deletes the g_pNetObjectManager instance and clears the pointer
+00104080 cSingleton_TerrainRenderer__Destroy func  # deletes the g_pTerrainRenderer instance and clears the pointer
+00104370 cSingleton_MaterialLookupPoolManager__Destroy func  # deletes the g_pMaterialLookupPoolManager instance and clears the pointer
+00115F30 cSingleton_NetCore__Destroy func  # deletes the g_pNetCore instance and clears the pointer
+00115FE0 cSingleton_FromHostDO__Destroy func  # deletes the g_pFromHostDO instance and clears the pointer
+00116070 cSingleton_ToHostClientDO__Destroy func  # deletes the g_pToHostClientDO instance and clears the pointer
+001160D0 cSingleton_DOManager__Destroy func  # deletes the g_pDOManager instance and clears the pointer
+0011AE80 cSingleton_SkyRenderer__Destroy func  # deletes the g_pSkyRenderer instance and clears the pointer
+001E54C0 cSingleton_TweakSystem__Destroy func  # deletes the g_pTweakSystem instance and clears the pointer
