@@ -8916,3 +8916,16 @@
 002819BF CImaAdpcmCodec_EncodeStereo func  # PCM16 -> ADPCM, two interleaved channels
 00281B21 CImaAdpcmCodec_DecodeMono func  # ADPCM -> PCM16, one channel
 00281C19 CImaAdpcmCodec_DecodeStereo func  # ADPCM -> PCM16, two channels
+002822B7 DSound_FloatToLong_2 func  # cvttss2si; HRTF code
+002822C0 DSound_Vector3Length func  # sqrt(x*x + y*y + z*z)
+0028237E DSound_Vector3Cross func  # (a, b, out): out = a x b; CDirectSound3DCalculator_Calculate3D
+002823BB CFullHRTFSource_GetRelativePosition func  # HRTF routine slot 0 (002A08D8) for the full HRTF: source minus listener (unless head-relative) and its 3D distance
+00282AEF CLightHRTFSource_GetRelativePosition func  # slot 0 for the light HRTF: same but in the x/z plane only (2D distance)
+00282E89 CHRTFSource_GetCenterVolume4Channel func  # slot 7 (002A08F4) for the 4-channel modes: centre gain 0, centre volume -10000 (no centre speaker)
+0027A903 CDirectSound3DCalculator_CallHrtfSlot1 func  # forwards to the HRTF routine in slot 1 (002A08DC); followed by jmp thunks for slots 2 and 3
+0027A93C CDirectSound3DCalculator_CallHrtfSlot4 func  # forwards to slot 4 (002A08E8)
+0027A973 CDirectSound3DCalculator_CallHrtfSlot5 func  # forwards to slot 5 (002A08EC)
+0027A993 CDirectSound3DCalculator_CallHrtfSlot6 func  # forwards to slot 6 (002A08F0)
+0027A9C7 CDirectSound3DCalculator_CallGetCenterVolume func  # forwards to slot 7 (002A08F4): CFull/CLightHRTFSource_GetCenterVolume
+0027A9E9 CDirectSound3DCalculator_CallHrtfSlot8 func  # forwards to slot 8 (002A08F8, 0028295A); 126 references
+0028295A CHRTFSource_GainToVolumeFixed func  # slot 8: product of three gains -> 0 when zero, clamped to -0x7FFF..0x1000 fixed-point volume (probable)

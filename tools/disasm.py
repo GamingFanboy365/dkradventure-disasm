@@ -240,6 +240,8 @@ class Disassembler:
                             continue
                         if insn.mnemonic in BITWISE_MNEMONICS:
                             continue  # a bit mask, never an address
+                        if insn.mnemonic in ("mov", "push") and self.code_sec(tgt):
+                            self.imm_code_ptrs.add(tgt)  # callback stored by code
                         self.note_data_ref(va, tgt)
                     elif op.type == x86.X86_OP_MEM and op.mem.base == 0 and op.mem.index == 0:
                         self.note_data_ref(va, op.mem.disp & 0xFFFFFFFF)
@@ -560,6 +562,7 @@ class Disassembler:
         t0 = time.time()
         self.claimed_data = set()
         self.call_targets = set()
+        self.imm_code_ptrs = set()
         self.find_rtti()
         seeds = [self.x.entry] + list(extra_seeds)
         for vt, (cls, off, entries) in self.vtables.items():
@@ -583,6 +586,20 @@ class Disassembler:
         self.funcs.update(ptrs)
         self.trace(ptrs)
         log(f"  data ptrs: {len(self.insns)} insns, {len(self.funcs)} funcs ({time.time()-t0:.1f}s)")
+        # function pointers written by code (mov [table], offset fn) that no
+        # call or data pointer reaches, e.g. DirectSound's HRTF routine table;
+        # only clean prologues that decode as straight-line code count
+        interior = set()
+        for a, (sz, *_rest) in self.insns.items():
+            interior.update(range(a + 1, a + sz))
+        imm = sorted(p for p in self.imm_code_ptrs
+                     if p not in self.insns and p not in interior
+                     and any(self.x.read(p, 3).startswith(q) for q in self.PROLOGUES)
+                     and self.validates_as_code(p, packed=True))
+        del interior
+        self.funcs.update(imm)
+        self.trace(imm)
+        log(f"  code imm ptrs: {len(imm)} more funcs")
         self.sweep_gaps()
         log(f"  gap sweep: {len(self.insns)} insns, {len(self.funcs)} funcs ({time.time()-t0:.1f}s)")
         self.repair_jump_tables(set(ptrs) - self.call_targets)
