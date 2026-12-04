@@ -5397,3 +5397,20 @@
 001FF500 NServer__cServer__Start func  # (port): WSAStartup, initialises every session, opens the listen socket
 001FF490 NServer__cServer__ctor func  # (maxSessions)
 001FE810 NServer__cServer__AddSession func
+000FA5B0 cGroundContact__Reset func  # no surface, normal = world up, zero height and material
+001D0730 cExtensionPaths__Find func  # binary search by extension in the 0x1C-byte entries
+00204100 cBoxTreeNode__DeleteChildren func  # recursive, two children per node
+00141220 Crayon_ReleaseFrameResources func  # unbinds all 16 vertex streams, returns queued vertex buffers to the heap, resets the texture manager; called when a game state exits
+00188640 Plancake__cDOListBox__UpdateScroll func  # (index): visible row count, scroll bar size and position
+001A51D0 Plancake_DeleteAllListItems func  # unlinks every item and calls its deleting destructor
+001B08E0 Quark__cBehaviourList__Add func
+001DA370 cVariant__AllocValue func  # allocates the storage for types held by pointer (switch over the type)
+002002D0 TweakParser_IsNameChar func  # alphanumeric, or one of the punctuation characters allowed in names
+00026E60 Angle_LerpShortest func  # (from, to, t): t clamped to 0..1, both angles wrapped to 0..2pi, interpolates across the shorter arc
+00094FD0 cVector2__RotateAndScale func  # (angle, scale); used for the radar and the health bar arcs
+00102190 cGroundContact__Probe func  # (position, mask): probes the environment below the point; height above ground at +0, hit flag at +0x64
+00117840 cStringArray__scalar_deleting_dtor func
+00147100 Dyne1__cBody__SetVelocities func  # (linear, angular): stores both and the matching momenta (mass at +0x118, inertia at +0x44)
+00151F50 Font__cKerningTable__Free func  # 191 rows
+001799E0 DynamicCreateManager__CreateObject func  # (class name, ...): looks the class up and calls its factory
+000DDA30 Wittgenstein__cPathNode__CanReach func  # (node, depth): recursive search through the links
