@@ -7306,3 +7306,10 @@
 001C2E00 CollisionGroup__SwapSides func  # swaps the two collidables and the two contact positions of every point in the group, so the responder sees them in its own order
 001C5380 CollisionResponse_DispatchAll func  # (probable) for each group: looks the responder up in the type x type table (the object at 00331788, 8-byte entries: functor, swap flag), swaps the sides if asked and calls it; returns the number of points handled
 001C4050 CollisionResponse_DispatchGroup func  # (probable) the same for a single group; false when no responder is registered for the pair. No caller
+001E22C0 Yoke__cDeviceManager__StopAllRumble func  # sets both motors of all four pads to 0 and keeps calling UpdateRumble until every pad's motor speed has settled; cStateGameWorld__Deactivate
+001E7490 B1Model__cB1AnimModelInstance__SetLights func  # (light list): copies up to four lights (position and colour x intensity) into the instance's light block (+0xB4 count, +0x4C positions, +0x7C colours)
+001E7530 B1Model__cB1ModelInstance__SetLights func  # identical body for the static model instance
+001E56B0 Lego__cComplexObjectManager__FindDef func  # (name): the complex object definition whose name (+0xDC) matches, or 0
+001E5550 InstanceModel__ReadP2MTransform func  # (probable) copies the position and rotation of the 'P2M' node in the model's node list (+0xC8) into the instance; LoadInstanceModelsXml
+001EE6B0 Net__cSessionPeer__SendDisconnect func  # (probable) (reason byte): unless the reason is 0x21, sends a one-byte packet with it, repeated six times into the peer's output queue, and sets the peer state (+0x650) to 3; Net__cSession__Leave
+001EF130 Net__cWorker__RemovePeer func  # (peer): shuts the peer down (vfunc +0x14), state 4, clears it as host/local peer (+0x218/+0x21C), tells the session (+0x220) and erases it from the peer list (+0x224)
