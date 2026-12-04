@@ -27,9 +27,9 @@ Adventure**, a GameCube Diddy Kong Racing sequel that was never made.
 
 | Area | Classified | Named | Class known | Completion | Functions named |
 |---|---|---|---|---|---|
-| Game code (.text) | 99.87% | 97.94% | 0.23% | **98.06%** | 21,983 / 24,075 |
+| Game code (.text) | 99.87% | 97.95% | 0.23% | **98.06%** | 21,986 / 24,075 |
 | XDK libraries | 99.15% | 98.19% | 0.00% | **98.19%** | 3,386 / 4,010 |
-| **All code** | 99.70% | 97.98% | 0.19% | **98.08%** | 25,369 / 28,085 |
+| **All code** | 99.70% | 97.99% | 0.19% | **98.08%** | 25,372 / 28,085 |
 | **Code that runs** (seen in xemu) | — | 99.73% | 0.15% | **99.81%** | 5,478 / 5,641 |
 
 Of the named functions, 5,048 (2.92% of all code) are trivial stubs and accessors with mechanical names that only describe the body (`nullsub_`, `ReturnZero_`, `GetMember10_`, `SetMember4_`, `CtorZero8_`, `JmpTo_`, ...).

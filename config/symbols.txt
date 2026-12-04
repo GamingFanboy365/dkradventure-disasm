@@ -20191,3 +20191,6 @@
 001ECFA0 UInt_SubSaturateRef func  # (unsigned* value, amount) cdecl: *value -= amount, clamped at 0; Net__cWorker__UpdateClient/UpdatePeer take the bytes SendObjectAcks used off the send budget (dat_003286A4 copy) (probable)
 001ECFC0 UInt_SubSaturate func  # (a, b) cdecl: a - b, or 0 when b > a; value form of UInt_SubSaturateRef next to it (probable)
 0017ADA0 DynamicCreateManager__CreateNamed func  # (name, flag): DynamicCreateManager__CreateObject(name, flag, name); this = the manager (dat_0032D1F0); called by CreateParticleBehaviour / CreateParticleInitialiser / CreateParticleRenderer / cCameraBase__Serialise right after the inlined DynamicCreateManager__GetInstance (probable)
+000697F0 cPooledIntList__PushFront_8 func  # (value): cPooledIntList__AllocNode_6, node prev (+4) = 0, next = head (+0), old head's prev = node, head = node; same code inlined in MetallicaFX__cSmokeStackViewManager__AddStack (0x6305B) (probable)
+00153D90 cSpriteInstance__ctor_SheetName func  # (sheet, name): cSpriteInstance__SetSprite(sheet, name) and returns this - constructor form of SetSprite (probable)
+001856A0 Plancake__cDOListBox__SetFont func  # (font, size): +0x10C = font, +0x110 = font size - the 'mFont'/'mFontSize' fields of Plancake_SerialiseListBox; cMyListBox__new calls it with (0, 0.75) (probable)
