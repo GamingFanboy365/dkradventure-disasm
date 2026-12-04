@@ -383,7 +383,7 @@
 0012F020 LoadSkelFile func                 # .skel: skel_version, bones, bonegroup, parent, mirror
 000F94B0 TerrainField_LoadSmallTexture func  # '<field>Small' colour map
 000B53E0 LightSequencer_Load func          # Environment/LightSequencer, SaveLightSettingsXML
-00075250 TimeOfDayScreen_Load func         # LAYER_TIME_OF_DAY: Morning, Midday, Night
+00075250 cStateTimeOfDayScreen__ctor func  # LAYER_TIME_OF_DAY (Morning, Midday, Night): cStateLayer base, then the vtable; built by a static initialiser like the other front-end states
 00074D40 RaceConfigScreen_Load func        # LAYER_RACE_CONFIG
 0004B920 InitDebugLineOptions func         # DebugLinesAgent/Character/Vehicle/Splines/Veggies...
 000A2560 RunScriptFile func                # 'ERROR: Script file failed to run'
@@ -18259,8 +18259,6 @@
 0009B620 TargetCandidate_CompareDistance func  # QuickSortPointers predicate: a->distance (+0x10) < b->distance; used by cTrgtFind_PlyrOnFoot__Select and func_00098E20 to sort target candidates nearest first
 00098E20 cTrgtFind_PlyrOnFoot__PickNearest func  # (candidates, count): QuickSortPointers with TargetCandidate_CompareDistance when count >= 2, target (+0x10) = first candidate; the first half of cTrgtFind_PlyrOnFoot__Select as a separate copy, no xrefs (probable)
 00094D30 cTrgtFind_PlyrOnFoot__UpdateAimPoint func  # with a target (+0x10): ikControl__GetHeadPos_2 of its character (+0x140 -> +0x60 -> +4) into +4..+0xC; the second half of cTrgtFind_PlyrOnFoot__Select as a separate copy, no xrefs (probable)
-0010ACF0 Serialise_VeggieModelPatches func  # was Pingu__cPingu__new_0010ACF0; reads 'NumVeggiePatches' into +0xC, cArray16__Resize, then per child 'Filename' -> <name>.Pingu, new cPingu + Pingu__cPingu__Load into the 16-byte entry and LoadCollision (.kdt) on it, sets loaded flag +8; model-based twin of Serialise_VeggiePatches; no callers (probable)
-00109440 VeggieModelPatches__LoadCollision func  # was Pingu__cPingu__LoadCollision; this is the patch container (16-byte entries at +4), not a cPingu: (name, index) opens <name>.kdt, builds a Smash__cCollSkinKDTree into entry +4, sets entry +0xC; only caller Serialise_VeggieModelPatches (probable)
 000F1640 cWeaponBlueprint__LoadModels func  # was Pingu__cPingu__new_000F1640; '/Weapons/' + model names at +0x50 and +0x78 (skipped when empty) -> new cPingu + Pingu__cPingu__Load into +0x144 / +0x148 (the two model refs of the 0x14C-byte blueprint); LoadWeapons
 000F23E0 cProjectileBlueprint__LoadModel func  # was Pingu__cPingu__new_000F23E0; '/Weapons/' + model name at +0x30 -> new cPingu + Pingu__cPingu__Load into +0xB0 (the model ref of the 0xB4-byte blueprint); LoadProjectileDatabase
 000EE500 cTurretBlueprint__LoadModels func  # was Pingu__cPingu__new_000EE500; loads 'Weapons/Collar.pingu' and 'Weapons/Mount.pingu' as cPingu, both stored to +0x84 (second overwrites first); called on each 0x8C-byte turret blueprint (+0x50 array) under the 'Turrets' memory label in CreateWheelAndTurretModels
@@ -18697,3 +18695,217 @@
 00251CB1 D3DXVECTOR2__ctor func  # thiscall: stores two float args x, y; inline ctor in the D3DX sprite file (probable)
 00251CC3 D3DXVECTOR4__ctor func  # thiscall: stores four float args x, y, z, w (same body as D3DXQUATERNION__ctor); inline ctor in the D3DX sprite file (probable)
 002AB666 WMA_prvScanForNextBarkIndex func  # (limit, ?, shift, count; esi = band table, eax = &index, edx = position): advances *index while the scaled position >= table[index+1], then returns the next band edge rescaled by the subframe shift (rounded right shift when shift > 6) clamped to limit; next to WMA_prvInverseQuantizeLowRate_Bands; no direct callers (probable)
+00012C60 cObjectCharacter__PreUpdate func  # was cObjectCharacter__vfunc_19; cObject slot 0x19 called on every object by cObjectLists__PreUpdateAll (cf. cObjectVehicle__PreUpdate): (dt) clears +0x210 and eases +0x1F8 up toward 1.0 by dt * k (dat_002D54BC)
+00012EC0 cCharacterCollSkin__RecomputeBounds func  # resets the skin box (+0x60, +/-9e30 sentinels) and cAABox__Union with both sphere skins' boxes (+0x1A4, +0xD8) - the tail of cCharacterCollSkin__Translate as its own function; no xrefs (probable)
+00012DD0 cObjectCharacter__CreateView func  # new 0x54 cCharacterView (cCharacterView__ctor_2) for this character, 0 on failure; the character counterpart of Coffee__cInstanceBase__CreateView; CreateObjectCharacter (probable)
+000504F0 Goblin__cSprite__ctor func  # (rect xy/zw*, colour, a, b): +0/+4 = rect.xy, +8 = a, +0xC = b, +0x10/+0x14 = rect.zw, then Goblin__cSprite__SetColour(colour); returns this; Crayon__cOcclusionTester__Update (probable)
+00040A90 ikMainArm__AttachWeaponToGrip func  # when the arm holds an object (+0x34): ikMainArm__GetWeaponGripTransform, then cObjectWeapon__SetGripOrientation / cObjectWeapon__SetGripPosition on it; no xrefs (probable)
+0003F7F0 ikControl__GetKind5HeldObject func  # walks the ikMain list (+8: count +4, array +8) for kind (+8) 5 and returns its held object (+0x34); kind-5 half of ikControl__GetHeldWeapon; no xrefs (probable)
+0003F7B0 ikControl__GetKind6HeldObject func  # same for the kind-6 ikMain (+0x34); no xrefs (probable)
+00039DD0 AnimBlendOpBuffer__ctor func  # (bone count): +0x7C = new cIntArray__ctor_Ones(count) bone mask, returns this - the 0x84 op buffer setup AnimBlendOp__ctor does inline; freed by AnimBlendOpBuffer__dtor; no xrefs (probable)
+000345E0 cCharacterAnimStateBase__SetClipSpeed func  # was cCharacterAnimStateBase__method_000345E0; (clip index, t): the clip op's speed (+0x28, the rate AnimBlendOp_SetupPlay stores) = definition (+0x60 stride via owner +0x38 -> +0x10) min +0x18 + t * range +0x1C; from the Roaming/Animal/Rider Update functions (probable)
+0002EA40 LerpWrap01 func  # (a, b, t): a + (b - a) * t wrapped into 0..1 (minus 1 when >= 1, plus 1 when < 0); this unused; no xrefs (probable)
+00022E80 Dyne1__cBody__AddForce func  # (vector): force accumulator +0xE8..+0xF0 += vector (the accumulator Dyne1__cBody__ApplyForces adds gravity into); cVehicleArmour__BlowOffComponent (probable)
+0002B040 CharacterPoolModelArray__Free func  # cString__Free on every 0x10-byte {cString, int} element of the count-prefixed array at +4, then operator_delete_array - the free path of CharacterPoolModelArray__Resize; no xrefs (probable)
+000115A0 cCameraViewport__UpdateActiveCameras func  # (dt): current camera (+0x14) vfunc +0xC, and while blending (+0x28) the previous camera (+0x18) too - the camera step of cCameraViewport__Update as its own function; no xrefs (probable)
+0001AC80 cCharacterBody__GetOrientationTimesParent func  # (out matrix33): cMatrix33__Multiply of the orientation +0x44 with the cCharacterBody__GetParentFrame rotation; no xrefs (probable)
+0001AC40 cCharacterBody__GetPositionTimesParent func  # (out): position +0x10 transformed by the cCharacterBody__GetParentFrame matrix (Vector3_TransformPoint44); no xrefs (probable)
+00029920 ForEach_CallMember func  # (out fn, first, last, fn): calls fn (__thiscall) on every pointer in [first, last) and returns fn - std::for_each with a member-function adaptor; no xrefs (probable)
+000521E0 MetallicaFX__cFX_Manager__SetEffectPlacement func  # (handle {id, storage}, a, b, c): when the handle is live (id != -1, storage +8 == id) calls the effect's (storage +0xC) slot 2 SetPlacement(a, b, c); on g_pFX_Manager from Lego__cBehaviourEffect__Activate, Lego__cBehaviourTankWaterEmitter__Activate, ikComAnimal__Process
+00052220 MetallicaFX__cFX_Manager__SetEffectIntensity func  # (handle, value): same live-handle test, then the effect's slot 1 SetIntensity(value); ikComAnimal__Process passes cCharacterBody__GetSpeedFraction
+000518F0 MetallicaFX__cFXHandle__IsValid func  # this = {id, storage}: id != -1, storage set and storage +8 == id; Lego__cBehaviourEffect__Activate before/after MetallicaFX__cFX_Manager__StartEffect (probable)
+000506C0 ModelVertexIterator__Rewind func  # back to record 0 / vertex 0 of the model (+0xC -> +0x58 -> +4 -> [0].verts), valid flag +0x38 = 1, returns the first vertex; twin of ModelSkinIterator__Rewind (probable)
+00050710 ModelSkinIterator__Rewind func  # back to record 0 / entry 0 (record +4 skin array), valid flag +0x34 = 1, returns the first skin entry (probable)
+000501C0 ModelSkinIterator__UpdateCurrent func  # current (+8) = skin array of record +0 plus entry +4 * 0x20 (probable)
+0009F730 cObjectAgent__GetMaxSpeed func  # was cObjectAgent__vfunc_23; slot 0x23 (float): in a vehicle (+0x13C) the constant 51.4 (dat_002E2FB0), on foot the character's (+0x140 -> +0x5C -> +0x34) +0x18, else 0; Wittgenstein__cCerebellum__UpdateThrottle / cBehaviour_VehicleEvade / cBehaviour_SimpleTail divide GetSpeed (slot 0x22) by it (probable)
+00093980 cHashedString80__ctor func  # empty string over the 0x50-byte inline buffer (+0xC), cached hash +0x5C = 0; default form of cHashedString80__ctor_cstr; no xrefs
+00093950 cHashedString80__GetHash func  # lazily computes and caches (+0x5C) Crc32_String(text or "", 0, 0xDEAFD00D); same as cHashedString__GetHash with the hash after an 80-byte buffer (the hash cPointOfInterest__NameEquals compares); no xrefs
+00068F90 cHashedString__operator_assign_2 func  # identical to cHashedString__operator_assign: cString__Assign(other, 0), clears the cached hash (+0x24), returns this
+00084150 cNetDebugObjectInfo__ctor func  # default ctor of the 0x58-byte cNetDebugObjectInfo: name cString over a 0x32 buffer at +0xC, +0x44/+0x54/+0x4C = 0, byte +0x48 = 0 (the fields cNetDebugObjectInfo__ctor_copy copies); NetDebug_DescribeObject builds them inline; no xrefs
+00083AE0 cFixedString50__ctor_assign func  # (source cString): cString__ctor_buf(this+0xC, 0x32) then cString__Assign (no null check); the 50-character name type of cNetDebugObjectInfo; no xrefs
+00082A00 cFixedString256__ctor_assign func  # (source cString): cString__ctor_buf(this+0xC, 0x100) then cString__Assign (no null check); same shape as cFixedString8__ctor_assign
+00082D20 cFixedString50__ctor func  # cString__ctor_buf(this+0xC, 0x32) and an empty inline buffer; same body as cFixedString256__ctor with a 50-byte buffer; no xrefs
+00082D90 cFixedString200__ctor func  # cString__ctor_buf(this+0xC, 0xC8) and an empty inline buffer; same body as cFixedString256__ctor with a 200-byte buffer; no xrefs
+00082BC0 cFixedString12__ctor func  # cString__ctor_buf(this+0xC, 0xC) and an empty inline buffer; same body as cFixedString256__ctor with a 12-byte buffer; no xrefs
+000926F0 cFixedString16__ctor func  # cString__ctor_buf(this+0xC, 0x10) and an empty inline buffer; same body as cFixedString256__ctor with a 16-byte buffer; no xrefs
+00070EE0 cFixedString32__ctor func  # cString__ctor_buf(this+0xC, 0x20) and an empty inline buffer; same body as cFixedString256__ctor with a 32-byte buffer; no xrefs
+000840A0 cStringArray3__ctor func  # three consecutive 0x2C-byte strings (cString__ctor_buf over a 0x20 buffer each); the block at PlayerSetup +0x58 (PlayerSetup__ctor: 'three at +0x58 (0x2C apart)'); companion of cStringArray3__Assign; no xrefs
+000840D0 cStringArray3__dtor func  # cString__dtor on the three 0x2C-byte strings, last first; counterpart of cStringArray3__ctor (PlayerSetup__dtor's +0x58 block); no xrefs
+0009D130 cStringArray25__ctor func  # 25 consecutive 0x2C-byte strings (cString__ctor_buf over a 0x20 buffer each, 0x44C bytes in all); same template as cStringArray3__ctor; no xrefs
+0009D160 cStringArray25__dtor func  # cString__dtor on the 25 0x2C-byte strings from +0x420 down to +0; counterpart of cStringArray25__ctor; no xrefs
+00070E50 PlayerProfileEntry__dtor func  # PlayerSetup__dtor on +0x250, then tail-jumps to PlayerProfile__dtor: the body of PlayerProfileEntry__scalar_deleting_dtor without the delete; no xrefs
+00071950 PlayerProfileEntry__dtor_2 func  # identical to PlayerProfileEntry__dtor (PlayerSetup__dtor(+0x250) then PlayerProfile__dtor)
+00071930 cPlayerProfile__UpdateEnvironmentName func  # +0x440 = cEnumTable_ValueToName(g_EnvironmentNames, environment id +0x43C); the name half of cPlayerProfile__SetEnvironment, also done at the end of cPlayerProfile__ctor; no xrefs
+0006D500 POIStatus__ctor func  # 16-byte POI status record: +4/+8/+0xC (one per g_enumPOIType value, serialised as 'POI%s' by Serialise_PointOfInterest on this+4) = 1, returns this; 14 of them at cPlayerProfile +0x35C (probable)
+0006C420 POIStatus__Reset func  # sets the three per-POI-type flags (+4/+8/+0xC) of a POIStatus record to 1; same writes as POIStatus__ctor without returning this; no xrefs (probable)
+00071BB0 POIStatusTable__Reset func  # the 14 16-byte POIStatus records from this: +4/+8/+0xC = 1 each; the loop inlined at +0x35C in cPlayerProfile__ctor (destroyed by cPlayerProfile__dtor's 14-entry loop); no xrefs (probable)
+000A9230 cLuaVM__Call func  # (nargs, nresults): lua_call on the state at +0x38 (cLuaVM__PCall / cLuaVM__AtPanic pattern); no xrefs
+000A9250 cLuaVM__Resume func  # (nargs): lua_resume on the state at +0x38; no xrefs
+000A9270 cLuaVM__SetGCThreshold func  # (threshold): lua_setgcthreshold on the state at +0x38; no xrefs
+000A9300 LuaState_SetTop func  # (index): lua_settop on the wrapped lua_State (+0) (LuaState_Remove / LuaState_PushValue family); no xrefs
+000A9320 LuaState_Insert func  # (index): lua_insert on the wrapped lua_State (+0); no xrefs
+000A9340 LuaState_IsNone func  # (index): lua_type == LUA_TNONE (0), as 0/1, on the wrapped lua_State (+0); no xrefs (probable)
+000A9360 LuaState_IsTable func  # (index): lua_type == 5 (LUA_TTABLE), as 0/1, on the wrapped lua_State (+0); no xrefs
+000A9380 LuaState_IsFunction func  # (index): lua_type == 6 (LUA_TFUNCTION), as 0/1, on the wrapped lua_State (+0); no xrefs
+000A93A0 LuaState_Type func  # (index): lua_type on the wrapped lua_State (+0); no xrefs
+000A93C0 LuaState_TypeName func  # (type): lua_typename on the wrapped lua_State (+0); no xrefs
+000A93E0 LuaState_ToNumber_2 func  # (index): lua_tonumber on the wrapped lua_State (+0), as LuaState_ToNumber; no xrefs
+000A9400 LuaState_ToInt func  # (index): _ftol(lua_tonumber) on the wrapped lua_State (+0); no xrefs
+000A9420 LuaState_ToBoolean func  # (index): lua_toboolean as 0/1 on the wrapped lua_State (+0); no xrefs
+000A9440 LuaState_ToString func  # (index): lua_tostring on the wrapped lua_State (+0); no xrefs
+000A99B0 LuaState_ToString_2 func  # identical to LuaState_ToString (lua_tostring on the wrapped state +0)
+000A9460 LuaState_ToUserData func  # (index): lua_touserdata on the wrapped lua_State (+0); no xrefs
+000A94A0 LuaState_PushNumber func  # (float): lua_pushnumber on the wrapped lua_State (+0); no xrefs
+000A94C0 LuaState_PushInt func  # (int): fild then lua_pushnumber on the wrapped lua_State (+0) (signed twin of LuaState_PushUInt); no xrefs
+000A9510 LuaState_PushString func  # (text): lua_pushstring on the wrapped lua_State (+0); no xrefs
+000A9530 LuaState_PushVFString func  # (format, va_list): lua_pushvfstring on the wrapped lua_State (+0); no xrefs
+000A9550 LuaState_PushCClosure func  # (fn, n): lua_pushcclosure on the wrapped lua_State (+0); no xrefs
+000A95B0 LuaState_NewUserData func  # (size): lua_newuserdata on the wrapped lua_State (+0); no xrefs
+000A95D0 LuaState_Pop func  # (n): lua_settop(L, -n - 1) on the wrapped lua_State (+0); no xrefs
+000A95F0 LuaState_RawGet func  # (index): lua_rawget on the wrapped lua_State (+0); no xrefs
+000A9610 LuaState_Next func  # (index): lua_next on the wrapped lua_State (+0); no xrefs
+000A9630 LuaState_SetTable func  # (index): lua_settable on the wrapped lua_State (+0); no xrefs
+000A9650 LuaState_RawSet func  # (index): lua_rawset on the wrapped lua_State (+0); no xrefs
+000A9670 LuaState_SetMetatable func  # (index): lua_setmetatable on the wrapped lua_State (+0); no xrefs
+000A9730 LuaState_GetTable func  # (index): lua_gettable on the wrapped lua_State (+0); no xrefs
+000A9E00 cLuaVM__scalar_deleting_dtor func  # cLuaVM__dtor then operator_delete if flag & 1
+000A2220 cLuaVMPtr__Release func  # (holder of a cLuaVM* at +0): cLuaVM__dtor + operator_delete on it and nulls the pointer (probable)
+0010ACF0 InstanceModelTable__Serialise func  # was Pingu__cPingu__new_0010ACF0; this is the InstanceModelTable (InstanceModelTable__ctor/dtor layout: {count +0, 16-byte entries +4} array, loaded byte +8, +0xC): reads 'NumVeggiePatches' into +0xC, cArray16__Resize, then per child 'Filename' -> <name>.Pingu, new cPingu + Pingu__cPingu__Load into entry +0, InstanceModelTable__LoadCollision (.kdt) into entry +4, sets +8; model twin of Serialise_VeggiePatches; no callers (dead batched-instance path with FieldInstanceBatches__Load) (probable)
+00109440 InstanceModelTable__LoadCollision func  # was Pingu__cPingu__LoadCollision; this is the InstanceModelTable (16-byte entries at +4), not a cPingu: (name, index) opens <name>.kdt, builds a Smash__cCollSkinKDTree into entry +4 (SetTriangles + FixupNode), entry +0xC; sits between InstanceModelTable__dtor and InstanceModelTable__SetCollisionOwner; only caller InstanceModelTable__Serialise (probable)
+0010FCC0 cNetPeer__SetNetAgent func  # (agent): +0x860 = agent, flag +0x85C = 1 (the net agent cNetPeer__ForwardMessageToAgent uses; cleared by cNetPeer__ClearNetAgent) (probable)
+0010FDA0 cNetPeer__SetStartPosition func  # (index): stores the low 4 bits into +0x810 (the start index cNetGameData__AssignStartPositions picks for 'MPStart%i') (probable)
+0010FAD0 cSessionManager__ClearPeerSlot func  # (slot): clears the peer table entry (+0x48 + slot*4) and decrements the count (+0x88); next to cSessionManager__FindFreePeerSlot (probable)
+0010FAF0 cSessionManager__GetPeerBySlot func  # (slot): peer table entry (+0x48 + slot*4) when the session (+4) is active (+0x10) and slot != -1, else 0; same checks as cSessionManager__GetPeerPingStats (probable)
+0010FA80 cSessionManager__UpdateLocalAddress func  # Net_GetLocalAddress into a local and stores its first dword at +0x24; between the cSessionManager peer-slot helpers (probable)
+0010F8B0 cMissionTrigger__SetCompleted func  # (flag): +0x16D (the once/completed flag cMission__ApplySuccessMissions sets) and changed +0x170 (probable)
+0010D860 cMissionTrigger__SetRunning func  # (flag): +0x16E (set by cTriggerSet__StartMission, cleared on success/fail) and changed +0x170 (probable)
+0010D880 cMissionTrigger__SetEnabled func  # (flag): +0x16F (the enabled flag cTriggerSet__SetMissionEnabled writes) and changed +0x170 (probable)
+00108FA0 cTrigger__CanEnter func  # true when there is no limit (+0x68 == -1) or the enter count (+0x70, incremented by cTrigger__AddObject) is below it (probable)
+00108FC0 cTrigger__CanLeave func  # true when there is no limit (+0x68 == -1) or the leave count (+0x6C, incremented by cTrigger__RemoveObject) is below it (probable)
+0010CCC0 cTrigger__ClearObjects func  # cPooledList__EraseRange_6 over the contained-object list at +0x74 (the list cTrigger__SetActive / cTriggerSet__ActivateTrigger clear) (probable)
+000F9340 Terrain__cTerrainDynamicInstance__FireBehaviours func  # (a, b, c, d): BehaviourList_Fire on the instance's behaviour list (+0x280, created by BehaviourFactory__CreateForComponent), false when there is none (probable)
+00102470 cVeggieRenderer__dtor func  # frees the array at +0x2C (count-prefixed delete[]) and clears g_pVeggieRenderer; the body of cVeggieRenderer__scalar_deleting_dtor (probable)
+00109380 InstanceModelTable__ctor func  # stores this in dat_00330B84 and zeroes +0/+4/+8 (byte)/+0xC; counterpart of InstanceModelTable__dtor (probable)
+001066A0 Terrain__cRenderChunk__GetTreeNode func  # tree node for the chunk's pool index (+8 & 0xFFFF) in g_pTreeNodePoolManager's 0x3C-byte node array (+0x2C) (the index Terrain__cRenderChunk__Load records) (probable)
+00104300 Terrain__cTreeNodePoolManager__GetIndex func  # (node): (node - node array +0x2C) / 0x3C, the inverse of Terrain__cRenderChunk__GetTreeNode (probable)
+000F8EB0 Terrain__cTreeNode__DetachChunk func  # moves the render chunk (+0x28) to +0x2C, clears +0x28 and decrements the field's (+0x30) loaded-chunk count (+0xBC), as in Terrain__cRenderChunk__Release (probable)
+00104DD0 Smash__cCollSkinKDTree__FixupRoot func  # Smash__cKDTree__FixupNode on the root node (+0x80) when present; the same call follows Smash__cCollSkinKDTree__SetTriangles in InstanceModelTable__LoadCollision (probable)
+001095F0 InstanceModelTable__SetCollisionOwner func  # (owner): for each 16-byte entry (+4, count +0xC) with a collision skin (+4) calls its slot 1 (Smash__cCollSkin__SetOwner) (probable)
+00109260 InstanceBatch__Destroy func  # (batch): frees its matrix array (+0x184) and then the batch through the landscape allocator (g_pLandscape +0x70 -> +0x28, slot 0x40), the allocator InstanceBatch__Create uses (probable)
+00109360 FieldInstanceBatches__ClearLoaded func  # clears the loaded-once flag +0x9C (set by FieldInstanceBatches__Load) when there are groups (+0x34) (probable)
+000EE020 cProjectileBlueprint__dtor func  # releases the model ref (+0xB0, slot 0 flag 1) and destroys the three name strings (+0x58, +0x30, +0); matches the 0xB4-byte record of cProjectileBlueprint__ctor / cProjectileBlueprint__vector_deleting_dtor (probable)
+000BBA40 cObjectVehicle__SetWheelDetached func  # (wheel, detached): when the flag at +0x3E8[wheel] changes stores it and writes dat_002D5554 (detached) or the saved value +0x400[wheel] into +0x160[wheel*16 + 0xC] and the wheel data (+0x50 -> +0x638)[wheel*0x114 + 0x50]; the same stores are inlined in cVehicleArmour__BlowOffWheel (probable)
+000BB950 cObjectVehicle__GetWheelBoneSuspensionAngle func  # (bone, wheel, mirror): (suspension offset +0x53C[wheel] + wheel data +0x38 + +8) * bone scale (+0x34 -> +0x58) + offset (+0x54), negated and scaled when mirrored; the angle cObjectVehicle__PivotWheelBoneBySuspension computes (probable)
+001334C0 DataCountPair_Free func  # {data +0, count +4} buffer: frees the data through the heap interface (dat_00323274 slots 0x58 category dat_003225FC, 0x5C(-1), 0x40 free - the inlined operator_delete_array of cDwordArray__dtor) and zeroes both fields; callers func_001E76A0 (B1 model instance +0x154) and func_001E9230 (+0x10) (probable)
+00126E60 Core__cAllocStack__Alloc func  # was Core__cAllocStack__vfunc_00; slot 0 (size): unless locked (+4 bit 0) carves the block downwards from the top (+0x10), aligned to the current alignment (+0x1C[+0x18], 0x10 from the ctor), stores the distance back to the old top in a 4-byte header and returns it; 0 when it would pass the base (+8)
+00126E40 Core__cAllocStack__Free func  # was Core__cAllocStack__vfunc_01; slot 1 (ptr): when non-null pops the top block, top (+0x10) += header + 4 (inverse of Core__cAllocStack__Alloc)
+00127020 Core__cAllocStack__scalar_deleting_dtor func  # was Core__cAllocStack__vfunc_02; slot 2 (flags): restores the cAllocStack vtable, pops the alignment stack (+0x18) and operator_delete(this) when flags & 1
+001189C0 rtti__cTPeerAllocator_VcNetPeer__0BA__Net__Alloc func  # was rtti__cTPeerAllocator_VcNetPeer__0BA__Net__vfunc_02; slot 2 (out index): first of the 16 embedded 0x870-byte peers whose in-use byte (+0x878 + i*0x870) is clear, marks it, ++count (+4), stores the index and returns the peer (+0x10 + i*0x870); 0 when full
+00118A10 rtti__cTPeerAllocator_VcNetPeer__0BA__Net__AllocAt func  # was rtti__cTPeerAllocator_VcNetPeer__0BA__Net__vfunc_01; slot 1 (index): marks peer[index] in use and returns it when the index is < 16 and the slot is free, else 0
+00118A90 rtti__cTPeerAllocator_VcNetPeer__0BA__Net__Free func  # was rtti__cTPeerAllocator_VcNetPeer__0BA__Net__vfunc_03; slot 3 (peer): finds it among the 16 slots, --count (+4) and clears its in-use byte
+00118A50 rtti__cTPeerAllocator_VcNetPeer__0BA__Net__GetCurrent func  # was rtti__cTPeerAllocator_VcNetPeer__0BA__Net__vfunc_06; slot 6 (out inUse*): peer at the iterator index +8 (reset by slot 4, advanced by slot 5) with its in-use byte, 0 past the 16th
+00117920 cToHostClientDO__ReadPeerData func  # was cToHostClientDO__vfunc_02; Net DO slot 2 (peer, cInputPacket): reads the peer's 0x4C-byte ping stats block (+0x808) and one byte that it stores at +0x7D0 unless the peer is the local one (session +0x218)
+00116B20 cToHostClientDO__WritePeerData func  # was cToHostClientDO__vfunc_03; Net DO slot 3 (peer, cOutputPacket): writes the 0x4C-byte block at +0x808 and the byte at +0x7D0 (Net__cOutputPacket__WriteBytes); mirror of ReadPeerData
+001178C0 Net__cSessionPeer__ConstructChannels func  # (this = peer +0x66C): constructs the four 0x50-byte channel slots (id word 0, cString name with a 0x40-byte inline buffer, flag byte) that Net__cSessionPeer__SetPeerId numbers; caller Net__cSessionPeer__ctor (probable)
+00117020 cStringArray__dtor func  # cString__Free on each element of the count-prefixed 12-byte cString array at +4 and operator_delete_array of the block; the body of cStringArray__scalar_deleting_dtor (00117840) without the final delete (probable)
+001886E0 Plancake__cDOListBox__GetScrollPosition func  # scroll offset (+0x140) / (item count +0xF4 - visible rows +0x148, the values Plancake__cDOListBox__UpdateScroll computes), 0 when everything fits; float 0..1 for the scroll bar (probable)
+001846D0 cRect__ShrinkAboutCentre func  # (fx, fy): rect {x, y, w, h}: x += w*fx/2, y += h*fy/2, w -= w*fx, h -= h*fy - scales the rectangle down about its centre; Plancake helper, unreferenced (probable)
+001427F0 Crayon__cVertexShaderIdentifier__ctor func  # zeroes the twelve key dwords (+0..+0x2C) and constructs the name cString (+0x30); called by rtti__cResourceManager_VcVertexShader_..._Add (probable)
+001438B0 Crayon__cVertexShaderIdentifier__Assign func  # (other): copies the twelve key dwords and cString__Assign of the name (+0x30), returns this; caller rtti__cResourceManager_VcVertexShader_..._Add (probable)
+001436D0 Crayon__cVertexShaderIdentifier__Equals func  # (a, b): the twelve key dwords equal and cString__Equals on the names (+0x30); the comparison rtti__cResourceManager_VcVertexShader_..._FindById uses (probable)
+00143580 cFrameTimer__ctor func  # zeroes +0x18..+0x20 (accumulated / running, as in cFrameTimer__Update) and +0x30, stamps ReadTimeStamp into +0/+8/+0x10; returns this (probable)
+00124A00 Bantam__cBantamInstanceGroup__UpdateAmbient func  # was Bantam__cBantamInstanceGroup__vfunc_04; instance slot 4 (arg): copies the light manager's ambient colour (g_pLightManager slot 4, GetAmbientColour) into +0x128..+0x134 (probable)
+00130B90 Coffee__cRootRenderable__cRootTypeRenderable__PostRender func  # was Coffee__cRootRenderable__cRootTypeRenderable__vfunc_03; renderable slot 3 (empty in Coffee__cRenderable): pops the ZWriteEnable stack of g_pRSManager (+0x2F0) that its Render (slot 2) pushed and restores render state 0x40 when it changes (probable)
+0013D750 cString__AssignCStr func  # (const char*): cString__ctor_cstr temporary, cString__Assign(temp, cString_GrowCallback), dtor; unreferenced (probable)
+001C7B20 cArray__Init func  # (data, size, capacity, owned): +0 = data, +4 and the cursor +0x10 = data + size, +8 = capacity, +0xC = owns flag (the flag cArray__FreeIfOwned tests); the 0x14-byte buffer object Store__cFile__AllocReadBuffer builds inline; no callers (probable)
+001C7B70 cArray__Read func  # (dest, size): MemCopy from the cursor (+0x10) and advance it; caller cBoxTree__ComputeNodeBounds reading the node array from a cFileData buffer (probable)
+001C7A20 Path_StripTrailingSeparator func  # (cString*): when Path_EndsWithSeparator, cString__Truncate(-1); no callers (probable)
+001C7A40 IsAlignedTo func  # (value, alignment): value == round_up(value, alignment); no callers, sits with the Store helpers (probable)
+001C7F60 Store__cFixMemFile__Reset func  # (file system): +0x14 = owner, ok flag +0x20 = 1, error +0x1C = 0, int64 position +0x50/+0x54 = 0 (the fields cFixMemFile__Tell/Close use); no callers (probable)
+001C8070 Store__cFileAccessor__SaveSharedPosition func  # counterpart of Store__cFileAccessor__RestoreSharedPosition: clears the shared file's (+0x34) error, saves its position (slot 5 Tell) in +0x40/+0x44 and seeks it (slot 4) to this accessor's position (+0x38/+0x3C) before an operation (probable)
+001C8120 Path_FindSeparatorAscii func  # byte-stepping version of Path_FindSeparator (no UTF-8 sequence handling): (const char*): pointer to the first '/' or '\\' (or the terminating NUL); next to Path_SetSeparators / Path_SetTrailingSeparator; no callers (probable)
+00198A60 cIntPair__ctor_4 func  # identical to cIntPair__ctor (+0 = *a, +4 = *b)
+001B6460 cIntPair__ctor_5 func  # identical to cIntPair__ctor (+0 = *a, +4 = *b)
+00198F60 cIntMapNode__ctor_copy_3 func  # identical to cIntMapNode__ctor_copy (links zeroed, key/value copied from the other node's +8/+0xC)
+0019A310 cIntMapNode__ctor_3 func  # identical to cIntMapNode__ctor (links 0, +8/+0xC = pair key/value)
+0019A260 cHashMapInsertResult__Copy_6 func  # identical to cHashMapInsertResult__Copy (12-byte iterator + inserted flag byte)
+0019BAB0 cIntHashMap__EraseAt_2 func  # identical body to cIntHashMap__EraseAt (count, used buckets, cList__Remove, node freed through the allocator at +0x14)
+001A0730 Plancake_StrategyIterator_Next_2 func  # identical to Plancake_StrategyIterator_Next (0019A130): advances through the +0x30 link, null at the end
+001BF1F0 CountedArray__DeleteObjectsAt4_5 func  # identical to CountedArray__DeleteObjectsAt4 (delete[] of the polymorphic array at +4 via the first element's vector deleting dtor, flag 3)
+001C1130 CollisionGroup__Reset_3 func  # identical to CollisionGroup__Reset (g_CollisionPoints +0x48 = 0, +0/+4 = 0)
+001C7150 CollPairTableRows__vector_deleting_dtor_2 func  # identical body to CollPairTableRows__vector_deleting_dtor (001C70E0)
+001D5090 Tooter__cVoiceManager__CommitAndDoWork_2 func  # identical to Tooter__cVoiceManager__CommitAndDoWork (CommitDeferredSettings, SynchPlayback, DirectSoundDoWork, returns 1)
+001E4ED0 rtti_TweakPathNode__A0xae012909_TweakVar__Destroy func  # was rtti_TweakPathNode__A0xae012909_TweakVar__vfunc_01; slot 1 of the path-node family: unlinks from the parent's (+0x28) child list (+0x18, cList__Remove) and deletes itself (slot 2 with 1)
+001E4F80 rtti_TweakPathNode__A0xae012909_TweakVar__scalar_deleting_dtor func  # was rtti_TweakPathNode__A0xae012909_TweakVar__vfunc_02; deletes the attached var (+0x2c, slot 0 with 1), cCustomStringPathNode<cGenString> dtor, operator delete on bit 0
+001E4F20 rtti_TweakPathNode__A0xae012909_TweakVar__CreateNode func  # was rtti_TweakPathNode__A0xae012909_TweakVar__vfunc_03; slot 3 (name, parent): new 0x30-byte TweakPathNode (name cString +0xc, empty child list +0x18, parent +0x28, var +0x2c = 0); used by func_001E4DB0
+001F75A0 rtti__cCustomStringPathNode_V__cFixedString__0IA__Core__Core__PrintTree func  # was rtti__cCustomStringPathNode_V__cFixedString__0IA__Core__Core__vfunc_00; slot 0 (depth): terminates a local indent buffer at depth and recurses into every child (+0x98 list) with depth + 1; default no-output form (probable)
+001F7D70 rtti__cCustomStringPathNode_V__cFixedString__0IA__Core__Core__scalar_deleting_dtor func  # was rtti__cCustomStringPathNode_V__cFixedString__0IA__Core__Core__vfunc_02; dtor then operator delete on bit 0
+001F7BE0 LumberJack__cMemoryLogNode__Destroy func  # was LumberJack__cMemoryLogNode__vfunc_01; same body as the TweakPathNode slot 1: unlink from the parent's child list (+0x28 -> +0x18), delete self (slot 2)
+001F7C10 LumberJack__cMemoryLogNode__scalar_deleting_dtor func  # was LumberJack__cMemoryLogNode__vfunc_02; vtable reset, cCustomStringPathNode<cGenString> dtor, operator delete on bit 0
+001F7BC0 LumberJack__cMemoryLogNode__CreateNode func  # was LumberJack__cMemoryLogNode__vfunc_03; slot 3: operator new(0x4c) + LumberJack__cMemoryLogNode__ctor
+001F7D10 LumberJack__cProfileNode__Destroy func  # was LumberJack__cProfileNode__vfunc_01; unlink from the parent's (+0xa8) child list (+0x98), delete self (slot 2)
+001F7D40 LumberJack__cProfileNode__scalar_deleting_dtor func  # was LumberJack__cProfileNode__vfunc_02; cCustomStringPathNode<cFixedString<128>> dtor, then on bit 0 returns the block to the fixed pool at 0x332144 (free-list push, --used)
+001F8050 LumberJack__cProfileNode__CreateNode func  # was LumberJack__cProfileNode__vfunc_03; slot 3: cFixedPool__Alloc(0x100) from 0x332144 + LumberJack__cProfileNode__ctor
+001E4DB0 TweakVar__TweakNode__FindOrCreateChild func  # unreferenced: (name): TweakVar__TweakNode__FindChild, else slot 3 CreateNode(name, this) and cList__PushBack into the child list +0x18 (probable)
+001F17A0 Net__cLANFindSession__Reset func  # was Net__cLANFindSession__vfunc_01; slot 1: LANSessionList__Clear (+0x20), +0x1be8 = 0, base Net__cTask slot 1, then sets the query address (+0x1bec) to broadcast on the core port (g_pNetCore +0x550)
+00202010 OddJob__cJobManager__ThreadMain func  # was OddJob__cJobManager__vfunc_01; worker loop: while +0x4c is clear runs OddJob__cJobManager__RunNextJob and sleeps (Thread_SleepCurrent(-1)) when idle; once +0x4c is set marks +0x50 and sleeps (probable)
+001F1C20 Net__cPeerPlayer__SetName func  # (name): cString__Assign of the player record's name (+4); Net__cLANCreateSession__Start on the local peer's first player (+0x21c -> +0x66c) (probable)
+001E1040 Yoke__cDeviceManager__SetAnalogThreshold func  # was Yoke__cDeviceManager__method_001E1040; (float[3]): +0x14 = v[0], +0x18 = 1.0 - v[0], +0x1c/+0x20 = v[1]/v[2] (the ctor sets 0.35/0.65/0/0 there, next to the dead zone +0xc/+0x10 used by ApplyDeadZone); called once on g_pDeviceManager after its ctor with {0.35, ...} (dat_0031B874) (probable)
+001E2A10 TweakVar_BinCurveGetValue func  # cdecl (node, index, out): element index of the +0x14 array (count +8), false when out of range; the element callback passed by TweakVar__BinCurveTweakNode__Describe (probable)
+001E2DE0 TweakVar_FloatListGetValue func  # cdecl (node, index, out): element of the +8 array (count +4); element callback of TweakVar__FloatListTweakNode__Describe (probable)
+001E91B0 B1Model__cB1ModelIdentifier__ctor func  # cString + cString with an 8-char inline buffer (+0xc), +0x20/+0x24 = 0; built by cResourceManager<cB1ModelDataBase, cB1ModelIdentifier>::Add (probable)
+001E91E0 B1Model__cB1ModelIdentifier__dtor func  # destroys the +0xc cString then frees the first; cResourceManager<cB1ModelDataBase, cB1ModelIdentifier>::ReleaseHandle (probable)
+001FB140 NServer__Loader__SetPrefix func  # was NServer__Loader__vfunc_05; slot 5 (path): skips leading '/' and StrCopyN(+0x10, path, 0x800), the prefix NServer__Loader__OnInteger etc. prepend (probable)
+001FE010 NIP__SessionPrivate__AttachSocket func  # was NIP__SessionPrivate__vfunc_02; slot 2 (socket): stores it at +0x108 and makes it non-blocking (ioctlsocket FIONBIO)
+001DC150 Wahoo__cWahooMesh__Free func  # unreferenced: cVertexHeap__Free of the vertex buffer (+0x30), delete[] its strip arrays (+0x54/+0x58), count 0, BlockUntilNotBusy; same as the tail of Pingu__cPinguMesh__Free (probable)
+001DE9B0 Wahoo__cWahooStripBuffer__ctor func  # unreferenced: cInlineVertexWriter__ctor_4 then strip count (+0x20) and the two strip arrays (+0x24/+0x28) = 0; the vertex buffer object at cWahooMesh+0x30 (probable)
+001DE9D0 Wahoo__cWahooStripBuffer__FreeStrips func  # unreferenced: delete[] strip lengths (+0x24) and starts (+0x28), count (+0x20) = 0, cVertexBuffer__BlockUntilNotBusy (probable)
+001DEA10 Wahoo__cWahooStripBuffer__AllocStrips func  # unreferenced: (count): count word +0x20, new[] count u16 arrays at +0x24/+0x28 as done inline by Wahoo__cWahooMesh__CreateVertexBuffer (probable)
+001DEA60 Wahoo__cWahooStripBuffer__SetStrip func  # unreferenced: (index, length, start): the two u16 arrays (+0x24/+0x28) filled by Wahoo__cWahooMesh__CreateVertexBuffer (probable)
+001DBF70 Wahoo__cWahooInstanceView__dtor func  # unreferenced: resets the vtables of the faceme (+0x7c), alpha (+0x48) and opaque (+0x14) renderables, Coffee__cRenderable__dtor on each, then Coffee__cInstanceView__dtor (probable)
+001DEE90 Wahoo__cWahooRenderer__SetColour func  # unreferenced: (colour*): 4 dwords to +0xcc..+0xd8 and dirty flag +0x44; Wahoo__cWahooRenderer__ApplyState pushes +0xcc with SetColour (probable)
+001DF6C0 Wahoo__cWahooFacemeSprite__SetColour func  # unreferenced: (float4 colour): cColour__SetFromFloats into all four corner colours (+0x24..+0x30) of a 0x34-byte faceme sprite, as Wahoo__cWahooFaceme__Init does inline (probable)
+001DED40 Wahoo__cWahooFacemeSprite__Assign func  # (other): copies the 0x34-byte faceme sprite entry; func_001DF700 (probable)
+001DF700 Wahoo__cWahooFaceme__GetSprite func  # unreferenced: (out): copy of the faceme's sprite entry (+8) via Wahoo__cWahooFacemeSprite__Assign (probable)
+001DF9F0 cEnumRef__GetName func  # unreferenced: (out cString): looks up value +8 in the {pairs, count} enum table at +4 and returns its name (as cEnumTable_ValueToName) (probable)
+001E93A0 cEnumRef__GetName_2 func  # unreferenced: identical body to func_001DF9F0 (probable)
+001E2380 Yoke__cDeviceManager__SetRumbleEnabled func  # (enable, pad*): per-pad flag at +0x154 + pad index (pad +4); disabling also stops the motor (Yoke_TestRumble) (probable)
+001E48F0 TweakVar__FloatTweakNode__Clamp func  # unreferenced: (value): value clamped to [+8, +0xc] (probable)
+001E53E0 TweakSystem__GetVar func  # unreferenced: (path): TweakSystem__FindNode(+4) and returns the node's var (+0x2c) or 0 (probable)
+001E4CD0 TweakVar__FloatTweakNode__SetClamped func  # unreferenced: (value): *(+4) = value clamped to [+8, +0xc] (float compares) (probable)
+001E4E00 TweakVar__IntTweakNode__SetClamped func  # unreferenced: (value): *(+4) = value clamped to [+8, +0xc] (signed) (probable)
+001E4E40 TweakVar__UIntTweakNode__SetClamped func  # unreferenced: unsigned twin of func_001E4E00 (ja/jb compares) (probable)
+001E4C70 TweakVar__IntTweakNode__Clamp func  # unreferenced: (value): returns value clamped to [+8, +0xc] (signed) (probable)
+001E4CA0 TweakVar__UIntTweakNode__Clamp func  # unreferenced: unsigned twin of func_001E4C70 (probable)
+001E4D20 TweakVar__TweakNode__GetFirstChild func  # unreferenced: first node of the child list (+0x18, sentinel +0x1c, nodes linked at +4) or 0 (probable)
+001E49A0 TweakVar__EnumTweakNode__StepValue func  # unreferenced: (current): *(+4) = TweakVar__EnumTweakNode__NextValue(current) (probable)
+001E45B0 TweakVar_RegisterBool func  # cdecl (name, bool*): TweakVar__BoolTweakNode__new then TweakVar_RegisterConstString(name); Oats__cSerialiseTweakVar slot 0x34 (probable)
+001E2960 TweakVar_GetLeafName func  # unreferenced: (path): pointer just after the last '/' (the whole string when there is none) (probable)
+001E5330 TweakSystem__AddVar func  # (path, var): TweakVar__TweakNode__AttachToPath on the root (+4) and stores the var in the node's +0x2c (the slot TweakSystem__RemoveVar deletes) (probable)
+001E5430 TweakSystem__FindNodeByName func  # unreferenced: (const char*): cString wrapper around TweakSystem__FindNode(+4) (probable)
+001E50A0 cSingleton_TweakSystem__Create func  # unreferenced: new 0x398-byte BlimeyTweakSystem into g_pTweakSystem (probable)
+001E5470 cSingleton_TweakSystem__CreateIfNeeded func  # unreferenced: cSingleton_TweakSystem__Create only when g_pTweakSystem is null (probable)
+001E4560 cSingleton_TweakSystem__Recreate func  # unreferenced: creates g_pTweakSystem when missing, then deletes it (TweakSystem__dtor + operator delete) and clears the pointer, i.e. CreateIfNeeded + Destroy inlined (probable)
+001F3370 LumberJack__cMemoryLogNode__BeginSample func  # unreferenced: unless already sampled (+0x44 count) records the heap's used size (dat_00323274 heap interface slot 0x28) as the first start (+0x2c), then the start (+0x30) and running flag +0x48; same sampling as cMemProfiler__BeginLoad (probable)
+001F33B0 LumberJack__cMemoryLogNode__EndSample func  # unreferenced: ++count (+0x44), delta = used size - start (+0x30) added to the total (+0x34), peak +0x3c, average +0x38 = total / count, clears start and running flag (probable)
+001F3460 LumberJack_MemoryLogNode_BeginSample func  # unreferenced: static (node) twin of LumberJack__cMemoryLogNode__BeginSample (probable)
+001F34A0 LumberJack_MemoryLogNode_EndSample func  # unreferenced: static (node) twin of LumberJack__cMemoryLogNode__EndSample (probable)
+001F33F0 LumberJack__cMemoryLogNode__ResetSample func  # zeroes the sample block +0x2c..+0x3c, count +0x44 and flag +0x48 used by Begin/EndSample (probable)
+001E4840 Core__cStringPath__ctor func  # unreferenced: two cStrings with 0x100-char inline buffers at +0 and +0x10c, the path object that Core__cStringPath__Resolve works on (cMemProfiler__ctor builds the same pair inline) (probable)
+001E46C0 Core__cStringPath__dtor func  # unreferenced: destroys the two cStrings (+0x10c, +0) built by Core__cStringPath__ctor (probable)
+001E4AF0 TweakVar__cPathCursor__ctor func  # unreferenced: (root): current node (+0) = root, Core::cStringPath at +4 (two 0x100 cStrings), root at +0x360; the cursor TweakSystem keeps at +4 (FindNode/AttachToPath run on it) (probable)
+001F74E0 LumberJack__cPathCursor__ctor func  # unreferenced: identical body to TweakVar__cPathCursor__ctor (func_001E4AF0); profiler tree copy (probable)
+001E4B40 TweakVar__cPathCursor__dtor func  # unreferenced: destroys the Core::cStringPath at +4 (both cStrings) (probable)
+001F8110 TweakVar__cPathCursor__ChangeDir func  # (name): cString__AppendPath on the path (+4), then current node (+0) = TweakVar__TweakNode__AttachToPath(path) (probable)
+001F81D0 TweakSystem__ChangeDir func  # unreferenced: same as TweakVar__cPathCursor__ChangeDir on the cursor at +4 (probable)
+001F80B0 LumberJack__cPathCursor__ChangeDir func  # unreferenced: (name): cString__AppendPath (+4), current (+0) = LumberJack__cCPUProfiler__AttachToPath (probable)
+001F80E0 LumberJack__cCPUProfiler__ChangeDir func  # unreferenced: LumberJack__cPathCursor__ChangeDir on the profiler's cursor at +0x18 (current node +0x18, path +0x1c) (probable)
+001F68F0 LumberJack_DestroyNodePool func  # deletes the profile-node fixed pool at 0x332144 (cFixedPool__FreeBlocks + operator delete) and clears the pointer (probable)
+001F7AD0 cFixedPool__GetDefaultChunkCount func  # unreferenced: max(0xF0 / element size (+0x14), 5), the default chunk size computed inline by cFixedPool__ctor (probable)
+001F2190 Net_Shutdown func  # counterpart of Net_Startup: when the started flag 0x332140 is set clears it, WSACleanup then XNetCleanup; 1 on success (probable)
+001F1500 Net__cLANFindSession__SetTargetAddress func  # unreferenced: (ip): sets the query address (+0x1bec) to ip on the core port (g_pNetCore +0x550), as Net__cLANFindSession__Reset does for broadcast (probable)
+001F10F0 cPointerArray__RemoveValue func  # unreferenced: cdecl (array, &value): finds the pointer in the {cap, count, data} array and cPointerArray__EraseAt_6 without deleting it; false when absent (non-deleting twin of cPointerArray__DeleteValue) (probable)
+001F0FB0 cPointerArray__RemoveValueInRange func  # unreferenced: cdecl (array, begin, end, &value): same as cPointerArray__RemoveValue with an explicit range (probable)
+001F1190 cPointerArray__DeleteValueInRange func  # unreferenced: cdecl (array, begin, end, &value): finds it, deletes the object (slot 0 with 1) and cPointerArray__EraseAt_7 (probable)
+001F0D90 cPointerArray__FindValue func  # unreferenced: cdecl (array, &value): pointer to the matching element or the end (probable)
+001F0CF0 cPointerArray__DeleteAllAndClear func  # unreferenced: cdecl (array): PointerRange_DeleteAll over data..data+count, count = 0 (probable)

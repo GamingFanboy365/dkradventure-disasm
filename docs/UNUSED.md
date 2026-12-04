@@ -119,8 +119,9 @@ the mine launcher a moving part (`mine_barrel.pingu`), and starts with a
 unlimited) that can't be used on foot, on a hard point or on a turret.
 
 **Models that no blueprint uses.** Of the 50 models, 27 appear in neither
-blueprint file, nor in `ProjectileBlueprints.xml` (which uses `missile` and
-`mine`), nor anywhere in the executable:
+blueprint file nor in `ProjectileBlueprints.xml` (which uses `missile` and
+`mine`). All but two are not named anywhere in the executable either; the
+exceptions are `mount` and `collar`, see the turret note below:
 
 - hand weapons: `aug`, `deserteagle`, `mp5`, `uzi`, `sawnoff`, `m60`,
   `flamethrower`, `missilelauncher`;
@@ -130,6 +131,12 @@ blueprint file, nor in `ProjectileBlueprints.xml` (which uses `missile` and
 - other mounts: `autogunbase` + `autogunbarrel`, `minihowizt_base` +
   `minihowizt_barrel`, `mount`, `collar`, `caw`;
 - `bullet`, `turretbase_test`, `turretmplate_test`.
+
+**Turret models.** `cTurretBlueprint::LoadModels` loads `Weapons/Collar.pingu`
+and `Weapons/Mount.pingu`, but stores both in the same field (+0x84), so the
+mount replaces the collar. The loader runs on every level load (once per
+turret blueprint, under the `Turrets` memory label), so the collar is loaded
+each time and then lost.
 
 The weapon inventory code has a helper for cycling to the next on-foot weapon,
 which the character's weapon switch uses. Two variants for hard-point
@@ -289,6 +296,11 @@ The XBE still contains working state classes and UI layouts for:
 - **LAN search/join** for network play (`Frontend/LanSearchJoin.fex`, the
   `Net` and `NServer` classes).
 - **Race config screen** (`cStateRaceConfigScreen`).
+- **Start position screen** (`cStateStartPositionScreen`,
+  `LAYER_START_POSITION`): a list box (`ID_STARTPOS_LISTBOX`) offering
+  "Start Position 1" to "Start Position 3". Unlike the other front-end states,
+  which are static objects built at start-up, its constructor is never
+  called, so the screen cannot appear.
 
 ---
 
