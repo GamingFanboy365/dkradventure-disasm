@@ -4558,3 +4558,30 @@
 0021BB95 CallCatchBlock func
 0021C5FA _stbuf func  # temporary buffer for vfprintf
 0021DA18 _threadstart func  # entry of threads made by _beginthread
+0009CF00 Oats__cSerialise__NextGroup func  # slot 5: moves to the next sibling group with the same name (XML: FindNextSibling)
+00180320 Oats__cSerialise__SerialiseAttributeAlloc func  # slot 0xA: named string attribute into a growable cString ("Couldn't find attribute `%s' under path ...")
+00180310 Oats__cSerialise__SerialiseAttribute func  # slot 0xC: named string attribute into a fixed buffer
+000D7470 Wittgenstein__cExecutable__OnMessage func  # slot 6: (id, a, b, c) -> handled; ids are 0x04xxyyyy (Agent:Message tuning messages)
+000D74C0 Wittgenstein__cExecutable__DebugDraw func  # slot 0xB: debug spheres and lines for the current target
+000E3ED0 Tooter__cSoundObject__UpdateState func  # slot 9: steps the object's play-state machine (streams: open, buffer, start)
+0010C550 cTrigger__Update func  # slot 1: drops objects that left the volume (calls OnLeave), then tests for new ones
+00109000 cTrigger__OnLeave func  # slot 2
+001753C0 Oats__cXMLDocument__Clone func  # slot 3 of Oats::cXMLNode
+001755B0 Oats__cXMLComment__Clone func
+00175650 Oats__cXMLText__Clone func
+00175940 Oats__cXMLDeclaration__Clone func
+00175A00 Oats__cXMLUnknown__Clone func
+001777C0 Oats__cXMLElement__Clone func  # copies the attributes and clones every child
+00187750 Plancake__cCameraPropertyFreeOrientation__Update func  # slot 1: turns the camera from the controller sticks (quaternion yaw/pitch)
+00187B10 Plancake__cCameraPropertyFreePosAndOri__Update func  # adds stick-driven movement to the orientation update
+00187E90 Plancake__cCameraPropertyFreeWorld__Update func
+000A8AF0 cObjectPhysical__SetTransform func  # slot 0x14: (rotation, position) to the physics body and the collision skin
+0009F7D0 cObjectAgent__SetTransform func  # forwards to the agent's vehicle or character
+000C58A0 cObjectVehicle__SetTransform func  # also resets the car physics and effect state
+0001ADF0 cObjectCharacter__SetTransform func  # also re-poses the character animation
+000E9820 cObjectWeapon__UpdateWeapon func  # slot 0x26 (dt): updates the muzzle effect and counts down the refire delay
+000E9E30 cTurretWeapon__UpdateWeapon func  # slews the turret (deploy/stow states, yaw and pitch limits), then the base update
+000E9880 cObjectWeapon__IsReady func  # slot 0x28: refire delay is zero
+000EA180 cTurretWeapon__IsReady func  # deployed (state 2) and refire delay is zero
+000F19E0 cObjectWeapon__Fire func  # slot 0x27: muzzle transform, spawns the projectile, muzzle flash and recoil
+000F24D0 cTurretWeapon__Fire func  # fires only when IsReady
