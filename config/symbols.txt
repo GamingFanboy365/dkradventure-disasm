@@ -1834,3 +1834,9 @@
 00037550 cWeaponInventory__NextOnFootWeapon func  # (in/out name): cycles from the current weapon to the next one with ammo whose record has CanUseOnFoot (+0x116)
 000375D0 cWeaponInventory__NextHardPointWeapon func  # unreferenced: same, CanMountOnHardPt (+0x114)
 00037650 cWeaponInventory__NextHardPointWeaponNotDropped func  # unreferenced: same, CanMountOnHardPt and Launch (+0x11c) not Dropped
+0016F470 LuaState_RefGlobalFunction func  # (name): registry reference to the global function of that name, -1 if the global is not a function (MissionStarted/MissionEnded, trigger callbacks)
+0016F580 LuaState_OpenLibs func  # opens the five libraries in the table at 0x2F4B98 (coroutine, table, string, math, debug; no io or os)
+0016F450 LuaState_PushFormatted func  # (state, format, ...): lua_pushvfstring
+0016F8C0 LuaState_LoadScriptFile func  # (path): opens the file through the file system ("Failed to open script file '%s'") and compiles it with luaL_loadfile
+000A9480 LuaState_ToPointer func  # (index): lua_topointer (ValueToString)
+0016FF90 cLuaScriptManager__AddScript func  # allocates a 0x54-byte script record and links it into both script lists (RunScriptInChildState)
