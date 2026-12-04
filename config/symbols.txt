@@ -6796,3 +6796,230 @@
 0022D430 __dyn_atexit_dtor_empty_0022D430 func  # atexit callback with nothing to destroy
 0022D440 __dyn_atexit_dtor_empty_0022D440 func  # atexit callback with nothing to destroy
 0022D460 __dyn_atexit_dtor_empty_0022D460 func  # atexit callback with nothing to destroy
+
+# --- C++ exception handling: handler stubs, unwind funclets and catch blocks (from the FuncInfo tables) ---
+00227C21 __unwindfunclet_0025E2B6_0 func  # unwind action 0 of the EH tables at 00318D00
+00227C29 __unwindfunclet_0025E2B6_1 func  # unwind action 1 of the EH tables at 00318D00
+00227C34 __ehhandler_0025E2B6 func  # C++ exception handler stub: FuncInfo 00318D00
+00227C3E __unwindfunclet_00262C87_0 func  # unwind action 0 of the EH tables at 00318D68
+00227C46 __unwindfunclet_00262C87_1 func  # unwind action 1 of the EH tables at 00318D68
+00227C4E __unwindfunclet_00262C87_2 func  # unwind action 2 of the EH tables at 00318D68
+00227C56 __ehhandler_00262C87 func  # C++ exception handler stub: FuncInfo 00318D68
+00227C60 __unwindfunclet_00262D36_0 func  # unwind action 0 of the EH tables at 00318D9C
+00227C68 __unwindfunclet_00262D36_1 func  # unwind action 1 of the EH tables at 00318D9C
+00227C70 __unwindfunclet_00262D36_2 func  # unwind action 2 of the EH tables at 00318D9C
+00227C78 __ehhandler_00262D36 func  # C++ exception handler stub: FuncInfo 00318D9C
+00227C82 __unwindfunclet_00262DE5_0 func  # unwind action 0 of the EH tables at 00318DD0
+00227C8A __unwindfunclet_00262DE5_1 func  # unwind action 1 of the EH tables at 00318DD0
+00227C92 __unwindfunclet_00262DE5_2 func  # unwind action 2 of the EH tables at 00318DD0
+00227C9A __ehhandler_00262DE5 func  # C++ exception handler stub: FuncInfo 00318DD0
+00227CA4 __unwindfunclet_00265164_0 func  # unwind action 0 of the EH tables at 00318DF4
+00227CAC __ehhandler_00265164 func  # C++ exception handler stub: FuncInfo 00318DF4
+00227CB6 __unwindfunclet_002652C4_0 func  # unwind action 0 of the EH tables at 00318E18
+00227CBE __ehhandler_002652C4 func  # C++ exception handler stub: FuncInfo 00318E18
+00227CC8 __unwindfunclet_002654E5_0 func  # unwind action 0 of the EH tables at 00318E4C
+00227CD0 __unwindfunclet_002654E5_1 func  # unwind action 1 of the EH tables at 00318E4C
+00227CD8 __unwindfunclet_002654E5_2 func  # unwind action 2 of the EH tables at 00318E4C
+00227CE0 __ehhandler_002654E5 func  # C++ exception handler stub: FuncInfo 00318E4C
+00227CEA __unwindfunclet_00265754_0 func  # unwind action 0 of the EH tables at 00318E70
+00227CF2 __ehhandler_00265754 func  # C++ exception handler stub: FuncInfo 00318E70
+00227CFC __unwindfunclet_002660BB_0 func  # unwind action 0 of the EH tables at 00318E94
+00227D04 __ehhandler_002660BB func  # C++ exception handler stub: FuncInfo 00318E94
+00227D0E __unwindfunclet_002661DD_0 func  # unwind action 0 of the EH tables at 00318EB8
+00227D16 __ehhandler_002661DD func  # C++ exception handler stub: FuncInfo 00318EB8
+00227D20 __unwindfunclet_002662A3_0 func  # unwind action 0 of the EH tables at 00318EE4
+00227D28 __unwindfunclet_002662A3_1 func  # unwind action 1 of the EH tables at 00318EE4
+00227D30 __ehhandler_002662A3 func  # C++ exception handler stub: FuncInfo 00318EE4
+00227D3A __unwindfunclet_00266EE8_0 func  # unwind action 0 of the EH tables at 00318F10
+00227D42 __unwindfunclet_00266EE8_1 func  # unwind action 1 of the EH tables at 00318F10
+00227D4D __ehhandler_00266EE8 func  # C++ exception handler stub: FuncInfo 00318F10
+00227D57 __unwindfunclet_00267055_0 func  # unwind action 0 of the EH tables at 00318F4C
+00227D5F __unwindfunclet_00267055_1 func  # unwind action 1 of the EH tables at 00318F4C
+00227D67 __unwindfunclet_00267055_2 func  # unwind action 2 of the EH tables at 00318F4C
+00227D72 __unwindfunclet_00267055_3 func  # unwind action 3 of the EH tables at 00318F4C
+00227D7C __ehhandler_00267055 func  # C++ exception handler stub: FuncInfo 00318F4C
+00227D86 __unwindfunclet_00267121_0 func  # unwind action 0 of the EH tables at 00318F70
+00227D90 __ehhandler_00267121 func  # C++ exception handler stub: FuncInfo 00318F70
+00227D9A __unwindfunclet_00267185_0 func  # unwind action 0 of the EH tables at 00318F94
+00227DA2 __ehhandler_00267185 func  # C++ exception handler stub: FuncInfo 00318F94
+00227DAC __unwindfunclet_00267202_0 func  # unwind action 0 of the EH tables at 00318FB8
+00227DB4 __ehhandler_00267202 func  # C++ exception handler stub: FuncInfo 00318FB8
+00227DBE __unwindfunclet_0026728B_0 func  # unwind action 0 of the EH tables at 00318FDC
+00227DC6 __ehhandler_0026728B func  # C++ exception handler stub: FuncInfo 00318FDC
+00227DD0 __unwindfunclet_0026741A_0 func  # unwind action 0 of the EH tables at 00319018
+00227DD8 __unwindfunclet_0026741A_1 func  # unwind action 1 of the EH tables at 00319018
+00227DE3 __unwindfunclet_0026741A_2 func  # unwind action 2 of the EH tables at 00319018
+00227DEE __unwindfunclet_0026741A_3 func  # unwind action 3 of the EH tables at 00319018
+00227DF9 __ehhandler_0026741A func  # C++ exception handler stub: FuncInfo 00319018
+00227E03 __unwindfunclet_002674F8_0 func  # unwind action 0 of the EH tables at 00319054
+00227E0D __unwindfunclet_002674F8_1 func  # unwind action 1 of the EH tables at 00319054
+00227E17 __unwindfunclet_002674F8_2 func  # unwind action 2 of the EH tables at 00319054
+00227E21 __unwindfunclet_002674F8_3 func  # unwind action 3 of the EH tables at 00319054
+00227E2B __ehhandler_002674F8 func  # C++ exception handler stub: FuncInfo 00319054
+00227E35 __unwindfunclet_00267613_0 func  # unwind action 0 of the EH tables at 003190A8
+00227E3F __unwindfunclet_00267613_1 func  # unwind action 1 of the EH tables at 003190A8
+00227E49 __unwindfunclet_00267613_2 func  # unwind action 2 of the EH tables at 003190A8
+00227E53 __unwindfunclet_00267613_3 func  # unwind action 3 of the EH tables at 003190A8
+00227E5D __unwindfunclet_00267613_4 func  # unwind action 4 of the EH tables at 003190A8
+00227E67 __unwindfunclet_00267613_5 func  # unwind action 5 of the EH tables at 003190A8
+00227E71 __unwindfunclet_00267613_6 func  # unwind action 6 of the EH tables at 003190A8
+00227E7B __ehhandler_00267613 func  # C++ exception handler stub: FuncInfo 003190A8
+00227E85 __unwindfunclet_00267929_2 func  # unwind action 2 of the EH tables at 003190DC
+00227E8D __unwindfunclet_00267929_0 func  # unwind action 0 of the EH tables at 003190DC
+00227E95 __unwindfunclet_00267929_1 func  # unwind action 1 of the EH tables at 003190DC
+00227E9D __ehhandler_00267929 func  # C++ exception handler stub: FuncInfo 003190DC
+00227EA7 __unwindfunclet_00267BAC_0 func  # unwind action 0 of the EH tables at 00319120
+00227EAF __unwindfunclet_00267BAC_1 func  # unwind action 1 of the EH tables at 00319120
+00227EBA __unwindfunclet_00267BAC_2 func  # unwind action 2 of the EH tables at 00319120
+00227EC5 __unwindfunclet_00267BAC_3 func  # unwind action 3 of the EH tables at 00319120
+00227ED0 __unwindfunclet_00267BAC_4 func  # unwind action 4 of the EH tables at 00319120
+00227EDB __ehhandler_00267BAC func  # C++ exception handler stub: FuncInfo 00319120
+00227EE5 __unwindfunclet_00267C6D_0 func  # unwind action 0 of the EH tables at 00319144
+00227EEF __ehhandler_00267C6D func  # C++ exception handler stub: FuncInfo 00319144
+00227EF9 __unwindfunclet_00267CED_0 func  # unwind action 0 of the EH tables at 00319168
+00227F03 __ehhandler_00267CED func  # C++ exception handler stub: FuncInfo 00319168
+00227F0D __unwindfunclet_00267D50_0 func  # unwind action 0 of the EH tables at 0031918C
+00227F15 __ehhandler_00267D50 func  # C++ exception handler stub: FuncInfo 0031918C
+00227F1F __unwindfunclet_00267FC9_0 func  # unwind action 0 of the EH tables at 003191B8
+00227F27 __unwindfunclet_00267FC9_1 func  # unwind action 1 of the EH tables at 003191B8
+00227F32 __ehhandler_00267FC9 func  # C++ exception handler stub: FuncInfo 003191B8
+00227F3C __unwindfunclet_002680DA_0 func  # unwind action 0 of the EH tables at 003191DC
+00227F44 __ehhandler_002680DA func  # C++ exception handler stub: FuncInfo 003191DC
+00227F4E __unwindfunclet_0026820D_0 func  # unwind action 0 of the EH tables at 00319200
+00227F56 __ehhandler_0026820D func  # C++ exception handler stub: FuncInfo 00319200
+00227F60 __unwindfunclet_00268389_0 func  # unwind action 0 of the EH tables at 0031922C
+00227F68 __unwindfunclet_00268389_1 func  # unwind action 1 of the EH tables at 0031922C
+00227F73 __ehhandler_00268389 func  # C++ exception handler stub: FuncInfo 0031922C
+00227F7D __unwindfunclet_002683F7_0 func  # unwind action 0 of the EH tables at 00319260
+00227F85 __ehhandler_002683F7 func  # C++ exception handler stub: FuncInfo 00319260
+00227F8F __unwindfunclet_00268411_0 func  # unwind action 0 of the EH tables at 00319284
+00227F97 __ehhandler_00268411 func  # C++ exception handler stub: FuncInfo 00319284
+00227FA1 __unwindfunclet_002685C1_0 func  # unwind action 0 of the EH tables at 003192A8
+00227FA9 __ehhandler_002685C1 func  # C++ exception handler stub: FuncInfo 003192A8
+00227FB3 __unwindfunclet_00268886_0 func  # unwind action 0 of the EH tables at 003192CC
+00227FBB __ehhandler_00268886 func  # C++ exception handler stub: FuncInfo 003192CC
+00227FC5 __unwindfunclet_00268BA7_0 func  # unwind action 0 of the EH tables at 00319330
+00227FD0 __unwindfunclet_00268BA7_1 func  # unwind action 1 of the EH tables at 00319330
+00227FDB __unwindfunclet_00268BA7_2 func  # unwind action 2 of the EH tables at 00319330
+00227FE3 __unwindfunclet_00268BA7_3 func  # unwind action 3 of the EH tables at 00319330
+00227FEB __unwindfunclet_00268BA7_4 func  # unwind action 4 of the EH tables at 00319330
+00227FF3 __unwindfunclet_00268BA7_5 func  # unwind action 5 of the EH tables at 00319330
+00227FFB __unwindfunclet_00268BA7_6 func  # unwind action 6 of the EH tables at 00319330
+00228003 __unwindfunclet_00268BA7_7 func  # unwind action 7 of the EH tables at 00319330
+0022800B __unwindfunclet_00268BA7_8 func  # unwind action 8 of the EH tables at 00319330
+00228013 __ehhandler_00268BA7 func  # C++ exception handler stub: FuncInfo 00319330
+0022801D __unwindfunclet_002694EC_0 func  # unwind action 0 of the EH tables at 00319354
+00228036 __ehhandler_002694EC func  # C++ exception handler stub: FuncInfo 00319354
+00228040 __unwindfunclet_00269638_0 func  # unwind action 0 of the EH tables at 00319390
+00228048 __unwindfunclet_00269638_1 func  # unwind action 1 of the EH tables at 00319390
+00228050 __unwindfunclet_00269638_2 func  # unwind action 2 of the EH tables at 00319390
+00228058 __unwindfunclet_00269638_3 func  # unwind action 3 of the EH tables at 00319390
+00228060 __ehhandler_00269638 func  # C++ exception handler stub: FuncInfo 00319390
+0022806A __unwindfunclet_0026A4D3_0 func  # unwind action 0 of the EH tables at 003193BC
+00228072 __unwindfunclet_0026A4D3_1 func  # unwind action 1 of the EH tables at 003193BC
+0022807A __ehhandler_0026A4D3 func  # C++ exception handler stub: FuncInfo 003193BC
+00228084 __unwindfunclet_0026A887_0 func  # unwind action 0 of the EH tables at 00319430
+0022808C __unwindfunclet_0026A887_1 func  # unwind action 1 of the EH tables at 00319430
+00228097 __unwindfunclet_0026A887_2 func  # unwind action 2 of the EH tables at 00319430
+002280A2 __unwindfunclet_0026A887_3 func  # unwind action 3 of the EH tables at 00319430
+002280AD __unwindfunclet_0026A887_4 func  # unwind action 4 of the EH tables at 00319430
+002280B7 __unwindfunclet_0026A887_5 func  # unwind action 5 of the EH tables at 00319430
+002280C1 __unwindfunclet_0026A887_6 func  # unwind action 6 of the EH tables at 00319430
+002280CB __unwindfunclet_0026A887_7 func  # unwind action 7 of the EH tables at 00319430
+002280D5 __unwindfunclet_0026A887_8 func  # unwind action 8 of the EH tables at 00319430
+002280DF __unwindfunclet_0026A887_9 func  # unwind action 9 of the EH tables at 00319430
+002280E9 __unwindfunclet_0026A887_10 func  # unwind action 10 of the EH tables at 00319430
+002280F3 __ehhandler_0026A887 func  # C++ exception handler stub: FuncInfo 00319430
+002280FD __unwindfunclet_0026AE0E_0 func  # unwind action 0 of the EH tables at 0031948C
+00228105 __unwindfunclet_0026AE0E_1 func  # unwind action 1 of the EH tables at 0031948C
+00228110 __unwindfunclet_0026AE0E_2 func  # unwind action 2 of the EH tables at 0031948C
+0022811B __unwindfunclet_0026AE0E_3 func  # unwind action 3 of the EH tables at 0031948C
+00228126 __unwindfunclet_0026AE0E_4 func  # unwind action 4 of the EH tables at 0031948C
+00228131 __unwindfunclet_0026AE0E_5 func  # unwind action 5 of the EH tables at 0031948C
+0022813B __unwindfunclet_0026AE0E_6 func  # unwind action 6 of the EH tables at 0031948C
+00228145 __unwindfunclet_0026AE0E_7 func  # unwind action 7 of the EH tables at 0031948C
+0022814F __ehhandler_0026AE0E func  # C++ exception handler stub: FuncInfo 0031948C
+00228159 __unwindfunclet_0026B002_0 func  # unwind action 0 of the EH tables at 003194B8
+00228161 __unwindfunclet_0026B002_1 func  # unwind action 1 of the EH tables at 003194B8
+0022816F __ehhandler_0026B002 func  # C++ exception handler stub: FuncInfo 003194B8
+00228179 __unwindfunclet_0026B0DD_0 func  # unwind action 0 of the EH tables at 003194E4
+00228181 __unwindfunclet_0026B0DD_1 func  # unwind action 1 of the EH tables at 003194E4
+00228189 __ehhandler_0026B0DD func  # C++ exception handler stub: FuncInfo 003194E4
+00228193 __unwindfunclet_0026B289_0 func  # unwind action 0 of the EH tables at 00319508
+0022819B __ehhandler_0026B289 func  # C++ exception handler stub: FuncInfo 00319508
+002281A5 __unwindfunclet_0026B2DD_0 func  # unwind action 0 of the EH tables at 0031952C
+002281AD __ehhandler_0026B2DD func  # C++ exception handler stub: FuncInfo 0031952C
+002281B7 __unwindfunclet_0026B2DD_0_002281B7 func  # unwind action 0 of the EH tables at 00319558
+002281BF __unwindfunclet_0026B2DD_1 func  # unwind action 1 of the EH tables at 00319558
+002281C7 __ehhandler_0026B2DD_002281C7 func  # C++ exception handler stub: FuncInfo 00319558
+002281D1 __unwindfunclet_0026B93E_0 func  # unwind action 0 of the EH tables at 0031957C
+002281D9 __ehhandler_0026B93E func  # C++ exception handler stub: FuncInfo 0031957C
+002281E3 __unwindfunclet_0026BBB9_1 func  # unwind action 1 of the EH tables at 003195EC
+002281ED __unwindfunclet_0026BBB9_2 func  # unwind action 2 of the EH tables at 003195EC
+002281F7 __unwindfunclet_0026BBB9_3 func  # unwind action 3 of the EH tables at 003195EC
+00228201 __unwindfunclet_0026BBB9_4 func  # unwind action 4 of the EH tables at 003195EC
+0022820B __ehhandler_0026BBB9 func  # C++ exception handler stub: FuncInfo 003195EC
+00228215 __unwindfunclet_0026BD6E_0 func  # unwind action 0 of the EH tables at 00319638
+0022821D __unwindfunclet_0026BD6E_1 func  # unwind action 1 of the EH tables at 00319638
+00228225 __unwindfunclet_0026BD6E_2 func  # unwind action 2 of the EH tables at 00319638
+0022822D __unwindfunclet_0026BD6E_3 func  # unwind action 3 of the EH tables at 00319638
+00228235 __unwindfunclet_0026BD6E_4 func  # unwind action 4 of the EH tables at 00319638
+0022823D __unwindfunclet_0026BD6E_5 func  # unwind action 5 of the EH tables at 00319638
+00228247 __ehhandler_0026BD6E func  # C++ exception handler stub: FuncInfo 00319638
+00228251 __unwindfunclet_00270461_0 func  # unwind action 0 of the EH tables at 00319684
+00228259 __unwindfunclet_00270461_1 func  # unwind action 1 of the EH tables at 00319684
+00228264 __unwindfunclet_00270461_2 func  # unwind action 2 of the EH tables at 00319684
+0022826F __unwindfunclet_00270461_3 func  # unwind action 3 of the EH tables at 00319684
+0022827A __unwindfunclet_00270461_4 func  # unwind action 4 of the EH tables at 00319684
+00228285 __unwindfunclet_00270461_5 func  # unwind action 5 of the EH tables at 00319684
+00228290 __ehhandler_00270461 func  # C++ exception handler stub: FuncInfo 00319684
+0022829A __unwindfunclet_002704E3_0 func  # unwind action 0 of the EH tables at 003196D0
+002282A2 __unwindfunclet_002704E3_1 func  # unwind action 1 of the EH tables at 003196D0
+002282AD __unwindfunclet_002704E3_2 func  # unwind action 2 of the EH tables at 003196D0
+002282B8 __unwindfunclet_002704E3_3 func  # unwind action 3 of the EH tables at 003196D0
+002282C3 __unwindfunclet_002704E3_4 func  # unwind action 4 of the EH tables at 003196D0
+002282CE __unwindfunclet_002704E3_5 func  # unwind action 5 of the EH tables at 003196D0
+002282D9 __ehhandler_002704E3 func  # C++ exception handler stub: FuncInfo 003196D0
+002282E3 __unwindfunclet_00273AE3_0 func  # unwind action 0 of the EH tables at 003196FC
+002282EB __unwindfunclet_00273AE3_1 func  # unwind action 1 of the EH tables at 003196FC
+002282F3 __ehhandler_00273AE3 func  # C++ exception handler stub: FuncInfo 003196FC
+002282FD __unwindfunclet_00274B01_0 func  # unwind action 0 of the EH tables at 00319728
+00228308 __unwindfunclet_00274B01_1 func  # unwind action 1 of the EH tables at 00319728
+00228313 __ehhandler_00274B01 func  # C++ exception handler stub: FuncInfo 00319728
+0022831D __unwindfunclet_00274B77_0 func  # unwind action 0 of the EH tables at 00319764
+00228328 __unwindfunclet_00274B77_1 func  # unwind action 1 of the EH tables at 00319764
+00228333 __unwindfunclet_00274B77_2 func  # unwind action 2 of the EH tables at 00319764
+00228349 __unwindfunclet_00274B77_3 func  # unwind action 3 of the EH tables at 00319764
+00228357 __ehhandler_00274B77 func  # C++ exception handler stub: FuncInfo 00319764
+00228361 __unwindfunclet_00274BE4_0 func  # unwind action 0 of the EH tables at 00319788
+00228369 __ehhandler_00274BE4 func  # C++ exception handler stub: FuncInfo 00319788
+00228373 __unwindfunclet_00274D25_0 func  # unwind action 0 of the EH tables at 003197AC
+0022837B __ehhandler_00274D25 func  # C++ exception handler stub: FuncInfo 003197AC
+00228385 __unwindfunclet_00274F08_0 func  # unwind action 0 of the EH tables at 003197D0
+0022838D __ehhandler_00274F08 func  # C++ exception handler stub: FuncInfo 003197D0
+00228397 __unwindfunclet_0027514D_0 func  # unwind action 0 of the EH tables at 003197F4
+0022839F __ehhandler_0027514D func  # C++ exception handler stub: FuncInfo 003197F4
+002283A9 __unwindfunclet_0027535C_0 func  # unwind action 0 of the EH tables at 00319820
+002283B1 __unwindfunclet_0027535C_1 func  # unwind action 1 of the EH tables at 00319820
+002283B9 __ehhandler_0027535C func  # C++ exception handler stub: FuncInfo 00319820
+002283C3 __unwindfunclet_002755D6_0 func  # unwind action 0 of the EH tables at 0031984C
+002283CB __unwindfunclet_002755D6_1 func  # unwind action 1 of the EH tables at 0031984C
+002283D3 __ehhandler_002755D6 func  # C++ exception handler stub: FuncInfo 0031984C
+002283DD __unwindfunclet_0027582E_0 func  # unwind action 0 of the EH tables at 00319870
+002283E5 __ehhandler_0027582E func  # C++ exception handler stub: FuncInfo 00319870
+002283EF __unwindfunclet_00275888_0 func  # unwind action 0 of the EH tables at 00319894
+002283F7 __ehhandler_00275888 func  # C++ exception handler stub: FuncInfo 00319894
+00228401 __unwindfunclet_00275A47_0 func  # unwind action 0 of the EH tables at 003198B8
+00228409 __ehhandler_00275A47 func  # C++ exception handler stub: FuncInfo 003198B8
+00228413 __unwindfunclet_00275EDC_0 func  # unwind action 0 of the EH tables at 003198DC
+0022841B __ehhandler_00275EDC func  # C++ exception handler stub: FuncInfo 003198DC
+00228425 __unwindfunclet_002760F8_0 func  # unwind action 0 of the EH tables at 00319900
+0022842F __ehhandler_002760F8 func  # C++ exception handler stub: FuncInfo 00319900
+00228439 __unwindfunclet_002767C7_0 func  # unwind action 0 of the EH tables at 00319924
+00228443 __ehhandler_002767C7 func  # C++ exception handler stub: FuncInfo 00319924
+0022844D __unwindfunclet_00276902_0 func  # unwind action 0 of the EH tables at 00319960
+00228455 __unwindfunclet_00276902_1 func  # unwind action 1 of the EH tables at 00319960
+0022845D __unwindfunclet_00276902_2 func  # unwind action 2 of the EH tables at 00319960
+00228465 __unwindfunclet_00276902_3 func  # unwind action 3 of the EH tables at 00319960
+0022846D __ehhandler_00276902 func  # C++ exception handler stub: FuncInfo 00319960
+0026BD3F __catch_0026BBB9_0_0 func  # catch block 0 of try 0 (EH tables at 003195EC)
