@@ -447,8 +447,8 @@ With `--objects` the placed models are written too (`<field>_objects.obj`),
 and the vegetation as crossed quads (`<field>_veggies.obj`). In the game each
 plant is a camera-facing sprite (`VeggieBatch::AddSprite`) 3 x its scale wide
 and high, with its bottom edge at the stored position (the batch pivot is
-(0, -1)); plants within range are drawn one by one, sorted by distance, and
-the rest fade out in batches.
+(0, -1)); up to 15 near plants are drawn one by one, sorted by distance, and the
+rest are batched and fade out with distance.
 
 ### Instances (`Instances/<field>.bin`)
 Objects placed on each field. All 544 files (both worlds, base and mission
