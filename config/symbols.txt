@@ -6324,8 +6324,8 @@
 0009BDB0 cMessageHandler__scalar_deleting_dtor func
 00153A50 Font__cKerningTable__scalar_deleting_dtor func  # calls Font__cKerningTable__Free
 00202880 cBoxTreeNode__scalar_deleting_dtor func  # calls cBoxTreeNode__DeleteChildren
-002808F6 DSOUND_MemFree func  # frees a block by the tag in front of it: 'pool' goes back to the pool, 'slop' to the slop list
-0028080F DSOUND_PoolFree func
+002808F6 CMemoryManager_MemFree func  # frees a block by the tag in front of it: 'pool' goes back to the pool, 'slop' to the slop list
+0028080F CMemoryManager_PoolFree func
 
 # --- C++ dynamic initialisers (pointer table 00319994..0031A168, run by _cinit) and their atexit destructors ---
 00228480 __dyn_init_empty_00228480 func  # dynamic initialiser: only registers its atexit destructor
@@ -7023,3 +7023,34 @@
 00228465 __unwindfunclet_00276902_3 func  # unwind action 3 of the EH tables at 00319960
 0022846D __ehhandler_00276902 func  # C++ exception handler stub: FuncInfo 00319960
 0026BD3F __catch_0026BBB9_0_0 func  # catch block 0 of try 0 (EH tables at 003195EC)
+
+# --- Tooter voice pool (0xA24 bytes, created on first use): mutex handle at +0, 100 2-D buffers at +0x18,
+#     60 3-D buffers at +0x658 (16 bytes each: buffer, owner, in-use flag), stream list at +0xA1C/+0xA20 ---
+00331930 g_pTooterVoiceManager  # created lazily by every user ("if (!g) g = new ...")
+00331910 g_pDirectSound  # IDirectSound*: argument of CommitDeferredSettings / SynchPlayback
+001D8B50 Tooter__cVoiceManager__ctor func  # clears the 100 2-D and 60 3-D voice slots
+001D42A0 Tooter__cVoiceManager__CreateBuffers func  # DirectSoundCreateBuffer for each empty slot; 3-D ones get min distance 5.5, max 75
+001D3F50 Tooter__cVoiceManager__StopAllVoices func  # stops each buffer, waits until it reports not playing, clears its data
+001D43B0 Tooter__cVoiceManager__Acquire2DVoice func  # (owner, &index): first slot not in use; returns the buffer
+001D4420 Tooter__cVoiceManager__Acquire3DVoice func  # (owner, &index): first 3-D slot not in use and not playing
+001D40F0 Tooter__cVoiceManager__RegisterStream func  # adds a stream to the service list if absent; false when full
+001D4160 Tooter__cVoiceManager__UnregisterStream func
+001D3ED0 Tooter__cVoiceManager__StreamThreadLoop func  # never returns: services each registered stream (slot 9) under the mutex, sleeping between them
+001D74F0 Tooter_StreamThreadProc func  # thread entry passed to CreateThread by Sound_InitDirectSound
+00194BE0 Plancake__cDisplayObjectList__AddNamed func  # (object, flags): looks the object's name up in the owner; bit 0 removes an existing one first, bit 1 ..., then links it in. Every cDODebug* constructor adds its widgets with it
+0013E9C0 cListNodePool__Init func  # (count): allocates count 12-byte nodes and threads them into a free list; false on failure
+
+# --- DirectSound internals reached from one named wrapper (class attribution follows the XDK's layering; probable) ---
+0028323D CMcpxAPU_CommitEffectData func  # only callee of CDirectSound_CommitEffectData besides the lock
+00283AF5 CMcpxAPU_EnableHeadphones func
+00283450 CMcpxAPU_GetEffectData func
+002833A7 CMcpxAPU_SetEffectData func
+00285B43 CMcpxAPU_MapBufferData func
+00285CE2 CMcpxAPU_UnmapBufferData func
+002883E8 CMcpxBuffer_SetLoopRegion func
+00284E72 CMcpxStream_Process func
+0027AAB5 CMcpxStream_GetInfo func
+00280605 DSOUND_GetOrCreateDirectSound func  # shared by DirectSoundCreate, CreateBuffer and CreateStream
+0028092A CMemoryManager_DumpUsage func  # body of DirectSoundDumpMemoryUsage
+00285A2C CMemoryManager_SlopAlloc func  # the non-pool path of CMemoryManager_MemAlloc
+00285C49 CMemoryManager_SlopFree func  # the 'slop' path of CMemoryManager_MemFree
