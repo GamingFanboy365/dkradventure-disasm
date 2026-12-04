@@ -23,14 +23,14 @@ Adventure**, a GameCube Diddy Kong Racing sequel that was never made.
 ## Progress
 
 <!-- progress:start -->
-**Overall completion: 95.78%** `███████████████████░`
+**Overall completion: 96.05%** `███████████████████░`
 
 | Area | Classified | Named | Class known | Completion | Functions named |
 |---|---|---|---|---|---|
-| Game code (.text) | 99.87% | 95.16% | 0.47% | **95.40%** | 20,392 / 24,076 |
-| XDK libraries | 99.15% | 97.62% | 0.00% | **97.62%** | 3,304 / 4,006 |
-| **All code** | 99.70% | 95.59% | 0.39% | **95.78%** | 23,696 / 28,082 |
-| **Code that runs** (seen in xemu) | — | 99.32% | 0.33% | **99.49%** | 5,387 / 5,641 |
+| Game code (.text) | 99.87% | 95.39% | 0.44% | **95.62%** | 20,488 / 24,076 |
+| XDK libraries | 99.15% | 98.13% | 0.00% | **98.13%** | 3,349 / 4,010 |
+| **All code** | 99.70% | 95.87% | 0.36% | **96.05%** | 23,837 / 28,086 |
+| **Code that runs** (seen in xemu) | — | 99.42% | 0.28% | **99.56%** | 5,403 / 5,641 |
 
 Of the named functions, 4,622 (2.68% of all code) are trivial stubs and accessors with mechanical names that only describe the body (`nullsub_`, `ReturnZero_`, `GetMember10_`, `SetMember4_`, `CtorZero8_`, ...).
 
@@ -149,22 +149,20 @@ Names are applied in this priority order:
 | `tools/progress.py` | Progress metrics; updates the table above |
 | `tools/luadoc.py` | Generates `docs/LUA_API.md` |
 | `tools/api_surface.py` | Generates `docs/PLATFORM.md` from the disassembly |
-| `tools/archive.py` | List/extract the `.bin`/`.imp` archives (with LZSS); raw files only, no format conversion yet |
+| `tools/archive.py` | List/extract the `.bin`/`.imp` archives (with LZSS) as raw files; `tools/assets.py` converts them |
 | `tools/xboxkrnl.py` | Kernel export ordinal table (from nxdk, CC0) |
 
 ## Next steps
 
-- Lua 5.0 core (`0x157000`-`0x172000`): the parser, lexer, undump, error
-  paths, API and libraries are named from their error strings and source
-  order; the remaining unnamed parts are mostly `lcode.c`, `lgc.c` and
-  `ltable.c` internals without strings.
-- Gameplay classes: the script-visible methods (Agent, Vehicle, Camera, HUD,
-  Mission) are named after their Lua bindings; next are the `cObject` virtual
-  slots (Update, collision, damage) and the 539 `Class__method_*` functions
-  whose class is known but not their purpose.
-- XDK internals (D3D, DirectSound, WMA decoder, XNet) are only named where
-  XbSymbolDatabase has a signature.
-- Assets (`tools/assets.py`): textures, both model formats, skinned
-  characters with animations (glTF), sound banks (WAV), terrain with placed
-  objects and vegetation (OBJ, heightmaps), collision meshes, convex hulls
-  and sprite atlases are done.
+- What is left unnamed is about 4,000 functions (around 107 KB), mostly small
+  helpers in game code without strings or named callers, and about 430
+  `Class__method_*` / `Class__vfunc_*` functions whose class is known but
+  not their purpose. `config/coverage.txt` shows which of them actually run.
+- Lua 5.0 core (`0x157000`-`0x172000`): almost fully named; a few dozen
+  small `lcode.c`/`lgc.c`/`ltable.c` internals remain.
+- XDK internals (D3D, DirectSound, XGraphics, WMA decoder, XNet) are named
+  from signatures where XbSymbolDatabase has them and from behaviour
+  elsewhere; a few hundred small helpers remain.
+- Structures: `docs/STRUCTS.md` covers the main gameplay classes; most
+  other classes are only known through their field accesses in the
+  function comments of `config/symbols.txt`.
