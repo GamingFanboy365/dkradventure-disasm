@@ -8437,3 +8437,466 @@
 0027AB13 XWaveFileCreateMediaObjectEx_Open func  # CWaveFile_Open with a caller-supplied handle
 0027AB28 XFileCreateMediaObject_Open func  # CStdFileStream_Open on the object's stream (+0xC)
 0027AB49 XFileCreateMediaObjectEx_Attach func  # CStdFileStream_Attach on the object's stream
+00044EA0 ikControl__Update func  # (dt) per-frame IK update reached through func_00045090 (the cIKProcessor callback); updates the look target (+0xf4), runs every ikMain in the +8 list (Process/Apply slots), updates the mount mesh at +0x114
+00045090 ikControl__ProcessorCallback func  # pushed as the callback to func_0012A270 under the 'cIKProcessor' profile label in CharacterAnimation_CreateIK; stores the pose args in ikControl +0xc/+0x10 then ikControl__Update
+0003A7B0 ikControl__Init func  # (character) from CharacterAnimation_CreateIK ('ikControl' profile block): stores the character at +4, clears state, picks the animal or walking ikCom (+0xd0/+0xc8) as current (+0xc4), then ikMountMesh__Init on +0x114
+0003E2A0 ikLookTarget__ctor func  # (ikControl) ctor of the 0x64-byte object new'd into ikControl+0xf4 by ikControl__ctor; two target slots at +0x28 (12 bytes each) with frame stamps at +0x40 (probable class name)
+0003E310 ikLookTarget__Update func  # (dt) called from ikControl__Update on ikControl+0xf4: picks the target slot stamped this frame (+0x40 vs counter +0x48), smooths it into +4 (head target read by ikJointHead__Process at +0x10/ikMain* at +4), advances the frame counter (probable class name)
+0003BBC0 ikLookTarget__SetTarget func  # (x, y, z, slot) stores the look position in slot (+0x28 + slot*12) and stamps it with the frame counter +0x48; called on ikControl+0xf4 by the head-look code and cObjectAgentLocal__method_000A3190 (probable class name)
+0003AB50 ikControl__GetLookTarget func  # (out) copies the smoothed look position at (+0xf4)->+4
+00015D40 cCharacterBody__UpdateHeadLook func  # (ctx, dt) from ikControl__Update on character+0x54 (the 0x2f0-byte cCharacterBody, owner at +0x214): vector from the head position (cObjectAgent__GetHeadPos) to the target, acos against two angle limits, random glances (RandomInt/RandomFloat), then ikLookTarget__SetTarget(..., 1) on ikControl+0xf4 (probable)
+00049F40 ikMountMesh__ctor func  # ctor of the 0x10C-byte object new'd into ikControl+0x114 by ikControl__ctor: clears the vertex (+0x78), triangle (+0x7c) arrays and counts (probable class name: skinned surface of a mount used by ikMainRiderLeg)
+00049F90 ikMountMesh__FreeArrays func  # operator_delete_array on the vertex array +0x78 and the triangle array +0x7c (probable class name)
+0004EBB0 ikMountMesh__Init func  # (ikControl) from ikControl__Init: counts the model's vertices, allocates 0x38-byte skinned vertices (+0x78: pos, normal, 4 bone indices from shorts, 4 weights) and 12-byte index triangles (+0x7c, count +0xf8) (probable class name)
+0004D410 ikMountMesh__Update func  # (dt) from ikControl__Update on ikControl+0x114: if bound (+0) runs ikMountMesh__UpdateContactPoints (probable class name)
+0004AB60 ikMountMesh__UpdateContactPoints func  # copies the 10 rider contact points (triangle index clamped to +0xf8-1, two barycentric floats) of the current vehicle's IK setup (0x104-byte entries) into +0x80 (probable class name)
+0004A280 ikMountMesh__GetSkinnedVertex func  # (outPos, vertex, outNormal): vertex (0x38 bytes at +0x78) blended over its 4 bones (weights +0x28..+0x34, indices +0x18..+0x24) with ikMain__GetBoneMatrix * bind matrices (+0x48, 0x134 stride) (probable class name)
+0004A900 ikMountMesh__GetContactPoint func  # (outPos, contact 0-9, outNormal): skins the 3 vertices of the contact's triangle (ikMountMesh__GetSkinnedVertex x3), interpolates by the barycentric pair, transforms by the ikControl matrix (+0x1c) (probable class name)
+0004D420 ikMountMesh__DebugDraw func  # no callers: skins every contact triangle (ikMountMesh__GetSkinnedVertex x3) and draws its edges/normal with DebugLines_AddLineIfEnabled (white) (probable class name)
+0004D300 ikMountMesh__FindTriangle func  # no callers: loops the +0xf8 triangles, returns the index of the first whose vertex matches the given position (Vector3_ApproxEqual), else -1 (probable)
+0004B0B0 ikMainRiderLeg__GetMountContactPoint func  # (out pos, out normal) from ikMainRiderLeg__Process: jump table on the mode (+0x340)->+0x44 (0-4) and side (+8 == 7) picks one of the 10 contact points, ikMountMesh__GetContactPoint on the ridden character's ikControl+0x114, normalises the normal
+0004AF60 ikMainRiderLeg__BuildFootMatrix func  # (normal, pos) from ikMainRiderLeg__Process: orthonormal basis from the contact normal and the character matrix (cross products), scaled (Matrix33_Scale), stored with the position into +0x2fc (probable)
+0004AE70 ikMainRiderLeg__InitFootTarget func  # from ikMainRiderLeg__method_0004D8D0: takes the foot bone (+0x2f0) position via ikMain__GetBoneMatrix, converts it (func_0003AAC0) and seeds the current/previous targets +0x2e4/+0xe4/+0xf0/+0xfc (probable)
+0003BEB0 ikControl__UpdateMatrices func  # builds the world matrix +0x1c from the character's orientation/position vfuncs (+0x48/+0x44) scaled by cObjectCharacter__GetModelScale, inverse into +0x5c (Matrix44_Invert); from ikControl__Update, cObjectCharacter__Init, func_0001D1E0
+0003AAC0 ikControl__LocalToWorld func  # (out, in) Vector3_TransformPoint44 by the ikControl world matrix +0x1c
+0003AB30 ikControl__WorldToLocal func  # (out, in) Vector3_TransformPoint44 by the inverse matrix +0x5c (ikMainAnimalLeg, ikMainRiderLeg)
+0003A830 ikControl__IsGroundWalkable func  # (normal x,y,z): animals always 1; otherwise acos(normal.y) must be under pi/4; from cCharacterAnimation__UpdateGroundContact (probable)
+00012DF0 cObjectCharacter__IsAnimal func  # skeleton type ([+0x60]+0x20) is 1, 3 or 5; ikControl__Init uses it to pick ikComAnimal (+0xd0) over ikComWalking (probable)
+00012E30 cObjectCharacter__GetMountSetupIndex func  # skeleton type 2 -> 0, 4 -> 1, else -1; used as the index of the 0x104-byte per-vehicle rider setups by ikMountMesh__UpdateContactPoints, ikMainRiderLeg__Process, ikJointRiderHead__Process (probable)
+00012E50 cObjectCharacter__GetModelScale func  # 1.0 for skeleton types 1-5, 12.0 otherwise; scales the IK world matrix (ikControl__UpdateMatrices), render and projected bounds (probable)
+0003ABD0 Matrix44_Lerp func  # (a, b, t, out): out[i] = a[i]*(1-t) + b[i]*t over 16 floats
+00037A00 cCharacterAnimState__Init func  # from CharacterAnimation_CreateIK ('cCharacterAnimState' profile block) on cCharacterAnimation+0xc: adds every clip of the skeleton type (cCharacterAnimManager__AddClip), builds the blend tree, initialises the five states (+0x18..+0x28), picks Scripted/Animal/Rider by skeleton type, plays clip 0
+000380C0 cCharacterAnimSubState__Init func  # from CharacterAnimation_CreateIK ('cCharacterAnimSubState' profile block) on cCharacterAnimation+0x10: adds the sub-animation clips, builds the blend tree, plays clip 0 (sends anim event 0xb for clip 6 while riding)
+00032FE0 cCharacterAnimManager__BuildBlendTree func  # (on the 0x84-byte manager at cCharacterAnimState+0xc) pairs the clip nodes of list +8 into 0x54-byte Heap_Alloc'd blend nodes (AnimBlendOp_SetupBlendTo) level by level until one root, then adds the fade (AnimBlendOp_SetupFadeTo) and root-motion filter nodes; stores the root id at +0x1c
+00035800 cCharacterAnimManager__AddClip func  # (slot, clip) Heap_Alloc's a 0x54-byte node named from the clip table, AnimBlendOp_SetupPlay on the clip, marks its bones (func_000274E0), appends to list +8; from cCharacterAnimState__Init / cCharacterAnimSubState__Init
+00033690 cCharacterAnimManager__SendClipEvent func  # (clip) jump table on the clip's event type (+0x2c, 0-7) sending anim events 0xb/0xd/0xe through cObjectCharacter__SendAnimEvent; called by every cCharacterAnimState*__PlayAnimation (probable)
+00017640 AnimBlendOp_EvalCrossfade func  # evaluator installed by AnimBlendOp_SetupCrossfade/SetupBlendTo: advances the blend weight (+0x14 toward +0x18 at rate +0x28) and time, then AnimPose_BlendLerpAndApply (or AnimPose_BlendSlerp when flag 4) of the two children (probable)
+0001B600 AnimBlendOp_EvalFade func  # evaluator installed by AnimBlendOp_SetupFade/SetupFadeTo and the arm-layer fades: weight moves toward its target, AnimPose_BlendLerpMasked between the child and the base pose, copies the root (probable)
+000130F0 AnimBlendOp_EvalRootMotionFilter func  # evaluator installed by AnimBlendOp_SetupRootMotionFilter: passes the child pose through and keeps only the root-motion axes enabled by flags 0x80/0x100/0x200/0x400 (rest zero/identity) (probable)
+00017BA0 AnimBlendOp_SetupRootMotionFilter func  # (op, child, mask ptr, flags) evaluator AnimBlendOp_EvalRootMotionFilter; from cCharacterAnimManager__BuildBlendTree (probable)
+0001B500 AnimBlendOp_SetupCrossfade func  # (op, a, b, duration, flags) evaluator AnimBlendOp_EvalCrossfade, no target weight (-1) (probable)
+0001B540 AnimBlendOp_SetupCrossfadeRange func  # (op, a, b, start, end, flags) evaluator AnimBlendOp_EvalCrossfade, flag 1 when end < start (probable)
+0001B5A0 AnimBlendOp_SetupBlendTo func  # (op, a, b, from, to, rate) evaluator AnimBlendOp_EvalCrossfade with weight from->to; CharacterAnim_PlayByIndex, cCharacterAnimManager__BuildBlendTree (probable)
+0001EAE0 AnimBlendOp_SetupFade func  # (op, child, ?, duration, flags) evaluator AnimBlendOp_EvalFade, second child -1 (probable)
+0001EB30 AnimBlendOp_SetupFadeTo func  # (op, child, from, to, rate) evaluator AnimBlendOp_EvalFade; from cCharacterAnimManager__BuildBlendTree (probable)
+0001F3F0 cCharacterAnimation__FadeInArmLayer func  # re-arms the fade op at +0x1c toward weight 1 (evaluator AnimBlendOp_EvalFade); ikArm_SelectWeaponPose when a weapon is drawn (probable)
+0001F450 cCharacterAnimation__FadeOutArmLayer func  # same op at +0x1c toward weight 0; ikArm_SelectWeaponPose on holster, func_00034CB0 (probable)
+00017820 AnimPose_BlendLerpMasked func  # (posesA, posesB, t, out...) per bone: copies A at t=0 / B at t=1, else lerps positions and quaternions (Quaternion_Add/Sub/Scale), honouring each pose's bone mask array (+0x10); from AnimBlendOp_EvalFade (probable)
+000210E0 Quaternion_Add func  # (out, a, b) four-float add; AnimPose_BlendLerpMasked
+00021170 Quaternion_Sub func  # (out, a, b) four-float subtract; AnimPose_BlendLerpMasked
+00021250 Quaternion_Scale func  # (out, s, q) four floats times a scalar; 31 xrefs
+0007A680 cGameWorldViewport__DrawAgentMarker func  # no xrefs (unused); this=viewport: reads agent [+0xF4]->[+0x140] position via vfunc 0x44 into [+0x144], draws sprite [+0x16C] (both init in cGameWorldViewport__ctor) + debug quad (probable)
+0007A500 cGameWorldViewport__ProjectSphere func  # twin of cGameWorldViewport__WorldToScreen (same camera [+0x120] ViewProjection transform) but also projects radius arg and tests circle vs screen rect dat_003221A8 (probable)
+0007A610 cGameWorldViewport__ProjectSphereToViewport func  # calls cGameWorldViewport__ProjectSphere then maps -1..1 to viewport rect [+0x78]/[+0x80] ((x+1)*w*0.5+x0) (probable)
+0005DC30 MetallicaFX__cSmokeStackViewManager__RespawnViewParticle func  # called per view particle (this=edi+0x4080 array) from cSmokeStackViewManager__DrawView when age>=life and from cSmokeStack_Fire__Init; re-randomises pos/size/frame (&7) from g_pSmokeStackConfig ranges 0x234..0x254 via FixedMul15 LCG (probable)
+000612A0 SmokeStackConfig_GetFireColour func  # 4-key colour gradient from g_pSmokeStackConfig+0x1F4..0x224 (cycle speed +0x25C), lerps 2 keys -> cColour__SetFromFloats; used by cSmokeStack_Fire__Init and DrawView growing phase (probable)
+000614E0 SmokeStackConfig_GetSmokeColour func  # twin of SmokeStackConfig_GetFireColour using keys g_pSmokeStackConfig+0x1B4..0x1E4 (+0x260); used by DrawView for the fading phase (probable)
+000CA610 cObjectVehicle__PartTransform_Fixed func  # entry 0 of per-vehicle-type part callback table dat_0031F5C0 called from cObjectVehicle__PreRender; plain cObjectWheel__SetTransformFromVehicle(part+0x1F0, [+0x4B8], +0x4BC)
+000CA640 cObjectVehicle__PartTransform_Fixed_2 func  # identical body to cObjectVehicle__PartTransform_Fixed; slots in dat_0031F5C0 table (cObjectVehicle__PreRender)
+000CA670 cObjectVehicle__PartTransform_Fixed_3 func  # identical body to cObjectVehicle__PartTransform_Fixed; slots in dat_0031F5C0 table (cObjectVehicle__PreRender)
+000CA6D0 cObjectVehicle__PartTransform_Fixed_4 func  # identical body to cObjectVehicle__PartTransform_Fixed; slot in dat_0031F5C0 table (cObjectVehicle__PreRender)
+000C6090 cObjectVehicle__PartTransform_EngineShake func  # entry 1 of every row in dat_0031F5C0 part table (cObjectVehicle__PreRender); adds random LCG jitter scaled by engine value ([+0x50]+0x238, [+0x5A4]+[+0x5A8]) unless g_pPhysicsLoop paused, then cObjectWheel__SetTransformFromVehicle (probable)
+000C61A0 cObjectVehicle__PartTransform_Shake func  # dat_0031F5C0 part table entry; random LCG x/y jitter added to part+0x1F0 offset then cObjectWheel__SetTransformFromVehicle (probable)
+000CA6A0 cObjectVehicle__PartTransform_Fixed_5 func  # identical body to cObjectVehicle__PartTransform_Fixed; slots in dat_0031F5C0 part table (cObjectVehicle__PreRender)
+000884C0 ObjectQuery_Execute func  # called from GameWorldViewport_RenderScene with (cShape*, result list, flags); flag 1 -> ObjectQuery_GatherAll, 2 -> ObjectQuery_GatherList60 + (cShape vfunc3 IsUnbounded ? GatherPhysicalAll : GatherPhysicalGrid), 8 -> ObjectQuery_GatherList40; flags mirror cObjectLists__AddObject (probable)
+00087610 ObjectQuery_GatherAll func  # flag-1 branch of ObjectQuery_Execute: walks g_pObjectLists list +0, filter functor [this+0]/visitor [this+4], appends via cPooledPairList__AllocNode, no shape test (probable)
+000876E0 ObjectQuery_GatherList40 func  # flag-8 branch of ObjectQuery_Execute (also LoadGameWorld): walks g_pObjectLists+0x40, tests object pos (vfunc 0x44)/radius (vfunc 0x54) sphere against cShape vfunc1, appends via cPooledPairList__AllocNode (probable)
+00087800 ObjectQuery_GatherList60 func  # flag-2 branch of ObjectQuery_Execute: same sphere-vs-cShape test over g_pObjectLists+0x60 (probable)
+00087920 ObjectQuery_GatherPhysicalAll func  # ObjectQuery_Execute flag-2 path when cShape is unbounded: walks g_pObjectLists+0x20 with type mask (1<<[obj+0x10]) & flags (probable)
+00087A70 ObjectQuery_GatherPhysicalGrid func  # ObjectQuery_Execute flag-2 path for bounded cShape: shape bounds (vfunc 0x10) -> cTerrainGrid__WorldToCell on dat_0032E3F8, iterates grid cells (probable)
+0005ACA0 cListNodePool__Init_2 func  # same template body as cListNodePool__Init (new[] nodes via VectorConstructorIterator(func_00059180, 0xC), builds doubly-linked free list); callers CreateHarnessAndMountPools
+000699D0 cListNodePool__Init_3 func  # same template body as cListNodePool__Init (node 0xC, ctor func_00068060); caller MetallicaFX__cSmokeStackViewManager__ctor
+00069AF0 cListNodePool__Init_4 func  # same template body as cListNodePool__Init (node 0xC, ctor func_000680A0); caller ParseTrailsSetup
+00087030 cListNodePool__Init_5 func  # same template body as cListNodePool__Init (node 0x10, ctor func_00083E20); callers LoadGameWorld, cEnvironment__ctor, Wittgenstein__cBehaviour_SimpleTail__ctor
+00087150 cListNodePool__Init_6 func  # same template body as cListNodePool__Init (node 0xC, ctor func_00083E70); callers cGameLightManager__ctor, Crayon__cListLightManager__ctor
+00087270 cListNodePool__Init_7 func  # same template body as cListNodePool__Init (node 0xC, ctor func_00083EC0); caller cGameWorldViewportManager__ctor
+00093E90 cListNodePool__Init_8 func  # same template body as cListNodePool__Init (node 0xA0, ctor func_00092FC0); caller cHUD__method_000916F0
+00093FE0 cListNodePool__Init_9 func  # same template body as cListNodePool__Init (node 0x50, ctor func_00092FE0); caller cHUDMap__ctor
+000ACFB0 cListNodePool__Init_10 func  # same template body as cListNodePool__Init (node 0xC, ctor func_000AAB20); caller cObjectLists__ctor
+000AD0D0 cListNodePool__Init_11 func  # same template body as cListNodePool__Init (node 0xC, ctor func_000AAB70); caller cObjectLists__ctor
+000AD240 cListNodePool__Init_12 func  # same template body as cListNodePool__Init (node 0xC, ctor func_000AABC0); caller cObjectLists__ctor
+000AD360 cListNodePool__Init_13 func  # same template body as cListNodePool__Init (node 0xC, ctor func_000AAAD0); caller cObjectLists__ctor
+000AD480 cListNodePool__Init_14 func  # same template body as cListNodePool__Init (node 0xC, ctor func_000AAA80); caller cObjectLists__ctor
+0006A900 TrailObjectArray__Resize func  # same template body as cConsoleLineArray__Resize (count/flags, VectorConstructorIterator elem 0x70 ctor func_00069190, copy func_00069910, cString__dtor); only caller ParseTrailsSetup after 'TrailObjects' (probable)
+00069190 TrailObject__ctor func  # element ctor passed to VectorConstructorIterator by TrailObjectArray__Resize (cString__ctor_buf at +0x48) (probable)
+00069910 TrailObject__Assign func  # element copy used by TrailObjectArray__Resize (memberwise copy + cString__Assign) (probable)
+00071EA0 BeamTypeArray__Resize func  # same template body as cConsoleLineArray__Resize (elem 0x40, ctor cFixedString24__ctor_3, copy func_00071CD0); caller CreateBeamHeap right before Serialise_BeamType loop
+00071CD0 BeamType__Assign func  # element copy used by BeamTypeArray__Resize (cString__Assign + fields 0x24..0x3C)
+000AC9F0 cFixedString64Array__Resize func  # same template body as cConsoleLineArray__Resize (elem 0x4C, ctor func_00059310 = cString with 0x40 inline buffer, copy cString__Assign); caller DebugPage_Create
+00059310 cFixedString64__ctor func  # cString__ctor_buf(this+0xC, 0x40) - like cFixedString256__ctor at 000592F0 right before it; element ctor in cFixedString64Array__Resize
+000B7E90 VehicleLightArray__Resize func  # same template body as cConsoleLineArray__Resize (elem 0x30, copy func_000B7330); caller ParseVehicleLightType resizing [+0x46C] after counting HEADLIGHT/TAILLIGHT/... entries (probable)
+0005B0B0 BLEVEExplosionArray__Resize func  # no xrefs; same template body as cConsoleLineArray__Resize, elem 0x110 ctor func_0005A2C0 (two MetallicaFX__cExplosion_ParticleSystem_BLEVE subobjects) (probable)
+0005A2C0 BLEVEExplosion__ctor func  # constructs two cExplosion_ParticleSystemBase at +0x10/+0x88 and sets cExplosion_ParticleSystem_BLEVE vftable on both; used by cWorldEffectManager__ctor path (func_00056210) and BLEVEExplosionArray__Resize (probable)
+00065880 Quark__cRendererFlutter__BindFields func  # only caller cRendererFlutter__Serialise; same HasField/AddField/cParticleField__ctor_bind sequence as Quark__cRendererSparkStreak__BindFields, then resizes + copies cSpriteRef array (cSpriteRef__GetTexture/GetSprite)
+00068B40 cSpriteRefArray__Resize func  # array resize template (count/flags&1/&2, elem 0x1C ctor func_001B05B0, 7-dword copy); callers copy 0x1C cSpriteRef elems then call cSpriteRef__GetTexture/GetSprite on each (Quark__cRendererSparkStreak__BindFields, cRendererFlutter BindFields)
+0005D570 MetallicaFX__cFXPerlinNoise__SmoothedNoise func  # classic Perlin integer hash (n<<13^n)*(n*n*15731+789221)+1376312589 evaluated at x-1,x,x+1 and blended; called twice by cFXPerlinNoise__method_0005D6B0 (cosine-interpolated noise)
+000AFDF0 cLightingEventData__ctor func  # default-initialises 0x?? lighting values (colours 0.8/0.7/0.55, 70.0 etc.) at cSeqTrack<cLightingEventData,cLightingEvent>+0x1D8 from its ctor and vfunc_02 (pairs with cLightingEventData__Lerp)
+00096380 AgentPool_CreateAgents func  # only caller LoadAgentAndCharacterPools; fills [this+0xC4+i*4]: slot 0 cObjectAgentLocal, then 7 cObjectAgentRemote when g_pGameDescription mode==2 (network) else 15 cObjectAgentAI
+000A3860 cDebugPanel__DrawFilledRect func  # caller cDebugPanel__DrawPositionInfo; BeginDebugDraw + Goblin__cSpriteRenderer__DrawSprite of a rect (arg1) with colour (arg2 via ColourToARGBOverbright) (probable)
+00078F10 cAudioOptions__SetSliderValue func  # callers cAudioOptions__OnItemChanged/vfunc_14; clamps arg to 0..1, looks up item via cNamedEntryArray__FindIndex and lerps the slider widget ([+0xF8]) bar extents (probable)
+00059E10 AttachedEffectArray__Resize func  # array resize template (elem 0x38, ctor func_00059510, copy func_00058F90); only caller Serialise_AttachedEffectList (probable)
+00058F90 AttachedEffect__Assign func  # element copy used by AttachedEffectArray__Resize (probable)
+000A28D0 Lua_PushCachedObjectProxy func  # looks up registry table named by dat_0031E728 (same key as Lua_CacheObjectProxy), indexes it by numeric id, leaves proxy or nil on stack; callers Lua_Agent_GetVehicle, cScriptTrigger__CallHandler, cScreenTrigger__OnEnter (probable)
+00091090 cHUD__QueueMessage func  # only caller HUD_DebugMessage; allocs node (func_00094340) and links it at head/tail of per-slot list [this+idx*0x20] then cHUD__method_0008DE50(idx) (probable)
+00120E30 cMatrix44__PreMultiplyRotation33 func  # (m33): rotation rows (stride 0x10) of this = m * rotation; same arithmetic as 0x120F60 with 4x4 row stride (probable)
+00120F60 cMatrix33__PreMultiply func  # (m): this = m * this; nine dot products of m's rows with this' columns (counterpart of cMatrix33__MultiplyInPlace)
+00121090 cMatrix34__GetInverse func  # (out): transposed rotation, translation = -(R^T t); then cMatrix34__SetIdentity on a temp and copies 12 floats to out (probable)
+001211A0 cFrustum__SetPlanesFromCorners8 func  # (eight corner points): six cPlane__SetFromPoints into the planes at +0..+0x50 (box frustum) (probable)
+00121240 cFrustum__SetPlanesFromCornersAndEye func  # (corners, eye, distance): five cPlane__SetFromPoints through the eye, plane 1 = -plane 0 offset by distance (probable)
+001213B0 cFrustum__ContainsPoint func  # (point): stores six plane distances at +0x60; 0 if any is > 0, else 1
+00121410 cFrustum__IntersectsSphere func  # (sphere): six plane distances at +0x60; 0 as soon as one is >= radius; used by skidmark/Bantam/Wahoo Render
+00121720 cFrustum__Translate func  # (offset): func_00124270 on the six planes, then if +0x78 the four extra planes at +0x84 (d -= n.offset)
+00121770 cFrustum__Rotate func  # (m33): func_001242B0 on the six planes, then if +0x78 the four extra planes at +0x84 (n = n * m)
+00121920 cTransform__SetFromOrientedBox func  # (box): cTransform__Set(box, box+0xC, box+0x30) (probable)
+00121EE0 cOrientedBox__ContainsBox func  # (other): SetCurrentTransform from the other box, its 8 cOrientedBox__GetLocalCorner transformed, all must pass cOrientedBox__ContainsPoint
+00121F50 Quaternion_Lerp_ByValue func  # (out, a, b by value, t): Quaternion_Lerp on the stack copies (probable)
+00121F80 cVector4__ApproxEquals func  # (other): |delta| of the four components within the epsilon at 0x2EF794; same pattern as cVector3__ApproxEquals
+00122020 cVector4__ApproxEquals_2 func  # identical to cVector4__ApproxEquals
+001223E0 Abacus__cBinCurve1D__Assign func  # (other): resize bins, copy them, range (+0x18/+0x1C), recompute bin width (+0xC) and inverse (+0x10); used by Dyne1__cVehicle__GetState/SetState
+00123B70 Quaternion_Log func  # (out, q): angle = acos(w), out.xyz = q.xyz * angle / sin(angle), out.w = 0
+00123C00 Quaternion_Exp func  # (out, v): angle = |v|, out.xyz = v * sin(angle)/angle, out.w = cos(angle) (FastSin/FastCos)
+00123E60 Abacus__cVectorN_float__Fill func  # (value ptr): data[i] = *value for i < count (+8); next to the cVectorN<float> ctor/dtor
+00123EA0 Abacus__cVectorN_float__Reserve func  # (n): if n > capacity (+4) delete[] and new[] n floats at +0xC; zero capacity/count on failure
+00123F90 Abacus__cVectorN_int__Reserve func  # same as Abacus__cVectorN_float__Reserve, next to the cVectorN<int> ctor
+00124010 Vector3_Swap_2 func  # (a, b): exchanges two Vector3 (same job as Vector3_Swap)
+00124050 Vector4_Swap func  # (a, b): exchanges two 16-byte vectors
+001241D0 Vector3_GetNormalised func  # (out, v): v / |v|, zero vector when |v| is below the epsilon at 0x2EF7F8
+00124270 cFrustum__TranslatePlanes func  # (offset): for the six planes, d -= dot(n, offset)
+001242B0 cFrustum__RotatePlanes func  # (m33): for the six planes, normal = normal * m
+00124330 cFrustum__AssignPlanes func  # (other): cFrustum__method_0011BAF0 plus the six distances at +0x60 (the base part of cFrustum__method_00124370)
+001243E0 Abacus__cVectorN_float__Assign func  # (other): data[i] = other.data[i] for i < count (probable)
+00124410 Abacus__VectorN_Dot func  # (a, b): sum of a[i]*b[i] over a.count
+00124440 Abacus__VectorN_AddScaled func  # (a, s, b, out): out[i] = a[i] + s*b[i]
+00124490 Abacus__MatrixMN_MultiplyVector func  # (m, v, out): out[r] = sum m[r*cols+c]*v[c]; rows +8, cols +0xC, data +0x10
+000D2710 Wittgenstein__cBehaviourSlot__ctor func  # zeroes executable (+0), state (+4), exec state (+8), pending bits (+0x18); +0x10/+0x14 = 2, id (+0x2C) = -1 (probable)
+000D2740 Wittgenstein__cBehaviourSlot__DeleteExecutable func  # deletes the executable at +0 through its vtable (flag 1) and clears the pointer (probable)
+000D2760 Wittgenstein__cBehaviourSlot__Clear func  # deletes the executable, zeroes state/exec state/pending bits, id (+0x2C) = -1 (probable)
+000D27A0 Wittgenstein__cBehaviourSlot__Call01 func  # loaded (state 2): executable slot 1 and exec state 1; pending (state 1): sets bit 1; same per-slot pattern as cExecutableContainer__vfunc_01
+000D27D0 Wittgenstein__cBehaviourSlot__Call02 func  # loaded: executable slot 2, exec state 1; pending: bit 2 (cf. cExecutableContainer__vfunc_02)
+000D2850 Wittgenstein__cBehaviourSlot__Stop func  # loaded and running (exec state 2): executable slot 4 (Stop), exec state 1; pending: bit 8 (the "stop pending" bit of cExecutableContainer__StopBehaviour)
+000D2880 Wittgenstein__cBehaviourSlot__Execute func  # (dt): state 2 and running -> tail call to the executable's Execute (slot 5); else returns the stored status (+0x10 / +0x14) or 1/2
+000D28C0 Wittgenstein__cBehaviourSlot__Call07 func  # loaded: executable slot 7, exec state 4; pending: bit 0x10 (cf. cExecutableContainer__vfunc_07)
+000D28F0 Wittgenstein__cBehaviourSlot__Call08 func  # loaded: executable slot 8, exec state 0; pending: bit 0x20 (cf. cExecutableContainer__vfunc_08)
+000D2920 Wittgenstein__cBehaviourSlot__IsRunning func  # state (+4) == 2 and exec state (+8) == 2
+000D2940 Wittgenstein__cBehaviourSlot__IsContainer func  # state 2: tail call to the executable's slot 9 (container test used by cExecutableContainer__FindBehaviour)
+000D2960 Wittgenstein__cBehaviourSlot__OnMessage func  # (id, a, b, c): state 2 -> the executable's OnMessage (slot 6), else false
+000D2990 Wittgenstein__cBehaviourSlot__DebugDraw func  # loaded and running: the executable's DebugDraw (slot 0xB)
+000D37A0 Wittgenstein__cExecutableContainer__ContainsBehaviour func  # (id): true if a slot has id (+0x2C) or a running container child contains it (recursive)
+000D3950 Wittgenstein__cBehaviourSlot__AddBehaviour func  # (a, b, start): state 2 -> Wittgenstein__cNavigator__method_000D3590 on the executable, else -1 (probable)
+000D3980 Wittgenstein__cBehaviourSlot__FindBehaviour func  # (id): this if its id (+0x2C) matches, else cExecutableContainer__FindBehaviour on a running container
+000D3500 Wittgenstein__cCerebellum__GetAimVector func  # (out): copies the vector at +0x80 (written by UpdateAimVector) (probable)
+000D8EF0 TrackNode__ctor func  # element constructor passed by TrackNodeArray__Resize to VectorConstructorIterator (0x84-byte node): zeroes fields, cMatrix33__SetIdentity at +0x2C
+000D8D50 TrackSegment__ctor func  # element constructor passed by TrackSegmentArray__Resize (0xE0-byte segment): zeroes fields and link lists, cMatrix33__SetIdentity at +0xC
+000DA5C0 TrackNode__Assign func  # (other): copies the 0x84-byte node; used by TrackNodeArray__Resize when it keeps the old contents
+000DA510 TrackNode__vector_deleting_dtor func  # (flags): per 0x84-byte node delete[] of +0, +0x78, +0x70; called by TrackNodeArray__Resize with 3
+000DA750 TrackSegment__Assign func  # (other): copies the 0xE0-byte segment, its link arrays through cQwordArray__Assign (0x0D8FE0); used by TrackSegmentArray__Resize
+000DA6B0 TrackSegment__vector_deleting_dtor func  # (flags): per 0xE0-byte segment delete[] of +0xD8 and +0xD0; called by TrackSegmentArray__Resize
+000D8D30 TrackSegment__dtor func  # delete[] of the next/previous link arrays at +0xD8 and +0xD0 (the body of TrackSegment__vector_deleting_dtor)
+000D8F50 TrackNode__dtor func  # delete[] of +0, +0x78 and +0x70 (the body of TrackNode__vector_deleting_dtor)
+000D8F90 TrackNode__SetInSegment func  # (index, segment): node +0x70[index] = segment (the entering-segment list read by TrackSegment__LinkPrevious) (probable)
+000D8FC0 TrackNode__SetOutSegment func  # (index, segment): node +0x78[index] = segment (the leaving-segment list read by TrackSegment__LinkNext) (probable)
+000D7CC0 TrackSegment__GetNextLinkValue func  # (index): float at next-link array (+0xD8)[index*8 + 4] (probable)
+000D8FE0 cQwordArray__Assign func  # (other): resize with func_000D7F70 to the other's count, then copy the 8-byte elements
+000D7F70 cQwordArray__SetSize func  # (count, flags): like cQwordArray__Resize but always reallocates, constructing elements with VectorConstructorIterator (ctor 0x0D7F30) and never copying
+000D7AB0 TrackTreeNode__DeleteChildren func  # recursive: deletes the child nodes at +0x20 and +0x1C (the 0x28-byte bounding tree nodes built by TrackNet_BuildTreeNode)
+000D7A90 TrackTreeNode__scalar_deleting_dtor func  # TrackTreeNode__DeleteChildren then operator delete if flag & 1
+000D8850 Track__FindNearestNode func  # (point, out dist^2): over the track's 0x84-byte nodes (+0x10 count, +0x14 data), squared distance to node position (+8); 0 when not loaded (+0x20)
+000D88E0 Track__FindNearestSegment func  # (point, out dist^2): over the 0xE0-byte segments (+0x18/+0x1C), closest point on each segment (func_00025B80) and its squared distance
+000D7A20 TrackNodeArray__ElementAt func  # (index): data (+4) + index * 0x84
+000D7A40 TrackSegmentArray__ElementAt func  # (index): data (+4) + index * 0xE0
+000DB010 Track__dtor func  # frees the route list (func_000DADE0), the bounding tree (+0x20, TrackTreeNode__scalar_deleting_dtor on both children), the segment and node arrays of the 0x48-byte track built by TrackNet_ParseTracks
+000DB730 Track__scalar_deleting_dtor func  # Track__dtor then operator delete if flag & 1
+000DB880 Track_DeleteRange func  # (begin, end): Track__dtor + operator delete on every track pointer, nulling it; cTrackNet__Clear/dtor
+000DAFB0 Track__ctor func  # same initialisation as the inlined one in TrackNet_ParseTracks: capacity 0x80, new[0x200] list, zeroed arrays (probable)
+000D9170 TrackRoute__dtor func  # delete[] of the two lists at +0x20 and +0x18 (filled by TrackRoute__CollectNodes) (probable)
+000DA8D0 TrackRoute__scalar_deleting_dtor func  # TrackRoute__dtor body then operator delete if flag & 1 (probable)
+000DADE0 TrackRoute_DeleteRange func  # (begin, end): deletes every route pointer (its +0x20/+0x18 arrays then the object) and nulls it; Track__dtor (probable)
+000DAC50 TrackSegmentArray__Free func  # per-segment delete[] of +0xD8/+0xD0 over the count-prefixed array at +4, then the array (inlined TrackSegment__vector_deleting_dtor); Track__dtor
+000DAAE0 TrackTreeNode__CollectAtPoint func  # (point, out list): recursive; BoundingBox_ContainsPoint on the node, leaves (+0x24) appended with func_000D98E0, else both children (+0x1C/+0x20)
+000DAED0 Track__GetSegmentsAtPoint func  # (out list, point): clears the list, TrackTreeNode__CollectAtPoint from the tree root (+0x20), then drops segments whose cOrientedBox (+0x5C) does not contain the point
+000D98E0 cPooledList__PushBack_Track func  # (value): cPooledIntList__AllocNode_3 then links the node at the tail (+8) (probable)
+000D9830 TrackNetData__ctor func  # stores this in g_pTrackNetData (0x3300BC), zeroes the track list; optional arg copied to 0x31FE68/0x31FE6C (probable)
+000DBBC0 TrackNetData__dtor func  # Track_DeleteRange on the tracks (+0xC, count +8), delete[] the array, clears g_pTrackNetData (same body as inlined in cTrackNet__Clear)
+000DBCE0 TrackNetData__scalar_deleting_dtor func  # TrackNetData__dtor body then operator delete if flag & 1
+000DCF50 Wittgenstein__cPath__AddNode func  # (node): appends to the node list (+0x14 count, +0x18 data) and adds the node's length (+8) to the total (+0x1C); pairs with cPath__DistanceToNode
+000DCF90 Wittgenstein__cPath__RemoveFirstNode func  # subtracts the first node's length (+8) from the total (+0x1C) and shifts the list down
+000DCFE0 Wittgenstein__cPath__ContainsNode func  # (node, index): index -1 searches the whole list, else checks list[index] == node
+000DD5C0 cSoundManager__SerialiseSoundSets func  # (serialiser) from LoadSampleBanksXml: entry count -> +0x2E0, {id, name} table (+0x2E8) and its enum (+0x2EC, searched by cSoundManager__FindSoundSetId), Serialise_SampleBankList per 0x5C-byte entry
+000DD3E0 SoundSetHolder__ctor func  # 0x5C-byte entry: name strings at +0 (16) and +0x1C (32), counts cleared, owner/handle (+0x58) = -1 (read by SoundSetHolder__Load)
+000E0320 SoundSetHolder__Unload func  # removes the set (+0x58) from the shared set at 003300D8 (func_001D6110) and sets +0x58 back to -1; counterpart of SoundSetHolder__Load
+000E0370 cSoundManager__LoadSoundSetByName func  # (name): cSoundManager__FindSoundSetId, then SoundSetHolder__Load on that 0x5C-byte entry with the running counter +0x2E4, which it increments
+000DD230 cSoundId__GetSoundSetHandle func  # set index (+4) -> handle (+0x58) of that 0x5C-byte entry in the table at 003300C4; used by the weapon/projectile SFX handlers and cWheelSurfaceLoopingSFX__Update
+000E06B0 cSoundId__PlayOneShot func  # (sound id, volume, ...): volume * sound database master (+0x2C), plays sound (+0) of the id's set through the shared set at 003300D8 (func_001D3060) (probable)
+000DFDF0 CharacterSFXSet__Destroy func  # character twin of VehicleSFXSet__Destroy: moves the set (+0) back under the shared set, deletes it, clears 003300C8 (set by the cDistSortFXPool<cObjectCharacter> new)
+000DE290 DelayedSFXArray4__ctor func  # stores this at 0032E258 and constructs the four 0x40-byte entries (func_000E5DC0); cSoundManager__ctor
+000DD2C0 DelayedSFXArray4__dtor func  # destroys the four 0x40-byte entries (func_000E5480) and clears 0032E258
+000DD320 DelayedSFXArray4__Play func  # (position, a, b, c): squared distance to the listener (g_pSoundManager +0x10); picks a free entry or the farthest one (+0x10) and starts it (func_000E5490, func_000E5E00); Effects_SpawnSmallProjectile, smoke stacks
+000DE210 SoundCameraEffect_EnsureManager func  # (flag): creates g_pSoundCameraEffectManager (0x1C bytes) when missing and sets its +0x14 to 0 or -1 depending on the flag byte; cSoundManager__Update (probable)
+000DD680 StreamBank__ctor func  # 0x54-byte StreamBanks.xml entry: name strings (+0, 16 chars; +0x1C, 32 chars), wave list (+0x48) cleared, loaded flag (+0x50) false
+000DD810 StreamBank__Clear func  # deletes the 0x1C-byte wave names (+0x48), clears the loaded flag (+0x50) and both name strings
+000DE340 StreamBank__dtor func  # StreamBank__Clear when loaded (+0x50), then the two name strings
+000DD8B0 StreamBankList__Clear func  # StreamBank__Clear on each of the +0x2A0 banks (0x54 bytes each, as read by Serialise_StreamBankList), count = 0
+000E4480 StreamBankList__ConstructBanks func  # constructs the eight 0x54-byte stream bank entries in place (inlined StreamBank__ctor)
+000DF580 StreamBankList__ctor func  # stores this at 003300D0, StreamBankList__ConstructBanks, bank count (+0x2A0) = 0, flag +0x2A4 cleared
+000DDF60 Wittgenstein__cPathPosition__ctor func  # zeroes the 0x1C-byte position: valid byte (+0), segment (+4), +8, parameter (+0xC), path (+0x10), +0x14/+0x18 (probable)
+000DDF80 Wittgenstein__cPathPosition__ctor_WithPath func  # (position, path): copies valid/segment/+8/+0xC from position, path (+0x10) = arg, clears +0x14/+0x18 (probable)
+000DDFB0 Wittgenstein__cPathPosition__ctor_copy func  # (other): copies +0..+0x10, clears +0x14/+0x18 (probable)
+000DDFE0 Wittgenstein__cPathPosition__Set func  # (position, path): self-assignment safe copy of +0..+0xC and the path (+0x10) (probable)
+000DE020 Wittgenstein__cPathPosition__Clear func  # zeroes valid byte and fields +4..+0x18 (probable)
+000DE040 Wittgenstein__cPathPosition__Assign func  # (other): self-assignment safe copy of +0..+0x10, clears +0x14/+0x18; used by the route planner update (probable)
+000DE110 Wittgenstein__cPathPosition__IsOnPath func  # valid (+0), has a path (+0x10) and cPath__DistanceToNode finds the segment's route node (+4 -> +0xC8)
+000DF520 Wittgenstein__cPathPosition__GetDistanceAlongPath func  # cPath__DistanceToNode(segment route node) + segment length (+0x3C) * parameter (+0xC) + segment start (+0x40)
+000DF550 Wittgenstein__cPathPosition__GetFractionAlongPath func  # GetDistanceAlongPath divided by the path's total length (+0x1C)
+000E0E30 Wittgenstein__cPathPosition__Advance func  # (distance): > 0 -> func_000DFB20 (forward), < 0 -> func_000DFC40 (backward); FollowerStuckCheck, route planner, navigator
+000DFB20 Wittgenstein__cPathPosition__AdvanceForward func  # (distance): walks the segment parameter forward, moving to the next path node (func_000E4C30 with t 0) when the segment end is passed (probable)
+000DFC40 Wittgenstein__cPathPosition__AdvanceBackward func  # (distance): mirror of AdvanceForward, moving to the previous node (func_000E4C30 with t 1) (probable)
+000DE080 Wittgenstein__cPathPosition__SelectNextSegment func  # single next link (+0xD4/+0xD8) taken directly, else the first next segment whose route node is on the path (cPath__DistanceToNode) (probable)
+000E1440 Wittgenstein__cRoutePlanner__UpdateOnTrack func  # mode 0 of cRoutePlanner update (0x0E24D0): refreshes candidates (func_000DFA10), picks the candidate whose distance along the path is closest to the current one, drops the first path node, extends the path (func_000DF310) and copies it to the current position (+0x28) (probable)
+000E24D0 Wittgenstein__cRoutePlanner__Update func  # RENAME: (dt) called from cBrain__Execute; mode (+0x7C) 0 runs cRoutePlanner__UpdateOnTrack
+000E0D50 Wittgenstein__cRoutePlanner__Restart func  # clears the path state, snaps to the nearest track segment at the cerebellum position (cTrackNet__method_000D6720) and rebuilds the path from there (func_000DF910); slot 1 and FollowerStuckCheck (probable)
+000DF910 Wittgenstein__cRoutePlanner__BuildPath func  # (start position): mode 0 only; clears the path (+0x1C/+0x24) and appends route nodes until the lookahead distance is covered (probable)
+000DDE10 Wittgenstein__cRoutePlanner__ExtendPath func  # (distance): appends next route nodes to the path (+0x1C count, +0x20 list, +0x24 length); sets the end flag (+0x78) when a node has no successor (probable)
+000DF310 Wittgenstein__cRoutePlanner__ExtendPathIfNeeded func  # (position): remaining path length ahead of the position; below the lookahead (+4) calls cRoutePlanner__ExtendPath with the shortfall (probable)
+0015CDC0 resize func  # RENAME: ltable.c resize(L,t,nasize,nhsize): setarrayvector+setnodevector then re-inserts old array slice/nodes (inlined luaH_set 'table index is nil'); called by func_0015D020 which is the real rehash (numuse+luaO_log2+resize)
+0015AB00 numuse func  # ltable.c numuse: counts array slots by log2 bucket (nums[MAXBITS+1], loop to 0x18), scans hash nodes for integer keys (_ftol/fucompp), calls computesizes; called by newkey/rehash
+0015AA70 computesizes func  # ltable.c computesizes(nums,ntotal,&narray,&nhash): picks largest 2^i with >half use; only called by numuse
+001594D0 DumpLocals func  # ldump.c: writes sizelocvars (+0x38) then per LocVar varname string + startpc + endpc; called by DumpFunction
+00159600 DumpUpvalues func  # ldump.c: writes sizeupvalues (+0x24) then each upvalue name TString (+0x1c); called by DumpFunction
+001596A0 DumpConstants func  # ldump.c: sizek (+0x28) then each k type byte + number/string, then sizep (+0x34) and recursive DumpFunction of each child proto
+00159490 DumpCode func  # ldump.c: DumpVector(code +0xc, sizecode +0x2c); unreferenced out-of-line copy (inlined in DumpFunction)
+001595C0 DumpLines func  # ldump.c: DumpVector(lineinfo +0x14, sizelineinfo +0x30); unreferenced out-of-line copy (inlined in DumpFunction)
+00159390 DumpBlock func  # ldump.c: (*D->write)(D->L,b,size,D->data); unreferenced out-of-line copy
+001593B0 DumpByte func  # ldump.c: writes 1 byte through D->write; unreferenced out-of-line copy
+001593D0 DumpInt func  # ldump.c: writes 4 bytes through D->write; first of three identical 4-byte writers (source order DumpInt/DumpSize/DumpNumber) (probable)
+001593F0 DumpSize func  # ldump.c: second identical 4-byte writer (source order) (probable)
+00159410 DumpNumber func  # ldump.c: third identical 4-byte writer, lua_Number is float in this build (source order) (probable)
+0015C480 DumpHeader func  # ldump.c: writes LUA_SIGNATURE (dat_002F2FAC), version 0x50, endianness 1, sizes 4/4/4/6/8...; called by luaU_dump
+0015C5A0 luaU_dump func  # ldump.c: builds DumpState {L,writer,data}, DumpHeader, DumpFunction(Main,NULL); called by lua_dump
+0015D810 lua_dump func  # lapi.c: if top-1 is a Lua closure (tt 6, !isC) calls luaU_dump; returns 0/1; called by lua_string_dump
+00169D20 lstrlib_writer func  # lstrlib.c writer(L,b,size,B): luaL_addlstring; passed as the chunk writer to lua_dump by lua_string_dump
+0015C5E0 luaF_newLclosure func  # lfunc.c: luaM_realloc(sizeof 0x18+4*nelems), links into G(L)->rootgc, tt=6 (function), isC=0, nupvalues, g=*e; twin of luaF_newCclosure
+00168810 f_parser func  # ldo.c f_parser: luaC_checkGC inline (mark/sweeplist/sweepstrings/checkSizes/callGCTM), luaU_undump or luaY_parser by z->binary, then builds closure (tt 6); called by luaD_protectedparser
+001603D0 stack_init func  # lstate.c stack_init(L1,L): allocs 0x168-byte stack (45 TObjects, stacksize 0x2d) and 0xC0-byte CallInfo array (8 x 0x18); called by f_luaopen and luaE_newthread
+001605E0 luaE_newthread func  # lstate.c: allocs 0x58-byte lua_State, links as tt 8 (thread), preinit_state fields zeroed, shares l_G, stack_init, copies globals
+00169420 luaL_ref func  # lauxlib.c luaL_ref: abs index (> -10000 LUA_REGISTRYINDEX), nil -> -2/LUA_REFNIL path, free list at slot 1 (FREELIST_REF), else luaL_getn+1/luaL_setn; called by LuaState_RefGlobalFunction
+0015CC30 luaX_setinput func  # llex.c: sets L, z, source, linenumber=lastline=1, lookahead.token=TK_EOS (0x11F), reads first char and skips a '#' first line; called by luaY_parser
+00161360 readname func  # llex.c readname: checkbuffer (luaM_realloc grow by 32) and appends alnum/_ chars; called by luaX_lex
+001642E0 close_func func  # lparser.c close_func: removevars, luaK_code OP_RETURN, shrinks code/lineinfo/k/p/locvars/upvalues via luaM_realloc; called by body and luaY_parser
+001657F0 luaY_field func  # lparser.c luaY_field: luaK_exp2anyreg (inlined), next, checkname (str_checkname+addk), luaK_indexed; called by primaryexp and funcname
+00167430 retstat func  # lparser.c retstat: jump table on block_follow tokens / ';', explist1, patches OP_TAILCALL/OP_CALL multret; called by statement
+001584B0 aux_upvalue func  # lapi.c aux_upvalue: function TObject (tt 6); C closure -> upvalue[n] and "" name, Lua closure -> p->upvalues[n-1] name; shared helper of lua_getupvalue/lua_setupvalue (out-of-line copy, no direct callers)
+00158630 getjump func  # lcode.c getjump: GETARG_sBx(code[pc]) - 0x1FFFF, NO_JUMP -> -1 else pc+1+offset (out-of-line copy)
+00158660 getjumpcontrol_2 func  # lcode.c getjumpcontrol: returns pc-1 if luaP_opmodes says testmode else pc; identical twin of getjumpcontrol
+00158690 need_value func  # lcode.c need_value(fs,list,cond): walks jump list via getjumpcontrol; returns 1 unless every control op is OP_TEST (0x18) with B==NO_REG and C==cond; called by exp2reg
+00158710 patchtestreg func  # lcode.c patchtestreg(i,reg): reg==NO_REG(0xFF) -> GETARG_B; SETARG_A(*i,reg) (bits 24..31)
+00158740 freereg func  # lcode.c freereg: if reg >= fs->nactvar && reg < MAXSTACK(250) fs->freereg--
+00158760 freeexp func  # lcode.c freeexp: if e->k == VNONRELOC(11) freereg(fs,e->info)
+00158830 luaK_fixline func  # lcode.c luaK_fixline: fs->f->lineinfo[fs->pc-1] = line
+00158850 currentpc func  # ldebug.c currentpc: -1 for C (CI_C flag 1), saves *pc into savedpc if CI_HASFRAME (2), returns pcRel; called by getobjname
+00158880 currentline func  # ldebug.c currentline: currentpc then p->lineinfo[pc] or -1; called by auxgetinfo
+001588C0 luaG_inithooks func  # ldebug.c luaG_inithooks: for ci = L->ci down to base_ci update savedpc, then L->hookinit (+0x32) = 1
+001589F0 getluaproto func  # ldebug.c getluaproto: isLua(ci) ? ci_func(ci)->l.p : NULL (out-of-line copy)
+00158A10 precheck func  # ldebug.c precheck: maxstacksize <= MAXSTACK(0xFA), sizelineinfo == sizecode or 0, last opcode OP_RETURN(0x1B)
+00158A40 checkopenop func  # ldebug.c checkopenop: next instruction OP_CALL/OP_TAILCALL/OP_RETURN (0x19..0x1B) with B==0 or OP_SETLISTO(0x20); called by symbexec
+00158A70 checkRK func  # ldebug.c checkRK: r < maxstacksize || (r >= MAXSTACK && r-MAXSTACK < sizek); called by symbexec
+00158E80 luaG_checkcode func  # ldebug.c luaG_checkcode: symbexec(pt, pt->sizecode, NO_REG(0xFF))
+00158ED0 isinstack func  # ldebug.c isinstack(ci,o): scans ci->base..ci->top for o
+00158FE0 correctstack func  # ldo.c correctstack: rebases L->top, open upvalue list (+0x48) and every CallInfo base/top after stack realloc; called by luaD_growstack, luaD_reallocstack, traversestack
+00159060 luaD_reallocstack func  # ldo.c luaD_reallocstack: luaM_realloc stack to newsize*8, stack_last = stack+newsize-6 (EXTRA_STACK), then correctstack
+00159D50 checkstacksizes func  # lgc.c checkstacksizes: halves CallInfo array (luaD_reallocCI) when < 1/4 used and > 16 (0x10), halves stack when < 1/4 used and > 90 (0x5A, LUA_MINSTACK*2)
+00159BD0 marktmu func  # lgc.c marktmu: for each udata in G(L)->tmudata clear mark bit and reallymarkobject
+00159C00 removekey func  # lgc.c removekey: setnilvalue(gval) and key tt = LUA_TNONE(-1) if collectable (tt>=4)
+00159C20 traverseproto func  # lgc.c traverseproto: marks source, string constants (tt 4), upvalue names, locvar names, child protos; called by propagatemarks
+00159F30 valismarked func  # lgc.c valismarked: strings get marked; returns !iscollectable || marked bit 0
+0015A0E0 luaC_link func  # lgc.c luaC_link(L,o,tt): o->next = G(L)->rootgc; rootgc = o; marked = 0; tt = tt (16 inlined copies)
+0015A1D0 luaO_int2fb func  # lobject.c luaO_int2fb: (e<<3)|m floating-point byte encoding, while x >= 8 x=(x+1)>>1
+0015A2A0 luaO_str2d func  # lobject.c luaO_str2d: game version uses Utf8_IsNumber check then atof into *result, returns 1 (probable)
+0015A3C0 init_exp func  # lparser.c init_exp: e->f = e->t = NO_JUMP(-1); e->k = k; e->info = i
+0015A4B0 enterblock func  # lparser.c enterblock: breaklist=NO_JUMP, isbreakable, nactvar = fs->nactvar(+0x34), upval=0, link into fs->bl (+0x14)
+0015A4D0 getunopr func  # lparser.c getunopr: TK_NOT(0x10E)->OPR_NOT(1), '-'->OPR_MINUS(0), else OPR_NOUNOPR(2); called by subexpr
+0015A4F0 getbinopr func  # lparser.c getbinopr: jump table over tokens '+','-','*','/','^',TK_CONCAT,TK_NE,TK_EQ,'<',TK_LE,'>',TK_GE,TK_AND,TK_OR -> OPR_ADD..OPR_OR (0..14); called by subexpr
+0015A690 block_follow func  # lparser.c block_follow: TK_ELSE/TK_ELSEIF/TK_END/TK_UNTIL/TK_EOS -> 1 (byte table over 0x104..0x11F)
+0015A6F0 freestack func  # lstate.c freestack: luaM_freearray base_ci (size_ci*0x18) and stack (stacksize*8)
+0015A720 preinit_state func  # lstate.c preinit_state: zeroes stack/size fields, allowhook(+0x31)=1, hookmask, ci/base_ci, openupval, gt etc. (inlined copy also in luaE_newthread)
+0015A910 hashnum func  # ltable.c hashnum: n+1 (normalise -0), memcpy to int, % ((sizenode-1)|1) -> &node[]; called by luaH_mainposition
+0015AA30 arrayindex func  # ltable.c arrayindex: number key with exact int value 1..MAXASIZE (0xFFFFFF mask) -> k else -1
+0015AE00 luaH_free func  # ltable.c luaH_free: frees node array (if lsizenode), array part, then 0x20-byte Table; called by freeobj
+0015B090 luaT_init func  # ltm.c luaT_init: luaS_new for each event name in dat_002F3A78 into G(L)->tmname[] (+0x54..+0x90) and fixes them; called by f_luaopen
+0015B0E0 luaT_gettm func  # ltm.c luaT_gettm(events,event,ename): luaH_getstr; nil -> sets flags bit 1<<event and returns NULL
+0015B110 luaT_gettmbyobj func  # ltm.c luaT_gettmbyobj: table (tt 5) / userdata (tt 7) metatable lookup of G(L)->tmname[event], else luaO_nilobject
+0015B210 traceexec func  # lvm.c traceexec: LUA_MASKCOUNT hook (luaD_callhook event 3), LUA_MASKLINE line hook via lineinfo; called by luaV_execute
+0015B2D0 callTM func  # lvm.c callTM(L,f,p1,p2,p3): pushes the four TObjects and luaD_call(L, top-4, 0); called by luaV_settable
+0015B350 get_compTM func  # lvm.c get_compTM(L,mt1,mt2,event): fasttm on both metatables (flags cache bit) and luaO_rawequalObj; called by luaV_equalval
+0015B780 luaZ_lookahead func  # lzio.c luaZ_lookahead: if z->n==0 refill via reader (luaZ_fill inlined), then n++/p-- and return *p
+0015B7D0 luaZ_init func  # lzio.c luaZ_init(z,reader,data,name): sets reader/data/name, n=0, p=NULL
+0015B890 luaA_pushobject func  # lapi.c luaA_pushobject: setobj2s(L->top,o); incr_top (luaD_growstack)
+0015BC80 lua_pushupvalues func  # lapi.c (5.0) lua_pushupvalues: checkstack(nupvalues+LUA_MINSTACK 20) and pushes every upvalue of the running C closure
+0015BEA0 travglobals func  # ldebug.c-style: scans hash nodes of the globals table for a value equal to the function (type switch) to return its name; called by auxgetinfo (probable)
+0015C170 getfuncname func  # ldebug.c getfuncname: NULL if tailcalls>0 or caller not Lua, else currentpc of the caller and getobjname; called by auxgetinfo
+0015C390 restore_stack_limit func  # ldo.c restore_stack_limit: stack_last = stack+stacksize-1; shrink CallInfo array back to LUA_MAXCALLS (0x20 here) via luaD_reallocCI
+0015C980 do1gcTM func  # lgc.c do1gcTM: fasttm(udata->metatable, TM_GC = tmname[2] +0x5C), pushes tm + udata and luaD_call
+0015CBE0 luaX_init func  # llex.c luaX_init: luaS_new for the 21 (0x15) reserved words in dat_002F3078, fixes them, tsv.reserved = i+1; called by f_luaopen
+0015CD20 pushstr func  # lobject.c pushstr: setsvalue2s(L->top, luaS_new(L,str)) and incr_top
+0015CD60 luaE_freethread func  # lstate.c luaE_freethread: luaF_close(L1->stack), freestack, frees the 0x58-byte lua_State; called by freeobj
+0015D160 luaH_setnum func  # ltable.c luaH_setnum: luaH_getnum, if nilobject newkey with a number key
+0015DEC0 luaC_sweep func  # lgc.c luaC_sweep(L,all): all->256, sweeplist rootudata, sweepstrings, sweeplist rootgc
+0015DF50 luaV_index func  # lvm.c luaV_index: fasttm(TM_INDEX = tmname[0] +0x54); function -> callTMres, else luaV_gettable on the tm; called by luaV_gettable/lua_gettable/luaV_execute
+0015F530 Lua_PanicHandler func  # installed as global_State panic function (+0x28) by f_luaopen: converts top error to string (luaV_tostring) and runs luaC_collectgarbage if over threshold; returns 0 (probable)
+0015F930 f_call func  # lapi.c f_call(L,ud): luaD_call(L, c->func, c->nresults); passed to luaD_pcall by lua_pcall
+00160250 luaX_error func  # llex.c luaX_error(ls,s,token): luaX_errorline(ls,s,token,ls->linenumber)
+00161950 error_expected func  # RENAME: was luaX_token2str; it is lparser.c error_expected: inlined token2str then luaO_pushfstring("`%s' expected") + luaX_syntaxerror; called by check_match
+001602A0 luaX_lexerror func  # llex.c luaX_lexerror: TK_EOS (0x11F) -> token2str text else current buffer, then luaX_errorline (65 xrefs)
+00160390 mallocstate func  # lstate.c mallocstate: LuaMem_Realloc 0x58 bytes, luaD_throw(LUA_ERRMEM) on failure, nblocks += 0x58
+00160F70 luaZ_openspace func  # lzio.c luaZ_openspace(L,buff,n): grows Mbuffer (min 4) via luaM_realloc and returns buffer
+00161230 luaF_newproto func  # lfunc.c luaF_newproto: allocs 0x48-byte Proto, links into rootgc, zeroes fields; called by open_func and LoadFunction
+001619F0 open_func func  # lparser.c open_func: luaF_newproto, fills FuncState (prev, ls, L, jpc=NO_JUMP, counters 0), links ls->fs; called by body and luaY_parser
+00161C30 lua_close func  # lstate.c lua_close: luaF_close(stack), luaC_separateudata, resets ci, luaD_rawrunprotected(callallgcTM) loop, close_state; called by cLuaVM__ReleaseChildStates
+00162120 LoadChunk func  # lundump.c LoadChunk: LoadHeader then LoadFunction(S,NULL)
+001624C0 dischargejpc func  # lcode.c dischargejpc: patchlistaux(fs, fs->jpc, fs->pc, NO_REG, fs->pc, NO_REG, fs->pc); fs->jpc = NO_JUMP (42 xrefs)
+00168D50 luaL_getmetafield func  # RENAME: was luaL_callmeta; body is lauxlib.c luaL_getmetafield (lua_getmetatable, pushstring event, rawget, nil -> pop 2 return 0 else remove -2 return 1); the real luaL_callmeta is 00168DB0 which calls it
+00162660 luaK_stringK func  # lcode.c luaK_stringK: addk with a TObject of tt 4 (string); called by singlevaraux
+00162690 luaK_numberK func  # lcode.c luaK_numberK: addk with a TObject of tt 3 (number); called by luaK_prefix/simpleexp
+001626C0 nil_constant func  # lcode.c nil_constant: addk keyed by fs->h (tt 5 table) with a nil value; called by luaK_exp2RK
+001627F0 luaK_codeABx func  # lcode.c luaK_codeABx(fs,o,a,bc): luaK_code(fs, a<<24 | bc<<6 | o, fs->ls->lastline); called by luaK_dischargevars/discharge2reg
+00163B10 lookahead func  # lparser.c lookahead: ls->lookahead.token = luaX_lex(ls, &ls->lookahead.seminfo)
+00163B30 testnext func  # lparser.c testnext: if ls->t.token == c then next(ls) (lookahead swap or luaX_lex) and return 1; called by assignment/statement
+00163D10 codestring func  # lparser.c codestring: init_exp(e, VK, luaK_stringK(fs,s)); called by funcargs/simpleexp
+00163D50 checkname func  # lparser.c checkname: str_checkname then codestring into e (VK)
+00164130 singlevar func  # lparser.c singlevar: str_checkname then singlevaraux(fs,varname,var,base); returns varname
+001649A0 luaK_patchtohere func  # lcode.c luaK_patchtohere: fs->lasttarget = fs->pc; luaK_concat(fs, &fs->jpc, list) (16 xrefs)
+00164A90 code_label func  # lcode.c code_label: luaK_getlabel (lasttarget=pc) then luaK_codeABC(OP_LOADBOOL=2, A, b, jump)
+00164E10 luaK_exp2val func  # lcode.c luaK_exp2val: hasjumps(e) (t != f) ? luaK_exp2anyreg : luaK_dischargevars
+00165330 luaK_indexed func  # lcode.c luaK_indexed: t->info = luaK_exp2RK(fs,k); t->k = VINDEXED(8)
+001654A0 codebinop func  # lcode.c codebinop: arithmetic ops OP_ADD+op (op<=4) -> VRELOCABLE, comparisons via condjump (OP_EQ/LT/LE with swapped args); called by luaK_posfix
+00165AF0 closelistfield func  # lparser.c closelistfield: exp2nextreg pending item, flush with OP_SETLIST (0x1F) every LFIELDS_PER_FLUSH (32)
+00165B50 lastlistfield func  # lparser.c lastlistfield: VCALL -> luaK_setcallreturns multret + OP_SETLISTO, else OP_SETLIST; called by lua_parser_constructor
+001668D0 block func  # lparser.c block: enterblock (inlined, isbreakable 0), chunk, leaveblock; called by statement
+00166B80 cond func  # lparser.c cond: subexpr, VNIL->VFALSE (1->3), luaK_goiftrue, luaK_patchtohere(v.t), returns v.f
+00166BD0 exp1 func  # lparser.c exp1: expr then luaK_exp2nextreg, returns original e.k
+001672F0 funcname func  # lparser.c funcname: singlevar then luaY_field for each '.' and ':' (needself); called by funcstat
+00167350 funcstat func  # lparser.c funcstat: next, funcname, body, luaK_storevar, luaK_fixline; called by statement
+001673D0 exprstat func  # lparser.c exprstat: primaryexp; VCALL -> SETARG_C(1) else assignment; called by statement
+00167620 luaK_patchlist func  # lcode.c luaK_patchlist: target == fs->pc ? luaK_patchtohere : patchlistaux(fs,list,target,NO_REG,target,NO_REG,target)
+00168BD0 luaL_findstring func  # lauxlib.c luaL_findstring: index of name in NULL-terminated list (StrCompare), -1 if absent
+00168C10 luaL_newmetatable func  # lauxlib.c luaL_newmetatable: registry (-10000) lookup of tname, else new table stored under tname and table->tname reverse entry
+00168C90 luaL_getmetatable func  # lauxlib.c luaL_getmetatable: lua_pushstring(tname); lua_rawget(LUA_REGISTRYINDEX)
+00168CB0 luaL_checkudata func  # lauxlib.c luaL_checkudata: lua_getmetatable, registry lookup of the metatable's name, compare with tname, return lua_touserdata or NULL
+00168F00 checkint func  # lauxlib.c checkint(L,topop): (int)lua_tonumber(-1), 0 and not number -> -1, lua_pop(topop); used by getsizes/luaL_getn
+001691B0 emptybuffer func  # lauxlib.c emptybuffer: if bufflen(B) pushlstring(buffer) and reset p, lvl++; returns 0/1 (13 xrefs)
+00169260 luaL_prepbuffer func  # lauxlib.c luaL_prepbuffer: emptybuffer then adjuststack, returns B->buffer; called by add_s
+00169300 luaL_addstring func  # lauxlib.c luaL_addstring: luaL_addlstring(B, s, strlen(s)) (Utf8_Length)
+00169320 luaL_pushresult func  # lauxlib.c luaL_pushresult: emptybuffer, lua_concat(L, B->lvl), B->lvl = 1; called by lua_string_format
+00169400 luaL_buffinit func  # lauxlib.c luaL_buffinit: B->p = B->buffer, B->lvl = 0, B->L = L
+001694F0 luaL_unref func  # lauxlib.c luaL_unref: ref >= 0 -> t[ref] = t[FREELIST_REF=1]; t[1] = ref
+00169580 getS func  # lauxlib.c getS: string chunk reader for lua_load (returns whole buffer once); used by luaL_loadbuffer/lua_dobuffer
+001695A0 luaL_loadbuffer func  # lauxlib.c luaL_loadbuffer: LoadS {s,size}, lua_load(L, getS, &ls, name)
+00169650 load_aux func  # lbaselib.c load_aux: status 0 -> 1 result, else pushnil + insert(-2) -> 2 results
+001696C0 pushnextpath func  # lbaselib.c (5.0 require) pushnextpath: skips ';', StrFindChar ';', pushes next LUA_PATH template (probable)
+00169820 auxwrap func  # lbaselib.c auxwrap: lua_tothread(upvalue 1), auxresume, on error prefix luaL_where and lua_error; closure body of coroutine.wrap
+001698A0 settabss func  # ldblib.c settabss: lua_pushstring(i); lua_pushstring(v); lua_rawset(-3)
+001699E0 unmakemask func  # ldblib.c unmakemask: hook mask bits 1/2/4 -> "c","r","l" string
+00169FC0 singlematch func  # lstrlib.c singlematch: '%' -> match_class, '.' -> 1, '[' -> matchbracketclass, else literal compare; called by match
+0016A130 min_expand func  # lstrlib.c min_expand: loop match(ms,s,ep+1) else singlematch and advance; called by match
+0016A830 lmemfind func  # lstrlib.c lmemfind: memchr-driven substring search; called by str_find/lua_string_find
+0016B5C0 luaL_optlstring func  # lauxlib.c luaL_optlstring: lua_type <= 0 -> default (length via Utf8_Length) else luaL_checklstring
+0016B6A0 luaL_optnumber func  # lauxlib.c luaL_optnumber: lua_type <= 0 -> default float else luaL_checknumber
+0016B6D0 getF func  # lauxlib.c getF: chunk reader for luaL_loadfile, reads 0x200-byte blocks through the game file object's vtable
+0016B8A0 aux_do func  # lauxlib.c aux_do: status 0 -> lua_pcall(L,0,LUA_MULTRET,0); callalert(status); return status
+0016B8D0 lua_dofile func  # lauxlib.c lua_dofile: luaL_loadfile then pcall + callalert (aux_do inlined)
+0016B910 lua_dobuffer func  # lauxlib.c lua_dobuffer: lua_load with getS reader, pcall, callalert
+0016B970 lua_dostring func  # lauxlib.c lua_dostring: lua_dobuffer(L, s, strlen(s), s)
+0018C240 Plancake__cDisplayObjectList__HasPendingDeletes func  # this = object+0x8C child list: walks children (unrolled 8 levels then recursion) and returns 1 if any has state +0x30 == 2 (the 'removed' state cDisplayObjectList__Remove sets via func_00185620); used by cDisplayManager__method_0018E730 that the unload states poll (probable)
+00184860 Plancake__cDisplayObject__HasPendingDeletes func  # state +0x30 == 2 or HasPendingDeletes on its child list (+0x8C) (probable)
+00186FC0 Plancake__cDisplayManager__HasPendingDeletes func  # +0x144 set, or root object (+0x10) state == 2, or root's child list HasPendingDeletes; same test as cDisplayManager__method_0018E730 minus its first call (probable)
+00185620 Plancake__cDisplayObject__MarkRemoved func  # vtable slots 0x30(0) and 0x34(0) then state +0x30 = 2; called by cDisplayObjectList__Remove (probable)
+001FA750 PointerArray_QuickSort_3 func  # (array, low, high, less): same recursive pointer quicksort as PointerArray_QuickSort with the impostor-priority compare (+0x24 of the handle) inlined; called by Odeon__cImpostorManager__AllocateSlots and PointerArray_Sort_3
+001FAB70 PointerArray_QuickSort_4 func  # (array, low, high, less): same recursive pointer quicksort with the compare on the int at +8 inlined; called by Odeon__cImpostorManager__UpdatePriorities and PointerArray_Sort_4
+001FAF50 PointerArray_Sort_3 func  # identical to PointerArray_Sort, calls PointerArray_QuickSort_3
+001FAF80 PointerArray_Sort_4 func  # identical to PointerArray_Sort, calls PointerArray_QuickSort_4
+001FA100 Odeon_ImpostorHandleGreater func  # comparator of PointerArray_QuickSort_3: int at +0x24 of the entry's object (0x80000000 when its +4 is null), ties broken by pointer (probable)
+001FA0C0 Odeon_ImpostorEntryGreater func  # comparator of PointerArray_QuickSort_4: int at +8 of the entry (0x80000000 when the object's +4 is null) (probable)
+001FA090 Odeon__cImpostorManager__Update func  # UpdatePriorities then AllocateSlots on the same this; between the cImpostorImage and cShadowManager methods (probable)
+001F9550 Odeon__cImpostorManager__UpdatePriorities func  # accumulates each entry's +0x20 into its priority (+8), sorts the 12-byte entries (PointerArray_QuickSort_4) and flags the top +0x254 of them (+0x28 = 1) (probable)
+001F9C10 Odeon__cImpostorManager__AllocateSlots func  # sorts the impostor handles (PointerArray_QuickSort_3), frees slots beyond the count and moves textures between the +8 slot records with func_001F9610 (probable)
+001F9610 Odeon__cImpostorManager__CopySlotTexture func  # (dst slot, src slot): sets the +0x258 slot texture as render target, draws the other slot's texture as a full-screen sprite (probable)
+001FA540 cArray12__Resize func  # (count, flags): cDwordArray__Resize for 12-byte elements; Odeon__cImpostorManager__ctor (+0xc)
+001FA480 cArray12__Resize_2 func  # identical to cArray12__Resize; Odeon__cImpostorManager__ctor (+4)
+00203F20 VisSystem_Load func  # (file, ...): new 0x3c zone/PVS set (func_00203D70) into g dat_00332178, reads the file (func_00202980), checks tag 'VIZ' version 0x101, cBoxTree__Build for the zones, then a new octree (func_00202930) loaded by cVisOctree__Load (probable)
+00204060 VisSystem_Unload func  # deletes the zone/PVS set (func_00203DC0) and clears dat_00332178, then the octree and its root node (func_00202EF0) (probable)
+00203D70 cVisZoneSet__ctor func  # 0x3c object made by VisSystem_Load: zero fields, list at +0x10/+0x14 with an 8-node cListNodePool__Init_2, bitset +0x38 (count +0x34 = 1) (probable)
+00203DC0 cVisZoneSet__dtor func  # deletes the zone box tree (cBoxTreeNode__DeleteChildren), the zones (func_00204840), the +0x38 bitset and pools (probable)
+00203E20 cVisZoneSet__UpdateFromPoint func  # (point): clears the visible bitset (+0x38), cBoxTree__FindAtPoint, keeps zones whose cOrientedBox__ContainsPoint holds and ORs their PVS masks (+0x64); all visible when none and +0x2c is clear (probable)
+00204040 VisSystem_UpdateFromPoint func  # wrapper: cVisZoneSet__UpdateFromPoint on the set held by dat_00331954 (probable)
+00204840 VisZoneArray_DeleteRange func  # (begin, end): for each zone deletes its +0x68/+0x6c objects (virtual dtor), the +0x64 PVS mask array and the zone itself (probable)
+002037C0 cVisOctree__Load func  # reads tag 'OTS', origin/extent floats scaled by a constant, a new 0x2c root node read by SNTO_ReadNode, then tag 'OTE' (probable)
+00202930 cVisOctree__ctor func  # 0x10 object: origin from g_vZero, root (+0xc) null; made by VisSystem_Load (probable)
+002037A0 cVisOctree__dtor func  # deletes the root node (+0xc) with func_00202EF0 (probable)
+00202EF0 cVisOctreeNode__dtor func  # deletes the node's item (+0x28, virtual dtor) and each child (+0x24, count +0x20) with func_00206510, then the child array (probable)
+00206510 cVisOctreeNode__scalar_deleting_dtor func  # cVisOctreeNode__dtor then operator delete when bit 0 is set (probable)
+00206760 cVisOctree__scalar_deleting_dtor func  # deletes the root node (+0xc) then itself when bit 0 is set (probable)
+00206A20 cVisZoneSet__scalar_deleting_dtor func  # cVisZoneSet__dtor then operator delete when bit 0 is set (probable)
+002038B0 cVisOctree__FindNodeForBox func  # (box, &depth): snaps the box to the octree's power-of-two cell grid (floor/pow/modf) and returns cVisOctreeNode__FindSmallestContaining from the root; callers are Wahoo node builders (probable)
+002033C0 cVisOctreeNode__FindSmallestContaining func  # (box, &depth, depth): recursive descent through the children (+0x24, count +0x20) while BoundingBox_Contains(child box +4, box) holds; returns the deepest node (probable)
+00203CD0 cVisOctree__FindNodeForSphere func  # (sphere, &depth): empty box + cBoundingBox__AddSphere, then cVisOctree__FindNodeForBox (probable)
+00203230 cVisOctreeNode__DrawVisible func  # recursive: for every node whose id bit is set in the visible bitset (VisNode_IsVisible) calls func_001BECD0 on its item (+0x28) (probable)
+00203D50 VisSystem_DrawVisibleOctree func  # cVisOctreeNode__DrawVisible on the root of the octree held by dat_00331954 (probable)
+00203D30 VisSystem_DrawZones func  # func_00202EA0 on the zone set held by dat_00331954 (probable)
+00202EA0 cVisZoneSet__DrawZones func  # walks the zone list (+0x10) and calls func_001BECD0 on each zone's +0x68 and +0x6c objects (probable)
+002028E0 cVisZone__Draw func  # func_001BECD0 on +0x68 and +0x6c, as in cVisZoneSet__DrawZones (probable)
+001DF490 VisSystem_FindNodeForBox func  # cVisOctree__FindNodeForBox on the octree held by dat_00331954, 0 when none (probable)
+001DF4C0 VisSystem_FindNodeForSphere func  # cVisOctree__FindNodeForSphere on the octree held by dat_00331954, 0 when none (probable)
+001DF4F0 VisNode_IsVisible func  # tests the node id (this+0) in the bitset at dat_00332178+0x38; true when no zone tree is loaded (probable)
+001DF530 VisNode_IsHiddenPtr func  # !visible for the node pointed to by this+0 (0 when null); Wahoo_CullNodeRecursive (probable)
+001DF5B0 VisNode_IsHiddenAt3C func  # !visible for the node pointed to by this+0x3c; Wahoo_CullNodeRecursive (probable)
+001DF720 VisNode_IsHiddenAt10 func  # !visible for the node pointed to by this+0x10; Wahoo_CullNodeRecursive (probable)
+00202980 cFileData__ctor func  # (name): opens the file through g_pFileSystemSuper (vtable +0x14) and reads it whole (vtable +8) into +4; VisSystem_Load (probable)
+002029E0 cFileData__dtor func  # closes the file (+0, vtable +0x1c) and frees the +4 buffer (cArray__FreeIfOwned) (probable)
+00202960 cVisSystem__ctor func  # stores this in dat_00331954 and clears +0 (zones) and +4 (octree) (probable)
+002040C0 cVisSystem__Destroy func  # VisSystem_Unload then clears dat_00331954 (probable)
+002069A0 cVisZoneList__ctor func  # (count): empty pooled list with cListNodePool__Init_2(count) (probable)
+001C62A0 Smash__cCollSkinKDTree__Build func  # (items, count, leaf size): stores items/count at +0x78/+0x7c, sizes the tree with Smash__cKDTree__CountNodes, allocates 0x30-byte nodes (+0x80, count +0x84) and runs Smash__cBoxTree__BuildNode, copying the root box to +0x60; field layout matches Smash__cCollSkinKDTree__ctor; no callers (tool-side) (probable)
+001C1E60 Smash__cKDTree__CountNodes func  # (count, leaf size, depth): recursive count of the nodes Smash__cBoxTree__BuildNode will create; called by Smash__cCollSkinKDTree__Build (probable)
+001C22C0 Smash__cKDTree__UnfixupNode func  # recursive inverse of Smash__cKDTree__FixupNode: child pointers become indices (pointer - base)/0x30, null becomes -1; no callers (save-side) (probable)
+001C2270 Smash__cKDTreeNode__ctor func  # 0x30-byte node: four child slots 0, +0x14 = -1, empty box (+-1e30) at +0x18; element ctor passed to VectorConstructorIterator by Smash__cCollSkinKDTree__Build
+001C2900 Smash__cCollTriangle__Init func  # (a, b, c): face plane (cPlane__SetFromPoints) at +0, three edge planes at +0x10/+0x20/+0x30, empty box at +0x40 grown by the vertices; false when degenerate; 0x5c-byte triangle used by TerrainChunk_GetHeightAt/IntersectSegment (probable)
+001C2A50 Smash__cCollTriangle__Transform func  # (matrix, translation): rotates the face and three edge planes by the current transform, re-offsets their distances and empties the box (+0x40) (probable)
+001C2B00 Smash__cCollTriangle__IntersectSphere func  # (tri, centre, radius, out depth, out normal...): face-plane distance against the radius, then the three edge planes; used by the sphere/KD-tree detector (probable)
+001C3AB0 Smash__cCollTriangle__IntersectSegment func  # (start, end, out t): signed plane distances of both ends, t of the crossing, then the crossing point against the three edge planes; Smash__cKDTree__CollectOverlapping (probable)
+001C2810 Smash__cCollTriangle__CompareX func  # qsort-style comparator on the box centre x (+0x3c/+0x48 sums) of two 0x5c triangles; passed by Smash_SortTrianglesByAxis (probable)
+001C2860 Smash__cCollTriangle__CompareY func  # comparator on the box centre y of two 0x5c triangles; Smash_SortTrianglesByAxis (probable)
+001C28B0 Smash__cCollTriangle__CompareZ func  # comparator on the box centre z (+0x48 + +0x54) of two 0x5c triangles; Smash_SortTrianglesByAxis (probable)
+001C4310 Smash_SortTrianglesByAxis func  # (triangles, first, count, axis 0/1/2): Smash_ShellSortTriangles with the X/Y/Z comparator; Smash__cBoxTree__BuildNode (probable)
+001C6DD0 Smash_ShellSortTriangles func  # (array, count, compare): Knuth shell sort (h = 3h+1) of 0x5c-byte triangles copied with func_00082720 (probable)
+001C4390 Smash__cKDTreeNode__CollectOverlappingBox func  # (box, out array): recursive, four children per node; BoundingBox_Overlap against the node box (+0x18), leaves (+0x10 set) pushed into the array (probable)
+001C5480 Smash__cCollSkinKDTree__QueryBox func  # (box, out array): sets the current skin (dat_00331774), clears the array and runs Smash__cKDTreeNode__CollectOverlappingBox from the root (+0x80); returns the count (probable)
+001C44D0 Smash__cKDTreeNode__CollectInsidePlanes func  # (planes, count, out array): recursive, tests each node box's centre and half-extent against every plane, leaves pushed into the array (probable)
+001C54B0 Smash__cCollSkinKDTree__QueryPlanes func  # (planes, count, out array): Smash__cKDTreeNode__CollectInsidePlanes from the root (+0x80); returns the count (probable)
+001C54F0 Smash__cCollSkinKDTree__IntersectSegment func  # (start, end, ...): moves the segment into the skin's local frame (+0xc origin, +0x18 matrix), boxes it and runs Smash__cKDTree__CollectOverlapping; returns the hit fraction; cEnvironment__ProbeSurface, ik_ProbeGround (probable)
+001C5F70 Smash__cCollDet_Sphere_KDTree__CollideTriangles func  # collects the KD-tree leaves overlapping the sphere box (Smash__cKDTreeNode__CollectOverlappingBox), tests each triangle (Smash__cCollTriangle__IntersectSphere) and adds contacts with CollisionGroup__AddPoint (probable)
+001C3CF0 Smash__cCollDet_Sphere_KDTree__TransformSpheres func  # moves the sphere skin's current and previous centres (+4/+8, count +0x7c) into the tree's frame and builds their box at +0x44; Smash__cCollDet_Sphere_KDTree__Detect (probable)
+001C16F0 Smash__cCollSkinHull__SetCount func  # (count): (re)allocates the three 16-byte plane arrays +0x78/+0x7c/+0x80 and marks them owned (+0x8c); only the count when shared (+0x88); hull twin of Smash__cCollSkinSphere__SetCount
+001C1930 Smash__cCollSkinHull__SetPlanes func  # (planes, count): Smash__cCollSkinHull__SetCount then copies the 16-byte planes into +0x78; VehiclePool_InitVehicle
+001C1860 Smash__cCollSkinHull__SetSharedData func  # (planes, count): uses the caller's plane array as +0x78 (not owned) and allocates +0x7c/+0x80; twin of Smash__cCollSkinSphere__SetSharedData
+001C32E0 Smash__cCollSkinHull__Load func  # (stream, offset): reads the 4-byte count, Smash__cCollSkinHull__SetCount, then each 16-byte plane re-offset by the vector argument; stream errors 0xFFF0BDC1; twin of Smash__cCollSkinSphere__Load; Smash__cCollSkinHull__new
+001CA320 Path_ResolveRelative func  # (path, base dir, separator): '.' or empty gives the base; otherwise strips leading '..' segments (dat '..') from the path while trimming the base back to its previous separator, then appends the rest; sits beside the unreferenced 'Store::MakeAbsolute: too many parent directories' text; no callers (probable)
+001CA6A0 Path_MakeRelative func  # (path, base dir, separator): case-insensitive (Unicode_ToLower) common prefix of the two, then one '..' + separator per remaining separator of the base, then the rest of the path; false unless both start with / or \; no callers (probable)
+001CA270 Path_StripDirectory func  # (cString): keeps the part after the last '/' or '\' (cString__FindLastChar both, SubString, Assign)
+001CA920 Path_StripFileName func  # (cString): cString__Truncate just after the last '/' or '\'
+001CA2D0 Path_PrependSeparator func  # (cString, separator): cString__InsertChar at 0 unless it already starts with '/' or '\'
+001CA970 Path_GetDepth func  # (cString): number of '/' and '\' characters, less a leading one and a trailing one (Path_EndsWithSeparator); 0 when negative
+001F3280 cDebugLines__AddIcosphere func  # (matrix/centre, ..., colour) if enabled (+0x3c): for each of the 20 index triples at dat_00328B94..00328C84 into the 12 vertices at dat_00328B00 (an icosahedron) calls cDebugLines__AddSubdividedTriangle (probable)
+001F2F10 cDebugLines__AddSubdividedTriangle func  # (v0, v1, v2, xform, depth, colour): at depth 0 transforms the three vertices (3x3 at +0x18) and adds the edges with cDebugLines__AddLine, else splits into four normalised sub-triangles and recurses (probable)
+001F4040 cMemProfileNode__SetField2CRecursive func  # (value): stores the value at +0x2c of this node and every descendant (child list +0x18, unrolled recursion); same node layout as cMemProfileNode__SumRecursive which clears +0x2c (probable)
+001F3AB0 ProfileNode__Begin func  # ReadTimeStamp; records the frame's first start (+0xc0 slot of the current frame +0xf0) if unset and the start time (+0xc8)
+001F3C00 ProfileNode_Begin func  # (node): static twin of ProfileNode__Begin taking the node as an argument
+001F3B00 ProfileNode__End func  # ReadTimeStamp; adds now - start (+0xc8) to the frame's total (+0xd0) and counts the call (+0xac); LumberJack__cCPUProfiler__method_001F6B50
+001F3BD0 ProfileNode__SetFirstStart func  # stores ReadTimeStamp into the current frame's first-start slot (+0xc0)
+001F3C60 ProfileScope_Begin func  # (node, flags): ProfileNode_Begin through g_pCPUProfiler when bit 0 of flags is set (probable)
+001F3C80 ProfileScope_End func  # (node, flags): ProfileNode__End when bit 0 of flags is set (probable)
+001F4FB0 LumberJack__cCPUProfiler__EndOpenNodes func  # walks the open-node list (+0x98) and adds each node's elapsed time and call count as ProfileNode__End does (probable)
+001BD110 Savage__cSavageModel__BuildColouredCube func  # (half-size, colours, colour count): six cNPassSavageMesh faces (+4 = 6, array +8), each a 4-vertex 0x24-stride strip from the face table dat_00326EC8 written via Savage__cTriStripBuilder; alpha < 1 counts as blended (+0x10) else opaque (+0xc); no callers (debug/tool) (probable)
+001EDE70 Net__cDOManager__OnObjectUpdate func  # slot for packet type 0xE connected in Net__cDOManager__ctor (Net__cNetCore__method_00207070(0xE)): reads the object index byte and 4-byte sequence, applies the update (vfunc +8) when newer and marks it received
+001EDF80 Net__cDOManager__OnObjectAcks func  # slot for packet type 0xD connected in Net__cDOManager__ctor: reads one 4-byte acked sequence per object and sets the object's bit in the peer's ack mask (+0x7b8) when it is current
+001EECE0 Net__cDOManager__SendObjectAcks func  # (peer): builds a type 0xD packet with each object's last received sequence (host: per-peer state via vfunc +0x10; client: +0x44) and appends it to the peer's aggregator (+0x50) (probable)
+001EE850 Net__cDOManager__ClearReceivedFlags func  # clears the per-peer received flags (vfunc +0x10 state byte) of the host objects (+0x41c..) or the +0x48 flag of the client objects; Net__cWorker__Update before processing (probable)
+001ED390 Net__cSession__FindPeerByAddr func  # (addr): peer in the list +0x22c (count +0x228) whose address (+0x50) matches, else 0; used by the DO manager packet slots
