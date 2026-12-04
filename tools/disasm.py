@@ -152,6 +152,12 @@ class Disassembler:
                         break
                     if p != vt and any(dwords.get(p) == c for c in ()):
                         break
+                    # a short string right after the vtable ('W: \0' = 0x00203A57)
+                    # can look like a code address; real entries are 16-aligned
+                    # except _purecall, whose low byte is not printable
+                    b = f.to_bytes(4, "little")
+                    if f % 16 and b[3] == 0 and all(32 <= c < 127 for c in b[:3]):
+                        break
                     entries.append(f)
                     p += 4
                     if dwords.get(p) in cols:  # next vtable's COL pointer
