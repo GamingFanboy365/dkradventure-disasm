@@ -5218,3 +5218,63 @@
 00152A00 Font__cFontRenderer__DrawString func  # handles the inline control codes (numbers read with atoi, upper-casing)
 00087DA0 cSortFunctor_DistanceSort__Insert func  # (list, item): inserts by squared distance from the reference point, dropping the farthest when the list is full
 000B27D0 cSeqTrackBase__Seek func  # (time): clamps the time and finds the pair of keys around it
+001E28A0 NServer__TweakSystem__OnList func  # slots 0..0xB take the same messages as NIP::Session's handlers; the base versions ignore them
+001E28B0 NServer__TweakSystem__OnListLength func
+001E28C0 NServer__TweakSystem__OnDirectory func
+001E28D0 NServer__TweakSystem__OnInteger func
+001E28E0 NServer__TweakSystem__OnIntegerRange func
+001E28F0 NServer__TweakSystem__OnFloat func
+001E2900 NServer__TweakSystem__OnFloatRange func
+001E2910 NServer__TweakSystem__OnBool func
+001E2920 NServer__TweakSystem__OnEnumStrings func
+001E2930 NServer__TweakSystem__OnEnumString func
+001E2940 NServer__TweakSystem__OnEnum func
+001E2950 NServer__TweakSystem__OnString func
+001FC980 NServer__SessionTweakInterface__SendDirectory func  # NServer::TweakInterface is pure; the tweak nodes' Describe calls these (type letters B, F, I on the wire)
+001FCC20 NServer__SessionTweakInterface__SendBoolList func
+001FCBE0 NServer__SessionTweakInterface__SendBoolListRanged func
+001FCBB0 NServer__SessionTweakInterface__SendBool func
+001FCB70 NServer__SessionTweakInterface__SendBoolRanged func
+001FCB40 NServer__SessionTweakInterface__SendFloatList func
+001FCB00 NServer__SessionTweakInterface__SendFloatListRanged func
+001FCAD0 NServer__SessionTweakInterface__SendFloat func
+001FCA90 NServer__SessionTweakInterface__SendFloatRanged func
+001FCA60 NServer__SessionTweakInterface__SendIntList func
+001FCA20 NServer__SessionTweakInterface__SendIntListRanged func
+001FC9F0 NServer__SessionTweakInterface__SendInt func
+001FC9B0 NServer__SessionTweakInterface__SendIntRanged func
+001FCD00 NServer__SessionTweakInterface__SendEnumList func
+001FCCD0 NServer__SessionTweakInterface__SendEnumValue func
+001FCC90 NServer__SessionTweakInterface__SendEnumListWithNames func
+001FCC50 NServer__SessionTweakInterface__SendEnum func
+001FCD60 NServer__SessionTweakInterface__SendStringList func
+001FCD30 NServer__SessionTweakInterface__SendString func
+001FC5D0 NServer__NullTweakInterface__SendDirectory func
+001FC690 NServer__NullTweakInterface__SendBoolList func
+001FC680 NServer__NullTweakInterface__SendBoolListRanged func
+001FC670 NServer__NullTweakInterface__SendBool func
+001FC660 NServer__NullTweakInterface__SendBoolRanged func
+001FC650 NServer__NullTweakInterface__SendFloatList func
+001FC640 NServer__NullTweakInterface__SendFloatListRanged func
+001FC630 NServer__NullTweakInterface__SendFloat func
+001FC620 NServer__NullTweakInterface__SendFloatRanged func
+001FC610 NServer__NullTweakInterface__SendIntList func
+001FC600 NServer__NullTweakInterface__SendIntListRanged func
+001FC5F0 NServer__NullTweakInterface__SendInt func
+001FC5E0 NServer__NullTweakInterface__SendIntRanged func
+001FC6D0 NServer__NullTweakInterface__SendEnumList func
+001FC6C0 NServer__NullTweakInterface__SendEnumValue func
+001FC6B0 NServer__NullTweakInterface__SendEnumListWithNames func
+001FC6A0 NServer__NullTweakInterface__SendEnum func
+001FC6F0 NServer__NullTweakInterface__SendStringList func
+001FC6E0 NServer__NullTweakInterface__SendString func
+001FBBB0 NServer__Loader__OnInteger func  # builds 'prefix.name' and forwards the value to every registered tweak system
+001FBD30 NServer__Loader__OnIntegerList func
+001FBEE0 NServer__Loader__OnFloat func
+001FC060 NServer__Loader__OnFloatList func
+001FC210 NServer__Loader__OnString func
+001FC350 NServer__Loader__OnBool func
+001802B0 Oats__cSerialise__BeginSiblingGroup func  # slot 0x06 (name): leaves the current group and enters the named one beside it
+0009CF10 Oats__cSerialise__GetObjectName func  # slot 0x08 the BIN version reads the '_OBJECT_NAME_' field
+0009D000 Oats__cSerialise__SerialiseObjectAt func  # slot 0x32 (node, object): makes the node current, calls the object's Serialise, then restores
+0009D010 Oats__cSerialise__GetCurrentNode func
