@@ -953,6 +953,14 @@ multi-platform.
   weights from it; an unreferenced update beside it spins a matrix around
   the Y axis. Nothing calls the loader, the list functions or the test
   updates, and none of it ran in xemu.
+- **Smaller unused helpers** (no references anywhere in the executable):
+  an animated zoom for the HUD radar (`cHUDMap::SetInnerRadius` eases the
+  map's inner radius to a target over a given time); model-viewer controls
+  for 3D display objects in the menus (`cDisplayObject3D::SetClipPlanes`,
+  `SetFixedCamera`, `CreateModelCamera` with a free-moving camera,
+  `SetFogColour`); `NServer_LoadTweakFile`, which reads a tweak-variable
+  file for the network tweak server; and `LoadAllInventoryItemModels` /
+  `ReleaseAllInventoryItemModels` for the three on-foot items.
 - **Impostors (billboards of distant models).** The Odeon renderer has a
   complete impostor system: `cImpostorManager` keeps a set of render-target
   slots, ranks impostors by priority each frame, renders a model into its
