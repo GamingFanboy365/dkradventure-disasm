@@ -5188,3 +5188,33 @@
 000958F0 cTrgtFind_PlyrOnFoot__SwitchTarget func  # picks the candidate with the smallest angle in the pushed direction
 00207A00 Net__cNetCore__DispatchDatagram func  # splits a received datagram into its length-prefixed messages
 0013A790 Crayon__cTextureManager__SetRenderTargetTexture func  # surface level 0 of colour and depth textures, then the viewport
+0018EC10 Plancake__cDisplayObject3D__InitDefaults func  # shared by the 3D display object constructors
+001568D0 Gabe__cLayeredHalo_B1Halo__Draw func  # slot 2 of Gabe::cHalo: one sprite per halo layer
+00156A40 Gabe__cLayeredHalo_B1SunHalo__Draw func
+0010A590 cWahooManager__StreamInAt func  # called from cLandscape__StreamInAt; queues collision loading jobs
+001D4E50 Tooter__cSoundSamplebank__ReadEntries func
+0018E9A0 Plancake__cDisplayObject__ClearRegistersRecursive func
+001813A0 Pingu__cPinguInstance__InitDefaults func
+00066770 MetallicaFX__cTrailManager__CreateTrail func  # called from cObjectProjectile__Init
+00088E10 cSkyDome__DrawRotatingLayer func
+00088F70 cSkyDome__DrawStaticLayer func
+000FB860 cLandscape__RegisterDebugPanel func
+000E0720 cSoundManager__InitSoundSets func
+001C9D20 Store__cFileCompressorBase__FlushBlocks func  # called from Close
+00056D20 cWeaponFx_Manager__DestroyAll func
+000EFC40 cObjectProjectile__OnImpact func
+000EFD80 cObjectProjectile__SpawnImpactEffects func
+000DE860 Wittgenstein__cPathFinder_Follower__AdvanceAlongPath func
+001E6BC0 B1Model__cB1ModelInstance__InitDefaults func
+001E6D60 B1Model__cB1AnimModelInstance__InitDefaults func
+00042E90 ikMainArm__UpdateWeaponPose func
+001B2980 Quark__cBehaviourFadeInOut__BindFields func
+00194760 Plancake__cDOListBox__RemoveAllItems func
+001EE340 Net__cSession__AddPeer func  # (peer, state): false when the session is full or the peer is already in it
+00061790 MetallicaFX__cSmokeStack_Fire__Init func
+00063090 MetallicaFX__cSmokeStackViewManager__RenderAll func  # called from cWorldEffectManager__RenderLate
+000721B0 Decal__cDecalManager__AllocTextureTable func
+00177890 Oats__cXMLNode__Parse func  # called from Oats__cSerialiseXML__Open
+00152A00 Font__cFontRenderer__DrawString func  # handles the inline control codes (numbers read with atoi, upper-casing)
+00087DA0 cSortFunctor_DistanceSort__Insert func  # (list, item): inserts by squared distance from the reference point, dropping the farthest when the list is full
+000B27D0 cSeqTrackBase__Seek func  # (time): clamps the time and finds the pair of keys around it
