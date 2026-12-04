@@ -1852,4 +1852,9 @@
 001362A0 cString__SubString func  # (out, start, count): characters start..start+count, -1 = to the end
 00133150 cString__FindLastChar func  # (character): index of its last occurrence, -1 if absent
 00132930 Utf8_DecodeChar func  # (text): code point of the first UTF-8 character, without advancing
-000E4330 cSoundEnvironment__ctor func  # two lists, a sound-object collection and a pool of 3 (cSoundManager's per-environment sounds)
+000E4330 cSoundObjectSet__Init func  # (re)initialises two lists, a sound-object collection and a pool of 3; called from cSoundManager's ctor, dtor, Update and LoadEnvironment
+00020EB0 cMatrix44__ctor_RotationTranslation func  # (3x3 rotation, position): rows padded with 0, translation row with 1
+00045CB0 cMatrix44__ctor_copy func  # copy constructor, 16 floats
+0011DAA0 cMatrix33__SetFromQuaternion func  # (quaternion): rotation matrix from a unit quaternion (rigid bodies, camera orientation)
+0011E1C0 cPlane__SetFromPoints func  # (a, b, c): normalised normal of the triangle and distance at +0xc; degenerate triangles skip the divide
+00132B80 StrCat func  # (dest, src): appends, returns dest
