@@ -18248,7 +18248,6 @@
 00093010 cFixedString128__ctor_assign func  # (source cString): cString__ctor_buf(this+0xC, 0x80) then cString__Assign (no null-text check); same shape as cFixedString8__ctor_assign; no xrefs
 00093040 cFixedString32__ctor_assign func  # (source cString): cString__ctor_buf(this+0xC, 0x20) then cString__Assign (no null-text check); same shape as cFixedString8__ctor_assign; no xrefs
 00092F90 cFixedString80__ctor func  # cString__ctor_buf(this+0xC, 0x50) and an empty inline buffer; same body as cFixedString256__ctor with an 80-byte buffer; no xrefs
-000933A0 cFixedString80__ctor_cstr func  # (text): cString__ctor_buf(this+0xC, 0x50), assign from const char* (via a temporary cString), then +0x5C (the field after the buffer) = 0, like cFixedString24__ctor's trailing +0x24; no xrefs (probable)
 0006B220 MetallicaFX__cBeamManager__HeapAlloc func  # (size): sets the debug file/line ('../Metallica\Effects/Beams/BeamManager.cpp', 0x92) on the beam heap interface (+0x10 -> +0x28, slots 0x58/0x5C) and tail-calls its Alloc (slot 0x38) with size rounded up to 32; the same sequence is inlined in MetallicaFX__cBeamManager__CreateBeam; sits after cBeamManager__DestroyBeam (probable)
 0007BD50 cNetInfoBC__AppendTextF func  # cdecl (this, format, ...): Utf8_VFormat into a 64-byte cString buffer, then StrCat onto the text at this+4 (the text cNetInfoBC__PrintText prints); next to cNetInfoBC__PrintfColour; no xrefs (probable)
 0007BD20 LobbyScreen__ctor func  # stores this in dat_0032E408, +0 = first font of g_pFontManager, +4 = 0; the same 8-byte object is new'd inline in cStateMultiplayerMain__Enter and passed as this to LobbyScreen_DrawText / LobbyScreen_DrawRect (cNetInfoBC__PrintfColour/DrawBackground) (probable)
@@ -18909,3 +18908,123 @@
 001F1190 cPointerArray__DeleteValueInRange func  # unreferenced: cdecl (array, begin, end, &value): finds it, deletes the object (slot 0 with 1) and cPointerArray__EraseAt_7 (probable)
 001F0D90 cPointerArray__FindValue func  # unreferenced: cdecl (array, &value): pointer to the matching element or the end (probable)
 001F0CF0 cPointerArray__DeleteAllAndClear func  # unreferenced: cdecl (array): PointerRange_DeleteAll over data..data+count, count = 0 (probable)
+00042360 ikControl__FindJointByBone func  # (bone): over every ikMain of the list (+8: count +4, array +8) and each one's joint array (+0x10 count, +0x14 array) returns the joint whose bone (+8) matches, else 0; ikMainArm__ctor stores the result as its handle joint (+0x11C) (probable)
+000403E0 ikMain__FindJointByBone func  # (bone): the joint in this ikMain's array (+0x10 count, +0x14 array) whose bone (+8) matches, else 0 - the inner loop of ikControl__FindJointByBone; no xrefs (probable)
+0003CE60 ikMain__AddJoint func  # (joint): placement-stores the pointer at the end of the joint array (+0x14, count +0x10 incremented); same shape as ikPtrArray_Push; no xrefs (probable)
+0003B0A0 ikMain__CopyBoneMatrix func  # (bone, out matrix44): cMatrix44__Copy_2 of the bone's 64-byte pose matrix (ikControl +4 -> +0xC -> +4 -> +0xC), copy variant of ikMain__GetBoneMatrix; no xrefs
+00039FE0 AnimBlendOp_SetupPassThrough func  # (op, child, flags): op+0 = child, +4 = -1, +0x30 = flags, evaluator +0x80 = AnimBlendOp_EvalPassThrough; same pattern as the other AnimBlendOp_Setup* functions; no xrefs
+0003A040 cHashedString__GetHash_2 func  # near-identical copy of cHashedString__GetHash: lazily caches Crc32_String(text +0 or "", 0, 0xDEAFD00D) at +0x24 and returns it; no xrefs
+00046800 cMatrix44__ctor_QuaternionTranslation func  # (quaternion, position): cMatrix33__SetFromQuaternion into a temp, then cMatrix44__ctor_RotationTranslation; returns this; no xrefs
+000467D0 cMatrix44__ctor_QuaternionTranslation_2 func  # identical to cMatrix44__ctor_QuaternionTranslation (same body); no xrefs
+00046000 cObjectWeapon__GetPosition func  # (out): copies the weapon position +0x358..+0x360 (the field cObjectWeapon__SetGripPosition / cObjectWeapon__method_000393C0 write); no xrefs (probable)
+0002CD40 cGroundContact__ctor func  # constructs the 3-triangle terrain section skin at +0x68 (Terrain__cCollSkinTerrainSection__ctor, vftable rtti__cCollSkinFixedTerrainSection__03_Terrain), clears +0x60, then cGroundContact__Reset; no xrefs (probable)
+00037B60 cCharacterAnimState__Update func  # was cCharacterAnimState__vfunc_01; slot 1 (dt): AnimBlendTree_Evaluate on the manager's tree (+0xC -> +4), cCharacterAnimManager__CollapseSettledBlends, then the current state's (+0x14) slot 2 Update(dt)
+00038E70 AnimBlendTree_FlipOpBuffer func  # (op index): op = array +0x14 [i]; slot +0x18 = (+0x14 == 0), clears +0x74 of the newly selected 0x84 buffer (+0xC/+0x10) - the double-buffer flip of cCharacterAnimManager__RestartClip; no xrefs (probable)
+00038EA0 AnimBlendTree_SetOpCallback func  # (op index, a, b): stores a/b at +0x74/+0x78 of the op's current buffer (slot +0x18); the pair FlipOpBuffer clears; no xrefs (probable)
+00039160 AnimBlendOp__ReleasePose func  # (free-list head*): unless the current buffer has flag 0x10 (+0x30), pushes the cached pose (+0x28) onto the free list and clears it - what AnimBlendTree_EvaluateOp does for child poses; no xrefs (probable)
+00038C60 ikMainLeg__SetFootTarget func  # (position): +0x20C..+0x214 = position, the leg target ikComDriving__PlantFeetOnGround writes for the kind 7/8 legs; no xrefs (probable)
+00022DE0 Smash__cCollSkin__OffsetPosition func  # (delta): position +0xC..+0x14 += delta, then tail-calls the skin's slot 5 (Translate) with the same delta - the per-skin step cCharacterCollSkin__Translate inlines; sits after Smash__cCollSkin__SetOwner; no xrefs (probable)
+000933A0 cHashedString80__ctor_cstr func  # was cFixedString80__ctor_cstr (my earlier proposal); (text): 0x50-byte inline buffer at +0xC, assigns the text, cached hash +0x5C = 0; the 80-character form of cHashedString__ctor_cstr (hash +0x24); the +0x5C hash is what cPointOfInterest__NameEquals / func_00093950 compute with seed 0xDEAFD00D; no xrefs
+0009F010 cGameDescription__ctor_singleton func  # stores this in g_pGameDescription then cGameDescription__ctor, returns this (same shape as cUserConfig__ctor_singleton); no xrefs
+0009EF70 cPlayerProfile__ctor_singleton func  # stores this in g_pPlayerProfile then cPlayerProfile__ctor, returns this; no xrefs
+0009D950 cDebugConfig__ctor_singleton func  # stores this in g_pDebugConfig, cDebugConfig_ctor, byte +0x60 = 0, returns this; no xrefs
+0009D8F0 cExtensionPaths__ctor_singleton func  # cExtensionPaths__ctor(0x10) then stores this in g_pExtensionPaths, returns this; no xrefs
+0009F030 cGameDescription__dtor func  # PlayerProfileArray__dtor(this+0xC), clears g_pGameDescription: cGameDescription__scalar_deleting_dtor without the delete; no xrefs
+0009D970 cDebugConfig__dtor func  # cString__Free of +0x3C, clears g_pDebugConfig; no xrefs
+0009D780 cFontManager__dtor_singleton func  # cFontManager__dtor, operator_delete_array of +4, clears g_pFontManager: cSingleton_FontManager__Destroy without the final delete; no xrefs
+0009B1F0 cStateLoadFrontEnd__dtor func  # resets cStateLoadFrontEnd__vftable, OddJob__cJob__dtor on the embedded cFrontEndBuilder job (+0xC, vftable reset first), then the cGameState__vftable; no xrefs
+0009B3C0 cStateLoadGameWorld__dtor func  # resets cStateLoadGameWorld__vftable, OddJob__cJob__dtor on the embedded cGameWorldBuilder job (+0xC), then the cGameState__vftable; no xrefs
+0009B530 cStateLoadEnvironment__dtor func  # resets cStateLoadEnvironment__vftable, OddJob__cJob__dtor on the embedded cEnvironmentBuilder job (+0xC), then the cGameState__vftable; no xrefs
+0009D020 cFrameTimer__Reset func  # flag +0x20 and accumulated ticks +0x18 = 0, start (+0), last frame (+8) and last pause stamp (+0x10) = ReadTimeStamp: the same stores as cFrameTimer__ctor without returning this; no xrefs (probable)
+0009DEB0 cHashedName__GetHash func  # lazily computes and caches (+0xC) Crc32_String(name +0 or "", 0, 0xDEAFD00D): the hash cHashedName__Equals compares; no xrefs
+0009EF40 cHashedName__GetHash_2 func  # same as cHashedName__GetHash, reloading the cached +0xC value before returning; no xrefs
+00093E30 cHashedString80__GetHash_2 func  # same as cHashedString80__GetHash (cached Crc32_String at +0x5C), reloading the value before returning; no xrefs
+00087490 cNetDebugObjectInfoList__Clear func  # cString__dtor on each 0x58-byte cNetDebugObjectInfo (+0x18, count +0x10) and count = 0: the loop at the start of NetDebug_DescribeObject; no xrefs
+00088440 cNetDebugObjectInfoList__Clear_2 func  # identical to cNetDebugObjectInfoList__Clear
+00088220 cNetDebugObjectInfoArray__Clear func  # same as cNetDebugObjectInfoList__Clear for the container with count +0 and items at +8 (cNetDebugObjectInfoArray__PushBack layout); no xrefs
+00086BE0 cNetDebugObjectInfoArray__Clear_2 func  # identical to cNetDebugObjectInfoArray__Clear
+0009E680 cFrameTimer__ctor_2 func  # zeroes +0x18..+0x20 and stamps ReadTimeStamp into +0/+8/+0x10, returns this: cFrameTimer__ctor without the +0x30 store (same as cFrameTimer__Reset plus the return) (probable)
+00094DA0 cTrgtFind_AIOnFoot__UpdateAimPoint func  # with a target (+0x10): its position (vtable +0x44) into the aim point +4..+0xC: the tail of cTrgtFind_AIOnFoot__Select as a separate copy; no xrefs (probable)
+00094DF0 cTrgtFind_AIInVehicle__UpdateAimPoint func  # identical body to cTrgtFind_AIOnFoot__UpdateAimPoint: the tail of cTrgtFind_AIInVehicle__Select (target +0x10 position via +0x44 into +4..+0xC); no xrefs (probable)
+00094B00 cGameSM__FindState func  # (state): index of the 12-byte stack entry (+0xC, top index +0x48) whose state matches, else -1; no xrefs
+0009B0F0 cGameSM__GetTopState func  # state of the top stack entry (+0xC + top * 0xC, top index +0x48), 0 when the stack is empty (top < 0); no xrefs
+000A9090 cFrameTimer__GetElapsedTicks func  # (int64) last frame stamp (+8) - accumulated paused ticks (+0x18) - start (+0): the elapsed game time cNetObjectManager__UpdatePeriodicSync computes inline on the g_pAppResources timer; no xrefs (probable)
+0009FE30 cWorldScript__CallRef func  # (ref): LuaState_CallRef(ref, 0 args, 0 results) on the world VM's lua_State ([this+0x10] cLuaVM -> +0x38, the 'WorldScript' VM of cWorldScript__dtor); no xrefs (probable)
+00192F00 Plancake__cDisplayObjectList__OnFocusGained func  # clears the deferred focus (+0x1C), ValidateFocus on the focused child (+0x18) and, unless that child is already focusing/focused (+0x58 1/2), tail-calls its slot 0x12 (OnFocusGained); the list part inlined in Plancake__cDisplayObject__OnFocusGained (probable)
+0018BED0 Plancake__cDOGridText__SetPageRow func  # (row index, keyboard line, variant): page table entry this[0x51 + 3*line + variant] = row array (+0x140)[row index] - the table Plancake__cDOGridText__LayoutActiveRows reads by caps/symbol mode (probable)
+00189100 Plancake__cDOString__GetLineHeight func  # font height (+0x388 of g_pFontManager font[+0x150]) * display manager scale (+0x17C) * text size (+0x14C); next to Plancake__cDOString__MeasureString which selects the same font and size (probable)
+00186E60 Plancake__cPadActionMap__IsActive func  # entry count (+4) non-zero and the controller (+0xC) present (Yoke__cDeviceManager__GetStatus == 3) - the test that opens Plancake_PadInput_DispatchAnalog (probable)
+00187060 Plancake__cDisplayManager__IsPadActionMapActive func  # Plancake__cPadActionMap__IsActive inlined on the display manager's map (+0xC) (probable)
+00186CC0 Plancake__cDisplayInput__IsActive func  # enabled (+0x40, set by SetDefaultMapping) and its controller (+8) present (GetStatus == 3) - the gate of Plancake_PadInput_DispatchButtons (probable)
+00186F20 Plancake__cDisplayManager__AddMessageTarget func  # (target): cList__PushBack of the target's node (+4) on the handler list +0x148 that cDisplayManager__HandleAction offers actions to; same push as the cDisplayMessageTarget ctor (probable)
+00186F50 Plancake__cDisplayManager__RemoveMessageTarget func  # (target): cList__Remove of the target's node (+4) from the +0x148 handler list; mirror of AddMessageTarget / the cDisplayMessageTarget dtor (probable)
+001860B0 Plancake__cDSSprite__SetUVRect func  # (u0, v0, u1, v1): +0xB4..+0xC0, the UV rectangle Plancake__cDOSprite__SetDefaultTexture / SetSprite reset to 0,1,1,0 (probable)
+00185C90 Plancake__cDisplayObjectList__PassActionToFocused func  # (action): when a child has focus (+0x18) returns 1 if its slot 0x18 (HandleAction) handles the action, else 0 (probable)
+00185670 Plancake__cDisplayObject__SetShowState func  # was Plancake__cTopLevelPage__method_00185670 (generic display-object method); (state): unless slot 0x11 vetoes it (base returns 0, cTopLevelPage while hiding) stores the show state +0x44 (0 hidden, 1/3 showing, 2 hiding) and returns whether it changed; callers cDisplayObjectList__UpdateChild, cDisplayReferenceLayer__Draw, cTopLevelPage__ctor, Plancake_RenderThumbnail, DebugPage_CreateTopLevel
+001856C0 Plancake__cDOListBox__IsItemVisible func  # (index): scroll offset (+0x140) <= index < offset + visible rows (+0x148) (probable)
+00185140 Plancake__cDisplayObject3D__SetFogColour func  # (colour*): 16 bytes into the render camera's (+0xF4) fog colour +0x140 (the field cRenderCamera__ApplyFogStates reads) (probable)
+001845F0 Plancake__cDrawState__LocalToScreenSize func  # (w*, h*): scales the two values by half the state's width (+8) / height (+0xC), the size part of Plancake__cDrawState__LocalToScreenRect next to it (probable)
+00184280 cRect__Inset func  # (dx, dy): x += dx, y += dy, w -= 2dx, h -= 2dy on a {x, y, w, h} rect (probable)
+00184250 cRect__Inflate func  # (dx, dy): x -= dx, y -= dy, w += 2dx, h += 2dy; inverse of cRect__Inset (probable)
+00181A90 Pingu__cPinguData__ClearLights func  # when lights are set (+0x1C): clears the count, Savage__cSavageRenderer__SetLightArrays(0, 0, 0) and marks +0x18 = 1 - the no-light branch of Pingu__cPinguData__ApplyLights (probable)
+00198E90 cIntrusiveList30Iterator__PreDecrement func  # entry = entry->(+0x34, the node's prev link) - 0x30, or 0: backwards twin of cIntrusiveList30Iterator__PreIncrement (same shape as cIntrusiveList60Iterator__PreIncrementPrev)
+0019A180 cIntrusiveList30Iterator__PreDecrement_2 func  # identical to cIntrusiveList30Iterator__PreDecrement (00198E90)
+001988E0 cIntrusiveList30__Remove func  # (entry): cList__Remove of the node at entry +0x30, returns the entry (0 if none); the 0x30-offset twin of cIntrusiveList60__Remove
+00199CC0 cIntrusiveList30__Erase func  # (out iterator, entry): cList__Remove of the node at entry +0x30, returns the following entry; the 0x30-offset twin of cIntrusiveList60__Erase
+001CEC10 cIntrusiveList11C__PushBack func  # (entry): cList__PushBack of the node at entry +0x11C (null-safe); same template as cIntrusiveList60__PushBack
+001CF980 cIntrusiveList11C__Begin func  # (out iterator): first node - 0x11C, or 0; same template as cIntrusiveList60__Begin
+001CF9A0 cIntrusiveList11C__End func  # (out iterator): sentinel (+4) - 0x11C; same template as cIntrusiveList60__End
+001D86B0 cIntrusiveListC__Remove func  # (entry): cList__Remove of the node at entry +0xC, returns the entry (0 if none); same template as cIntrusiveList60__Remove
+0019C820 cVariant__ctor_Ref02 func  # (pointer): type 0x10000002 (bit 28 = value held through the pointer), +4 = pointer; same family as cVariant__ctor_Ref03
+0019C840 cVariant__ctor_Ref16 func  # (pointer): type 0x10000016, +4 = pointer; same family as cVariant__ctor_Ref03 (0x16 is the type cDataRegisterSignal0 GetValueRef reports)
+001AD340 cVariant__ctor_Ref07 func  # (pointer): type 0x10000007, +4 = pointer; same family as cVariant__ctor_Ref03
+001AD360 cVariant__ctor_Ref17 func  # (pointer): type 0x10000017, +4 = pointer (the cDataRegisterSignal1 reference type); same family as cVariant__ctor_Ref03
+001AD380 cVariant__ctor_Ref18 func  # (pointer): type 0x10000018, +4 = pointer (the cDataRegisterSignal2 reference type); same family as cVariant__ctor_Ref03
+001B6780 Quark__cParticleField__ctor_bind128 func  # (layout, name): Quark__cParticleField__ctor_bind with size 0x10, alignment 4 (16-byte field: colour/vector4); the bind32 helper's 16-byte twin
+001B7B10 Quark__cParticleField__ctor_bind128_2 func  # identical to Quark__cParticleField__ctor_bind128
+001B67A0 Quark__cParticleLayout__HasField128 func  # (name): Quark__cParticleLayout__HasField with size 0x10, alignment 4
+001B7B50 Quark__cParticleLayout__HasField128_2 func  # identical to Quark__cParticleLayout__HasField128
+001B67C0 Quark__cParticleLayout__AddField128 func  # (name): Quark__cParticleLayout__AddField with size 0x10, alignment 4
+001B7B70 Quark__cParticleLayout__AddField128_2 func  # identical to Quark__cParticleLayout__AddField128
+00199630 Plancake__cDrawState__SetDepth func  # (depth): +0x14 (the cDrawState depth that DrawSprite uses) clamped to -1..1; same shape as Plancake__cDrawState__SetAlpha on +0x10 (clamped 0..1) (probable)
+001C72C0 CollisionPoint__ctor func  # one 0x4C-byte g_CollisionPoints entry: both collidable slots (+0x40/+0x44) = 0xDEADBEEF, group count (+0x48) = 0, the values CollisionPoints__ctor writes inline (probable)
+001C72E0 CollisionPoint__ctor_2 func  # identical to CollisionPoint__ctor (001C72C0)
+00199F10 Plancake_Singleton_GetInstance func  # lazily new's the 4-byte (zeroed) object kept at dat_003315D4 and returns it; the same inline sequence in Plancake__cDisplayManager__dtor is followed by deleting it (probable)
+00198D00 Plancake_Singleton_Create func  # new 4-byte zeroed object into dat_003315D4 (the Plancake_Singleton_GetInstance instance) (probable)
+00198A40 Plancake_Singleton_Destroy func  # deletes the dat_003315D4 object and clears the pointer (the teardown Plancake__cDisplayManager__dtor inlines) (probable)
+00201F20 OddJob__cJobManager__RunPendingJobs func  # unreferenced: runs OddJob__cJobManager__RunNextJob until it returns 0 or the stop flag +0x4c is set (then marks +0x50), the non-sleeping form of OddJob__cJobManager__ThreadMain (probable)
+002023D0 OddJob__cJobManager__PushFront func  # unreferenced: (job): OddJob__cJobManager__AllocNode, links the node at the head of the list (+0) (probable)
+00202400 OddJob__cJobManager__PushBack func  # unreferenced: (job): OddJob__cJobManager__AllocNode, links it after the tail (+8; first node also becomes the head) (probable)
+00202740 Vector3_DivideComponents func  # unreferenced: cdecl (out, a, b): out = (a.x / b.x, a.y / b.y, a.z / b.z) (probable)
+002027D0 cBitArray__Or func  # unreferenced: (other): words[i] |= other.words[i] for i < word count (+4), words at +8 (probable)
+002045D0 cBitArray__SetAll func  # unreferenced: every word (+8, count +4) = 0xFFFFFFFF (probable)
+002045A0 cBitArray__ctor_empty func  # unreferenced: delete[] 0, words (+8) = 0, bit count 0, word count 1 (probable)
+00202A30 cVisZone__ctor func  # unreferenced: id (+0) from the counter 0x332174, +0x58 = 0, +0x5c = 0, +0x60 = 1, arrays/models +0x64/+0x68/+0x6c = 0; the same 0x70-byte object is built inline by cBoxTree__Build (probable)
+002028A0 cVisZone__dtor func  # unreferenced: deletes the two models (+0x68/+0x6c, slot 0 with 1, the ones cVisZone__Draw draws) and delete[] +0x64, as each zone in VisZoneArray_DeleteRange (probable)
+002043D0 cVisZone__scalar_deleting_dtor func  # unreferenced: cVisZone__dtor body then operator delete on bit 0 (probable)
+00206D60 Net__cAddr__SetIpPort func  # was Net__cAddr__method_00206D60; (ip, port, ...): +0 = ip, +4 = port, plain-address flag +0x2c = 1; Net__cLANFindSession__Reset (broadcast) and func_001F1500
+00206A50 Net_RecvFrom func  # unreferenced: (socket, buffer, length, from): recvfrom with flags 0 and a 16-byte sockaddr length (probable)
+002070A0 Net__cAddr__SetXnAddr func  # unreferenced: (XNADDR*): copies the 0x24-byte XNADDR to +8, plain flag +0x2c = 0, XNetXnAddrToInAddr(+8, key 0x332194) into +0; true on success (inverse direction of Net__cAddr__Read's XNADDR branch) (probable)
+002077D0 Net__cNetCore__EmitPacketSignal func  # unreferenced: (type, addr, packet): for type 0..0x20 emits the claimed (+0x28) per-type signal3 (0x28-byte slots, signal at +4) with sigslot__signal3__emit; false when unclaimed (probable)
+00207820 Net__cNetCore__EmitDatagramSignal func  # unreferenced: sigslot__signal4__emit on the core's signal_base4 at +0x52c with (handled flag, a, b, c), returns the flag (probable)
+00207FC0 cFixedString8__ctor_cstr func  # unreferenced: cString__ctor_buf(this+0xC, 8) + assign from const char* (like cFixedString32__ctor_cstr) (probable)
+00208590 Net_SendTo func  # unreferenced: cdecl (socket, buffer, length, flags, to): sendto with a 16-byte sockaddr length (probable)
+002085C0 Net_CreateSocket func  # unreferenced: cdecl (af, type, broadcast): socket(af, type, broadcast ? UDP 17 : VDP 0xFE), the protocol choice of Net__cNetCore__GetSocket (probable)
+00206B30 Net__cOutputPacket__PokeByte func  # unreferenced: (offset, byte): buffer (+0xc)[offset] = byte (probable)
+00206C30 Net__cOutputPacket__PeekHeaderU16 func  # unreferenced: u16 at the packet buffer start (+0xc - +0x14), the header Net__cWireOutputPacket__Reset writes (probable)
+00206C50 Net__cOutputPacket__PeekHeaderU16_2 func  # identical body to func_00206C30 (probable)
+00206A00 cPooledList__Clear_16 func  # unreferenced: cPooledList__EraseRange_16 over begin (+0 head) .. end (+4 sentinel) (probable)
+001FDE80 NServer_WriteInt func  # unreferenced: (value): Utf8_Format '%d' (dat_003033CC) into a 0x100 buffer and writes it through the connection's slot 6 (vtable +0x18, length -1) (probable)
+001FDEC0 NServer_WriteInt_2 func  # unreferenced: same as func_001FDE80 with the second '%d' literal (dat_003033D0) (probable)
+001FDF00 NServer__Listener__ctor func  # unreferenced: (arg): +4 = arg, WSAStartup(2.2); the object whose +0 socket NServer_InitListenSocket creates and binds (probable)
+001FD750 NServer_ParseDirectoryMessage func  # unreferenced: handler (+0x104) slot 8 (OnDirectory) with the name; follows NServer_ParsePath/List/StartList/EndList/ListLengthMessage in the same slot order (probable)
+001FCE70 NIP__Session__IsOpen func  # unreferenced: false without a private object (+4), else its slot 1 (probable)
+001FCE90 NIP__Session__AttachSocket func  # unreferenced: (socket): private (+4) slot 2 (NIP__SessionPrivate__AttachSocket), then own slot 2 (probable)
+001FCEB0 NIP__Session__Close func  # unreferenced: if the private object (+4) is open (slot 1) closes it (slot 4, NIP__SessionPrivate__Close) and calls own slot 3 (probable)
+001E6D00 B1Model__cB1ModelInstanceView__dtor func  # unreferenced: resets the vtables of the two cB1ModelRenderable members (+0x58, +0x1c), Coffee__cRenderable__dtor on each, then Coffee__cInstanceView__dtor (probable)
+001E6EA0 B1Model__cB1AnimModelInstanceView__dtor func  # unreferenced: same as func_001E6D00 with the cB1AnimModelRenderable members (probable)
+001E9200 B1Model__cB1ModelIdentifier__Set func  # unreferenced: (name, second name, value): cString__Assign of both strings (+0, +0xc) and +0x20 = value, the fields B1Model__cB1ModelIdentifier__Equals compares (probable)
+001DC3D0 Wahoo__cWahooRenderer__ClearLights func  # unreferenced: if lights are set (+0x4c) clears them, Savage__cSavageRenderer__SetLightArrays(0, 0, 0) and marks +0x48 dirty (probable)
+001DE440 WahooNode__FreeFacemes func  # unreferenced: WahooFacemeList_DeleteRange over the +0x4c array (count +0x48), count 0, delete[] the array; the per-node cleanup WahooNode__vector_deleting_dtor does for its 0x50-byte nodes (probable)
+001E0840 WahooFacemeList_DeleteAll func  # unreferenced: cdecl (list): WahooFacemeList_DeleteRange over data (+8) .. data + count (+4), count = 0 (probable)
+001DF340 Wahoo_LockVertices func  # unreferenced: stdcall (buffer, first, count, flags): cVertexBuffer__Lock at first * 0x34 (Wahoo/Pingu vertex size), returns the pointer; same as Pingu__cPinguMesh__LockVertexRange (probable)

@@ -116,3 +116,16 @@ engine and data is left over from a different Climax project; see
 | Signing | debug/dev keys (the entry point is XOR'd with the debug key) |
 | XDK | 1.0.5659 (QFE 1) |
 | Build config | `final` (optimised, but with the debug HUD, tweak vars and profiler built in) |
+
+### Bugs found in the code
+
+- **Only one small-projectile effect at a time.** `Effects_SpawnSmallProjectile`
+  looks through 128 effect slots for a free one (or the one closest to
+  dying), but never advances its pointer: it checks the first slot 128 times
+  and always reuses it. Every new small projectile restarts the same effect.
+- **Turret collar model.** `cTurretBlueprint::LoadModels` stores the collar
+  and mount models in the same field, so the collar is loaded and lost (see
+  [UNUSED.md](UNUSED.md#weapons-archiveimpweapons)).
+- **Music file name ignored.** `cSoundObjectStream::Load` replaces the file
+  name the script asked for with `d:\Sound\music\ddkr2.wma` (see
+  [UNUSED.md](UNUSED.md)).

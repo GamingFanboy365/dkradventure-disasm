@@ -920,6 +920,15 @@ multi-platform.
   of network information at (40, 350): it measures its text once, draws a
   translucent grey background and prints coloured lines
   (`PrintfColour`, `PrintText`). The draw function is never called.
+- **AI behaviours that are never built.** `Wittgenstein::cMaker` creates AI
+  behaviours from the ids in the script enum, but the `SimpleVehicle` id
+  builds the same `cBehaviour_VehicleRace` object as `VehicleRace`. The real
+  `cBehaviour_SimpleVehicle` class (debug states "Driving", "Finding",
+  "Found", "GettingIn": find a car and get into it) is complete but never
+  constructed. So is `cBehaviour_SimpleAttack` ("Waiting", "Found target",
+  "Attack", "Retreating"), which has no enum id at all, and a steering helper,
+  `Wittgenstein::cNavigator` (separation from other agents, wandering,
+  staying on a path segment, look-ahead).
 - **AI blackboard messages.** The Wittgenstein AI has a blackboard that
   agents could post timed messages to (`cBlackboard::PostMessage`,
   `ExpireMessages`, `FindMessage`, with a pool of 0x20-byte messages). None
