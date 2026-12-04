@@ -5278,3 +5278,5 @@
 0009CF10 Oats__cSerialise__GetObjectName func  # slot 0x08 the BIN version reads the '_OBJECT_NAME_' field
 0009D000 Oats__cSerialise__SerialiseObjectAt func  # slot 0x32 (node, object): makes the node current, calls the object's Serialise, then restores
 0009D010 Oats__cSerialise__GetCurrentNode func
+000E04A0 cSoundManager__ResetListeners func  # called from the constructor: default position, forward and up for every listener
+000BD5B0 cPhysicalVehicle__ApplyControls func  # called from SetControls: copies the control block into the car model
