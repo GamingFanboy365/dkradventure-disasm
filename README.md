@@ -100,6 +100,11 @@ duplicate a byte.
 
 ## Naming
 
+Tables and strings that sit inside code sections (the D3D, DirectSound,
+XGraphics and WMA data at the ends of their sections) are listed in
+`config/data_ranges.txt`; the disassembler keeps them as data, and a
+function's size ends at its last instruction, so they do not count as code.
+
 Names are applied in this priority order:
 
 1. `config/symbols.txt`: hand-written names. **Add your findings here.**
