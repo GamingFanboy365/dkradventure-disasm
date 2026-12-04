@@ -7313,3 +7313,9 @@
 001E5550 InstanceModel__ReadP2MTransform func  # (probable) copies the position and rotation of the 'P2M' node in the model's node list (+0xC8) into the instance; LoadInstanceModelsXml
 001EE6B0 Net__cSessionPeer__SendDisconnect func  # (probable) (reason byte): unless the reason is 0x21, sends a one-byte packet with it, repeated six times into the peer's output queue, and sets the peer state (+0x650) to 3; Net__cSession__Leave
 001EF130 Net__cWorker__RemovePeer func  # (peer): shuts the peer down (vfunc +0x14), state 4, clears it as host/local peer (+0x218/+0x21C), tells the session (+0x220) and erases it from the peer list (+0x224)
+001F3CA0 Profiler_BeginText func  # (probable) 2D text render state, font renderer position/scale from the profiler layout, then the font's batch start; Profiler_Draw
+001F3F30 Profiler_DrawBar func  # (probable) (x, y, width, height, colour): one filled sprite rectangle in debug-draw mode; the timing bars and the scale
+001F5F40 Profiler_DrawNodeBar func  # (probable) (node): bar for the node's time this frame (TicksToSeconds), coloured by how it compares with the previous frame; Profiler_DrawNode
+001F6060 Profiler_DrawScale func  # (probable) evenly spaced vertical marker bars across the profiler panel (+0x30 divisions)
+001F3570 ProfilerLayout__ctor func  # default profiler layout: colour from 003221A8, 2 columns, 40 rows, sizes 0.25 / 0.025 / 0.75
+001F3B60 ProfileNode__AccumulateFrame func  # keeps the node's peak frame time (+0xB0), adds the frame's seconds to the running total (+0xB8) and counts frames (+0xF4)
