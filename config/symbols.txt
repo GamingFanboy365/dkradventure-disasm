@@ -6234,3 +6234,565 @@
 001160D0 cSingleton_DOManager__Destroy func  # deletes the g_pDOManager instance and clears the pointer
 0011AE80 cSingleton_SkyRenderer__Destroy func  # deletes the g_pSkyRenderer instance and clears the pointer
 001E54C0 cSingleton_TweakSystem__Destroy func  # deletes the g_pTweakSystem instance and clears the pointer
+
+# --- Scalar deleting destructors, jump thunks and member forwarders with named targets ---
+0002BF90 Terrain__cCollSkinTerrainBase__dtor__fwd_68 func  # this += 104; jmp Terrain__cCollSkinTerrainBase__dtor (forwards to the member or base at that offset)
+00038720 cString__Free__fwd_4 func  # this += 4; jmp cString__Free (forwards to the member or base at that offset)
+0004FAC0 cString__Free__fwd_C func  # this += 12; jmp cString__Free (forwards to the member or base at that offset)
+0004FAD0 cString__Free__fwd_3C func  # this += 60; jmp cString__Free (forwards to the member or base at that offset)
+0004FFD0 cMatrix44__Copy_2__fwd_38 func  # this += 56; jmp cMatrix44__Copy_2 (forwards to the member or base at that offset)
+0004FFE0 cMatrix44__Copy_2__fwd_78 func  # this += 120; jmp cMatrix44__Copy_2 (forwards to the member or base at that offset)
+00051FF0 cList__PushBack__fwd_28 func  # this += 40; jmp cList__PushBack (forwards to the member or base at that offset)
+00058B50 cParticleSystemLibrary__scalar_deleting_dtor func  # calls cParticleSystemLibrary__dtor, then operator delete if bit 0 of the flag is set
+00058BC0 MetallicaFX__cSmokeStackViewManager__scalar_deleting_dtor func  # calls MetallicaFX__cSmokeStackViewManager__dtor, then operator delete if bit 0 of the flag is set
+00058BE0 MetallicaFX__cTrailManager__scalar_deleting_dtor func  # calls MetallicaFX__cTrailManager__dtor, then operator delete if bit 0 of the flag is set
+00058C00 MetallicaFX__cAnimalReins__scalar_deleting_dtor func  # calls MetallicaFX__cAnimalReins__dtor, then operator delete if bit 0 of the flag is set
+00058C40 MetallicaFX__cCritterManager__scalar_deleting_dtor func  # calls MetallicaFX__cCritterManager__dtor, then operator delete if bit 0 of the flag is set
+00058C60 cFloaterManager__scalar_deleting_dtor func  # calls cFloaterManager__dtor, then operator delete if bit 0 of the flag is set
+000592B0 Savage__cTriStrip__AddVertex__fwd_4 func  # this += 4; jmp Savage__cTriStrip__AddVertex (forwards to the member or base at that offset)
+0005B4D0 MetallicaFX__cBeamManager__scalar_deleting_dtor func  # calls MetallicaFX__cBeamManager__dtor, then operator delete if bit 0 of the flag is set
+000699A0 cString__dtor__fwd_48 func  # this += 72; jmp cString__dtor (forwards to the member or base at that offset)
+00071BE0 PlayerProfileArray__dtor__fwd_C func  # this += 12; jmp PlayerProfileArray__dtor (forwards to the member or base at that offset)
+000778F0 cString__Free__fwd_4_2 func  # this += 4; jmp cString__Free (forwards to the member or base at that offset)
+000832F0 Plancake__cDisplayObjectList__method_00192DF0__fwd_8C func  # this += 140; jmp Plancake__cDisplayObjectList__method_00192DF0 (forwards to the member or base at that offset)
+000833C0 cPointsOfInterest__scalar_deleting_dtor func  # calls cPointsOfInterest__dtor, then operator delete if bit 0 of the flag is set
+000833E0 cComplexObjectManager__scalar_deleting_dtor func  # calls cComplexObjectManager__dtor, then operator delete if bit 0 of the flag is set
+00083440 cWahooManager__scalar_deleting_dtor func  # calls cWahooManager__dtor, then operator delete if bit 0 of the flag is set
+00083460 cSeqTrackBase__scalar_deleting_dtor_2 func  # calls cSeqTrackBase__dtor_2, then operator delete if bit 0 of the flag is set
+000834A0 cCharacterDatabase__scalar_deleting_dtor func  # calls cCharacterDatabase__dtor, then operator delete if bit 0 of the flag is set
+000834E0 cChavManager__scalar_deleting_dtor func  # calls cChavManager__dtor, then operator delete if bit 0 of the flag is set
+00083500 Wittgenstein__cTrackNet__scalar_deleting_dtor func  # calls Wittgenstein__cTrackNet__dtor, then operator delete if bit 0 of the flag is set
+00083560 cWeaponManager__scalar_deleting_dtor func  # calls cWeaponManager__dtor, then operator delete if bit 0 of the flag is set
+00083580 cProjectileDatabase__scalar_deleting_dtor func  # calls cProjectileDatabase__dtor, then operator delete if bit 0 of the flag is set
+000835A0 cTriggerManager__scalar_deleting_dtor func  # calls cTriggerManager__dtor, then operator delete if bit 0 of the flag is set
+000835C0 cMissionResources__scalar_deleting_dtor func  # calls cMissionResources__dtor, then operator delete if bit 0 of the flag is set
+000835E0 cMissionManager__scalar_deleting_dtor func  # calls cMissionManager__dtor, then operator delete if bit 0 of the flag is set
+00083600 cCameraNodeManager__scalar_deleting_dtor func  # calls cCameraNodeManager__dtor, then operator delete if bit 0 of the flag is set
+00083640 cBehaviourTemplateListFactory__scalar_deleting_dtor func  # calls cBehaviourTemplateListFactory__dtor, then operator delete if bit 0 of the flag is set
+000928A0 Profiler_Reset__fwd_380 func  # this += 896; jmp Profiler_Reset (forwards to the member or base at that offset)
+00093310 cString__dtor__fwd_14 func  # this += 20; jmp cString__dtor (forwards to the member or base at that offset)
+00093E60 cString__dtor__fwd_8 func  # this += 8; jmp cString__dtor (forwards to the member or base at that offset)
+00094130 cString__dtor__fwd_1C func  # this += 28; jmp cString__dtor (forwards to the member or base at that offset)
+0009BCF0 cMemProfiler__scalar_deleting_dtor func  # calls cMemProfiler__dtor, then operator delete if bit 0 of the flag is set
+0009BD10 cDebugLines__scalar_deleting_dtor func  # calls cDebugLines__dtor, then operator delete if bit 0 of the flag is set
+0009BD50 cObjectLists__scalar_deleting_dtor func  # calls cObjectLists__dtor, then operator delete if bit 0 of the flag is set
+0009BDD0 cMouseTrap__scalar_deleting_dtor func  # calls cMouseTrap__dtor, then operator delete if bit 0 of the flag is set
+0009BDF0 cHandleTable__scalar_deleting_dtor func  # calls cHandleTable__dtor, then operator delete if bit 0 of the flag is set
+0009C3E0 cString__Free__fwd_3C_2 func  # this += 60; jmp cString__Free (forwards to the member or base at that offset)
+0009F220 cPlayerProfile__scalar_deleting_dtor func  # calls cPlayerProfile__dtor, then operator delete if bit 0 of the flag is set
+000AF400 cCameraGenScript__dtor__fwd_8 func  # this += 8; jmp cCameraGenScript__dtor (forwards to the member or base at that offset)
+000AF410 cCameraGenScript__method_00018360__fwd_8 func  # this += 8; jmp cCameraGenScript__method_00018360 (forwards to the member or base at that offset)
+000AFF70 cString__Free__fwd_80 func  # this += 128; jmp cString__Free (forwards to the member or base at that offset)
+000D19E0 cString__dtor__fwd_BEC func  # this += 3052; jmp cString__dtor (forwards to the member or base at that offset)
+00104530 cSky__scalar_deleting_dtor func  # calls cSky__dtor, then operator delete if bit 0 of the flag is set
+00116AB0 cString__dtor__fwd_4 func  # this += 4; jmp cString__dtor (forwards to the member or base at that offset)
+00142610 XGBuffer_Release_thunk func  # jmp XGBuffer_Release
+00142620 XGBuffer_GetBufferPointer_thunk func  # jmp XGBuffer_GetBufferPointer
+00142830 cString__Free__fwd_30 func  # this += 48; jmp cString__Free (forwards to the member or base at that offset)
+001512B0 cPhysicalVehicle__dtor__fwd_4 func  # this += 4; jmp cPhysicalVehicle__dtor (forwards to the member or base at that offset)
+00152000 Font__cKerningTable__Free_thunk func  # jmp Font__cKerningTable__Free
+0017D690 cString__dtor__fwd_4_2 func  # this += 4; jmp cString__dtor (forwards to the member or base at that offset)
+0017DC50 cString__dtor__fwd_8_2 func  # this += 8; jmp cString__dtor (forwards to the member or base at that offset)
+0017DC60 cString__dtor__fwd_8_3 func  # this += 8; jmp cString__dtor (forwards to the member or base at that offset)
+0017DCA0 cString__dtor__fwd_C func  # this += 12; jmp cString__dtor (forwards to the member or base at that offset)
+00183490 cString__Free__fwd_C_2 func  # this += 12; jmp cString__Free (forwards to the member or base at that offset)
+00184330 cString__Free__fwd_10 func  # this += 16; jmp cString__Free (forwards to the member or base at that offset)
+00184730 Plancake__cDataRegister__Clear__fwd_20 func  # this += 32; jmp Plancake__cDataRegister__Clear (forwards to the member or base at that offset)
+001867A0 Plancake__cDataRegister__Serialise__fwd_20 func  # this += 32; jmp Plancake__cDataRegister__Serialise (forwards to the member or base at that offset)
+00186820 Plancake__cDataRegister__Serialise__fwd_20_2 func  # this += 32; jmp Plancake__cDataRegister__Serialise (forwards to the member or base at that offset)
+00197F80 cString__Free__fwd_4_3 func  # this += 4; jmp cString__Free (forwards to the member or base at that offset)
+00198520 cString__Free__fwd_10_2 func  # this += 16; jmp cString__Free (forwards to the member or base at that offset)
+001986C0 cString__Free__fwd_4_4 func  # this += 4; jmp cString__Free (forwards to the member or base at that offset)
+00198840 cString__Free__fwd_8 func  # this += 8; jmp cString__Free (forwards to the member or base at that offset)
+0019BF40 Plancake__cDisplayObjectList__dtor__fwd_8C func  # this += 140; jmp Plancake__cDisplayObjectList__dtor (forwards to the member or base at that offset)
+001A7830 Plancake__cDisplayObjectList__method_00192CD0__fwd_8C func  # this += 140; jmp Plancake__cDisplayObjectList__method_00192CD0 (forwards to the member or base at that offset)
+001A8950 Plancake__cDataRegisterItem__dtor__fwd_C func  # this += 12; jmp Plancake__cDataRegisterItem__dtor (forwards to the member or base at that offset)
+001ABA10 Plancake_DeleteAllListItems_thunk func  # jmp Plancake_DeleteAllListItems
+001B9650 cParticleSystemLibrary__method_001B8EA0_thunk func  # jmp cParticleSystemLibrary__method_001B8EA0
+001CF950 cString__Free__fwd_8_2 func  # this += 8; jmp cString__Free (forwards to the member or base at that offset)
+001DA290 cVariant__Serialise_thunk func  # jmp cVariant__Serialise
+001FDF30 WSACleanup_thunk func  # jmp WSACleanup
+00206A40 WSAGetLastError_thunk func  # jmp WSAGetLastError
+00207E50 rtti__signal_base4_PA_NAAVcAddr_Net__PAXIVsingle_threaded_sigslot__sigslot__method_00208F80__fwd_52C func  # this += 1324; jmp rtti__signal_base4_PA_NAAVcAddr_Net__PAXIVsingle_threaded_sigslot__sigslot__method_00208F80 (forwards to the member or base at that offset)
+002131AB XcSHAUpdate_thunk_2 func  # jmp XcSHAUpdate_thunk
+00230A90 D3DPalette_GetSize_thunk func  # jmp D3DPalette_GetSize
+0023EC70 D3D_KickOffAndWaitForIdle_thunk_2 func  # jmp D3D_KickOffAndWaitForIdle_thunk
+00083400 cLandscape__scalar_deleting_dtor func  # calls Terrain_DestroyPoolManagers (the cLandscape destructor)
+00092880 cGameWorldResources__scalar_deleting_dtor func  # calls DestroyGameWorldManagers (the destructor)
+0009BD70 cPhysicsLoop__scalar_deleting_dtor func
+0009BD90 cIkProfile__scalar_deleting_dtor func
+0009BDB0 cMessageHandler__scalar_deleting_dtor func
+00153A50 Font__cKerningTable__scalar_deleting_dtor func  # calls Font__cKerningTable__Free
+00202880 cBoxTreeNode__scalar_deleting_dtor func  # calls cBoxTreeNode__DeleteChildren
+002808F6 DSOUND_MemFree func  # frees a block by the tag in front of it: 'pool' goes back to the pool, 'slop' to the slop list
+0028080F DSOUND_PoolFree func
+
+# --- C++ dynamic initialisers (pointer table 00319994..0031A168, run by _cinit) and their atexit destructors ---
+00228480 __dyn_init_empty_00228480 func  # dynamic initialiser: only registers its atexit destructor
+00228490 __dyn_init_0032D320 func  # dynamic initialiser for the static at 0032D320
+00228950 __dyn_init_empty_00228950 func  # dynamic initialiser: only registers its atexit destructor
+00228960 __dyn_init_empty_00228960 func  # dynamic initialiser: only registers its atexit destructor
+00228970 __dyn_init_empty_00228970 func  # dynamic initialiser: only registers its atexit destructor
+00228980 __dyn_init_empty_00228980 func  # dynamic initialiser: only registers its atexit destructor
+00228990 __dyn_init_empty_00228990 func  # dynamic initialiser: only registers its atexit destructor
+002289A0 __dyn_init_empty_002289A0 func  # dynamic initialiser: only registers its atexit destructor
+002289B0 __dyn_init_0032D370 func  # dynamic initialiser for the static at 0032D370
+00228A10 __dyn_init_0032D398 func  # dynamic initialiser for the static at 0032D398
+00228A30 __dyn_init_0032D39C func  # dynamic initialiser for the static at 0032D39C
+00228AB0 __dyn_init_0031AF90 func  # dynamic initialiser: only registers its atexit destructor for the static at 0031AF90
+00228B00 __dyn_init_empty_00228B00 func  # dynamic initialiser: only registers its atexit destructor
+00228B10 __dyn_init_0032D738 func  # dynamic initialiser for the static at 0032D738
+00228B70 __dyn_init_empty_00228B70 func  # dynamic initialiser: only registers its atexit destructor
+00228B80 __dyn_init_empty_00228B80 func  # dynamic initialiser: only registers its atexit destructor
+00228B90 __dyn_init_empty_00228B90 func  # dynamic initialiser: only registers its atexit destructor
+00228BA0 __dyn_init_empty_00228BA0 func  # dynamic initialiser: only registers its atexit destructor
+00228BB0 __dyn_init_empty_00228BB0 func  # dynamic initialiser: only registers its atexit destructor
+00228BC0 __dyn_init_0032DEF0 func  # dynamic initialiser for the static at 0032DEF0
+00228BD0 __dyn_init_0032DEE0 func  # dynamic initialiser for the static at 0032DEE0
+00228BF0 __dyn_init_0032DEE4 func  # dynamic initialiser for the static at 0032DEE4
+00228C30 __dyn_init_0032DEE8 func  # dynamic initialiser for the static at 0032DEE8
+00228C50 __dyn_init_0032DEEC func  # dynamic initialiser for the static at 0032DEEC
+00228C90 __dyn_init_empty_00228C90 func  # dynamic initialiser: only registers its atexit destructor
+00228CA0 __dyn_init_0032E168 func  # dynamic initialiser for the static at 0032E168
+00228D20 __dyn_init_0032E19C func  # dynamic initialiser for the static at 0032E19C
+00228DC0 __dyn_init_0032E1BC func  # dynamic initialiser for the static at 0032E1BC
+00228E00 __dyn_init_0032E238 func  # dynamic initialiser for the static at 0032E238
+00228E30 __dyn_init_empty_00228E30 func  # dynamic initialiser: only registers its atexit destructor
+00228E40 __dyn_init_0032E2A0 func  # dynamic initialiser for the static at 0032E2A0
+00228F10 __dyn_init_0032E2C8 func  # dynamic initialiser for the static at 0032E2C8
+00228F20 __dyn_init_0032E2CC func  # dynamic initialiser for the static at 0032E2CC
+00228F70 __dyn_init_empty_00228F70 func  # dynamic initialiser: only registers its atexit destructor
+00228F80 __dyn_init_0032E308 func  # dynamic initialiser for the static at 0032E308
+00228FE0 __dyn_init_0032E2F8 func  # dynamic initialiser for the static at 0032E2F8
+00228FF0 __dyn_init_0032E2FC func  # dynamic initialiser for the static at 0032E2FC
+00229000 __dyn_init_0032E304 func  # dynamic initialiser: only registers its atexit destructor for the static at 0032E304
+00229110 __dyn_init_empty_00229110 func  # dynamic initialiser: only registers its atexit destructor
+00229120 __dyn_init_0032E360 func  # dynamic initialiser for the static at 0032E360
+00229190 __dyn_init_empty_00229190 func  # dynamic initialiser: only registers its atexit destructor
+002291A0 __dyn_init_0032E38C func  # dynamic initialiser for the static at 0032E38C
+00229260 __dyn_init_empty_00229260 func  # dynamic initialiser: only registers its atexit destructor
+00229270 __dyn_init_empty_00229270 func  # dynamic initialiser: only registers its atexit destructor
+00229280 __dyn_init_empty_00229280 func  # dynamic initialiser: only registers its atexit destructor
+00229290 __dyn_init_0031CCD4 func  # dynamic initialiser: only registers its atexit destructor for the static at 0031CCD4
+002292A0 __dyn_init_0031CCE0 func  # dynamic initialiser: only registers its atexit destructor for the static at 0031CCE0
+002292B0 __dyn_init_0031CCEC func  # dynamic initialiser: only registers its atexit destructor for the static at 0031CCEC
+002292C0 __dyn_init_empty_002292C0 func  # dynamic initialiser: only registers its atexit destructor
+002292D0 __dyn_init_0032E54C func  # dynamic initialiser for the static at 0032E54C
+002294E0 __dyn_init_0032E628 func  # dynamic initialiser for the static at 0032E628
+002294F0 __dyn_init_0032E62C func  # dynamic initialiser for the static at 0032E62C
+00229500 __dyn_init_0032E630 func  # dynamic initialiser for the static at 0032E630
+00229530 __dyn_init_empty_00229530 func  # dynamic initialiser: only registers its atexit destructor
+00229540 __dyn_init_0032E674 func  # dynamic initialiser for the static at 0032E674
+002295A0 __dyn_init_empty_002295A0 func  # dynamic initialiser: only registers its atexit destructor
+002295B0 __dyn_init_empty_002295B0 func  # dynamic initialiser: only registers its atexit destructor
+002295C0 __dyn_init_empty_002295C0 func  # dynamic initialiser: only registers its atexit destructor
+002295D0 __dyn_init_empty_002295D0 func  # dynamic initialiser: only registers its atexit destructor
+002295E0 __dyn_init_empty_002295E0 func  # dynamic initialiser: only registers its atexit destructor
+002295F0 __dyn_init_empty_002295F0 func  # dynamic initialiser: only registers its atexit destructor
+00229600 __dyn_init_empty_00229600 func  # dynamic initialiser: only registers its atexit destructor
+00229610 __dyn_init_empty_00229610 func  # dynamic initialiser: only registers its atexit destructor
+00229620 __dyn_init_empty_00229620 func  # dynamic initialiser: only registers its atexit destructor
+00229630 __dyn_init_empty_00229630 func  # dynamic initialiser: only registers its atexit destructor
+00229640 __dyn_init_empty_00229640 func  # dynamic initialiser: only registers its atexit destructor
+00229650 __dyn_init_empty_00229650 func  # dynamic initialiser: only registers its atexit destructor
+00229660 __dyn_init_empty_00229660 func  # dynamic initialiser: only registers its atexit destructor
+00229670 __dyn_init_empty_00229670 func  # dynamic initialiser: only registers its atexit destructor
+00229680 __dyn_init_empty_00229680 func  # dynamic initialiser: only registers its atexit destructor
+00229690 __dyn_init_empty_00229690 func  # dynamic initialiser: only registers its atexit destructor
+002296A0 __dyn_init_empty_002296A0 func  # dynamic initialiser: only registers its atexit destructor
+002296B0 __dyn_init_empty_002296B0 func  # dynamic initialiser: only registers its atexit destructor
+002296C0 __dyn_init_empty_002296C0 func  # dynamic initialiser: only registers its atexit destructor
+002296D0 __dyn_init_0032E6AC func  # dynamic initialiser for the static at 0032E6AC
+00229730 __dyn_init_0031DAB0 func  # dynamic initialiser: only registers its atexit destructor for the static at 0031DAB0
+00229740 __dyn_init_0031DAC8 func  # dynamic initialiser for the static at 0031DAC8
+00229760 __dyn_init_g_StateFrontEnd func  # dynamic initialiser for the static at 0032E6D8
+00229780 __dyn_init_0031DACC func  # dynamic initialiser: only registers its atexit destructor for the static at 0031DACC
+00229790 __dyn_init_0031DAE4 func  # dynamic initialiser for the static at 0031DAE4
+002297B0 __dyn_init_0031DAE8 func  # dynamic initialiser: only registers its atexit destructor for the static at 0031DAE8
+002297C0 __dyn_init_0031DAF8 func  # dynamic initialiser: only registers its atexit destructor for the static at 0031DAF8
+002297D0 __dyn_init_0031DB10 func  # dynamic initialiser for the static at 0031DB10
+002297F0 __dyn_init_0031DB14 func  # dynamic initialiser: only registers its atexit destructor for the static at 0031DB14
+00229800 __dyn_init_0031DB20 func  # dynamic initialiser: only registers its atexit destructor for the static at 0031DB20
+00229810 __dyn_init_0031DB50 func  # dynamic initialiser for the static at 0031DB50
+00229840 __dyn_init_0032E6F4 func  # dynamic initialiser for the static at 0032E6F4
+00229860 __dyn_init_0032E71C func  # dynamic initialiser for the static at 0032E71C
+00229880 __dyn_init_0031DB80 func  # dynamic initialiser for the static at 0031DB80
+002298B0 __dyn_init_0031DBA8 func  # dynamic initialiser for the static at 0031DBA8
+002298E0 __dyn_init_0031DBD0 func  # dynamic initialiser for the static at 0031DBD0
+00229910 __dyn_init_0031DBF8 func  # dynamic initialiser for the static at 0031DBF8
+00229940 __dyn_init_0031DC20 func  # dynamic initialiser for the static at 0031DC20
+00229A10 __dyn_init_0032FDFC func  # dynamic initialiser for the static at 0032FDFC
+00229A30 __dyn_init_0032FE24 func  # dynamic initialiser for the static at 0032FE24
+00229A60 __dyn_init_empty_00229A60 func  # dynamic initialiser: only registers its atexit destructor
+00229A70 __dyn_init_empty_00229A70 func  # dynamic initialiser: only registers its atexit destructor
+00229A80 __dyn_init_empty_00229A80 func  # dynamic initialiser: only registers its atexit destructor
+00229A90 __dyn_init_empty_00229A90 func  # dynamic initialiser: only registers its atexit destructor
+00229AA0 __dyn_init_0032FE90 func  # dynamic initialiser for the static at 0032FE90
+00229B00 __dyn_init_empty_00229B00 func  # dynamic initialiser: only registers its atexit destructor
+00229B10 __dyn_init_empty_00229B10 func  # dynamic initialiser: only registers its atexit destructor
+00229B20 __dyn_init_empty_00229B20 func  # dynamic initialiser: only registers its atexit destructor
+00229B30 __dyn_init_empty_00229B30 func  # dynamic initialiser: only registers its atexit destructor
+00229B40 __dyn_init_empty_00229B40 func  # dynamic initialiser: only registers its atexit destructor
+00229B60 __dyn_init_0032FEB8 func  # dynamic initialiser for the static at 0032FEB8
+00229B70 __dyn_init_0032FEBC func  # dynamic initialiser for the static at 0032FEBC
+00229B80 __dyn_init_empty_00229B80 func  # dynamic initialiser: only registers its atexit destructor
+00229B90 __dyn_init_empty_00229B90 func  # dynamic initialiser: only registers its atexit destructor
+00229BB0 __dyn_init_0031E7C8 func  # dynamic initialiser for the static at 0031E7C8
+00229D80 __dyn_init_empty_00229D80 func  # dynamic initialiser: only registers its atexit destructor
+00229D90 __dyn_init_0032FFE0 func  # dynamic initialiser for the static at 0032FFE0
+00229DF0 __dyn_init_0031F0B8 func  # dynamic initialiser for the static at 0031F0B8
+0022A090 __dyn_init_0031F358 func  # dynamic initialiser for the static at 0031F358
+0022A160 __dyn_init_00330008 func  # dynamic initialiser for the static at 00330008
+0022A1A0 __dyn_init_empty_0022A1A0 func  # dynamic initialiser: only registers its atexit destructor
+0022A1B0 __dyn_init_00330024 func  # dynamic initialiser for the static at 00330024
+0022A210 __dyn_init_0033004C func  # dynamic initialiser for the static at 0033004C
+0022A220 __dyn_init_00330050 func  # dynamic initialiser for the static at 00330050
+0022A240 __dyn_init_empty_0022A240 func  # dynamic initialiser: only registers its atexit destructor
+0022A250 __dyn_init_00330094 func  # dynamic initialiser for the static at 00330094
+0022A2C0 __dyn_init_empty_0022A2C0 func  # dynamic initialiser: only registers its atexit destructor
+0022A2D0 __dyn_init_003300DC func  # dynamic initialiser for the static at 003300DC
+0022A340 __dyn_init_empty_0022A340 func  # dynamic initialiser: only registers its atexit destructor
+0022A350 __dyn_init_00330104 func  # dynamic initialiser for the static at 00330104
+0022A3C0 __dyn_init_empty_0022A3C0 func  # dynamic initialiser: only registers its atexit destructor
+0022A3D0 __dyn_init_003301A4 func  # dynamic initialiser for the static at 003301A4
+0022A3E0 __dyn_init_empty_0022A3E0 func  # dynamic initialiser: only registers its atexit destructor
+0022A3F0 __dyn_init_empty_0022A3F0 func  # dynamic initialiser: only registers its atexit destructor
+0022A400 __dyn_init_empty_0022A400 func  # dynamic initialiser: only registers its atexit destructor
+0022A410 __dyn_init_0033012C func  # dynamic initialiser for the static at 0033012C
+0022A5B0 __dyn_init_empty_0022A5B0 func  # dynamic initialiser: only registers its atexit destructor
+0022A5C0 __dyn_init_00330B38 func  # dynamic initialiser for the static at 00330B38
+0022A620 __dyn_init_00330B64 func  # dynamic initialiser for the static at 00330B64
+0022A630 __dyn_init_00330B6C func  # dynamic initialiser for the static at 00330B6C
+0022A640 __dyn_init_00330B68 func  # dynamic initialiser for the static at 00330B68
+0022A650 __dyn_init_00330B60 func  # dynamic initialiser for the static at 00330B60
+0022A660 __dyn_init_empty_0022A660 func  # dynamic initialiser: only registers its atexit destructor
+0022A670 __dyn_init_00330B88 func  # dynamic initialiser for the static at 00330B88
+0022A6E0 __dyn_init_empty_0022A6E0 func  # dynamic initialiser: only registers its atexit destructor
+0022A6F0 __dyn_init_00330BB4 func  # dynamic initialiser for the static at 00330BB4
+0022A760 __dyn_init_0022A760 func  # dynamic initialiser
+0022A7A0 __dyn_init_00330BE0 func  # dynamic initialiser for the static at 00330BE0
+0022A7C0 __dyn_init_00330BE4 func  # dynamic initialiser for the static at 00330BE4
+0022A820 __dyn_init_empty_0022A820 func  # dynamic initialiser: only registers its atexit destructor
+0022A830 __dyn_init_empty_0022A830 func  # dynamic initialiser: only registers its atexit destructor
+0022A840 __dyn_init_empty_0022A840 func  # dynamic initialiser: only registers its atexit destructor
+0022A850 __dyn_init_empty_0022A850 func  # dynamic initialiser: only registers its atexit destructor
+0022A860 __dyn_init_00330E0C func  # dynamic initialiser for the static at 00330E0C
+0022A870 __dyn_init_00330E10 func  # dynamic initialiser for the static at 00330E10
+0022A880 __dyn_init_empty_0022A880 func  # dynamic initialiser: only registers its atexit destructor
+0022A890 __dyn_init_empty_0022A890 func  # dynamic initialiser: only registers its atexit destructor
+0022A8A0 __dyn_init_empty_0022A8A0 func  # dynamic initialiser: only registers its atexit destructor
+0022A910 __dyn_init_00330E04 func  # dynamic initialiser for the static at 00330E04
+0022A920 __dyn_init_00330DD0 func  # dynamic initialiser for the static at 00330DD0
+0022A930 __dyn_init_00330E08 func  # dynamic initialiser for the static at 00330E08
+0022A940 __dyn_init_00330E00 func  # dynamic initialiser for the static at 00330E00
+0022A950 __dyn_init_empty_0022A950 func  # dynamic initialiser: only registers its atexit destructor
+0022A960 __dyn_init_00330E34 func  # dynamic initialiser for the static at 00330E34
+0022A970 __dyn_init_00330E84 func  # dynamic initialiser for the static at 00330E84
+0022A990 __dyn_init_empty_0022A990 func  # dynamic initialiser: only registers its atexit destructor
+0022A9A0 __dyn_init_empty_0022A9A0 func  # dynamic initialiser: only registers its atexit destructor
+0022A9B0 __dyn_init_empty_0022A9B0 func  # dynamic initialiser: only registers its atexit destructor
+0022A9C0 __dyn_init_00330F18 func  # dynamic initialiser for the static at 00330F18
+0022A9D0 __dyn_init_00330F1C func  # dynamic initialiser for the static at 00330F1C
+0022A9E0 __dyn_init_empty_0022A9E0 func  # dynamic initialiser: only registers its atexit destructor
+0022A9F0 __dyn_init_00330F2C func  # dynamic initialiser for the static at 00330F2C
+0022AA00 __dyn_init_00330F30 func  # dynamic initialiser for the static at 00330F30
+0022AA10 __dyn_init_empty_0022AA10 func  # dynamic initialiser: only registers its atexit destructor
+0022AA20 __dyn_init_00330F34 func  # dynamic initialiser for the static at 00330F34
+0022AA30 __dyn_init_00330F38 func  # dynamic initialiser for the static at 00330F38
+0022AA40 __dyn_init_empty_0022AA40 func  # dynamic initialiser: only registers its atexit destructor
+0022AA50 __dyn_init_00330F70 func  # dynamic initialiser for the static at 00330F70
+0022AA60 __dyn_init_00330F74 func  # dynamic initialiser for the static at 00330F74
+0022AA70 __dyn_init_empty_0022AA70 func  # dynamic initialiser: only registers its atexit destructor
+0022AA80 __dyn_init_00322E10 func  # dynamic initialiser for the static at 00322E10
+0022AAA0 __dyn_init_empty_0022AAA0 func  # dynamic initialiser: only registers its atexit destructor
+0022AAB0 __dyn_init_00323228 func  # dynamic initialiser for the static at 00323228
+0022AAD0 __dyn_init_00330FA8 func  # dynamic initialiser for the static at 00330FA8
+0022AAF0 __dyn_init_empty_0022AAF0 func  # dynamic initialiser: only registers its atexit destructor
+0022AB00 __dyn_init_003310F0 func  # dynamic initialiser for the static at 003310F0
+0022AB10 __dyn_init_003310F4 func  # dynamic initialiser for the static at 003310F4
+0022AB20 __dyn_init_empty_0022AB20 func  # dynamic initialiser: only registers its atexit destructor
+0022AB30 __dyn_init_003310FC func  # dynamic initialiser for the static at 003310FC
+0022AB40 __dyn_init_00331100 func  # dynamic initialiser for the static at 00331100
+0022AB50 __dyn_init_empty_0022AB50 func  # dynamic initialiser: only registers its atexit destructor
+0022AB60 __dyn_init_00331108 func  # dynamic initialiser for the static at 00331108
+0022AB70 __dyn_init_0033110C func  # dynamic initialiser for the static at 0033110C
+0022AB80 __dyn_init_empty_0022AB80 func  # dynamic initialiser: only registers its atexit destructor
+0022AB90 __dyn_init_0033111C func  # dynamic initialiser for the static at 0033111C
+0022ABA0 __dyn_init_00331120 func  # dynamic initialiser for the static at 00331120
+0022ABB0 __dyn_init_g_ContactPool func  # dynamic initialiser: only registers its atexit destructor for the static at 00323BC8
+0022ABC0 __dyn_init_empty_0022ABC0 func  # dynamic initialiser: only registers its atexit destructor
+0022ABD0 __dyn_init_empty_0022ABD0 func  # dynamic initialiser: only registers its atexit destructor
+0022ABE0 __dyn_init_00323BFC func  # dynamic initialiser: only registers its atexit destructor for the static at 00323BFC
+0022ABF0 __dyn_init_empty_0022ABF0 func  # dynamic initialiser: only registers its atexit destructor
+0022AC00 __dyn_init_00331128 func  # dynamic initialiser for the static at 00331128
+0022AC10 __dyn_init_0033112C func  # dynamic initialiser for the static at 0033112C
+0022AC20 __dyn_init_empty_0022AC20 func  # dynamic initialiser: only registers its atexit destructor
+0022AC30 __dyn_init_00331130 func  # dynamic initialiser for the static at 00331130
+0022AC40 __dyn_init_00331134 func  # dynamic initialiser for the static at 00331134
+0022AC50 __dyn_init_empty_0022AC50 func  # dynamic initialiser: only registers its atexit destructor
+0022AC60 __dyn_init_00331138 func  # dynamic initialiser for the static at 00331138
+0022AC70 __dyn_init_0033113C func  # dynamic initialiser for the static at 0033113C
+0022AC80 __dyn_init_empty_0022AC80 func  # dynamic initialiser: only registers its atexit destructor
+0022AC90 __dyn_init_00331144 func  # dynamic initialiser for the static at 00331144
+0022ACA0 __dyn_init_00331148 func  # dynamic initialiser for the static at 00331148
+0022ACB0 __dyn_init_empty_0022ACB0 func  # dynamic initialiser: only registers its atexit destructor
+0022ACC0 __dyn_init_0033114C func  # dynamic initialiser for the static at 0033114C
+0022ACD0 __dyn_init_00331150 func  # dynamic initialiser for the static at 00331150
+0022ACE0 __dyn_init_empty_0022ACE0 func  # dynamic initialiser: only registers its atexit destructor
+0022ACF0 __dyn_init_0033115C func  # dynamic initialiser for the static at 0033115C
+0022AD00 __dyn_init_00331160 func  # dynamic initialiser for the static at 00331160
+0022AD10 __dyn_init_empty_0022AD10 func  # dynamic initialiser: only registers its atexit destructor
+0022AD20 __dyn_init_00331578 func  # dynamic initialiser for the static at 00331578
+0022AD30 __dyn_init_0033157C func  # dynamic initialiser for the static at 0033157C
+0022AD60 __dyn_init_empty_0022AD60 func  # dynamic initialiser: only registers its atexit destructor
+0022AD70 __dyn_init_00331584 func  # dynamic initialiser for the static at 00331584
+0022AD80 __dyn_init_00331588 func  # dynamic initialiser for the static at 00331588
+0022ADA0 __dyn_init_00324404 func  # dynamic initialiser: only registers its atexit destructor for the static at 00324404
+0022ADB0 __dyn_init_empty_0022ADB0 func  # dynamic initialiser: only registers its atexit destructor
+0022ADC0 __dyn_init_003315C8 func  # dynamic initialiser for the static at 003315C8
+0022ADD0 __dyn_init_003315CC func  # dynamic initialiser for the static at 003315CC
+0022B370 __dyn_init_empty_0022B370 func  # dynamic initialiser: only registers its atexit destructor
+0022B380 __dyn_init_003315E0 func  # dynamic initialiser for the static at 003315E0
+0022B390 __dyn_init_003315E4 func  # dynamic initialiser for the static at 003315E4
+0022B3A0 __dyn_init_empty_0022B3A0 func  # dynamic initialiser: only registers its atexit destructor
+0022B3B0 __dyn_init_003316C8 func  # dynamic initialiser for the static at 003316C8
+0022B3C0 __dyn_init_003316CC func  # dynamic initialiser for the static at 003316CC
+0022B3D0 __dyn_init_empty_0022B3D0 func  # dynamic initialiser: only registers its atexit destructor
+0022B3E0 __dyn_init_empty_0022B3E0 func  # dynamic initialiser: only registers its atexit destructor
+0022B3F0 __dyn_init_empty_0022B3F0 func  # dynamic initialiser: only registers its atexit destructor
+0022B400 __dyn_init_empty_0022B400 func  # dynamic initialiser: only registers its atexit destructor
+0022B420 __dyn_init_003251FC func  # dynamic initialiser: only registers its atexit destructor for the static at 003251FC
+0022B430 __dyn_init_empty_0022B430 func  # dynamic initialiser: only registers its atexit destructor
+0022B440 __dyn_init_003316D4 func  # dynamic initialiser for the static at 003316D4
+0022B450 __dyn_init_003316D8 func  # dynamic initialiser for the static at 003316D8
+0022B470 __dyn_init_empty_0022B470 func  # dynamic initialiser: only registers its atexit destructor
+0022B480 __dyn_init_00331728 func  # dynamic initialiser for the static at 00331728
+0022B490 __dyn_init_0033172C func  # dynamic initialiser for the static at 0033172C
+0022B4C0 __dyn_init_00331730 func  # dynamic initialiser for the static at 00331730
+0022B880 __dyn_init_empty_0022B880 func  # dynamic initialiser: only registers its atexit destructor
+0022B890 __dyn_init_0033175C func  # dynamic initialiser for the static at 0033175C
+0022B8A0 __dyn_init_00331760 func  # dynamic initialiser for the static at 00331760
+0022B8B0 __dyn_init_empty_0022B8B0 func  # dynamic initialiser: only registers its atexit destructor
+0022B8C0 __dyn_init_00331780 func  # dynamic initialiser for the static at 00331780
+0022B8D0 __dyn_init_00331784 func  # dynamic initialiser for the static at 00331784
+0022B8E0 __dyn_init_00331778 func  # dynamic initialiser for the static at 00331778
+0022B900 __dyn_init_003272D8 func  # dynamic initialiser for the static at 003272D8
+0022B920 __dyn_init_empty_0022B920 func  # dynamic initialiser: only registers its atexit destructor
+0022B930 __dyn_init_003317BC func  # dynamic initialiser for the static at 003317BC
+0022B940 __dyn_init_003317C0 func  # dynamic initialiser for the static at 003317C0
+0022B960 __dyn_init_empty_0022B960 func  # dynamic initialiser: only registers its atexit destructor
+0022B970 __dyn_init_00331908 func  # dynamic initialiser for the static at 00331908
+0022B980 __dyn_init_0033190C func  # dynamic initialiser for the static at 0033190C
+0022B990 __dyn_init_empty_0022B990 func  # dynamic initialiser: only registers its atexit destructor
+0022B9A0 __dyn_init_empty_0022B9A0 func  # dynamic initialiser: only registers its atexit destructor
+0022B9B0 __dyn_init_00331924 func  # dynamic initialiser for the static at 00331924
+0022B9C0 __dyn_init_00331928 func  # dynamic initialiser for the static at 00331928
+0022B9D0 __dyn_init_empty_0022B9D0 func  # dynamic initialiser: only registers its atexit destructor
+0022B9E0 __dyn_init_00331934 func  # dynamic initialiser for the static at 00331934
+0022B9F0 __dyn_init_00331938 func  # dynamic initialiser for the static at 00331938
+0022BA10 __dyn_init_empty_0022BA10 func  # dynamic initialiser: only registers its atexit destructor
+0022BA20 __dyn_init_0033194C func  # dynamic initialiser for the static at 0033194C
+0022BA30 __dyn_init_00331950 func  # dynamic initialiser for the static at 00331950
+0022BA50 __dyn_init_00327AD4 func  # dynamic initialiser: only registers its atexit destructor for the static at 00327AD4
+0022BA60 __dyn_init_empty_0022BA60 func  # dynamic initialiser: only registers its atexit destructor
+0022BA70 __dyn_init_003320C8 func  # dynamic initialiser for the static at 003320C8
+0022BA80 __dyn_init_003320CC func  # dynamic initialiser for the static at 003320CC
+0022BAB0 __dyn_init_empty_0022BAB0 func  # dynamic initialiser: only registers its atexit destructor
+0022BAC0 __dyn_init_003320D4 func  # dynamic initialiser for the static at 003320D4
+0022BAD0 __dyn_init_003320D8 func  # dynamic initialiser for the static at 003320D8
+0022BAE0 __dyn_init_empty_0022BAE0 func  # dynamic initialiser: only registers its atexit destructor
+0022BAF0 __dyn_init_003320DC func  # dynamic initialiser for the static at 003320DC
+0022BB00 __dyn_init_003320E0 func  # dynamic initialiser for the static at 003320E0
+0022BB20 __dyn_init_empty_0022BB20 func  # dynamic initialiser: only registers its atexit destructor
+0022BB30 __dyn_init_003320E8 func  # dynamic initialiser for the static at 003320E8
+0022BB40 __dyn_init_003320EC func  # dynamic initialiser for the static at 003320EC
+0022BB60 __dyn_init_0032811C func  # dynamic initialiser: only registers its atexit destructor for the static at 0032811C
+0022BB70 __dyn_init_empty_0022BB70 func  # dynamic initialiser: only registers its atexit destructor
+0022BB80 __dyn_init_003320F8 func  # dynamic initialiser for the static at 003320F8
+0022BB90 __dyn_init_003320FC func  # dynamic initialiser for the static at 003320FC
+0022BBA0 __dyn_init_empty_0022BBA0 func  # dynamic initialiser: only registers its atexit destructor
+0022BBB0 __dyn_init_00332100 func  # dynamic initialiser for the static at 00332100
+0022BBC0 __dyn_init_00332104 func  # dynamic initialiser for the static at 00332104
+0022BBD0 __dyn_init_empty_0022BBD0 func  # dynamic initialiser: only registers its atexit destructor
+0022BBE0 __dyn_init_00332128 func  # dynamic initialiser for the static at 00332128
+0022BBF0 __dyn_init_0033212C func  # dynamic initialiser for the static at 0033212C
+0022BC80 __dyn_init_empty_0022BC80 func  # dynamic initialiser: only registers its atexit destructor
+0022BC90 __dyn_init_00332138 func  # dynamic initialiser for the static at 00332138
+0022BCA0 __dyn_init_0033213C func  # dynamic initialiser for the static at 0033213C
+0022BCB0 __dyn_init_empty_0022BCB0 func  # dynamic initialiser: only registers its atexit destructor
+0022BCC0 __dyn_init_00332148 func  # dynamic initialiser for the static at 00332148
+0022BCD0 __dyn_init_0033214C func  # dynamic initialiser for the static at 0033214C
+0022BCE0 __dyn_init_empty_0022BCE0 func  # dynamic initialiser: only registers its atexit destructor
+0022BCF0 __dyn_init_00332158 func  # dynamic initialiser for the static at 00332158
+0022BD00 __dyn_init_0033215C func  # dynamic initialiser for the static at 0033215C
+0022BD10 __dyn_init_00332160 func  # dynamic initialiser: only registers its atexit destructor for the static at 00332160
+0022BD20 __dyn_init_empty_0022BD20 func  # dynamic initialiser: only registers its atexit destructor
+0022BD30 __dyn_init_0033217C func  # dynamic initialiser for the static at 0033217C
+0022BD40 __dyn_init_00332180 func  # dynamic initialiser for the static at 00332180
+0022BD50 __dyn_init_empty_0022BD50 func  # dynamic initialiser: only registers its atexit destructor
+0022BD60 __dyn_init_0033219C func  # dynamic initialiser for the static at 0033219C
+0022BD70 __dyn_init_003321A0 func  # dynamic initialiser for the static at 003321A0
+0022BDB0 __dyn_atexit_dtor_empty_0022BDB0 func  # atexit callback with nothing to destroy
+0022BDC0 __dyn_atexit_dtor_empty_0022BDC0 func  # atexit callback with nothing to destroy
+0022BDD0 __dyn_atexit_dtor_empty_0022BDD0 func  # atexit callback with nothing to destroy
+0022BDE0 __dyn_atexit_dtor_empty_0022BDE0 func  # atexit callback with nothing to destroy
+0022BDF0 __dyn_atexit_dtor_empty_0022BDF0 func  # atexit callback with nothing to destroy
+0022BE00 __dyn_atexit_dtor_empty_0022BE00 func  # atexit callback with nothing to destroy
+0022BE80 __dyn_atexit_dtor_empty_0022BE80 func  # atexit callback with nothing to destroy
+0022BED0 __dyn_atexit_dtor_0031AF90 func  # atexit callback: destroys the static object at 0031AF90 (cEnumTable__dtor)
+0022BF20 __dyn_atexit_dtor_0032D554 func  # atexit callback: destroys the static object at 0032D554 (cString__dtor)
+0022BF30 __dyn_atexit_dtor_0032D57C func  # atexit callback: destroys the static object at 0032D57C (cString__dtor)
+0022BF40 __dyn_atexit_dtor_0032D5A4 func  # atexit callback: destroys the static object at 0032D5A4 (cString__dtor)
+0022C000 __dyn_atexit_dtor_empty_0022C000 func  # atexit callback with nothing to destroy
+0022C010 __dyn_atexit_dtor_empty_0022C010 func  # atexit callback with nothing to destroy
+0022C020 __dyn_atexit_dtor_empty_0022C020 func  # atexit callback with nothing to destroy
+0022C030 __dyn_atexit_dtor_empty_0022C030 func  # atexit callback with nothing to destroy
+0022C040 __dyn_atexit_dtor_empty_0022C040 func  # atexit callback with nothing to destroy
+0022C050 __dyn_atexit_dtor_empty_0022C050 func  # atexit callback with nothing to destroy
+0022C110 __dyn_atexit_dtor_0032E0F8 func  # atexit callback: destroys the static object at 0032E0F8 (cString__dtor)
+0022C120 __dyn_atexit_dtor_0032E120 func  # atexit callback: destroys the static object at 0032E120 (cString__dtor)
+0022C140 __dyn_atexit_dtor_empty_0022C140 func  # atexit callback with nothing to destroy
+0022C180 __dyn_atexit_dtor_empty_0022C180 func  # atexit callback with nothing to destroy
+0022C1C0 __dyn_atexit_dtor_empty_0022C1C0 func  # atexit callback with nothing to destroy
+0022C270 __dyn_atexit_dtor_empty_0022C270 func  # atexit callback with nothing to destroy
+0022C280 __dyn_atexit_dtor_0032E304 func  # atexit callback: destroys the static object at 0032E304 (operator_delete_array)
+0022C2A0 __dyn_atexit_dtor_empty_0022C2A0 func  # atexit callback with nothing to destroy
+0022C2D0 __dyn_atexit_dtor_empty_0022C2D0 func  # atexit callback with nothing to destroy
+0022C2E0 __dyn_atexit_dtor_empty_0022C2E0 func  # atexit callback with nothing to destroy
+0022C2F0 __dyn_atexit_dtor_empty_0022C2F0 func  # atexit callback with nothing to destroy
+0022C300 __dyn_atexit_dtor_empty_0022C300 func  # atexit callback with nothing to destroy
+0022C310 __dyn_atexit_dtor_0031CCD4 func  # atexit callback: destroys the static object at 0031CCD4 (cEnumTable__dtor)
+0022C320 __dyn_atexit_dtor_0031CCE0 func  # atexit callback: destroys the static object at 0031CCE0 (cEnumTable__dtor)
+0022C330 __dyn_atexit_dtor_0031CCEC func  # atexit callback: destroys the static object at 0031CCEC (cEnumTable__dtor)
+0022C350 __dyn_atexit_dtor_empty_0022C350 func  # atexit callback with nothing to destroy
+0022C360 __dyn_atexit_dtor_0022C360 func  # atexit callback
+0022C380 __dyn_atexit_dtor_0022C380 func  # atexit callback
+0022C3A0 __dyn_atexit_dtor_0022C3A0 func  # atexit callback
+0022C410 __dyn_atexit_dtor_empty_0022C410 func  # atexit callback with nothing to destroy
+0022C420 __dyn_atexit_dtor_empty_0022C420 func  # atexit callback with nothing to destroy
+0022C430 __dyn_atexit_dtor_empty_0022C430 func  # atexit callback with nothing to destroy
+0022C440 __dyn_atexit_dtor_empty_0022C440 func  # atexit callback with nothing to destroy
+0022C450 __dyn_atexit_dtor_empty_0022C450 func  # atexit callback with nothing to destroy
+0022C460 __dyn_atexit_dtor_empty_0022C460 func  # atexit callback with nothing to destroy
+0022C470 __dyn_atexit_dtor_empty_0022C470 func  # atexit callback with nothing to destroy
+0022C480 __dyn_atexit_dtor_empty_0022C480 func  # atexit callback with nothing to destroy
+0022C490 __dyn_atexit_dtor_empty_0022C490 func  # atexit callback with nothing to destroy
+0022C4A0 __dyn_atexit_dtor_empty_0022C4A0 func  # atexit callback with nothing to destroy
+0022C4B0 __dyn_atexit_dtor_empty_0022C4B0 func  # atexit callback with nothing to destroy
+0022C4C0 __dyn_atexit_dtor_empty_0022C4C0 func  # atexit callback with nothing to destroy
+0022C4D0 __dyn_atexit_dtor_empty_0022C4D0 func  # atexit callback with nothing to destroy
+0022C4E0 __dyn_atexit_dtor_empty_0022C4E0 func  # atexit callback with nothing to destroy
+0022C4F0 __dyn_atexit_dtor_empty_0022C4F0 func  # atexit callback with nothing to destroy
+0022C500 __dyn_atexit_dtor_empty_0022C500 func  # atexit callback with nothing to destroy
+0022C510 __dyn_atexit_dtor_empty_0022C510 func  # atexit callback with nothing to destroy
+0022C520 __dyn_atexit_dtor_empty_0022C520 func  # atexit callback with nothing to destroy
+0022C530 __dyn_atexit_dtor_empty_0022C530 func  # atexit callback with nothing to destroy
+0022C550 __dyn_atexit_dtor_empty_0022C550 func  # atexit callback with nothing to destroy
+0022C560 __dyn_atexit_dtor_0031DAB0 func  # atexit callback: destroys the static object at 0031DAB0
+0022C5A0 __dyn_atexit_dtor_g_StateFrontEnd func  # atexit callback: destroys the static object at 0032E6D8
+0022C5B0 __dyn_atexit_dtor_0031DACC func  # atexit callback: destroys the static object at 0031DACC
+0022C5F0 __dyn_atexit_dtor_0031DAE8 func  # atexit callback: destroys the static object at 0031DAE8
+0022C600 __dyn_atexit_dtor_0031DAF8 func  # atexit callback: destroys the static object at 0031DAF8
+0022C640 __dyn_atexit_dtor_0031DB14 func  # atexit callback: destroys the static object at 0031DB14
+0022C650 __dyn_atexit_dtor_0031DB20 func  # atexit callback: destroys the static object at 0031DB20
+0022C6B0 __dyn_atexit_dtor_empty_0022C6B0 func  # atexit callback with nothing to destroy
+0022C6C0 __dyn_atexit_dtor_empty_0022C6C0 func  # atexit callback with nothing to destroy
+0022C6D0 __dyn_atexit_dtor_empty_0022C6D0 func  # atexit callback with nothing to destroy
+0022C700 __dyn_atexit_dtor_0032E710 func  # atexit callback: destroys the static object at 0032E710 (cString__Free)
+0022C730 __dyn_atexit_dtor_0032E738 func  # atexit callback: destroys the static object at 0032E738 (cString__Free)
+0022C850 __dyn_atexit_dtor_0032FE18 func  # atexit callback: destroys the static object at 0032FE18 (cString__Free)
+0022C880 __dyn_atexit_dtor_0032FE40 func  # atexit callback: destroys the static object at 0032FE40 (cString__Free)
+0022C8D0 __dyn_atexit_dtor_empty_0022C8D0 func  # atexit callback with nothing to destroy
+0022C8F0 __dyn_atexit_dtor_empty_0022C8F0 func  # atexit callback with nothing to destroy
+0022C900 __dyn_atexit_dtor_empty_0022C900 func  # atexit callback with nothing to destroy
+0022C910 __dyn_atexit_dtor_empty_0022C910 func  # atexit callback with nothing to destroy
+0022C920 __dyn_atexit_dtor_empty_0022C920 func  # atexit callback with nothing to destroy
+0022C930 __dyn_atexit_dtor_empty_0022C930 func  # atexit callback with nothing to destroy
+0022C950 __dyn_atexit_dtor_empty_0022C950 func  # atexit callback with nothing to destroy
+0022C960 __dyn_atexit_dtor_empty_0022C960 func  # atexit callback with nothing to destroy
+0022C980 __dyn_atexit_dtor_empty_0022C980 func  # atexit callback with nothing to destroy
+0022C9A0 __dyn_atexit_dtor_0032FEE8 func  # atexit callback: destroys the static object at 0032FEE8 (cString__dtor)
+0022C9B0 __dyn_atexit_dtor_0032FF10 func  # atexit callback: destroys the static object at 0032FF10 (cString__dtor)
+0022C9C0 __dyn_atexit_dtor_0032FF38 func  # atexit callback: destroys the static object at 0032FF38 (cString__dtor)
+0022CA10 __dyn_atexit_dtor_empty_0022CA10 func  # atexit callback with nothing to destroy
+0022CA40 __dyn_atexit_dtor_empty_0022CA40 func  # atexit callback with nothing to destroy
+0022CA70 __dyn_atexit_dtor_empty_0022CA70 func  # atexit callback with nothing to destroy
+0022CAA0 __dyn_atexit_dtor_empty_0022CAA0 func  # atexit callback with nothing to destroy
+0022CAD0 __dyn_atexit_dtor_empty_0022CAD0 func  # atexit callback with nothing to destroy
+0022CAE0 __dyn_atexit_dtor_empty_0022CAE0 func  # atexit callback with nothing to destroy
+0022CAF0 __dyn_atexit_dtor_empty_0022CAF0 func  # atexit callback with nothing to destroy
+0022CB00 __dyn_atexit_dtor_empty_0022CB00 func  # atexit callback with nothing to destroy
+0022CBC0 __dyn_atexit_dtor_empty_0022CBC0 func  # atexit callback with nothing to destroy
+0022CBE0 __dyn_atexit_dtor_empty_0022CBE0 func  # atexit callback with nothing to destroy
+0022CC10 __dyn_atexit_dtor_empty_0022CC10 func  # atexit callback with nothing to destroy
+0022CC70 __dyn_atexit_dtor_empty_0022CC70 func  # atexit callback with nothing to destroy
+0022CC80 __dyn_atexit_dtor_empty_0022CC80 func  # atexit callback with nothing to destroy
+0022CC90 __dyn_atexit_dtor_empty_0022CC90 func  # atexit callback with nothing to destroy
+0022CCA0 __dyn_atexit_dtor_empty_0022CCA0 func  # atexit callback with nothing to destroy
+0022CCB0 __dyn_atexit_dtor_empty_0022CCB0 func  # atexit callback with nothing to destroy
+0022CCC0 __dyn_atexit_dtor_empty_0022CCC0 func  # atexit callback with nothing to destroy
+0022CCD0 __dyn_atexit_dtor_empty_0022CCD0 func  # atexit callback with nothing to destroy
+0022CCF0 __dyn_atexit_dtor_empty_0022CCF0 func  # atexit callback with nothing to destroy
+0022CD00 __dyn_atexit_dtor_00330F0C func  # atexit callback: destroys the static object at 00330F0C (operator_delete_array)
+0022CD20 __dyn_atexit_dtor_empty_0022CD20 func  # atexit callback with nothing to destroy
+0022CD30 __dyn_atexit_dtor_empty_0022CD30 func  # atexit callback with nothing to destroy
+0022CDE0 __dyn_atexit_dtor_empty_0022CDE0 func  # atexit callback with nothing to destroy
+0022CDF0 __dyn_atexit_dtor_empty_0022CDF0 func  # atexit callback with nothing to destroy
+0022CE00 __dyn_atexit_dtor_empty_0022CE00 func  # atexit callback with nothing to destroy
+0022CE10 __dyn_atexit_dtor_empty_0022CE10 func  # atexit callback with nothing to destroy
+0022CE20 __dyn_atexit_dtor_0022CE20 func  # atexit callback
+0022CE40 __dyn_atexit_dtor_empty_0022CE40 func  # atexit callback with nothing to destroy
+0022CE90 __dyn_atexit_dtor_0022CE90 func  # atexit callback
+0022CF50 __dyn_atexit_dtor_empty_0022CF50 func  # atexit callback with nothing to destroy
+0022CF70 __dyn_atexit_dtor_empty_0022CF70 func  # atexit callback with nothing to destroy
+0022CF80 __dyn_atexit_dtor_empty_0022CF80 func  # atexit callback with nothing to destroy
+0022CF90 __dyn_atexit_dtor_empty_0022CF90 func  # atexit callback with nothing to destroy
+0022CFA0 __dyn_atexit_dtor_empty_0022CFA0 func  # atexit callback with nothing to destroy
+0022CFB0 __dyn_atexit_dtor_empty_0022CFB0 func  # atexit callback with nothing to destroy
+0022CFC0 __dyn_atexit_dtor_g_ContactPool func  # atexit callback: destroys the static object at 00323BC8 (operator_delete_array)
+0022CFE0 __dyn_atexit_dtor_00323BFC func  # atexit callback: destroys the static object at 00323BFC (operator_delete_array)
+0022D000 __dyn_atexit_dtor_empty_0022D000 func  # atexit callback with nothing to destroy
+0022D010 __dyn_atexit_dtor_empty_0022D010 func  # atexit callback with nothing to destroy
+0022D020 __dyn_atexit_dtor_empty_0022D020 func  # atexit callback with nothing to destroy
+0022D030 __dyn_atexit_dtor_empty_0022D030 func  # atexit callback with nothing to destroy
+0022D040 __dyn_atexit_dtor_empty_0022D040 func  # atexit callback with nothing to destroy
+0022D050 __dyn_atexit_dtor_empty_0022D050 func  # atexit callback with nothing to destroy
+0022D060 __dyn_atexit_dtor_empty_0022D060 func  # atexit callback with nothing to destroy
+0022D080 __dyn_atexit_dtor_empty_0022D080 func  # atexit callback with nothing to destroy
+0022D0A0 __dyn_atexit_dtor_00324404 func  # atexit callback: destroys the static object at 00324404
+0022D0B0 __dyn_atexit_dtor_empty_0022D0B0 func  # atexit callback with nothing to destroy
+0022D0D0 __dyn_atexit_dtor_empty_0022D0D0 func  # atexit callback with nothing to destroy
+0022D0F0 __dyn_atexit_dtor_empty_0022D0F0 func  # atexit callback with nothing to destroy
+0022D100 __dyn_atexit_dtor_empty_0022D100 func  # atexit callback with nothing to destroy
+0022D110 __dyn_atexit_dtor_empty_0022D110 func  # atexit callback with nothing to destroy
+0022D120 __dyn_atexit_dtor_empty_0022D120 func  # atexit callback with nothing to destroy
+0022D130 __dyn_atexit_dtor_empty_0022D130 func  # atexit callback with nothing to destroy
+0022D150 __dyn_atexit_dtor_003251FC func  # atexit callback: destroys the static object at 003251FC
+0022D190 __dyn_atexit_dtor_empty_0022D190 func  # atexit callback with nothing to destroy
+0022D1B0 __dyn_atexit_dtor_empty_0022D1B0 func  # atexit callback with nothing to destroy
+0022D1D0 __dyn_atexit_dtor_0033174C func  # atexit callback: destroys the static object at 0033174C (operator_delete)
+0022D200 __dyn_atexit_dtor_empty_0022D200 func  # atexit callback with nothing to destroy
+0022D210 __dyn_atexit_dtor_empty_0022D210 func  # atexit callback with nothing to destroy
+0022D220 __dyn_atexit_dtor_00331778 func  # atexit callback: destroys the static object at 00331778 (operator_delete_array)
+0022D260 __dyn_atexit_dtor_empty_0022D260 func  # atexit callback with nothing to destroy
+0022D2A0 __dyn_atexit_dtor_empty_0022D2A0 func  # atexit callback with nothing to destroy
+0022D2B0 __dyn_atexit_dtor_empty_0022D2B0 func  # atexit callback with nothing to destroy
+0022D2C0 __dyn_atexit_dtor_empty_0022D2C0 func  # atexit callback with nothing to destroy
+0022D2D0 __dyn_atexit_dtor_empty_0022D2D0 func  # atexit callback with nothing to destroy
+0022D2F0 __dyn_atexit_dtor_empty_0022D2F0 func  # atexit callback with nothing to destroy
+0022D310 __dyn_atexit_dtor_00327AD4 func  # atexit callback: destroys the static object at 00327AD4
+0022D320 __dyn_atexit_dtor_empty_0022D320 func  # atexit callback with nothing to destroy
+0022D350 __dyn_atexit_dtor_empty_0022D350 func  # atexit callback with nothing to destroy
+0022D360 __dyn_atexit_dtor_empty_0022D360 func  # atexit callback with nothing to destroy
+0022D380 __dyn_atexit_dtor_empty_0022D380 func  # atexit callback with nothing to destroy
+0022D3A0 __dyn_atexit_dtor_0032811C func  # atexit callback: destroys the static object at 0032811C
+0022D3B0 __dyn_atexit_dtor_empty_0022D3B0 func  # atexit callback with nothing to destroy
+0022D3C0 __dyn_atexit_dtor_empty_0022D3C0 func  # atexit callback with nothing to destroy
+0022D3D0 __dyn_atexit_dtor_empty_0022D3D0 func  # atexit callback with nothing to destroy
+0022D3E0 __dyn_atexit_dtor_empty_0022D3E0 func  # atexit callback with nothing to destroy
+0022D3F0 __dyn_atexit_dtor_empty_0022D3F0 func  # atexit callback with nothing to destroy
+0022D400 __dyn_atexit_dtor_empty_0022D400 func  # atexit callback with nothing to destroy
+0022D410 __dyn_atexit_dtor_00332160 func  # atexit callback: destroys the static object at 00332160 (operator_delete)
+0022D430 __dyn_atexit_dtor_empty_0022D430 func  # atexit callback with nothing to destroy
+0022D440 __dyn_atexit_dtor_empty_0022D440 func  # atexit callback with nothing to destroy
+0022D460 __dyn_atexit_dtor_empty_0022D460 func  # atexit callback with nothing to destroy
