@@ -2106,3 +2106,92 @@
 00217A64 __startTwoArgErrorHandling func  # CRT libm: same with the second argument stored
 0021CD70 __87except func  # CRT libm: (opcode, record, control word): maps the error to _except1/_except2
 00217B8D __check_overflow_exit func  # CRT libm: range checks the result before returning (pow)
+00087370 cPooledList__EraseRange_2 func  # second instantiation (same code as 00069C50)
+0010F450 cPooledList__EraseRange_3 func  # third instantiation
+00094620 cPooledStringList__EraseRange func  # (out, first, last): as cPooledList__EraseRange, destroying the cString at node+8
+0010EAA0 cPooledIntList__AllocNode func  # (value): node from the free list with a 4-byte value; 0 when the pool is full
+000A9040 cString__AppendCodePoint func  # (code point, grow callback): UTF-8 encodes one character and appends it (text entry)
+00132F50 cString__Truncate func  # (character index; negative counts back from the end): cuts the text there
+00133910 Utf8_ReplaceCharAt func  # (text, index, code point): overwrites one character, moving the tail if the encoded sizes differ; returns the size change
+00131A20 MemMove func  # (dst, src, n): engine copy that handles overlap, word at a time when aligned
+00132BC0 Utf8_FindChar func  # (text, code point): pointer to the first occurrence or 0
+001339A0 Utf8_FindSubString func  # (text, needle): compares at each character with Utf8_CompareN; XML comment/declaration parsing
+001C79C0 Path_EndsWithSeparator func  # (cString): last character is / or \
+001C8150 Path_SetTrailingSeparator func  # (cString, separator): appends it, replacing a trailing / or \ of the other kind
+00218CED _frnd func  # CRT: frndint on a double (ceil, floor, modf)
+0021CD0F __crtInitCritSecAndSpinCount func  # CRT: (cs, spin count) under an SEH frame; the function pointer defaults to the no-spin version
+0021CCFF __crtInitCritSecNoSpinCount func  # CRT: RtlInitializeCriticalSection, returns 1
+0020F254 SetWaitableTimer func  # XAPI: NtSetTimerEx
+001D1F80 cThread__Sleep func  # (seconds): one-shot waitable timer (+0x24) whose callback calls slot 5, then waits alertably on the event at +0x20; -1 and re-entry are ignored
+001D1F70 cThread__SleepTimerCallback func  # APC: clears the sleeping flag (+0x28), calls slot 5
+001D2200 Thread_SleepCurrent func  # (seconds): finds the cThread of the calling thread id in the thread list (0x3276AC) and sleeps it; Present, job manager
+00322128 g_Matrix44Identity  # 16 floats
+0020E8E5 CreateFileA func  # XAPI: NtCreateFile; maps the creation disposition, ERROR_ALREADY_EXISTS for OPEN_ALWAYS/CREATE_ALWAYS
+00216830 _alldiv func  # CRT: signed 64-bit divide
+00212C52 XapiFormatFATVolumeEx func  # XAPI: (volume path, bytes per cluster): drive geometry and partition ioctls, writes a fresh FATX header
+00212F76 XapiFormatFATVolume func  # XAPI: unreferenced; XapiFormatFATVolumeEx with 16 KB clusters
+# --- "Covenant" file library (Cov* classes; statically linked, never runs: no protocol is ever registered) ---
+00220F20 Cov_FindProtocol func  # (path): the registered protocol whose name is the prefix before '|' or '(' (table 0x332748, count 0x3327D0)
+00220FA0 Cov_GetProtocol func  # jumps to Cov_FindProtocol; used by the Loader/Saver wrappers
+00220FB0 Cov_RegisterProtocol func  # (wrapper): replaces the entry with the same name (+4) or appends
+00221000 Cov_ExpandPath func  # unreferenced: (name) -> static buffer 0x3329F0 through the protocol's slot 0
+00220E40 CovProtocol__NormalisePath func  # (path): both slashes -> the protocol's separator (+0xc), drops "/./" and resolves "/../"
+00222050 Cov_ParsePath func  # splits "protocol|path(options)" into its parts
+00221F40 Cov_ErrnoToError func  # maps the CRT errno to a Cov error code
+00225C40 Cov_FileExists func  # (path, options): FileFinder, true if a first match exists
+0021FC90 CovBuffer__Alloc func  # (size, alignment): new[] size + alignment - 1; {aligned pointer, raw pointer, size, used, next}
+0021FDE0 CovBase__Open func  # slot 1: (name): closes first, expands the name through the path resolver (+8), OpenFile (slot 5); open flag at +0x14, error code at +0x10
+0021FE70 CovBase__Close func  # slot 2: CloseFile (slot 6); true if no error; deletes itself when +5 is set
+00223C70 CovBase__OpenFile func  # slot 5: (path): CreateFile (slot 3) on the path's protocol, opens it, keeps it at +0xc
+00223CD0 CovBase__CloseFile func  # slot 6: closes and deletes the file object
+00220CA0 CovBase__GetOption func  # (name): value of "name=value" (or the digits after the name) in the option strings at +0x15
+00221FD0 CovBase__GetIntOption func  # (name): 0 if absent, 1 if it has no value, else strtol
+00222000 CovBase__SetError func  # (code): stores it (+0x10); non-zero codes go to the global error callback (0x3327CC) unless the "noassert" option is set
+00225B00 CovLoader__CreateFile func  # slot 3: protocol slot 1
+00225B90 CovSaver__CreateFile func  # slot 3: protocol slot 2
+00221050 CovLoader__Seek func  # slot 7: (count, relative): unbuffered version just reads that many bytes
+00221070 CovLoader__Read func  # slot 8: (buffer, count) a byte at a time
+002210A0 CovLoader__ReadByte func  # slot 9
+002210C0 CovLoader__ReadWord func  # slot 0xA
+002210E0 CovLoader__ReadDword func  # slot 0xB
+00221100 CovLoader__ReadFloat func  # slot 0xC
+002211D0 BufferedLoader__Tell func  # slot 0xD: file position of the buffer start + offset in the buffer
+002211F0 BufferedLoader__BytesRemaining func  # slot 0xE
+002223C0 SingleBufferedLoader__FillBuffer func  # slot 0xF: next block of min(remaining, buffer size) through slot 0x13; END_OF_FILE error when nothing is left
+002212A0 CovSaver__Write func  # slot 7: (buffer, count) a byte at a time
+002212D0 CovSaver__WriteByte func  # slot 8
+002212E0 CovSaver__WriteWord func  # slot 9
+002212F0 CovSaver__WriteDword func  # slot 0xA
+00221300 CovSaver__WriteFloat func  # slot 0xB
+002237A0 MemSaver__NewBuffer func  # slot 0xC: links a fresh buffer when the current one is full
+00224620 MemSaver__Commit func  # slot 0xD: writes every buffer to the file, then frees the chain
+002231A0 lzssLoader__ReadBlock func  # slot 0x13: LZSS decoder (4096-byte window, 18-byte matches)
+00222BC0 lzhufLoader__ReadBlock func  # slot 0x13: LZHUF decoder (4096-byte window, 60-byte matches, adaptive Huffman)
+00222D60 lzssSaver__Encode func  # (data, count, flush): LZSS encoder; its class has no vtable left in the image
+00224030 lzssSaver__Finish func  # unreferenced: flushes the encoder and stores the uncompressed size
+00224080 lzssSaver__WriteBlock func  # unreferenced: Encode(data, count, 0)
+00221BD0 lzss_InsertNode func  # binary search tree insert of the string at window position r
+00221D20 lzss_DeleteNode func
+002227F0 lzhufSaver__Encode func  # (data, count, flush): LZHUF encoder
+00223F50 lzhufSaver__Finish func  # unreferenced
+00223FA0 lzhufSaver__WriteBlock func  # unreferenced
+00221680 lzhuf_InsertNode func
+00221810 lzhuf_DeleteNode func
+002226C0 lzhufSaver__PutCode func  # (bit count, code): bit writer
+00221920 lzhuf_StartHuff func  # initial Huffman tree: 314 symbols, 627 nodes
+002219B0 lzhuf_Reconstruct func  # halves the frequencies and rebuilds the tree when the root reaches 0x8000
+00221AC0 lzhuf_Update func  # (symbol): increments its frequency and re-sorts the tree
+00225770 lzhufLoader__ReadDword func  # next 32 bits of input, big-endian; a short tail is read a byte at a time
+00225850 lzhufLoader__GetByte func
+002258C0 lzhufLoader__GetBits func  # (count)
+00225940 lzhufLoader__DecodeChar func  # walks the Huffman tree a bit at a time, then lzhuf_Update
+002259C0 lzhufLoader__DecodePosition func  # unreferenced (inlined into ReadBlock)
+00224B10 ArkLoader__OpenFile func  # unreferenced: (path): "dir/archive/member" -> opens "dir/archive.ark" (OpenArchive), looks the member up, seeks to it and wraps the file in a decompressor; ".ark"
+00224C70 ArkLoader__OpenArchive func  # (path): one archive stays open (name 0x3327D8, file 0x3328D8); reads the compressed directory into 0x3327D4
+002247D0 Ark_WrapLoader func  # (file, type): 0 = stored, 1 = lzssLoader, 2 = lzhufLoader (1024-byte buffer)
+002214B0 ArkDirectory__Find func  # (name): binary search on the name hash, then a second table searched by name
+00221480 Ark_HashName func  # case-insensitive h * 31 + c
+00221570 ArkDirectory__FixUp func  # turns the directory's file-relative offsets into pointers
+002215B0 ArkLoader__CloseArchive func  # frees the directory, closes and deletes the archive file
+00223E90 Cov_CreateDirectories func  # (path): creates each missing directory along the path (DirectoryCreator)
+00224890 lzhufSaver__OpenFile func  # unreferenced: MemSaver with 1024-byte buffers, lzhuf_StartHuff

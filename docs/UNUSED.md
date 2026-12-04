@@ -755,6 +755,26 @@ multi-platform.
 - **Weapons load at runtime.** `LoadWeapons` and `ParseWeaponBlueprint` run
   during level load (seen in xemu), so the car-combat weapon blueprints are
   parsed even though no weapon can be used.
+- **"Covenant" file library with `.ark` archives.** About 230 functions at
+  `0x21FD90`-`0x226200` belong to a self-contained file library whose own
+  messages call it Covenant (`Covenant error %d (%s)`, `Unknown Covenant
+  filesystem '%.*s'`). It has loaders and savers with byte/word/dword/float
+  accessors (`CovLoader`, `CovSaver`, buffered versions, `MemSaver`), a
+  `ParasiteLoader`, a file finder and directory creator, a checksum hash, and
+  an archive reader: `ArkLoader__OpenFile` turns `dir/archive/member` into
+  `dir/archive.ark`, finds the member by a name hash and reads it stored,
+  LZSS-compressed (`lzssLoader`, 4096-byte window, 18-byte matches) or
+  LZHUF-compressed (`lzhufLoader`, 60-byte matches with adaptive Huffman).
+  The matching encoders are present too, although their classes have no
+  vtable left. Paths select a "filesystem" by a `name|` prefix, and
+  `Cov_RegisterProtocol` has no caller, so no filesystem is ever registered;
+  none of these functions ran in any xemu session and no `.ark` file is on
+  the disc or inside the `.imp` archives. The game reads everything through its
+  own `Store` file systems
+  (`.imp` archives). Other leftover strings: `ArkLoader::mInstanceCount = %d:
+  can't have more than one archive open at a time!`, `******** Warning:
+  non-linear archive access is BAAAAD ********`, `Lazy saver files are
+  identical`, and the options `noassert`, `nocopy` and `hash`.
 - **Tweak-variable system** (`TweakVar::*`, `NServer::TweakInterface`): live
   editing of values, probably from a PC over the network.
 - **Profilers**: `LumberJack::cCPUProfiler`, `cGPUProfiler`,
