@@ -924,6 +924,14 @@ multi-platform.
 - **Streamed sound banks.** `StreamBankList` would load a list of streamed
   sound banks, but its constructor is never called and the
   `StreamBanks.xml` it expects is not on the disc.
+- **Vertex animation test.** The Crayon renderer has a small vertex
+  animation system: `LoadVertexAnim` reads `VertexAnim` groups (`mType`,
+  `mName`) from an XML file into a global list, which can be updated each
+  frame and searched by name. The only type it knows is `Test`
+  (`cVertexAnimTest`), which ping-pongs a 0-1 phase and writes three blend
+  weights from it; an unreferenced update beside it spins a matrix around
+  the Y axis. Nothing calls the loader, the list functions or the test
+  updates, and none of it ran in xemu.
 - **Impostors (billboards of distant models).** The Odeon renderer has a
   complete impostor system: `cImpostorManager` keeps a set of render-target
   slots, ranks impostors by priority each frame, renders a model into its
