@@ -4653,5 +4653,5 @@
 001F4ED0 cMemProfiler__WriteReport func  # called by LoadGameWorld off-disc: XML report with a 'Warnings' group
 000E0400 cSoundManager__LoadObjectSounds func  # the 'Character' and 'Vehicle' sound sets
 00074520 cStateWeaponDealerScreen__RefreshSlots func  # fills the weapon slot texts ('EMPTY' for free slots)
-00074C20 cStateGarageScreen__RefreshSlots func  # fills the garage slot texts ('EMPTY' for free slots)
+00074C20 cStateGarageScreen__SetSlotText func  # sets one garage slot text (the vehicle name, or 'EMPTY'); called by Activate
 00095F30 Oats__cSerialiseTweakVar__BuildPath func  # tweak path of the current group; indexed groups get a '%02d.' prefix
