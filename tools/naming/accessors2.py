@@ -4,6 +4,7 @@ import csv, re, sys, pickle, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import symeval
 A = sys.argv[1]
+ALL = '--all' in sys.argv  # every remaining function, any size, placeholders included
 fs = {r['name']: r for r in csv.DictReader(open(A + '/functions.csv'))}
 bodies = pickle.load(open(sys.argv[2], 'rb'))
 named = set()
@@ -100,10 +101,12 @@ def category(s):
     return 'GetExpr', 'computes a value from its fields/args'
 out = []; cats = 0
 for k, v in sorted(bodies.items()):
-    if v is None or not k.startswith('func_'): continue
+    if v is None: continue
+    placeholder = not k.startswith('func_')
+    if placeholder and not ALL: continue
     f = fs.get(k)
-    if not f or int(f['size']) > 16 or f['xrefs'] != '0': continue
-    s = '; '.join(v); addr = k[5:]
+    if not f or (not ALL and (int(f['size']) > 16 or f['xrefs'] != '0')): continue
+    s = '; '.join(v); addr = f['address']
     name = None
     for p, n in MATH:
         if re.fullmatch(p, s): name, c = n + '_' + addr, 'float wrapper: ' + n + ' of the stack argument'
@@ -119,6 +122,9 @@ for k, v in sorted(bodies.items()):
     if not name:
         n, c = category(s); name = n + '_' + addr; c = c + ': ' + s[:120]; cats += 1
     name = re.sub(r'\W', '_', name)
+    if placeholder:   # keep the class the RTTI / this-call analysis found
+        name = k.rsplit('__', 1)[0] + '__' + name
+        c = c + ' (class from ' + ('RTTI' if '__vfunc_' in k else 'this-calls') + ')'
     if name in named: continue
     out.append(f'{addr} {name} func  # mechanical: {c}')
 print('\n'.join(out)); print(len(out), 'category-only', cats, file=sys.stderr)

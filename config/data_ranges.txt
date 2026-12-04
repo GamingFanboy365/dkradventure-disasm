@@ -5,3 +5,20 @@
 00276C28 00279AA4  # XGRPH: shader assembler strings and opcode tables, to the end of the section
 002AF0A6 002BBD74  # WMADEC: Huffman and decoder constant tables, to the end of the section
 001DA910 001DA920  # .text: byte switch-index table of cVariant__Equals
+0021558C 002155A0  # .text: unreferenced data (unknown.py)
+00216003 00216030  # .text: unreferenced data (unknown.py)
+00216190 0021619C  # .text: pointer table (unknown.py)
+00216219 00216238  # .text: unreferenced data (unknown.py)
+0022D461 0022D464  # .text: unreferenced data (unknown.py)
+00276C25 00276EF0  # XGRPH: unreferenced data (unknown.py)
+002AF0A6 002B0080  # WMADEC: unreferenced data (unknown.py)
+002CC943 002CC96D  # XNET: unreferenced data (unknown.py)
+002CD718 002CD720  # XPP: pointer table (unknown.py)
+002D2914 002D2948  # XPP: unreferenced data (unknown.py)
+
+0024387C 00243904  # D3D: unreferenced data (unknown.py)
+
+
+00243828 0024387C  # D3D: byte table, unreferenced (unknown.py, checked by hand)
+002D3CE2 002D3CE4  # XNET: zero fill
+002ADC28 002ADC64  # WMADEC: constant + HRESULT table, unreferenced

@@ -39,8 +39,8 @@ def tier(name):
 
 
 # names generated from a trivial body (see README); they count as named
-CATEGORY_NAMES = r"SehFunclet|Wrap_\w+|TailFragment|VirtualForward|SetFields|InitFields|GetExpr|TestExpr|GetFloatExpr"
-MECHANICAL = re.compile(r"^(nullsub|ReturnThis|ReturnZero|ReturnOne|ReturnTrue|ReturnFalse|"
+CATEGORY_NAMES = r"UnreachedCode|SehFunclet|Wrap_\w+|TailFragment|VirtualForward|SetFields|InitFields|GetExpr|TestExpr|GetFloatExpr"
+MECHANICAL = re.compile(r"^(?:\w+__)??(nullsub|ReturnThis|ReturnZero|ReturnOne|ReturnTrue|ReturnFalse|"
                         r"GetMember(Ptr|Float|Byte|Word)?[0-9A-F]+|SetMember(Byte|Float)?[0-9A-F]+|"
                         r"ClearMember[0-9A-F]+|CtorZero[48]|CtorFromArg|CopyMember0ToArg|"
                         r"GetElementPtr[0-9A-F]+|GetDwordElementPtr|GetGlobal_\w+|ClearGlobal_\w+|"
@@ -54,7 +54,11 @@ MECHANICAL = re.compile(r"^(nullsub|ReturnThis|ReturnZero|ReturnOne|ReturnTrue|R
                         r"GetMember\w+|CopyMember\w+|ReadKpcr\w+|ForwardTo\w+|GetIndirect\w+|CopyCtor4|IsMember\w+|"
                         r"UnlockCrtLock[0-9A-F]+|SetGlobal_\w+|AllocGlobal_\w+|SetMemberPair0|CtorZeroFields|ZeroFields|"
                         r"GetArgMember\w+|GetTableEntry_\w+|GetWordElement\w+|Expr_\w+|" + CATEGORY_NAMES + r")_[0-9A-F]{8}$")
-CATEGORY = re.compile(r"^(" + CATEGORY_NAMES + r")_[0-9A-F]{8}$")
+CATEGORY = re.compile(r"^(?:\w+__)??(" + CATEGORY_NAMES + r")_[0-9A-F]{8}$")
+
+# MSVC's multi-byte no-ops between functions (lea ecx, [ecx + 0]; mov edi, edi; ...)
+NOP_PADDING = {"8d 49 00", "8d 9b 00 00 00 00", "8d a4 24 00 00 00 00", "8b ff", "8d 64 24 00",
+               "8d 40 00", "8d 76 00", "8d 74 26 00", "8d 80 00 00 00 00", "8d 92 00 00 00 00"}
 
 LABEL = re.compile(r"^(?:glabel )?([A-Za-z_][A-Za-z0-9_]*):?$")
 
@@ -84,7 +88,7 @@ def coverage(asmdir, section):
         raw = m.group(1).split()
         op = m.group(2)
         if op in (".byte", ".long", ".asciz"):
-            if op == ".byte" and set(raw) <= {"cc", "90"}:
+            if op == ".byte" and (set(raw) <= {"cc", "90"} or " ".join(raw) in NOP_PADDING):
                 continue  # alignment padding
             if in_data or op != ".byte":
                 data += len(raw)
@@ -185,7 +189,7 @@ def main():
                "trivial stubs and accessors with mechanical names that only describe the body "
                "(`nullsub_`, `ReturnZero_`, `GetMember10_`, `SetMember4_`, `CtorZero8_`, `JmpTo_`, "
                "`Expr_GetM8PlusM4Times4_`, ...). Almost none of them is called from anywhere. "
-               f"{len(cat):,} of those are only named by category (`SetFields_`, `GetExpr_`, `Wrap_<callee>_`, "
+               f"{len(cat):,} of those are only named by category (`SetFields_`, `GetExpr_`, `Wrap_<callee>_`, `UnreachedCode_`, "
                "`SehFunclet_`, ...), with the body in the comment.")
     out.append("")
     out.append("*Code that runs* = functions observed executing in xemu "

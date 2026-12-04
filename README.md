@@ -23,16 +23,16 @@ Adventure**, a GameCube Diddy Kong Racing sequel that was never made.
 ## Progress
 
 <!-- progress:start -->
-**Overall completion: 99.61%** `████████████████████`
+**Overall completion: 100.00%** `████████████████████`
 
 | Area | Classified | Named | Class known | Completion | Functions named |
 |---|---|---|---|---|---|
-| Game code (.text) | 99.87% | 99.52% | 0.09% | **99.56%** | 23,716 / 24,074 |
-| XDK libraries | 99.15% | 99.86% | 0.00% | **99.86%** | 3,990 / 4,010 |
-| **All code** | 99.70% | 99.57% | 0.07% | **99.61%** | 27,706 / 28,084 |
-| **Code that runs** (seen in xemu) | — | 99.99% | 0.01% | **99.99%** | 5,636 / 5,641 |
+| Game code (.text) | 100.00% | 100.00% | 0.00% | **100.00%** | 24,104 / 24,104 |
+| XDK libraries | 100.00% | 100.00% | 0.00% | **100.00%** | 4,054 / 4,054 |
+| **All code** | 100.00% | 100.00% | 0.00% | **100.00%** | 28,158 / 28,158 |
+| **Code that runs** (seen in xemu) | — | 100.00% | 0.00% | **100.00%** | 5,641 / 5,641 |
 
-Of the named functions, 6,635 (3.78% of all code) are trivial stubs and accessors with mechanical names that only describe the body (`nullsub_`, `ReturnZero_`, `GetMember10_`, `SetMember4_`, `CtorZero8_`, `JmpTo_`, `Expr_GetM8PlusM4Times4_`, ...). Almost none of them is called from anywhere. 362 of those are only named by category (`SetFields_`, `GetExpr_`, `Wrap_<callee>_`, `SehFunclet_`, ...), with the body in the comment.
+Of the named functions, 7,084 (4.25% of all code) are trivial stubs and accessors with mechanical names that only describe the body (`nullsub_`, `ReturnZero_`, `GetMember10_`, `SetMember4_`, `CtorZero8_`, `JmpTo_`, `Expr_GetM8PlusM4Times4_`, ...). Almost none of them is called from anywhere. 560 of those are only named by category (`SetFields_`, `GetExpr_`, `Wrap_<callee>_`, `UnreachedCode_`, `SehFunclet_`, ...), with the body in the comment.
 
 *Code that runs* = functions observed executing in xemu (`config/coverage.txt`, from `tools/coverage.py`). 
 *Classified* = code-section bytes that are either decoded instructions or data the code refers to (padding excluded); the rest is still unknown. *Named* = function bytes with a real name. *Class known* = the class a function belongs to is known (virtual functions from RTTI, other methods from `this` calls), but not what it does. *Completion* = named + ½ class-known, by bytes. Regenerate with `make progress`.
@@ -152,7 +152,7 @@ Names are applied in this priority order:
 | `tools/make_retail.py` | Re-encodes the entry point/import table for retail kernels and writes a shareable `.bps` patch (unverified; needs a signature-skipping BIOS) |
 | `tools/patch_debug.py` | Makes a developer-mode copy of the executable (reads `Debug.xml` on disc boots; `--level-select` restores the hidden level select) |
 | `tools/progress.py` | Progress metrics; updates the table above |
-| `tools/naming/` | Mechanical names for tiny unreferenced bodies: `smallbodies.py` collects them, `accessors2.py` names exact shapes, then whole expressions via `symeval.py` (a small symbolic evaluator), then a category |
+| `tools/naming/` | Mechanical names for tiny unreferenced bodies: `smallbodies.py` collects them, `accessors2.py` names exact shapes, then whole expressions via `symeval.py` (a small symbolic evaluator), then a category; `unknown.py` labels the leftover unknown bytes in code sections as unreached code, data or pointer tables |
 | `tools/luadoc.py` | Generates `docs/LUA_API.md` |
 | `tools/api_surface.py` | Generates `docs/PLATFORM.md` from the disassembly |
 | `tools/archive.py` | List/extract the `.bin`/`.imp` archives (with LZSS) as raw files; `tools/assets.py` converts them |
@@ -160,16 +160,21 @@ Names are applied in this priority order:
 
 ## Next steps
 
-- What is left is about 2,300 unnamed functions and 200 `Class__method_*` /
-  `Class__vfunc_*` placeholders, almost all small helpers that nothing calls
-  (out-of-line copies of inlined code). Of the code seen running in xemu
-  (`config/coverage.txt`), only six small placeholders remain: setters whose
-  fields nothing reads.
-- Lua 5.0 core (`0x157000`-`0x172000`): almost fully named; a few dozen
-  small `lcode.c`/`lgc.c`/`ltable.c` internals remain.
-- XDK internals (D3D, DirectSound, XGraphics, WMA decoder, XNet) are named
-  from signatures where XbSymbolDatabase has them and from behaviour
-  elsewhere; a few hundred small helpers remain.
+Every function now has a name and every code-section byte is classified, but
+"100%" means *named*, not *understood*. What is worth doing next:
+
+- Replace mechanical names with purpose names. About 7,100 functions are named
+  only by their body shape (`GetMember10_`, `Expr_...`, and 560 only by
+  category: `SetFields_`, `Wrap_<callee>_`, `UnreachedCode_`, ...). Almost
+  none is called from anywhere, so this is low priority except where a caller
+  or vtable slot turns up.
+- Confirm the guesses: about 5,150 comments in `config/symbols.txt` end in
+  `(probable)`, where the name comes from behaviour or call context rather
+  than a string, RTTI or signature.
+- Unreached code and unreferenced data inside code sections are labelled
+  `UnreachedCode_`, `CodeSecData_` and `CodeSecTable_` (from
+  `tools/naming/unknown.py`); most are leftovers after no-return calls,
+  dead thunks and library tables, and some may be worth a look.
 - Structures: `docs/STRUCTS.md` covers the main gameplay classes; most
   other classes are only known through their field accesses in the
   function comments of `config/symbols.txt`.

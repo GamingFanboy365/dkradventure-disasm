@@ -5498,7 +5498,6 @@
 002169EA _JumpToContinuation func
 00216AD1 CatchGuardHandler func
 00216AB7 __CxxLongjmpUnwind func
-
 # --- Names from the XTLID table (library id + index in SDK header order; see docs/FORMATS.md) ---
 0020D2F5 LocalLock func  # XTLID 02
 0020D2FC LocalHandle func  # XTLID 02
@@ -5691,7 +5690,6 @@
 002C9089 XNetSaveConfigParams func  # XTLID 04:0043 (probable name)
 002C91B9 XNetConfig func  # XTLID 04:0044 (probable name); load, merge, save
 002C9223 XNetGetConfigStatus func  # XTLID 04:0045 (probable name)
-
 # --- Singleton instance pointers and their out-of-line accessors ---
 0032D1F8 g_pBassSystem  # Bass::cSystemBase instance (stored by its constructor)
 0032E348 g_pJobManager  # OddJob::cJobManager instance
@@ -6206,7 +6204,6 @@
 001160D0 cSingleton_DOManager__Destroy func  # deletes the g_pDOManager instance and clears the pointer
 0011AE80 cSingleton_SkyRenderer__Destroy func  # deletes the g_pSkyRenderer instance and clears the pointer
 001E54C0 cSingleton_TweakSystem__Destroy func  # deletes the g_pTweakSystem instance and clears the pointer
-
 # --- Scalar deleting destructors, jump thunks and member forwarders with named targets ---
 0002BF90 Terrain__cCollSkinTerrainBase__dtor__fwd_68 func  # this += 104; jmp Terrain__cCollSkinTerrainBase__dtor (forwards to the member or base at that offset)
 00038720 cString__Free__fwd_4 func  # this += 4; jmp cString__Free (forwards to the member or base at that offset)
@@ -6293,7 +6290,6 @@
 00202880 cBoxTreeNode__scalar_deleting_dtor func  # calls cBoxTreeNode__DeleteChildren
 002808F6 CMemoryManager_MemFree func  # frees a block by the tag in front of it: 'pool' goes back to the pool, 'slop' to the slop list
 0028080F CMemoryManager_PoolFree func
-
 # --- C++ dynamic initialisers (pointer table 00319994..0031A168, run by _cinit) and their atexit destructors ---
 00228480 __dyn_init_empty_00228480 func  # dynamic initialiser: only registers its atexit destructor
 00228490 __dyn_init_0032D320 func  # dynamic initialiser for the static at 0032D320
@@ -6763,7 +6759,6 @@
 0022D430 __dyn_atexit_dtor_empty_0022D430 func  # atexit callback with nothing to destroy
 0022D440 __dyn_atexit_dtor_empty_0022D440 func  # atexit callback with nothing to destroy
 0022D460 __dyn_atexit_dtor_empty_0022D460 func  # atexit callback with nothing to destroy
-
 # --- C++ exception handling: handler stubs, unwind funclets and catch blocks (from the FuncInfo tables) ---
 00227C21 __unwindfunclet_0025E2B6_0 func  # unwind action 0 of the EH tables at 00318D00
 00227C29 __unwindfunclet_0025E2B6_1 func  # unwind action 1 of the EH tables at 00318D00
@@ -6990,7 +6985,6 @@
 00228465 __unwindfunclet_00276902_3 func  # unwind action 3 of the EH tables at 00319960
 0022846D __ehhandler_00276902 func  # C++ exception handler stub: FuncInfo 00319960
 0026BD3F __catch_0026BBB9_0_0 func  # catch block 0 of try 0 (EH tables at 003195EC)
-
 # --- Tooter voice pool (0xA24 bytes, created on first use): mutex handle at +0, 100 2-D buffers at +0x18,
 #     60 3-D buffers at +0x658 (16 bytes each: buffer, owner, in-use flag), stream list at +0xA1C/+0xA20 ---
 00331930 g_pTooterVoiceManager  # created lazily by every user ("if (!g) g = new ...")
@@ -7006,7 +7000,6 @@
 001D74F0 Tooter_StreamThreadProc func  # thread entry passed to CreateThread by Sound_InitDirectSound
 00194BE0 Plancake__cDisplayObjectList__AddNamed func  # (object, flags): looks the object's name up in the owner; bit 0 removes an existing one first, bit 1 ..., then links it in. Every cDODebug* constructor adds its widgets with it
 0013E9C0 cListNodePool__Init func  # (count): allocates count 12-byte nodes and threads them into a free list; false on failure
-
 # --- DirectSound internals reached from one named wrapper (class attribution follows the XDK's layering; probable) ---
 0028323D CMcpxAPU_CommitEffectData func  # only callee of CDirectSound_CommitEffectData besides the lock
 00283AF5 CMcpxAPU_EnableHeadphones func
@@ -7021,7 +7014,6 @@
 0028092A CMemoryManager_DumpUsage func  # body of DirectSoundDumpMemoryUsage
 00285A2C CMemoryManager_SlopAlloc func  # the non-pool path of CMemoryManager_MemAlloc
 00285C49 CMemoryManager_SlopFree func  # the 'slop' path of CMemoryManager_MemFree
-
 # --- Resource pools (cMemProfiler scope 'ResourcePools'): fixed arrays with a used flag per slot and age-based purging; see docs/STRUCTS.md ---
 0033000C g_pVehiclePool  # 'ObjVehicles': cObjectVehicle, 0x768 bytes each
 00330010 g_pRenderCompPool  # 'RenComps': 0x1B8 bytes each
@@ -7058,7 +7050,6 @@
 00093480 cResourcePool_Weapon__PurgeStale func  # per frame from cStateGameWorld__Update: when the pool is nearly full, checks every fourth slot and frees the old ones
 000C0CB0 cVehicleRenderComp__ctor func  # element of the 'RenComps' pool (0x1B8 bytes): four Crayon::cLightInfluenceData and a cString
 000D1C10 cVehicleRenderComp__vector_deleting_dtor func
-
 # --- Wittgenstein maker: creates AI parts from a type id (see docs/ENGINE.md, "AI parts") ---
 000D5840 Wittgenstein__cMaker__CreateAction func  # ids below 10000: 2 UseVehicleDoor, 3 FollowerStuckCheck, 4 UseVehiclePrimary, 5 VehicleUpsideDownCheck
 000D7050 Wittgenstein__cMaker__CreateBehaviour func  # ids 10000-19999, in the order of the script enum; 1 (SimpleVehicle) and 4 (VehicleRace) share a constructor
@@ -9658,7 +9649,6 @@
 002D2948 OHCD_fUpdateFrameCounter func  # XPP: called first by OHCD_fDpc; extends the 16-bit HCCA frame number and handles frame overrun (probable)
 002D2E01 OHCD_fProcessAbortList func  # XPP: SOF work: completes abort URBs (+0x430) whose ED pause frame has passed (probable)
 002D2E88 OHCD_fProcessCloseList func  # XPP: SOF work: frees EDs and completes close URBs (+0x434) whose pause frame has passed (probable)
-
 00049FB0 Vector3_ApproxEqual_2 func  # (a, b): |a-b| below the epsilon dat_002D5554 on all three axes -> 1 else 0; used by ikMountMesh__FindTriangle
 0003F2E0 Matrix33_FromVectorToVector_2 func  # same algorithm as Matrix33_FromVectorToVector (normalise both vectors, Vector3_ApproxEqual -> g_Matrix33Identity, cross + _CIacos(dot) -> Matrix33_FromAxisAngle), ret 0x1c; no callers (dead variant) (probable)
 0004B1F0 ikJointTurn__UpdateNoiseSpring func  # only caller ikJointTurn__Process: three damped springs (state +0..+0x14, init flag +0x18) driven by an LCG random (FixedMul15 on dat_0031B824) and the character's turn/lean values (+0x730..+0x754, skipped when type +0x1F0 == 2) (probable)
@@ -20679,7 +20669,7 @@
 0009C590 Expr_SetM0ToAddrOfdat_00019000_SetM4To64_ReturnThis_0009C590 func  # mechanical: body: mov eax, ecx; mov dword ptr [eax], dat_00019000; mov dword ptr [eax + 4], 0x64; ret
 0009CDC0 Expr_Setg_pLayerManagerToThis_SetM0To0_ReturnThis_0009CDC0 func  # mechanical: body: mov eax, ecx; mov dword ptr [g_pLayerManager], eax; mov dword ptr [eax], 0; ret
 0009D310 SetMemberCTo0ReturnThis_0009D310 func  # mechanical: this+0xC = 0x0, returns this
-0009D760 Wrap_cExtensionPaths__method_001CD9C0_0009D760 func  # mechanical: calls cExtensionPaths__method_001CD9C0: mov dword ptr [g_pExtensionPaths], 0; jmp cExtensionPaths__method_001CD9C0
+0009D760 cExtensionPaths__DestroySingleton func  # clears g_pExtensionPaths, then tail-jumps to cExtensionPaths__dtor (this = the instance) (probable)
 0009D990 Expr_Setdat_0032FE74ToThis_SetM4To0_ReturnThis_0009D990 func  # mechanical: body: mov eax, ecx; mov dword ptr [dat_0032FE74], eax; mov dword ptr [eax + 4], 0; ret
 0009F3D0 Expr_SetM10ToArg0_ReturnThis_0009F3D0 func  # mechanical: body: mov eax, ecx; mov ecx, dword ptr [esp + 4]; mov dword ptr [eax + 0x10], ecx; ret 4
 0009F400 Expr_SetM1CToArg0_ReturnThis_0009F400 func  # mechanical: body: mov eax, ecx; mov ecx, dword ptr [esp + 4]; mov dword ptr [eax + 0x1c], ecx; ret 4
@@ -22501,3 +22491,468 @@
 00201B60 Saver__GetOperationName func  # was Saver__vfunc_03; CovWrapper slot 3: returns 'Writing', see Loader__GetOperationName (probable)
 002256D0 DirectoryCreator__GetOperationName func  # was DirectoryCreator__vfunc_03; CovWrapper slot 3: returns 'Creating directory', see Loader__GetOperationName (probable)
 001520E0 Font__cFontRenderer__SetGlyphCallback func  # was Font__cFontRenderer__method_001520E0; (handler) stores +0x5C, the per-glyph callback object Font__cFontRenderer__DrawString/DrawText invoke (its slot 1) instead of drawing when set (0 in the ctor); cDSCharImage__BeginRender installs its interface (this+0x4C) on g_pFontRenderer and EndRender clears it (probable)
+001E8CC0 B1Model__cB1ModelDataBase__Expr_Get0_001E8CC0 func  # mechanical: body: xor eax, eax; ret (class from RTTI)
+001E8CD0 B1Model__cB1ModelDataBase__Expr_Get0_001E8CD0 func  # mechanical: body: xor eax, eax; ret (class from RTTI)
+00225EA0 BufferedLoader__ReturnByte1_00225EA0 func  # mechanical: returns (byte) 0x1 (class from RTTI)
+00221210 BufferedLoader__ForwardToOwnVfunc48_00221210 func  # mechanical: tail-calls its own vtable +0x48 (class from RTTI)
+00221220 BufferedLoader__Expr_Get0_00221220 func  # mechanical: body: xor al, al; ret 4 (class from RTTI)
+00225190 CovBase__Expr_Get0_00225190 func  # mechanical: body: xor eax, eax; ret (class from RTTI)
+0011AFF0 Crayon__cRenderer__Expr_GetInEax_0011AFF0 func  # mechanical: body: ret (class from RTTI)
+0011B000 Crayon__cRenderer__Expr_GetInEax_0011B000 func  # mechanical: body: ret (class from RTTI)
+00138CF0 Crayon__cVertexAnimTest__NullsubArgs4_00138CF0 func  # mechanical: empty, pops 0x4 bytes of arguments (class from RTTI)
+00145250 Dyne1__cBody__NullsubArgs4_00145250 func  # mechanical: empty, pops 0x4 bytes of arguments (class from RTTI)
+00022F00 Dyne1__cBody__NullsubArgs4_00022F00 func  # mechanical: empty, pops 0x4 bytes of arguments (class from RTTI)
+00153D60 Gabe__cHalo__NullsubArgs4_00153D60 func  # mechanical: empty, pops 0x4 bytes of arguments (class from RTTI)
+00156D70 Goblin__cSpriteRenderer__SetFields_00156D70 func  # mechanical: writes fields: mov eax, dword ptr [esp + 4]; cmp dword ptr [ecx + 0xc], eax; je loc_00156D80; mov dword ptr [ecx + 0xc], eax; or dword  (class from this-calls)
+00116860 Lego__cBehaviour__NullsubArgs10_00116860 func  # mechanical: empty, pops 0x10 bytes of arguments (class from RTTI)
+00047DE0 MetallicaFX__cExplosion_ParticleSystemBase__Expr_GetInEax_00047DE0 func  # mechanical: body: ret (class from RTTI)
+00201060 NFile__Loader__NullsubArgs8_00201060 func  # mechanical: empty, pops 0x8 bytes of arguments (class from RTTI)
+001FCEF0 NIP__Session__Expr_GetInEax_001FCEF0 func  # mechanical: body: ret (class from RTTI)
+001FCF00 NIP__Session__Expr_GetInEax_001FCF00 func  # mechanical: body: ret (class from RTTI)
+0017C6F0 Oats__cXMLNode__Expr_GetM8_0017C6F0 func  # mechanical: body: mov eax, dword ptr [ecx + 8]; ret (class from RTTI)
+00183A30 Pingu__cPinguRenderer__SetMember8To1_00183A30 func  # mechanical: this+0x8 = 0x1 (class from RTTI)
+00082040 Plancake__cDOListBox__NullsubArgs8_00082040 func  # mechanical: empty, pops 0x8 bytes of arguments (class from RTTI)
+0019CD40 Plancake__cDSSwitchLayer__cWorker__VirtualForward_0019CD40 func  # mechanical: calls through a vtable/function pointer: mov ecx, dword ptr [ecx + 0x4c]; mov eax, dword ptr [ecx]; push 1; call dword ptr [eax + 0x30]; ret (class from RTTI)
+0019D330 Plancake__cDSTransition__Expr_GetM4C_0019D330 func  # mechanical: body: mov eax, dword ptr [ecx + 0x4c]; ret (class from this-calls)
+001A7A30 Plancake__cDataRegisterItem__Expr_Getdat_0032504C_001A7A30 func  # mechanical: body: mov eax, dword ptr [dat_0032504C]; ret (class from RTTI)
+00184D30 Plancake__cDisplayManager__Expr_GetM10_A4_00184D30 func  # mechanical: body: mov eax, dword ptr [ecx + 0x10]; mov eax, dword ptr [eax + 0xa4]; ret (class from this-calls)
+00077C80 Plancake__cDisplayObject__Expr_GetMB0_00077C80 func  # mechanical: body: mov eax, dword ptr [ecx + 0xb0]; ret (class from RTTI)
+00078460 Plancake__cDisplayStrategy__Expr_GetInEax_00078460 func  # mechanical: body: ret (class from RTTI)
+000784B0 Plancake__cDisplayStrategy__Expr_GetInEax_000784B0 func  # mechanical: body: ret (class from RTTI)
+0019B100 Plancake__cFenderProject__NullsubArgs4_0019B100 func  # mechanical: empty, pops 0x4 bytes of arguments (class from RTTI)
+001A15B0 Plancake__cSerialiseDisplay__ReturnConst1_001A15B0 func  # mechanical: returns 0x1 (class from RTTI)
+001426A0 RMMemoryManager__Expr_GetInEax_001426A0 func  # mechanical: body: ret (class from RTTI)
+001426B0 RMMemoryManager__Expr_Get0_001426B0 func  # mechanical: body: xor eax, eax; ret (class from RTTI)
+00130CD0 Savage__cSavageAlphaGroupRenderable__Wrap_RenderListChildren_SortByPriority_00130CD0 func  # mechanical: calls RenderListChildren_SortByPriority: push ecx; lea eax, [esp + 3]; push eax; add ecx, 0x14; call RenderListChildren_SortByPriority; pop ecx; ret (class from this-calls)
+001BA440 Savage__cSavageRenderer__Expr_SetM1E4ToAtArg0_SetM1E8ToAtArg0_4_SetM1ECToAtArg0_8_SetM29CToM29COr4000_001BA440 func  # mechanical: body: mov eax, dword ptr [esp + 4]; mov edx, dword ptr [eax]; mov dword ptr [ecx + 0x1e4], edx; mov edx, dword ptr [eax + 4]; mov dword ptr [ecx + (class from this-calls)
+001BA240 Savage__cSavageRenderer__Expr_SetM29CToM29COr12_001BA240 func  # mechanical: body: or dword ptr [ecx + 0x29c], 0x12; ret (class from RTTI)
+001BFDA0 Slag__cDerivedHeapInterface__ReturnZero_001BFDA0 func  # mechanical: returns 0 (pops 0x4) (class from RTTI)
+001BFD90 Slag__cDerivedHeapInterface__Expr_SetM1B0ToArg0_001BFD90 func  # mechanical: body: mov eax, dword ptr [esp + 4]; mov dword ptr [ecx + 0x1b0], eax; ret 4 (class from RTTI)
+001BFE50 Slag__cDerivedHeapInterface__Expr_GetInEax_001BFE50 func  # mechanical: body: ret (class from RTTI)
+001BFE60 Slag__cDerivedHeapInterface__Expr_GetInEax_001BFE60 func  # mechanical: body: ret (class from RTTI)
+001BFE70 Slag__cDerivedHeapInterface__Expr_GetInEax_001BFE70 func  # mechanical: body: ret (class from RTTI)
+001BFE80 Slag__cDerivedHeapInterface__NullsubArgs4_001BFE80 func  # mechanical: empty, pops 0x4 bytes of arguments (class from RTTI)
+001BFEA0 Slag__cDerivedHeapInterface__NullsubArgs8_001BFEA0 func  # mechanical: empty, pops 0x8 bytes of arguments (class from RTTI)
+001BFEB0 Slag__cDerivedHeapInterface__Expr_GetInEax_001BFEB0 func  # mechanical: body: ret (class from RTTI)
+001BFEC0 Slag__cDerivedHeapInterface__Expr_GetInEax_001BFEC0 func  # mechanical: body: ret (class from RTTI)
+001C9040 Store__cFileSystemArchive__VirtualForward_001C9040 func  # mechanical: calls through a vtable/function pointer: mov eax, dword ptr [ecx + 0x11c]; mov ecx, dword ptr [eax + 0x10]; mov ecx, dword ptr [ecx + 0x10]; mov edx, dword ptr [ (class from RTTI)
+001CF5C0 Store__cFileSystem__ForwardToOwnVfunc2C_001CF5C0 func  # mechanical: tail-calls its own vtable +0x2C (class from RTTI)
+001C7B10 Store__cFileSystem__ReturnConstMF423C_001C7B10 func  # mechanical: returns 0xMF423C (class from RTTI)
+001D2AE0 Tooter__cSoundCameraEffectBase__ReturnByte1_001D2AE0 func  # mechanical: returns (byte) 0x1 (class from RTTI)
+001D2AF0 Tooter__cSoundCameraEffectBase__ReturnByte1_001D2AF0 func  # mechanical: returns (byte) 0x1 (class from RTTI)
+001D2B00 Tooter__cSoundCameraEffectBase__ReturnByte1_001D2B00 func  # mechanical: returns (byte) 0x1 (class from RTTI)
+001D2B10 Tooter__cSoundCameraEffectBase__ReturnByte1_001D2B10 func  # mechanical: returns (byte) 0x1 (class from RTTI)
+001D2B50 Tooter__cSoundCameraEffectBase__ReturnByte1_001D2B50 func  # mechanical: returns (byte) 0x1 (class from RTTI)
+001D2B60 Tooter__cSoundCameraEffectBase__Expr_SetM4ToM4Plus1_Return1_001D2B60 func  # mechanical: body: inc dword ptr [ecx + 4]; mov al, 1; ret (class from RTTI)
+001D2B70 Tooter__cSoundCameraEffectBase__Expr_SetM4ToM4Minus1_Return1_001D2B70 func  # mechanical: body: dec dword ptr [ecx + 4]; mov al, 1; ret (class from RTTI)
+001D8BB0 Tooter__cSoundCameraEffect__ReturnByte1_001D8BB0 func  # mechanical: returns (byte) 0x1 (class from RTTI)
+001D8BC0 Tooter__cSoundCameraEffect__ReturnByte1_001D8BC0 func  # mechanical: returns (byte) 0x1 (class from RTTI)
+001D8BD0 Tooter__cSoundCameraEffect__ReturnByte1_001D8BD0 func  # mechanical: returns (byte) 0x1 (class from RTTI)
+001D8BE0 Tooter__cSoundCameraEffect__ReturnByte1_001D8BE0 func  # mechanical: returns (byte) 0x1 (class from RTTI)
+001D8C10 Tooter__cSoundCameraEffect__ReturnByte1_001D8C10 func  # mechanical: returns (byte) 0x1 (class from RTTI)
+001D8C20 Tooter__cSoundCameraEffect__Expr_SetM14ToM14Plus1_Return1_001D8C20 func  # mechanical: body: inc dword ptr [ecx + 0x14]; mov al, 1; ret (class from RTTI)
+001D8C30 Tooter__cSoundCameraEffect__SetFields_001D8C30 func  # mechanical: writes fields: dec dword ptr [ecx + 0x14]; mov al, 1; jns loc_001D8C3E; mov dword ptr [ecx + 0x14], 0; loc_001D8C3E:; ret (class from RTTI)
+001D2DA0 Tooter__cSoundObjectCollection__Expr_Get0_001D2DA0 func  # mechanical: body: xor al, al; ret (class from RTTI)
+000E9380 Tooter__cSoundObject__ReturnByte1_000E9380 func  # mechanical: returns (byte) 0x1 (class from RTTI)
+001E2570 TweakVar__TweakNode__NullsubArgs8_001E2570 func  # mechanical: empty, pops 0x8 bytes of arguments (class from RTTI)
+001DF980 Wahoo__cWahooRenderer__SetMember38To1_001DF980 func  # mechanical: this+0x38 = 0x1 (class from RTTI)
+000DC210 Wittgenstein__cBehaviour_Idle__Expr_GetInEax_000DC210 func  # mechanical: body: ret (class from RTTI)
+0002F760 cCharacterAnimStateAnimal__Expr_GetInEax_0002F760 func  # mechanical: body: ret (class from RTTI)
+0002F770 cCharacterAnimStateAnimal__NullsubArgs8_0002F770 func  # mechanical: empty, pops 0x8 bytes of arguments (class from RTTI)
+0002F780 cCharacterAnimStateAnimal__NullsubArgs8_0002F780 func  # mechanical: empty, pops 0x8 bytes of arguments (class from RTTI)
+0002F740 cCharacterAnimStateAnimal__NullsubArgs8_0002F740 func  # mechanical: empty, pops 0x8 bytes of arguments (class from RTTI)
+0002F750 cCharacterAnimStateAnimal__NullsubArgs8_0002F750 func  # mechanical: empty, pops 0x8 bytes of arguments (class from RTTI)
+0002E790 cCharacterAnimStateBase__NullsubArgs8_0002E790 func  # mechanical: empty, pops 0x8 bytes of arguments (class from RTTI)
+0002E7A0 cCharacterAnimStateBase__NullsubArgs8_0002E7A0 func  # mechanical: empty, pops 0x8 bytes of arguments (class from RTTI)
+0002EBB0 cCharacterAnimStateDriving__Expr_GetInEax_0002EBB0 func  # mechanical: body: ret (class from RTTI)
+0002EBC0 cCharacterAnimStateDriving__NullsubArgs8_0002EBC0 func  # mechanical: empty, pops 0x8 bytes of arguments (class from RTTI)
+0002EBD0 cCharacterAnimStateDriving__NullsubArgs8_0002EBD0 func  # mechanical: empty, pops 0x8 bytes of arguments (class from RTTI)
+0002EB90 cCharacterAnimStateDriving__NullsubArgs8_0002EB90 func  # mechanical: empty, pops 0x8 bytes of arguments (class from RTTI)
+0002EBA0 cCharacterAnimStateDriving__NullsubArgs8_0002EBA0 func  # mechanical: empty, pops 0x8 bytes of arguments (class from RTTI)
+0002F870 cCharacterAnimStateRider__Expr_GetInEax_0002F870 func  # mechanical: body: ret (class from RTTI)
+0002F880 cCharacterAnimStateRider__NullsubArgs8_0002F880 func  # mechanical: empty, pops 0x8 bytes of arguments (class from RTTI)
+0002F890 cCharacterAnimStateRider__NullsubArgs8_0002F890 func  # mechanical: empty, pops 0x8 bytes of arguments (class from RTTI)
+0002F850 cCharacterAnimStateRider__NullsubArgs8_0002F850 func  # mechanical: empty, pops 0x8 bytes of arguments (class from RTTI)
+0002F860 cCharacterAnimStateRider__NullsubArgs8_0002F860 func  # mechanical: empty, pops 0x8 bytes of arguments (class from RTTI)
+0002ED90 cCharacterAnimStateRoaming__Expr_GetInEax_0002ED90 func  # mechanical: body: ret (class from RTTI)
+0002ED70 cCharacterAnimStateRoaming__NullsubArgs8_0002ED70 func  # mechanical: empty, pops 0x8 bytes of arguments (class from RTTI)
+0002ED80 cCharacterAnimStateRoaming__NullsubArgs8_0002ED80 func  # mechanical: empty, pops 0x8 bytes of arguments (class from RTTI)
+0002ED50 cCharacterAnimStateRoaming__NullsubArgs8_0002ED50 func  # mechanical: empty, pops 0x8 bytes of arguments (class from RTTI)
+0002ED60 cCharacterAnimStateRoaming__NullsubArgs8_0002ED60 func  # mechanical: empty, pops 0x8 bytes of arguments (class from RTTI)
+0002F6A0 cCharacterAnimStateScripted__Expr_GetInEax_0002F6A0 func  # mechanical: body: ret (class from RTTI)
+0002F6B0 cCharacterAnimStateScripted__NullsubArgs8_0002F6B0 func  # mechanical: empty, pops 0x8 bytes of arguments (class from RTTI)
+0002F6C0 cCharacterAnimStateScripted__NullsubArgs8_0002F6C0 func  # mechanical: empty, pops 0x8 bytes of arguments (class from RTTI)
+0002F680 cCharacterAnimStateScripted__NullsubArgs8_0002F680 func  # mechanical: empty, pops 0x8 bytes of arguments (class from RTTI)
+0002F690 cCharacterAnimStateScripted__NullsubArgs8_0002F690 func  # mechanical: empty, pops 0x8 bytes of arguments (class from RTTI)
+00030E20 cCharacterAnimState__Expr_GetInEax_00030E20 func  # mechanical: body: ret (class from RTTI)
+000B7210 cEnvMapBase__Expr_SetM150ToArg0_000B7210 func  # mechanical: body: mov eax, dword ptr [esp + 4]; mov dword ptr [ecx + 0x150], eax; ret 4 (class from RTTI)
+0010FB90 cLanSessionManager__Wrap_SetMember20_001F14F0_0010FB90 func  # mechanical: calls SetMember20_001F14F0: mov ecx, dword ptr [ecx + 0x94]; push 0; call SetMember20_001F14F0; ret (class from RTTI)
+00084110 cNetInfoBC__Expr_GetFloatdat_002D4D6C_00084110 func  # mechanical: body: fld dword ptr [dat_002D4D6C]; ret (class from RTTI)
+000842E0 cNetInfo_Packet__Expr_GetFloatM11C_000842E0 func  # mechanical: body: fld dword ptr [ecx + 0x11c]; ret (class from RTTI)
+00012E80 cObjectCharacter__ReturnByte1_00012E80 func  # mechanical: returns (byte) 0x1 (class from RTTI)
+00024BF0 cObject__Expr_GetThis_00024BF0 func  # mechanical: body: mov eax, ecx; ret (class from RTTI)
+00024BE0 cObject__Expr_GetThis_00024BE0 func  # mechanical: body: mov eax, ecx; ret (class from RTTI)
+00145B20 cPhysicalVehicle__Expr_SetM690ToArg0_00145B20 func  # mechanical: body: mov eax, dword ptr [esp + 4]; mov dword ptr [ecx + 0x690], eax; ret 4 (class from this-calls)
+000B8420 cPlasticXmasTree__NullsubArgs4_000B8420 func  # mechanical: empty, pops 0x4 bytes of arguments (class from RTTI)
+0010FB10 cSessionManager__Expr_GetM4_218_0010FB10 func  # mechanical: body: mov eax, dword ptr [ecx + 4]; mov eax, dword ptr [eax + 0x218]; ret (class from this-calls)
+0010FB20 cSessionManager__Expr_GetM4_21C_0010FB20 func  # mechanical: body: mov eax, dword ptr [ecx + 4]; mov eax, dword ptr [eax + 0x21c]; ret (class from this-calls)
+001320A0 cString__Expr_SetM8ToM8AndNeg3_001320A0 func  # mechanical: body: and dword ptr [ecx + 8], 0xfffffffd; ret (class from this-calls)
+00116B10 cToHostClientDO__Expr_GetArg0Plus854_00116B10 func  # mechanical: body: mov eax, dword ptr [esp + 4]; add eax, 0x854; ret 4 (class from RTTI)
+00012DB0 SetMember68To3F800000_00012DB0 func  # mechanical: this+0x68 = 0x3F800000
+00022880 ZeroFields_00022880 func  # mechanical: zeroes several fields
+000228A0 Expr_SetM58ToArg0_SetM5CToArg1_SetM60ToArg2_SetM54ToArg3_000228A0 func  # mechanical: body: mov eax, dword ptr [esp + 4]; mov edx, dword ptr [esp + 8]; mov dword ptr [ecx + 0x58], eax; mov eax, dword ptr [esp + 0xc]; mov dword ptr [
+000229D0 Expr_SetM0ToArg0_SetM4ToArg1_SetByteM8ToArg2_ReturnThis_000229D0 func  # mechanical: body: mov edx, dword ptr [esp + 8]; mov eax, ecx; mov ecx, dword ptr [esp + 4]; mov dword ptr [eax], ecx; mov cl, byte ptr [esp + 0xc]; mov dword 
+00022F60 Wrap_nullsub_0003AD20_00022F60 func  # mechanical: calls nullsub_0003AD20: push esi; mov esi, ecx; call nullsub_0003AD20; test byte ptr [esp + 8], 1; je loc_00022F78; push esi; call operator_dele
+00023010 GetElementPtr90_Shift4_00023010 func  # mechanical: returns (this+0x90) + (arg<<4)
+00023AB0 Expr_GetArg0AndFFOr4000Shl10_00023AB0 func  # mechanical: body: mov eax, dword ptr [esp + 4]; and eax, 0xff; or eax, 0x4000; shl eax, 0x10; ret
+00024210 Expr_SetAtArg0ToM4PlusArg1Times4_00024210 func  # mechanical: body: mov eax, dword ptr [ecx + 4]; mov ecx, dword ptr [esp + 8]; lea edx, [eax + ecx*4]; mov eax, dword ptr [esp + 4]; mov dword ptr [eax], edx; 
+000242E0 Expr_GetAtAtAtM4PlusArg0Times4_10PlusArg1Times4_000242E0 func  # mechanical: body: mov eax, dword ptr [ecx + 4]; mov ecx, dword ptr [esp + 4]; mov edx, dword ptr [eax + ecx*4]; mov eax, dword ptr [edx + 0x10]; mov ecx, dwor
+000245E0 Expr_GetArg0PlusArg0Times2Shl5PlusM4_000245E0 func  # mechanical: body: mov eax, dword ptr [esp + 4]; mov edx, dword ptr [ecx + 4]; lea eax, [eax + eax*2]; shl eax, 5; add eax, edx; ret 4
+00024780 Wrap_nullsub_000FA1C0_00024780 func  # mechanical: calls nullsub_000FA1C0: push esi; mov esi, ecx; call nullsub_000FA1C0; test byte ptr [esp + 8], 1; je loc_00024798; push esi; call operator_dele
+00027490 Expr_SetM0ToAtArg1_SetM4ToAtArg1_SetM4ToAtAtArg1_SetAtArg0ToM0_00027490 func  # mechanical: body: mov eax, dword ptr [esp + 8]; mov edx, dword ptr [eax]; mov dword ptr [ecx], edx; mov eax, dword ptr [eax]; mov dword ptr [ecx + 4], eax; mo
+00028170 GetFloatExpr_00028170 func  # mechanical: computes a float from its fields/args: fld dword ptr [ecx + 0x34]; fld dword ptr [ecx + 0x38]; fsub st(1); fmul dword ptr [esp + 4]; faddp st(1); ret 4
+00029A00 Expr_SetAtArg0ToArg1_SetAtArg0_4ToArg2_SetAtArg0_8ToArg3_SetAtArg0_CToArg4_00029A00 func  # mechanical: body: mov eax, dword ptr [esp + 4]; mov ecx, dword ptr [esp + 8]; mov edx, dword ptr [esp + 0xc]; mov dword ptr [eax], ecx; mov ecx, dword ptr [es
+00029C70 Expr_SetAtArg0ToArg1_SetByteAtArg0_4ToArg2_00029C70 func  # mechanical: body: mov eax, dword ptr [esp + 4]; mov ecx, dword ptr [esp + 8]; mov dl, byte ptr [esp + 0xc]; mov dword ptr [eax], ecx; mov byte ptr [eax + 4], 
+0002BE10 Expr_SetAtArg0_4To0_SetAtArg0ToM40_SetAtArg0_4ToM40_SetAtArg0_4ToM40_0_0002BE10 func  # mechanical: body: mov ecx, dword ptr [ecx + 0x40]; mov eax, dword ptr [esp + 4]; mov dword ptr [eax + 4], 0; mov dword ptr [eax], ecx; mov dword ptr [eax + 4]
+0002BE30 SetFields_0002BE30 func  # mechanical: writes fields: mov eax, dword ptr [esp + 4]; add ecx, 0x44; mov dword ptr [eax + 4], 0; mov dword ptr [eax], ecx; mov dword ptr [eax + 
+00038290 GetInlineElementPtr188_Stride12_00038290 func  # mechanical: returns this+0x188 + arg*12
+00038580 Expr_SetM0ToAtArg0_SetM4ToAtArg0_4_SetM8ToAtArg0_8_SetMCToArg1_00038580 func  # mechanical: body: mov eax, dword ptr [esp + 4]; mov edx, dword ptr [eax]; mov dword ptr [ecx], edx; mov edx, dword ptr [eax + 4]; mov dword ptr [ecx + 4], edx
+000388B0 VirtualForward_000388B0 func  # mechanical: calls through a vtable/function pointer: mov al, byte ptr [esp + 4]; cmp al, byte ptr [ecx + 0x10]; je loc_000388C1; mov byte ptr [ecx + 0x10], al; mov eax, dwor
+000388D0 VirtualForward_000388D0 func  # mechanical: calls through a vtable/function pointer: mov al, byte ptr [esp + 4]; cmp byte ptr [ecx + 0x11], al; je loc_000388F0; test al, al; mov byte ptr [ecx + 0x11], al; 
+00038A10 VirtualForward_00038A10 func  # mechanical: calls through a vtable/function pointer: mov edx, dword ptr [esp + 4]; push esi; mov esi, ecx; mov ecx, dword ptr [esp + 0xc]; mov eax, dword ptr [esi]; push ecx
+000395D0 TestExpr_000395D0 func  # mechanical: computes a boolean from its fields/args: mov al, byte ptr [ecx + 0x10]; test al, al; je loc_000395E6; mov ecx, dword ptr [ecx + 0xc]; mov dl, byte ptr [ecx + 4];
+0003A500 Expr_GetAtThisPlusArg1PlusArg0Times4PlusArg0Times4_58_0003A500 func  # mechanical: body: mov eax, dword ptr [esp + 4]; mov edx, dword ptr [esp + 8]; lea edx, [edx + eax*4]; add edx, eax; mov eax, dword ptr [ecx + edx*4 + 0x58]; r
+0003A640 Expr_GetThisPlusArg0PlusArg0Times8Times4Plus388_0003A640 func  # mechanical: body: mov eax, dword ptr [esp + 4]; lea eax, [eax + eax*8]; lea eax, [ecx + eax*4 + 0x388]; ret 4
+0003BE90 Expr_SetAtArg0ToAtArg1_SetAtArg0_4ToAtArg1_4_SetAtArg0_8ToAtArg1_8_0003BE90 func  # mechanical: body: mov ecx, dword ptr [esp + 8]; mov edx, dword ptr [ecx]; mov eax, dword ptr [esp + 4]; mov dword ptr [eax], edx; mov edx, dword ptr [ecx + 4]
+00045DE0 SetFields_00045DE0 func  # mechanical: writes fields: lea eax, [ecx + 0x34]; mov ecx, dword ptr [esp + 4]; cmp eax, ecx; je loc_00045E1F; mov edx, dword ptr [ecx]; mov dword 
+00045E90 Expr_SetM18ToAtArg0_SetM1CToAtArg0_4_SetM20ToAtArg0_8_00045E90 func  # mechanical: body: mov eax, dword ptr [esp + 4]; mov edx, dword ptr [eax]; mov dword ptr [ecx + 0x18], edx; mov edx, dword ptr [eax + 4]; mov dword ptr [ecx + 
+00045ED0 TestExpr_00045ED0 func  # mechanical: computes a boolean from its fields/args: mov al, byte ptr [ecx + 0x260]; test al, al; je loc_00045EE1; lea eax, [ecx + 0x1c4]; ret; loc_00045EE1:; xor eax, eax; 
+00045F10 Expr_SetAtArg0ToM4_SetAtArg0_4ToM8_SetAtArg0_8ToMC_00045F10 func  # mechanical: body: mov edx, dword ptr [ecx + 4]; mov eax, dword ptr [esp + 4]; mov dword ptr [eax], edx; mov edx, dword ptr [ecx + 8]; mov dword ptr [eax + 4],
+00046630 Expr_SetM2CToArg0_SetM30ToArg1_SetM34ToArg2_00046630 func  # mechanical: body: mov eax, dword ptr [esp + 4]; mov edx, dword ptr [esp + 8]; mov dword ptr [ecx + 0x2c], eax; mov eax, dword ptr [esp + 0xc]; mov dword ptr [
+00046650 Expr_SetM38ToArg0_SetM3CToArg1_SetM40ToArg2_00046650 func  # mechanical: body: mov eax, dword ptr [esp + 4]; mov edx, dword ptr [esp + 8]; mov dword ptr [ecx + 0x38], eax; mov eax, dword ptr [esp + 0xc]; mov dword ptr [
+00047CF0 SetFields_00047CF0 func  # mechanical: writes fields: xor eax, eax; mov dword ptr [ecx + 8], eax; mov dword ptr [ecx + 4], eax; mov dword ptr [ecx], eax; mov dword ptr [ecx +
+0004F720 GetFloatExpr_0004F720 func  # mechanical: computes a float from its fields/args: fld dword ptr [ecx + 0xe8]; fcomp dword ptr [dat_002D4D6C]; fnstsw ax; test ah, 0x41; jne loc_0004F739; mov eax, 1; ret;
+0004FB60 SetFields_0004FB60 func  # mechanical: writes fields: test byte ptr [ecx], 7; jne loc_0004FB7D; mov al, byte ptr [ecx + 0xe]; test al, al; jne loc_0004FB7D; mov al, byte ptr 
+0004FDD0 InitFields_0004FDD0 func  # mechanical: writes fields: mov eax, ecx; mov ecx, dword ptr [esp + 4]; mov dword ptr [eax], ecx; mov ecx, dword ptr [esp + 0x10]; mov edx, dword pt
+0004FEB0 Expr_SetM0To3EB33333_SetM4To0_SetM8To0_ReturnThis_0004FEB0 func  # mechanical: body: mov eax, ecx; xor ecx, ecx; mov dword ptr [eax], 0x3eb33333; mov dword ptr [eax + 4], ecx; mov dword ptr [eax + 8], ecx; ret
+0004FFB0 Expr_SetAtArg0ToM18_SetAtArg0_4ToM1C_SetAtArg0_8ToM20_0004FFB0 func  # mechanical: body: mov edx, dword ptr [ecx + 0x18]; mov eax, dword ptr [esp + 4]; mov dword ptr [eax], edx; mov edx, dword ptr [ecx + 0x1c]; mov dword ptr [eax
+0004FFF0 Wrap_cMatrix44__Copy_0004FFF0 func  # mechanical: calls cMatrix44__Copy: push esi; mov esi, dword ptr [esp + 8]; add ecx, 0x78; push ecx; mov ecx, esi; call cMatrix44__Copy; mov eax, esi; pop e
+00050A30 Expr_SetFloatM14ToIntToFloatArg0_SetFloatM18ToIntToFloatArg1_00050A30 func  # mechanical: body: fild dword ptr [esp + 4]; fstp dword ptr [ecx + 0x14]; fild dword ptr [esp + 8]; fstp dword ptr [ecx + 0x18]; ret 8
+00050A70 SetFields_00050A70 func  # mechanical: writes fields: mov edx, dword ptr [esp + 4]; mov eax, 0x20; cmp edx, eax; jle loc_00050A81; mov dword ptr [esp + 4], eax; loc_00050A81:
+000511B0 TestExpr_000511B0 func  # mechanical: computes a boolean from its fields/args: mov ecx, dword ptr [ecx]; xor al, al; test ecx, ecx; je loc_000511BF; mov edx, dword ptr [ecx + 0x1c]; test edx, edx; jn
+00051910 Expr_SetAtArg0Shl4PlusMCToArg1_00051910 func  # mechanical: body: mov eax, dword ptr [esp + 4]; mov ecx, dword ptr [ecx + 0xc]; mov edx, dword ptr [esp + 8]; shl eax, 4; mov dword ptr [eax + ecx], edx; ret 
+00051930 Expr_SetAtArg0Shl4PlusMC_4ToArg1_00051930 func  # mechanical: body: mov eax, dword ptr [esp + 4]; mov ecx, dword ptr [ecx + 0xc]; mov edx, dword ptr [esp + 8]; shl eax, 4; mov dword ptr [eax + ecx + 4], edx; 
+00051950 Expr_SetFloatAtMCPlusArg0Shl4_8ToArg1_SetFloatAtMCPlusArg0Shl4_CToArg2_00051950 func  # mechanical: body: mov eax, dword ptr [esp + 4]; fld dword ptr [esp + 8]; mov edx, dword ptr [ecx + 0xc]; shl eax, 4; fstp dword ptr [edx + eax + 8]; mov ecx, 
+00051AE0 VirtualForward_00051AE0 func  # mechanical: calls through a vtable/function pointer: push esi; mov esi, ecx; mov ecx, dword ptr [esi + 4]; test ecx, ecx; je loc_00051AF0; mov eax, dword ptr [ecx]; push 1; 
+00058540 InitFields_00058540 func  # mechanical: writes fields: mov eax, ecx; xor ecx, ecx; mov edx, 3; mov dword ptr [eax], ecx; mov dword ptr [eax + 4], ecx; mov dword ptr [eax + 8],
+00058590 Expr_SetM18ToAtArg0_SetM1CToAtArg0_4_SetM20ToAtArg0_8_SetM24ToAtArg0_C_00058590 func  # mechanical: body: mov eax, dword ptr [esp + 4]; mov edx, dword ptr [eax]; mov dword ptr [ecx + 0x18], edx; mov edx, dword ptr [eax + 4]; mov dword ptr [ecx + 
+000585B0 Expr_SetM10CToAtArg0_SetM110ToAtArg0_4_SetM114ToAtArg0_8_000585B0 func  # mechanical: body: mov eax, dword ptr [esp + 4]; mov edx, dword ptr [eax]; mov dword ptr [ecx + 0x10c], edx; mov edx, dword ptr [eax + 4]; mov dword ptr [ecx +
+00059490 Expr_SetM18ToAtArg0_SetM1CToAtArg0_4_SetM20ToAtArg0_8_SetM24ToAtArg0_C_00059490 func  # mechanical: body: mov eax, dword ptr [esp + 4]; mov edx, dword ptr [eax]; mov dword ptr [ecx + 0x18], edx; mov edx, dword ptr [eax + 4]; mov dword ptr [ecx + 
+0005B3B0 Wrap_HandlePool__Release_0005B3B0 func  # mechanical: calls HandlePool__Release: push esi; mov esi, ecx; mov ecx, dword ptr [g_pFX_Manager]; lea eax, [esi + 8]; push eax; call HandlePool__Release; test
+00067450 Expr_SetM0To0_SetMCToArg0_ReturnThis_00067450 func  # mechanical: body: mov eax, ecx; mov ecx, dword ptr [esp + 4]; mov dword ptr [eax], 0; mov dword ptr [eax + 0xc], ecx; ret 4
+000676E0 Expr_SetByteM2CTo1_000676E0 func  # mechanical: body: mov eax, dword ptr [esp + 4]; mov byte ptr [ecx + 0x2c], 1; mov ecx, dword ptr [ecx + 0x24]; lea eax, [eax + eax*2]; lea eax, [ecx + eax*4];
+00067730 Expr_SetM18ToAtArg0_SetM1CToAtArg0_4_SetM20ToAtArg0_8_SetM24ToAtArg0_C_00067730 func  # mechanical: body: mov eax, dword ptr [esp + 4]; mov edx, dword ptr [eax]; mov dword ptr [ecx + 0x18], edx; mov edx, dword ptr [eax + 4]; mov dword ptr [ecx + 
+00067760 Expr_SetM30To1_SetM2CToArg0_00067760 func  # mechanical: body: mov eax, dword ptr [esp + 4]; mov dword ptr [ecx + 0x30], 1; mov dword ptr [ecx + 0x2c], eax; ret 4
+00067910 Expr_SetAtArg0ToM1C_0_SetAtArg0_4ToM1C_4_00067910 func  # mechanical: body: mov ecx, dword ptr [ecx + 0x1c]; mov edx, dword ptr [ecx]; mov eax, dword ptr [esp + 4]; mov dword ptr [eax], edx; mov ecx, dword ptr [ecx +
+00067930 Expr_SetAtArg0ToM1C_10_SetAtArg0_4ToM1C_14_00067930 func  # mechanical: body: mov ecx, dword ptr [ecx + 0x1c]; mov edx, dword ptr [ecx + 0x10]; mov eax, dword ptr [esp + 4]; mov dword ptr [eax], edx; mov ecx, dword ptr
+00067950 InitFields_00067950 func  # mechanical: writes fields: mov eax, ecx; mov ecx, dword ptr [esp + 4]; mov edx, dword ptr [ecx]; mov dword ptr [eax + 4], edx; mov edx, dword ptr [
+00067CA0 Expr_SetMCToAtArg0_SetM10ToAtArg0_4_00067CA0 func  # mechanical: body: mov eax, dword ptr [esp + 4]; mov edx, dword ptr [eax]; mov dword ptr [ecx + 0xc], edx; mov eax, dword ptr [eax + 4]; mov dword ptr [ecx + 0
+00067CC0 Expr_SetMCToArg0_SetM10ToArg1_00067CC0 func  # mechanical: body: mov eax, dword ptr [esp + 4]; mov edx, dword ptr [esp + 8]; mov dword ptr [ecx + 0xc], eax; mov dword ptr [ecx + 0x10], edx; ret 8
+00067CE0 Expr_SetM14ToAtArg0_SetM18ToAtArg0_4_00067CE0 func  # mechanical: body: mov eax, dword ptr [esp + 4]; mov edx, dword ptr [eax]; mov dword ptr [ecx + 0x14], edx; mov eax, dword ptr [eax + 4]; mov dword ptr [ecx + 
+00067D00 Expr_SetM14ToArg0_SetM18ToArg1_00067D00 func  # mechanical: body: mov eax, dword ptr [esp + 4]; mov edx, dword ptr [esp + 8]; mov dword ptr [ecx + 0x14], eax; mov dword ptr [ecx + 0x18], edx; ret 8
+00067D20 Expr_SetM4ToArg0_SetM8ToArg1_00067D20 func  # mechanical: body: mov eax, dword ptr [esp + 4]; mov edx, dword ptr [esp + 8]; mov dword ptr [ecx + 4], eax; mov dword ptr [ecx + 8], edx; ret 8
+00067D40 Expr_SetM18ToArg0_SetM1CToArg0_SetM20ToArg0_SetM24ToArg0_00067D40 func  # mechanical: body: mov eax, dword ptr [esp + 4]; mov dword ptr [ecx + 0x18], eax; mov dword ptr [ecx + 0x1c], eax; mov dword ptr [ecx + 0x20], eax; mov dword p
+00067D80 Expr_SetM10ToArg0_SetM14ToArg1_00067D80 func  # mechanical: body: mov eax, dword ptr [esp + 4]; mov edx, dword ptr [esp + 8]; mov dword ptr [ecx + 0x10], eax; mov dword ptr [ecx + 0x14], edx; ret 8
+00068340 Expr_SetFloatAtArg0_4ToFloatM4_SetAtArg0ToM0_SetFloatAtArg0_8ToFloatM8_00068340 func  # mechanical: body: fld dword ptr [ecx + 8]; mov eax, dword ptr [esp + 4]; fld dword ptr [ecx + 4]; mov ecx, dword ptr [ecx]; fstp dword ptr [eax + 4]; mov dwor
+00068360 Expr_SetFloatAtArg0_4ToFloatM4_SetAtArg0ToM0_SetFloatAtArg0_8ToFloatM8_00068360 func  # mechanical: body: fld dword ptr [ecx + 8]; mov eax, dword ptr [esp + 4]; fld dword ptr [ecx + 4]; mov ecx, dword ptr [ecx]; fstp dword ptr [eax + 4]; mov dwor
+000683C0 SetFields_000683C0 func  # mechanical: writes fields: mov eax, dword ptr [esp + 4]; mov edx, dword ptr [eax]; fld dword ptr [eax + 0xc]; mov dword ptr [ecx + 0x198], edx; mov
+00077AD0 Expr_SetM10ToAtArg0_10_SetM14ToAtArg0_14_00077AD0 func  # mechanical: body: mov eax, dword ptr [esp + 4]; mov edx, dword ptr [eax + 0x10]; mov dword ptr [ecx + 0x10], edx; mov eax, dword ptr [eax + 0x14]; mov dword p
+00078A70 VirtualForward_00078A70 func  # mechanical: calls through a vtable/function pointer: push esi; mov esi, ecx; mov ecx, dword ptr [esi + 8]; test ecx, ecx; je loc_00078A80; mov eax, dword ptr [ecx]; push 1; 
+00081DF0 Expr_SetWordAtArg0ToWordM664_00081DF0 func  # mechanical: body: mov cx, word ptr [ecx + 0x664]; mov eax, dword ptr [esp + 4]; mov word ptr [eax], cx; ret 4
+00081E20 Wrap_MemCopy_00081E20 func  # mechanical: calls MemCopy: mov eax, dword ptr [esp + 4]; push esi; mov esi, ecx; mov dword ptr [esi], eax; mov eax, dword ptr [esp + 0xc]; or ecx, 
+00081F10 Expr_SetByteM0To0_SetByteM1To1_SetM4ToArg0_00081F10 func  # mechanical: body: mov eax, dword ptr [esp + 4]; mov byte ptr [ecx], 0; mov byte ptr [ecx + 1], 1; mov dword ptr [ecx + 4], eax; ret 4
+00082350 Expr_SetM98ToArg0_SetM94ToArg1_00082350 func  # mechanical: body: mov eax, dword ptr [esp + 4]; mov edx, dword ptr [esp + 8]; mov dword ptr [ecx + 0x98], eax; mov dword ptr [ecx + 0x94], edx; ret 8
+000825C0 Expr_SetM4ToArg0_SetM8ToArg1_000825C0 func  # mechanical: body: mov eax, dword ptr [esp + 4]; mov edx, dword ptr [esp + 8]; mov dword ptr [ecx + 4], eax; mov dword ptr [ecx + 8], edx; ret 8
+000825F0 Expr_SetM14ToAtArg0_SetM18ToAtArg0_4_SetM1CToAtArg0_8_000825F0 func  # mechanical: body: mov eax, dword ptr [esp + 4]; mov edx, dword ptr [eax]; mov dword ptr [ecx + 0x14], edx; mov edx, dword ptr [eax + 4]; mov dword ptr [ecx + 
+00082630 Expr_GetArg0Shl5PlusThisPlus270_00082630 func  # mechanical: body: mov eax, dword ptr [esp + 4]; shl eax, 5; lea eax, [eax + ecx + 0x270]; ret 4
+00082CF0 Wrap_StrCopy_00082CF0 func  # mechanical: calls StrCopy: mov eax, dword ptr [esp + 4]; push esi; mov esi, ecx; push eax; push esi; call StrCopy; add esp, 8; mov eax, esi; pop es
+00083A20 Expr_SetM14ToAtArg0_SetM18ToAtArg0_4_SetM1CToAtArg0_8_SetM20ToAtArg0_C_00083A20 func  # mechanical: body: mov eax, dword ptr [esp + 4]; mov edx, dword ptr [eax]; mov dword ptr [ecx + 0x14], edx; mov edx, dword ptr [eax + 4]; mov dword ptr [ecx + 
+00084E90 Expr_SetM0ToAtArg1_SetM4ToAtArg1_SetM4ToAtAtArg1_SetAtArg0ToM0_00084E90 func  # mechanical: body: mov eax, dword ptr [esp + 8]; mov edx, dword ptr [eax]; mov dword ptr [ecx], edx; mov eax, dword ptr [eax]; mov dword ptr [ecx + 4], eax; mo
+00084ED0 Expr_SetM0ToAtArg1_SetM4ToAtArg1_SetM4ToAtAtArg1_SetAtArg0ToM0_00084ED0 func  # mechanical: body: mov eax, dword ptr [esp + 8]; mov edx, dword ptr [eax]; mov dword ptr [ecx], edx; mov eax, dword ptr [eax]; mov dword ptr [ecx + 4], eax; mo
+00084EF0 Expr_SetM0ToAtArg1_SetM4ToAtArg1_SetM4ToAtAtArg1_SetAtArg0ToM0_00084EF0 func  # mechanical: body: mov eax, dword ptr [esp + 8]; mov edx, dword ptr [eax]; mov dword ptr [ecx], edx; mov eax, dword ptr [eax]; mov dword ptr [ecx + 4], eax; mo
+000893D0 VirtualForward_000893D0 func  # mechanical: calls through a vtable/function pointer: mov eax, dword ptr [ecx]; call dword ptr [eax + 0x1c]; mov eax, dword ptr [eax + 0xf8]; mov eax, dword ptr [eax + 0x14];
+00091EA0 SetFields_00091EA0 func  # mechanical: writes fields: mov dl, byte ptr [ecx + 0x3c]; mov eax, 1; test al, dl; jne loc_00091EB3; test byte ptr [ecx + 0x38], al; jne loc_00091E
+00092080 GetExpr_00092080 func  # mechanical: computes a value from its fields/args: mov eax, dword ptr [ecx + 0xfc]; test eax, eax; jne loc_00092097; mov eax, dword ptr [ecx + 0x104]; test eax, eax; jne l
+00092110 Expr_SetFloatM0ToArg0PlusFloatM0_SetFloatM4ToArg1PlusFloatM4_00092110 func  # mechanical: body: fld dword ptr [esp + 4]; fadd dword ptr [ecx]; fstp dword ptr [ecx]; fld dword ptr [esp + 8]; fadd dword ptr [ecx + 4]; fstp dword ptr [ecx 
+000922C0 Wrap_cLookupCurve__Evaluate_000922C0 func  # mechanical: calls cLookupCurve__Evaluate: fld dword ptr [esp + 4]; push ecx; fsub dword ptr [ecx]; add ecx, 4; fstp dword ptr [esp]; call cLookupCurve__Evaluate; 
+00092B70 Expr_SetAtArg0ToM60_SetAtArg0_4ToM64_SetAtArg0_8ToM68_00092B70 func  # mechanical: body: mov edx, dword ptr [ecx + 0x60]; mov eax, dword ptr [esp + 4]; mov dword ptr [eax], edx; mov edx, dword ptr [ecx + 0x64]; mov dword ptr [eax
+00092CA0 Expr_Get1ShlArg0AndM4Ne0_00092CA0 func  # mechanical: body: mov edx, ecx; mov ecx, dword ptr [esp + 4]; mov eax, 1; shl eax, cl; and eax, dword ptr [edx + 4]; neg eax; sbb eax, eax; neg eax; ret 4
+00093180 SetFields_00093180 func  # mechanical: writes fields: mov eax, dword ptr [esp + 4]; add ecx, 0x48; push esi; mov esi, dword ptr [ecx]; mov edx, eax; mov dword ptr [edx], esi;
+00095D70 Wrap_Bass__cSystem__GetArgumentCount_00095D70 func  # mechanical: calls Bass__cSystem__GetArgumentCount: push esi; mov esi, ecx; mov ecx, dword ptr [g_pSystem]; call Bass__cSystem__GetArgumentCount; mov dword ptr [esi + 4], 1
+0009B8A0 Expr_SetM58ToAtArg0_SetM5CToAtArg0_4_SetM60ToAtArg0_8_SetM64ToAtArg0_C_0009B8A0 func  # mechanical: body: mov eax, dword ptr [esp + 4]; mov edx, dword ptr [eax]; mov dword ptr [ecx + 0x58], edx; mov edx, dword ptr [eax + 4]; mov dword ptr [ecx + 
+0009C820 Wrap_cString__Assign_0009C820 func  # mechanical: calls cString__Assign: mov eax, dword ptr [esp + 4]; push 0; push eax; add ecx, 0xc; call cString__Assign; ret 4
+0009D660 Wrap_operator_delete_0009D660 func  # mechanical: calls operator_delete: test byte ptr [esp + 4], 1; push esi; mov esi, ecx; mov dword ptr [dat_0032FE68], 0; je loc_0009D67D; push esi; call ope
+0009E720 Wrap_operator_delete_0009E720 func  # mechanical: calls operator_delete: mov eax, dword ptr [dat_0032FE68]; test eax, eax; mov dword ptr [dat_0032FE68], 0; je loc_0009E746; push eax; call opera
+0009E850 Wrap_operator_delete_0009E850 func  # mechanical: calls operator_delete: test byte ptr [esp + 4], 1; push esi; mov esi, ecx; mov dword ptr [dat_0032FE54], 0; je loc_0009E86D; push esi; call ope
+0009F090 Wrap_operator_delete_0009F090 func  # mechanical: calls operator_delete: mov eax, dword ptr [dat_0032FE54]; test eax, eax; mov dword ptr [dat_0032FE54], 0; je loc_0009F0B6; push eax; call opera
+0009F3E0 Expr_SetM0To0_SetM4To0_SetM8To0_SetMCTo0_SetM10ToArg0_0009F3E0 func  # mechanical: body: xor eax, eax; mov dword ptr [ecx], eax; mov dword ptr [ecx + 4], eax; mov dword ptr [ecx + 8], eax; mov dword ptr [ecx + 0xc], eax; mov eax,
+0009F410 SetFields_0009F410 func  # mechanical: writes fields: xor eax, eax; mov dword ptr [ecx], eax; mov dword ptr [ecx + 4], eax; mov dword ptr [ecx + 8], eax; mov dword ptr [ecx +
+0009F440 SetFields_0009F440 func  # mechanical: writes fields: mov edx, dword ptr [esp + 4]; xor eax, eax; mov dword ptr [ecx], eax; mov dword ptr [ecx + 4], eax; mov dword ptr [ecx +
+0009F490 Expr_SetM0To0_SetM10ToArg0_SetMCTo0_SetM4To0_SetM8To1_Return0_0009F490 func  # mechanical: body: mov edx, dword ptr [esp + 4]; xor eax, eax; mov dword ptr [ecx], eax; mov dword ptr [ecx + 0x10], edx; mov dword ptr [ecx + 0xc], eax; mov d
+0009F4C0 SetFields_0009F4C0 func  # mechanical: writes fields: xor eax, eax; mov dword ptr [ecx], eax; mov dword ptr [ecx + 4], eax; mov dword ptr [ecx + 8], eax; mov dword ptr [ecx +
+0009F8B0 Wrap_Smash__cCollSkinHull__Load_0009F8B0 func  # mechanical: calls Smash__cCollSkinHull__Load: mov eax, dword ptr [esp + 0xc]; mov ecx, dword ptr [esp + 8]; push eax; push ecx; mov ecx, dword ptr [esp + 0xc]; call S
+0009F8D0 Wrap_Smash__cCollSkinHull__new_0009F8D0 func  # mechanical: calls Smash__cCollSkinHull__new: push esi; mov esi, dword ptr [esp + 0xc]; push edi; push esi; call Smash__cCollSkinHull__new; mov edx, dword ptr [esp + 
+0009FC00 VirtualForward_0009FC00 func  # mechanical: calls through a vtable/function pointer: mov edx, dword ptr [esp + 0x10]; mov ecx, dword ptr [esp + 4]; mov eax, dword ptr [ecx]; push edx; mov edx, dword ptr [e
+000A9C20 Expr_SetM48ToArg0_SetM4CToArg1_SetM50ToArg2_SetM54ToArg3_000A9C20 func  # mechanical: body: mov eax, dword ptr [esp + 4]; mov edx, dword ptr [esp + 8]; mov dword ptr [ecx + 0x48], eax; mov eax, dword ptr [esp + 0xc]; mov dword ptr [
+000A9EB0 Expr_Getdat_00323BA4PlusArg0PlusArg0Times2Times4_000A9EB0 func  # mechanical: body: mov eax, dword ptr [esp + 4]; mov ecx, dword ptr [dat_00323BA4]; lea eax, [eax + eax*2]; lea eax, [ecx + eax*4]; ret
+000A9F90 Expr_SetM38ToAtArg0_SetM3CToAtArg0_4_SetM40ToAtArg0_8_000A9F90 func  # mechanical: body: mov eax, dword ptr [esp + 4]; mov edx, dword ptr [eax]; mov dword ptr [ecx + 0x38], edx; mov edx, dword ptr [eax + 4]; mov dword ptr [ecx + 
+000AB0A0 Expr_SetM0To0_SetM4ToNeg1_SetM8To0_ReturnThis_000AB0A0 func  # mechanical: body: mov eax, ecx; mov dword ptr [eax], 0; mov dword ptr [eax + 4], 0xffffffff; mov dword ptr [eax + 8], 0; ret
+000AE1E0 InitFields_000AE1E0 func  # mechanical: writes fields: mov eax, ecx; xor ecx, ecx; mov dword ptr [eax], 0xffffffff; mov dword ptr [eax + 4], 0x2710; mov dword ptr [eax + 8], 0
+000B7540 Wrap_cString__ctor_cstr_000B7540 func  # mechanical: calls cString__ctor_cstr: mov eax, dword ptr [esp + 4]; sub esp, 0xc; push esi; mov esi, ecx; push eax; lea ecx, [esp + 8]; call cString__ctor_cst
+000B75D0 Expr_SetM104ToM104Plus1_000B75D0 func  # mechanical: body: mov eax, dword ptr [ecx + 0x104]; lea edx, [eax + 1]; mov dword ptr [ecx + 0x104], edx; mov eax, dword ptr [ecx + eax*4 + 0xc4]; ret
+000BB9A0 SetFields_000BB9A0 func  # mechanical: writes fields: mov eax, dword ptr [ecx + 0x50]; cmp dword ptr [eax + 0x27c], 1; jne loc_000BB9C5; fld dword ptr [eax + 0x670]; fcomp dw
+000C0890 Wrap_cString__dtor_000C0890 func  # mechanical: calls cString__dtor: push esi; mov esi, ecx; mov ecx, dword ptr [esi + 0x28]; test ecx, ecx; je loc_000C08A0; mov eax, dword ptr [ecx]; push 
+000CE240 GetInlineElementPtr16C_Stride98_000CE240 func  # mechanical: returns this+0x16C + arg*0x98
+000CFC40 InitFields_000CFC40 func  # mechanical: writes fields: mov eax, ecx; xor ecx, ecx; mov dword ptr [eax], ecx; mov dword ptr [eax + 4], ecx; mov dword ptr [eax + 8], ecx; mov ec
+000CFD20 Expr_SetM258ToAtArg1_SetM25CToAtArg1_4_SetM260ToAtArg1_8_000CFD20 func  # mechanical: body: mov eax, dword ptr [esp + 8]; mov edx, dword ptr [eax]; mov dword ptr [ecx + 0x258], edx; mov edx, dword ptr [eax + 4]; mov dword ptr [ecx +
+000CFD50 Expr_SetM264ToAtArg1_SetM268ToAtArg1_4_SetM26CToAtArg1_8_000CFD50 func  # mechanical: body: mov eax, dword ptr [esp + 8]; mov edx, dword ptr [eax]; mov dword ptr [ecx + 0x264], edx; mov edx, dword ptr [eax + 4]; mov dword ptr [ecx +
+000CFDD0 Expr_SetAtArg0ToM48_SetAtArg0_4ToM4C_SetAtArg0_8ToM50_000CFDD0 func  # mechanical: body: mov edx, dword ptr [ecx + 0x48]; mov eax, dword ptr [esp + 4]; mov dword ptr [eax], edx; mov edx, dword ptr [ecx + 0x4c]; mov dword ptr [eax
+000CFDF0 Expr_SetAtArg0ToM54_SetAtArg0_4ToM58_SetAtArg0_8ToM5C_000CFDF0 func  # mechanical: body: mov edx, dword ptr [ecx + 0x54]; mov eax, dword ptr [esp + 4]; mov dword ptr [eax], edx; mov edx, dword ptr [ecx + 0x58]; mov dword ptr [eax
+000CFE20 Wrap_cMatrix34__SetIdentity_000CFE20 func  # mechanical: calls cMatrix34__SetIdentity: xor eax, eax; mov dword ptr [ecx + 0x40], eax; mov dword ptr [ecx + 0x3c], eax; mov dword ptr [ecx + 0x38], eax; add ecx
+000D0240 SetFields_000D0240 func  # mechanical: writes fields: mov eax, dword ptr [ecx + 0x10]; mov ecx, dword ptr [esp + 8]; mov edx, dword ptr [esp + 4]; mov dword ptr [eax + edx*4]
+000D2330 Expr_SetMCToArg0_SetM10ToArg1_SetM18ToArg2_SetM1CToArg3_SetM14ToArg4_000D2330 func  # mechanical: body: mov eax, dword ptr [esp + 4]; mov edx, dword ptr [esp + 8]; mov dword ptr [ecx + 0xc], eax; mov eax, dword ptr [esp + 0xc]; mov dword ptr [e
+000D2490 Expr_SetM0ToAtArg0_SetM4ToAtArg0_4_000D2490 func  # mechanical: body: mov eax, dword ptr [esp + 4]; mov edx, dword ptr [eax]; mov dword ptr [ecx], edx; mov eax, dword ptr [eax + 4]; mov dword ptr [ecx + 4], eax
+000E2B20 Expr_SetMCToArg0_SetM10ToArg1_SetM14ToArg2_SetByteM8To1_000E2B20 func  # mechanical: body: mov eax, dword ptr [esp + 4]; mov edx, dword ptr [esp + 8]; mov dword ptr [ecx + 0xc], eax; mov eax, dword ptr [esp + 0xc]; mov dword ptr [e
+000E2C60 TestExpr_000E2C60 func  # mechanical: computes a boolean from its fields/args: mov al, byte ptr [ecx + 0x34]; test al, al; jne loc_000E2C71; mov al, byte ptr [ecx + 0x35]; test al, al; jne loc_000E2C
+000E36D0 Wrap_cVector3__Normalise_000E36D0 func  # mechanical: calls cVector3__Normalise: mov eax, dword ptr [esp + 4]; mov edx, dword ptr [esp + 8]; push esi; mov esi, ecx; lea ecx, [esi + 0x18]; mov dword ptr
+000E3700 Wrap_cVector3__Normalise_000E3700 func  # mechanical: calls cVector3__Normalise: mov eax, dword ptr [esp + 4]; mov edx, dword ptr [esp + 8]; push esi; mov esi, ecx; lea ecx, [esi + 0x24]; mov dword ptr
+000E42D0 Wrap_cMatrix33__SetIdentity_000E42D0 func  # mechanical: calls cMatrix33__SetIdentity: xor eax, eax; push esi; mov esi, ecx; mov ecx, dword ptr [esp + 8]; mov dword ptr [esi + 0x70], ecx; mov dword ptr [esi]
+000E4A50 Expr_SetAtArg0_4To0_SetAtArg0ToM80_SetAtArg0_4ToM80_SetAtArg0_4ToM80_0_000E4A50 func  # mechanical: body: mov ecx, dword ptr [ecx + 0x80]; mov eax, dword ptr [esp + 4]; mov dword ptr [eax + 4], 0; mov dword ptr [eax], ecx; mov dword ptr [eax + 4]
+000E4A70 SetFields_000E4A70 func  # mechanical: writes fields: mov eax, dword ptr [esp + 4]; add ecx, 0x84; mov dword ptr [eax + 4], 0; mov dword ptr [eax], ecx; mov dword ptr [eax + 
+000E59D0 Expr_SetByteM4To1_SetMCTo0_SetM8ToNeg1_000E59D0 func  # mechanical: body: mov byte ptr [ecx + 4], 1; mov dword ptr [ecx + 0xc], 0; mov dword ptr [ecx + 8], 0xffffffff; ret
+000E9770 Expr_SetM0To0_SetM4To0_SetM8To1_ReturnThis_000E9770 func  # mechanical: body: mov eax, ecx; mov dword ptr [eax], 0; mov dword ptr [eax + 4], 0; mov dword ptr [eax + 8], 1; ret
+000F3BF0 Expr_SetM4CToArg0_SetM50ToArg1_000F3BF0 func  # mechanical: body: mov eax, dword ptr [esp + 4]; mov edx, dword ptr [esp + 8]; mov dword ptr [ecx + 0x4c], eax; mov dword ptr [ecx + 0x50], edx; ret 8
+000F40F0 SetFields_000F40F0 func  # mechanical: writes fields: mov eax, dword ptr [esp + 4]; test eax, eax; je loc_000F40FF; mov dword ptr [eax + 0x30], 0; loc_000F40FF:; xor eax, eax
+001039D0 GetExpr_001039D0 func  # mechanical: computes a value from its fields/args: fld dword ptr [ecx + 0x14]; fld dword ptr [ecx + 0x10]; fld dword ptr [ecx + 0xc]; fld st(0); fmul st(1); fld st(2); fmu
+00104490 TestExpr_00104490 func  # mechanical: computes a boolean from its fields/args: mov eax, dword ptr [ecx + 4]; mov edx, dword ptr [esp + 4]; push esi; mov esi, dword ptr [edx + 4]; xor ecx, ecx; cmp ea
+00105160 Expr_SetM8ToAtArg0_SetMCToAtArg0_4_SetM10ToAtArg0_8_SetM14ToAtArg1_00105160 func  # mechanical: body: mov eax, dword ptr [esp + 4]; mov edx, dword ptr [eax]; mov dword ptr [ecx + 8], edx; mov edx, dword ptr [eax + 4]; mov dword ptr [ecx + 0xc
+00105310 SetFields_00105310 func  # mechanical: writes fields: mov eax, dword ptr [esp + 4]; mov edx, dword ptr [esp + 8]; mov dword ptr [ecx + 8], eax; mov eax, dword ptr [esp + 0xc]
+00105DB0 Expr_SetAtArg0To0_SetAtArg0_4To0_00105DB0 func  # mechanical: body: mov eax, dword ptr [esp + 4]; mov dword ptr [eax], 0; mov dword ptr [eax + 4], 0; ret 4
+001063A0 Expr_SetM4ToAtArg0_4_SetM8ToAtArg0_8_ReturnThis_001063A0 func  # mechanical: body: mov eax, ecx; mov ecx, dword ptr [esp + 4]; mov edx, dword ptr [ecx + 4]; mov dword ptr [eax + 4], edx; mov ecx, dword ptr [ecx + 8]; mov dw
+0010D7B0 GetExpr_0010D7B0 func  # mechanical: computes a value from its fields/args: fld dword ptr [ecx + 0x38]; fld dword ptr [ecx + 0x34]; fld dword ptr [ecx + 0x30]; fld st(0); fmul st(1); fld st(2); fm
+0010E550 Expr_SetM58ToArg0_SetM5CToArg1_0010E550 func  # mechanical: body: mov eax, dword ptr [esp + 4]; mov edx, dword ptr [esp + 8]; mov dword ptr [ecx + 0x58], eax; mov dword ptr [ecx + 0x5c], edx; ret 8
+0010EC30 GetElementPtr84_Shift5_0010EC30 func  # mechanical: returns (this+0x84) + (arg<<5)
+0010EE60 Expr_SetAtArg0ToM58_SetAtArg0_4ToM5C_0010EE60 func  # mechanical: body: mov edx, dword ptr [ecx + 0x58]; mov eax, dword ptr [esp + 4]; mov dword ptr [eax], edx; mov ecx, dword ptr [ecx + 0x5c]; mov dword ptr [eax
+0010FA60 TestExpr_0010FA60 func  # mechanical: computes a boolean from its fields/args: mov al, byte ptr [ecx + 4]; test al, al; jne loc_0010FA6A; xor al, al; ret; loc_0010FA6A:; mov eax, dword ptr [ecx + 8];
+001105C0 Expr_SetM0To0_SetM4To0_SetM8To0_SetMCTo0_SetM10To0_SetM14To0_ReturnThis_001105C0 func  # mechanical: body: mov eax, ecx; xor ecx, ecx; mov dword ptr [eax], ecx; mov dword ptr [eax + 4], ecx; mov dword ptr [eax + 8], ecx; mov dword ptr [eax + 0xc],
+001105E0 InitFields_001105E0 func  # mechanical: writes fields: mov eax, ecx; xor ecx, ecx; mov dword ptr [eax + 0xc], ecx; mov dword ptr [eax + 0x10], ecx; mov dword ptr [eax + 0x14],
+00115BB0 Expr_SetM0ToM0XorArg0Times8XorM0And8_00115BB0 func  # mechanical: body: mov eax, dword ptr [esp + 4]; lea edx, [eax*8]; mov eax, dword ptr [ecx]; xor edx, eax; and edx, 8; xor eax, edx; mov dword ptr [ecx], eax; 
+00115C50 Expr_GetWordM0AndFFFCNe0_00115C50 func  # mechanical: body: xor eax, eax; mov ax, word ptr [ecx]; and eax, 0xfffc; neg eax; sbb eax, eax; neg eax; ret
+001164C0 Expr_SetM60ToAtArg0_SetM64ToAtArg0_4_SetM68ToAtArg0_8_001164C0 func  # mechanical: body: mov eax, dword ptr [esp + 4]; mov edx, dword ptr [eax]; mov dword ptr [ecx + 0x60], edx; mov edx, dword ptr [eax + 4]; mov dword ptr [ecx + 
+00116530 Expr_SetM88ToM88PlusArg0_00116530 func  # mechanical: body: mov edx, dword ptr [ecx + 0x88]; mov eax, dword ptr [esp + 4]; add edx, eax; mov dword ptr [ecx + 0x88], edx; ret 4
+0011AFD0 Expr_SetM5CToAtArg0_SetM60ToAtArg0_4_0011AFD0 func  # mechanical: body: mov eax, dword ptr [esp + 4]; mov edx, dword ptr [eax]; mov dword ptr [ecx + 0x5c], edx; mov eax, dword ptr [eax + 4]; mov dword ptr [ecx + 
+0011BB90 Expr_SetM0ToArg1_SetM4ToArg2_SetM8ToArg0_ReturnThis_0011BB90 func  # mechanical: body: mov edx, dword ptr [esp + 0xc]; mov eax, ecx; mov ecx, dword ptr [esp + 8]; mov dword ptr [eax], ecx; mov ecx, dword ptr [esp + 4]; mov dwor
+00123CE0 Wrap_operator_delete_array_00123CE0 func  # mechanical: calls operator_delete_array: push esi; mov esi, ecx; mov eax, dword ptr [esi + 4]; push eax; call operator_delete_array; mov al, byte ptr [esp + 0xc]
+001267B0 Expr_SetM0ToArg1_SetM4ToArg0_ReturnThis_001267B0 func  # mechanical: body: mov edx, dword ptr [esp + 4]; mov eax, ecx; mov ecx, dword ptr [esp + 8]; mov dword ptr [eax], ecx; mov dword ptr [eax + 4], edx; ret 8
+00126F90 Wrap_operator_delete_array_00126F90 func  # mechanical: calls operator_delete_array: push esi; mov esi, ecx; mov eax, dword ptr [esi + 0xc]; test eax, eax; je loc_00126FA6; add eax, -4; push eax; call oper
+001382A0 Expr_SetMCToArg0_SetM8ToArg1_001382A0 func  # mechanical: body: mov eax, dword ptr [esp + 4]; mov edx, dword ptr [esp + 8]; mov dword ptr [ecx + 0xc], eax; mov dword ptr [ecx + 8], edx; ret 8
+001382C0 Expr_SetMCTo0_SetM8ToNeg1_001382C0 func  # mechanical: body: mov dword ptr [ecx + 0xc], 0; mov dword ptr [ecx + 8], 0xffffffff; ret 4
+00138940 InitFields_00138940 func  # mechanical: writes fields: mov eax, ecx; xor ecx, ecx; mov edx, 0x3f800000; mov dword ptr [eax], ecx; mov dword ptr [eax + 4], 0x447a0000; mov dwor
+00138990 VirtualForward_00138990 func  # mechanical: calls through a vtable/function pointer: mov eax, dword ptr [ecx + 0x18]; test eax, eax; je loc_0013899E; mov ecx, eax; mov eax, dword ptr [ecx]; jmp dword ptr [
+0013CD50 InitFields_0013CD50 func  # mechanical: writes fields: mov eax, ecx; xor ecx, ecx; mov dword ptr [eax], ecx; mov dword ptr [eax + 4], 0x10000; mov dword ptr [eax + 8], ecx; mo
+0013CD90 VirtualForward_0013CD90 func  # mechanical: calls through a vtable/function pointer: mov eax, dword ptr [ecx + 0x10]; test eax, eax; je loc_0013CD9E; mov ecx, eax; mov eax, dword ptr [ecx]; jmp dword ptr [
+0013CDB0 VirtualForward_0013CDB0 func  # mechanical: calls through a vtable/function pointer: mov eax, dword ptr [ecx + 0x10]; test eax, eax; je loc_0013CDBE; mov ecx, eax; mov eax, dword ptr [ecx]; jmp dword ptr [
+00142870 Wrap_Crayon__cBGTimeCatcher__dtor_00142870 func  # mechanical: calls Crayon__cBGTimeCatcher__dtor: push esi; mov esi, ecx; call Crayon__cBGTimeCatcher__dtor; test byte ptr [esp + 8], 1; je loc_00142888; push esi; call o
+00142F00 InitFields_00142F00 func  # mechanical: writes fields: mov eax, ecx; xor ecx, ecx; mov dword ptr [eax + 0xc], ecx; mov dword ptr [eax + 0x10], ecx; mov dword ptr [eax + 0x14],
+001513D0 Expr_SetM10ToArg0_SetM14ToArg1_001513D0 func  # mechanical: body: mov eax, dword ptr [esp + 4]; mov edx, dword ptr [esp + 8]; mov dword ptr [ecx + 0x10], eax; mov dword ptr [ecx + 0x14], edx; ret 8
+00153850 Expr_SetArg0ToArg0_00153850 func  # mechanical: body: movzx eax, byte ptr [esp + 4]; mov dword ptr [esp + 4], eax; fild dword ptr [esp + 4]; fmul dword ptr [ecx + 8]; ret 4
+00153920 SetFields_00153920 func  # mechanical: writes fields: mov eax, dword ptr [esp + 4]; mov edx, dword ptr [esp + 8]; push esi; mov esi, dword ptr [eax]; mov dword ptr [ecx + edx
+00153E00 InitFields_00153E00 func  # mechanical: writes fields: mov eax, ecx; mov ecx, dword ptr [g_vZero]; mov dword ptr [eax], ecx; mov edx, dword ptr [dat_00330E28]; mov dword ptr [
+00153EA0 Expr_SetMCToAtArg0_SetM10ToAtArg0_4_SetM14ToAtArg0_8_00153EA0 func  # mechanical: body: mov eax, dword ptr [esp + 4]; mov edx, dword ptr [eax]; mov dword ptr [ecx + 0xc], edx; mov edx, dword ptr [eax + 4]; mov dword ptr [ecx + 0
+00154050 SetFields_00154050 func  # mechanical: writes fields: mov eax, dword ptr [esp + 4]; mov edx, dword ptr [esp + 0xc]; push esi; mov esi, dword ptr [esp + 0x14]; push edi; mov e
+001542A0 InitFields_001542A0 func  # mechanical: writes fields: mov eax, ecx; xor ecx, ecx; mov dword ptr [eax], ecx; mov dword ptr [eax + 4], ecx; mov dword ptr [eax + 8], ecx; mov ed
+00155FF0 InitFields_00155FF0 func  # mechanical: writes fields: mov eax, ecx; xor ecx, ecx; mov dword ptr [eax], ecx; mov dword ptr [eax + 4], ecx; mov dword ptr [eax + 8], ecx; mov ec
+00170380 Expr_SetM0ToArg0_SetM4ToArg1_SetM8ToArg2_SetMCTo0_ReturnThis_00170380 func  # mechanical: body: mov edx, dword ptr [esp + 8]; mov eax, ecx; mov ecx, dword ptr [esp + 4]; mov dword ptr [eax], ecx; mov ecx, dword ptr [esp + 0xc]; mov dwor
+001704C0 GetExpr_001704C0 func  # mechanical: computes a value from its fields/args: mov eax, dword ptr [ecx + 8]; test ah, 1; mov eax, dword ptr [esp + 4]; je loc_001704D1; cmp eax, 2; je loc_001704DB; lo
+001835F0 Expr_SetM1A0ToAtArg0_SetM1A4ToAtArg0_4_SetM1A8ToAtArg0_8_001835F0 func  # mechanical: body: mov eax, dword ptr [esp + 4]; mov edx, dword ptr [eax]; mov dword ptr [ecx + 0x1a0], edx; mov edx, dword ptr [eax + 4]; mov dword ptr [ecx +
+00184310 GetExpr_00184310 func  # mechanical: computes a value from its fields/args: mov eax, dword ptr [ecx + 0x24]; test eax, eax; jne loc_0018431D; mov eax, 1; ret; loc_0018431D:; mov dl, byte ptr [eax]
+00184370 Wrap_cString__Free_00184370 func  # mechanical: calls cString__Free: push esi; mov esi, ecx; lea ecx, [esi + 0x10]; call cString__Free; test byte ptr [esp + 8], 1; je loc_0018438B; push esi
+001868E0 VirtualForward_001868E0 func  # mechanical: calls through a vtable/function pointer: mov ecx, dword ptr [esp + 4]; mov eax, dword ptr [ecx]; call dword ptr [eax + 0xc]; ret 4
+001980C0 Expr_SetME0ToArg0_SetME4ToArg1_001980C0 func  # mechanical: body: mov eax, dword ptr [esp + 4]; mov edx, dword ptr [esp + 8]; mov dword ptr [ecx + 0xe0], eax; mov dword ptr [ecx + 0xe4], edx; ret 8
+00198100 Expr_SetM4CToAtArg0_SetM50ToAtArg1_00198100 func  # mechanical: body: mov eax, dword ptr [esp + 4]; mov edx, dword ptr [eax]; mov eax, dword ptr [esp + 8]; mov dword ptr [ecx + 0x4c], edx; mov edx, dword ptr [e
+0019B700 GetExpr_0019B700 func  # mechanical: computes a value from its fields/args: mov eax, dword ptr [ecx + 0x10]; push esi; mov esi, dword ptr [ecx + eax*4 + 0x14]; xor edx, edx; test esi, esi; setne d
+0019C870 Wrap_cString__ctor_copy_0019C870 func  # mechanical: calls cString__ctor_copy: mov edx, dword ptr [esp + 0xc]; mov eax, dword ptr [esp + 4]; push esi; mov esi, ecx; mov ecx, dword ptr [esp + 0xc]; mo
+001A0210 GetFloatExpr_001A0210 func  # mechanical: computes a float from its fields/args: fld dword ptr [dat_002D4D70]; mov eax, dword ptr [esp + 4]; fsub dword ptr [eax]; mov ecx, dword ptr [esp + 8]; fmul dwo
+001A14C0 GetExpr_001A14C0 func  # mechanical: computes a value from its fields/args: mov eax, dword ptr [esp + 4]; cmp eax, dword ptr [ecx + 0xfc]; je loc_001A14DC; cmp eax, dword ptr [ecx + 0xf8]; je loc_
+001A3A80 GetExpr_001A3A80 func  # mechanical: computes a value from its fields/args: mov eax, dword ptr [ecx + 4]; add ecx, 8; cmp eax, ecx; je loc_001A3A96; lea ebx, [ebx]; loc_001A3A90:; mov eax, dword p
+001A5910 Wrap_sigslot__signal2__emit_001A5910 func  # mechanical: calls sigslot__signal2__emit: add ecx, 0x3c; jmp sigslot__signal2__emit
+001A7850 Wrap_Plancake__cDisplayObject__GetScreenRect_001A7850 func  # mechanical: calls Plancake__cDisplayObject__GetScreenRect: push esi; mov esi, dword ptr [esp + 8]; push esi; call Plancake__cDisplayObject__GetScreenRect; mov eax, esi; pop esi; r
+001A7C00 Expr_SetM8To1_SetM0ToAtArg0_SetM4ToAtArg1_001A7C00 func  # mechanical: body: mov eax, dword ptr [esp + 4]; mov dword ptr [ecx + 8], 1; mov edx, dword ptr [eax]; mov eax, dword ptr [esp + 8]; mov dword ptr [ecx], edx; 
+001A8B70 Expr_SetM0To0_SetM4To0_SetM8ToArg0_ReturnThis_001A8B70 func  # mechanical: body: mov eax, ecx; mov ecx, dword ptr [esp + 4]; mov dword ptr [eax], 0; mov dword ptr [eax + 4], 0; mov dword ptr [eax + 8], ecx; ret 4
+001AB9C0 Wrap_operator_new_array_001AB9C0 func  # mechanical: calls operator_new_array: push esi; mov esi, ecx; xor eax, eax; push 0x400; mov dword ptr [esi + 8], eax; mov dword ptr [esi], 0x80; mov dword ptr
+001AB9F0 Wrap_Plancake_DeleteAllListItems_001AB9F0 func  # mechanical: calls Plancake_DeleteAllListItems: push esi; mov esi, ecx; lea eax, [esi + 4]; xor ecx, ecx; mov dword ptr [esi], eax; mov dword ptr [eax], ecx; mov dword 
+001ABAB0 Wrap_cList__Remove_001ABAB0 func  # mechanical: calls cList__Remove: mov eax, dword ptr [esp + 4]; mov eax, dword ptr [eax + 8]; test eax, eax; je loc_001ABACC; add eax, -4; je loc_001ABACC
+001B04F0 Expr_SetM0ToArg0_SetM8ToArg0_SetM4To3F000000_001B04F0 func  # mechanical: body: mov eax, dword ptr [esp + 4]; mov edx, eax; mov dword ptr [ecx], eax; mov dword ptr [ecx + 8], edx; mov dword ptr [ecx + 4], 0x3f000000; ret
+001B6210 Expr_SetAtArg0ToM0TimesArg1PlusM8_001B6210 func  # mechanical: body: mov edx, dword ptr [ecx]; imul edx, dword ptr [esp + 8]; add edx, dword ptr [ecx + 8]; mov eax, dword ptr [esp + 4]; mov dword ptr [eax], ed
+001B9C20 SetFields_001B9C20 func  # mechanical: writes fields: mov edx, dword ptr [esp + 8]; mov eax, ecx; mov ecx, dword ptr [esp + 4]; mov dword ptr [eax], ecx; xor ecx, ecx; mov dw
+001BA4B0 Expr_GetAtM8PlusMCPlusArg0Times4Plus34_001BA4B0 func  # mechanical: body: mov eax, dword ptr [ecx + 0xc]; mov edx, dword ptr [esp + 4]; mov ecx, dword ptr [ecx + 8]; add eax, edx; mov eax, dword ptr [ecx + eax*4]; 
+001BF410 SetFields_001BF410 func  # mechanical: writes fields: mov eax, dword ptr [ecx + 8]; mov edx, dword ptr [eax + 4]; mov ecx, dword ptr [esp + 4]; mov eax, dword ptr [esp + 8]; 
+001C2DE0 Expr_SetM40ToArg0_SetM44ToArg1_001C2DE0 func  # mechanical: body: mov eax, dword ptr [esp + 4]; mov edx, dword ptr [esp + 8]; mov dword ptr [ecx + 0x40], eax; mov dword ptr [ecx + 0x44], edx; ret 8
+001C6590 GetExpr_001C6590 func  # mechanical: computes a value from its fields/args: mov eax, dword ptr [ecx + 0xc]; test eax, eax; je loc_001C659B; add eax, 0xc; ret; loc_001C659B:; mov eax, dword ptr [ec
+001C65B0 GetExpr_001C65B0 func  # mechanical: computes a value from its fields/args: mov eax, dword ptr [ecx + 0xc]; test eax, eax; je loc_001C65BB; add eax, 0x30; ret; loc_001C65BB:; mov eax, dword ptr [e
+001C6610 GetElementPtr94_Shift4_001C6610 func  # mechanical: returns (this+0x94) + (arg<<4)
+001C66B0 Expr_SetM10To0_SetM14ToNeg1_ReturnThis_001C66B0 func  # mechanical: body: mov eax, ecx; mov dword ptr [eax + 0x10], 0; mov dword ptr [eax + 0x14], 0xffffffff; ret
+001C8680 Expr_SetM0ToAtArg0_SetM4To0_ReturnThis_001C8680 func  # mechanical: body: mov eax, ecx; mov ecx, dword ptr [esp + 4]; mov edx, dword ptr [ecx]; mov dword ptr [eax], edx; mov dword ptr [eax + 4], 0; ret 4
+001C86A0 Expr_SetM0ToAtArg0_SetM4To0_ReturnThis_001C86A0 func  # mechanical: body: mov eax, ecx; mov ecx, dword ptr [esp + 4]; mov edx, dword ptr [ecx]; mov dword ptr [eax], edx; mov dword ptr [eax + 4], 0; ret 4
+001CF200 SetFields_001CF200 func  # mechanical: writes fields: mov eax, dword ptr [esp + 8]; mov dword ptr [eax + 0x20], 1; mov edx, dword ptr [ecx + 0x20]; test edx, edx; mov eax, dw
+001CF240 SetFields_001CF240 func  # mechanical: writes fields: mov eax, dword ptr [esp + 8]; mov dword ptr [eax + 0x20], 1; mov edx, dword ptr [ecx + 0x20]; test edx, edx; mov eax, dw
+001CF280 SetFields_001CF280 func  # mechanical: writes fields: mov eax, dword ptr [esp + 8]; mov dword ptr [eax + 0x20], 1; mov edx, dword ptr [ecx + 0x20]; test edx, edx; mov eax, dw
+001CF330 Expr_SetM110ToAtArg1_110_001CF330 func  # mechanical: body: mov eax, dword ptr [esp + 8]; mov edx, dword ptr [eax + 0x110]; mov eax, dword ptr [esp + 4]; mov dword ptr [ecx + 0x110], edx; ret 8
+001D2C30 Expr_SetAtArg0To1_001D2C30 func  # mechanical: body: mov eax, dword ptr [esp + 4]; mov dword ptr [eax], 1; mov eax, dat_00331914; ret 4
+001D8A30 Expr_SetM0To0_SetM4To0_SetM8ToArg0_ReturnThis_001D8A30 func  # mechanical: body: mov eax, ecx; mov ecx, dword ptr [esp + 4]; mov dword ptr [eax], 0; mov dword ptr [eax + 4], 0; mov dword ptr [eax + 8], ecx; ret 4
+001DED10 Expr_SetMCToAtArg0_SetM10ToAtArg0_4_SetM14ToAtArg0_8_001DED10 func  # mechanical: body: mov eax, dword ptr [esp + 4]; mov edx, dword ptr [eax]; mov dword ptr [ecx + 0xc], edx; mov edx, dword ptr [eax + 4]; mov dword ptr [ecx + 0
+001E0510 Wrap_operator_delete_001E0510 func  # mechanical: calls operator_delete: push esi; mov esi, ecx; mov eax, dword ptr [esi + 8]; test eax, eax; je loc_001E0523; push eax; call operator_delete; ad
+001E0A20 Expr_SetM4To3F000000_SetM10To0_SetMCTo0_SetM14To0_SetM18To0_ReturnThis_001E0A20 func  # mechanical: body: mov eax, ecx; xor ecx, ecx; mov dword ptr [eax + 4], 0x3f000000; mov dword ptr [eax + 0x10], ecx; mov dword ptr [eax + 0xc], ecx; mov dword 
+001E10F0 GetExpr_001E10F0 func  # mechanical: computes a value from its fields/args: mov ecx, dword ptr [esp + 4]; mov edx, dword ptr [dat_00331960]; xor eax, eax; cmp edx, ecx; je loc_001E1113; loc_001E11
+001E62B0 TestExpr_001E62B0 func  # mechanical: computes a boolean from its fields/args: mov eax, dword ptr [ecx + 4]; mov edx, dword ptr [esp + 4]; push esi; mov esi, dword ptr [edx + 4]; xor ecx, ecx; cmp ea
+001E64D0 Expr_SetAtArg0To0_SetAtArg0_4To0_001E64D0 func  # mechanical: body: mov eax, dword ptr [esp + 4]; mov dword ptr [eax], 0; mov dword ptr [eax + 4], 0; ret 4
+001E6830 Expr_SetFloatAtArg0_4ToFloatM4_SetAtArg0ToM0_SetFloatAtArg0_8ToFloatM8_001E6830 func  # mechanical: body: fld dword ptr [ecx + 8]; mov eax, dword ptr [esp + 4]; fld dword ptr [ecx + 4]; mov ecx, dword ptr [ecx]; fstp dword ptr [eax + 4]; mov dwor
+001E6860 Expr_SetAtM0PlusArg0Times4_8ToNeg1_001E6860 func  # mechanical: body: mov eax, dword ptr [ecx]; mov ecx, dword ptr [esp + 4]; mov dword ptr [eax + ecx*4 + 8], 0xffffffff; ret 4
+001E9230 Wrap_DataCountPair_Free_001E9230 func  # mechanical: calls DataCountPair_Free: push esi; mov esi, ecx; lea ecx, [esi + 0x10]; call DataCountPair_Free; mov eax, dword ptr [esi + 8]; test eax, eax; je 
+001EBD90 Expr_SetFloatAtArg0_4ToFloatM10_SetAtArg0ToMC_SetFloatAtArg0_8ToFloatM14_001EBD90 func  # mechanical: body: fld dword ptr [ecx + 0x14]; mov eax, dword ptr [esp + 4]; fld dword ptr [ecx + 0x10]; mov ecx, dword ptr [ecx + 0xc]; fstp dword ptr [eax + 
+001EBDC0 SetFields_001EBDC0 func  # mechanical: writes fields: mov eax, dword ptr [ecx]; mov edx, dword ptr [eax + 0xc]; or ecx, 0xffffffff; cmp edx, ecx; jne loc_001EBDD9; cmp dword 
+001ECF80 GetExpr_001ECF80 func  # mechanical: computes a value from its fields/args: mov eax, dword ptr [ecx]; test eax, eax; je loc_001ECF8E; cmp eax, 1; je loc_001ECF8E; xor eax, eax; ret; loc_001ECF8E:;
+001ED010 SetFields_001ED010 func  # mechanical: writes fields: mov eax, dword ptr [ecx]; test eax, eax; je loc_001ED020; mov edx, dword ptr [ecx + 4]; test edx, edx; je loc_001ED020; 
+001F0230 Wrap_Net__cAddr__ctor_001F0230 func  # mechanical: calls Net__cAddr__ctor: push esi; mov esi, ecx; mov dword ptr [esi], 0; call Net__cAddr__ctor; mov eax, esi; pop esi; ret
+001F0490 Expr_SetWordAtArg0ToByteM0XorArg1And3XorWordM0_001F0490 func  # mechanical: body: mov al, byte ptr [esp + 8]; xor edx, edx; mov dl, byte ptr [ecx]; xor dl, al; mov eax, dword ptr [esp + 4]; and edx, 3; xor dx, word ptr [ec
+001F04D0 Expr_SetM0ToAtArg1_SetAtArg0ToAtArg1_001F04D0 func  # mechanical: body: mov eax, dword ptr [esp + 8]; mov edx, dword ptr [eax]; mov eax, dword ptr [esp + 4]; mov dword ptr [ecx], edx; mov dword ptr [eax], edx; re
+001F6FA0 GetExpr_001F6FA0 func  # mechanical: computes a value from its fields/args: mov eax, dword ptr [esp + 4]; cmp eax, dword ptr [ecx + 4]; jb loc_001F6FAE; xor eax, eax; ret 8; loc_001F6FAE:; imul ea
+001F6FC0 Wrap_RenderState_Set_001F6FC0 func  # mechanical: calls RenderState_Set: mov eax, dword ptr [esp + 4]; push eax; push 0x9d; call RenderState_Set; ret 4
+001F8340 Expr_SetM4ToArg0_SetM2CToNeg1_SetByteM28To0_001F8340 func  # mechanical: body: mov eax, dword ptr [esp + 4]; mov dword ptr [ecx + 4], eax; mov dword ptr [ecx + 0x2c], 0xffffffff; mov byte ptr [ecx + 0x28], 0; ret 4
+001FAF20 Wrap_operator_delete_array_001FAF20 func  # mechanical: calls operator_delete_array: push esi; mov esi, ecx; mov eax, dword ptr [esi + 0x18]; push eax; call operator_delete_array; mov al, byte ptr [esp + 0
+001FCD90 Wrap_operator_delete_001FCD90 func  # mechanical: calls operator_delete: test byte ptr [esp + 4], 1; push esi; mov esi, ecx; mov dword ptr [esi], 0; je loc_001FCDA9; push esi; call operator_del
+00200120 Wrap_WSACleanup_00200120 func  # mechanical: calls WSACleanup: push esi; mov esi, ecx; call WSACleanup; test byte ptr [esp + 8], 1; je loc_00200138; push esi; call operator_delete; ad
+00216A21 Wrap_eax_00216A21 func  # mechanical: calls eax: pop eax; pop ecx; xchg dword ptr [esp], eax; jmp eax
+00216A28 Wrap_eax_00216A28 func  # mechanical: calls eax: pop eax; pop ecx; xchg dword ptr [esp], eax; jmp eax
+00217138 TailFragment_00217138 func  # mechanical: jumps into other code: mov edx, dat_0032C57A; loc_0021713D:; jmp loc_00219B9E
+002179A5 GetExpr_002179A5 func  # mechanical: computes a value from its fields/args: fstp st(0); fld1; ret
+00217A51 SehFunclet_00217A51 func  # mechanical: SEH filter/handler block (uses the parent frame's ebp): mov byte ptr [ebp - 0x90], 1; loc_00217A58:; or cl, cl; ret; loc_00217A5B:; or cl, cl; je loc_00217A61; fchs; loc_00217A
+00217EBD SehFunclet_00217EBD func  # mechanical: SEH filter/handler block (uses the parent frame's ebp): fstp st(0); fld xword ptr [dat_0032C21C]; mov byte ptr [ebp - 0x90], 3; ret
+00219C23 SehFunclet_00219C23 func  # mechanical: SEH filter/handler block (uses the parent frame's ebp): and byte ptr [ebp - 0x2c8], 0xfe
+00230F80 GetExpr_00230F80 func  # mechanical: computes a value from its fields/args: mov eax, dword ptr [esp + 4]; mov eax, dword ptr [eax]; cmp eax, 3; jne loc_00230F8D; xor eax, eax; loc_00230F8D:; inc e
+00236010 GetExpr_00236010 func  # mechanical: computes a value from its fields/args: mov ecx, dword ptr [dat_0024E9AC]; test ecx, ecx; jne loc_0023601F; mov ecx, 1; loc_0023601F:; test cl, 1; je loc_002360
+0023B270 Expr_SetAtArg0_140To0_0023B270 func  # mechanical: body: mov eax, dword ptr [esp + 4]; mov dword ptr [eax + 0x140], 0; ret 4
+0023D3C0 Expr_SetAtArg0_140ToMB4_0023D3C0 func  # mechanical: body: mov eax, dword ptr [ecx + 0xb4]; mov ecx, dword ptr [esp + 4]; mov dword ptr [ecx + 0x140], eax; ret 4
+002401E0 SetFields_002401E0 func  # mechanical: writes fields: mov eax, dword ptr [esp + 8]; test eax, eax; je loc_002401F5; mov eax, dword ptr [esp + 4]; mov dword ptr [eax], 0xfffff
+00240200 TailFragment_00240200 func  # mechanical: jumps into other code: mov edx, dword ptr [esp + 0x10]; mov ecx, dword ptr [esp + 8]; push esi; mov esi, dword ptr [esp + 8]; push edi; xor eax
+00256DAC Expr_GetByteM6OrByteM4OrByteM2_00256DAC func  # mechanical: body: xor eax, eax; mov al, byte ptr [ecx + 6]; xor edx, edx; mov dl, byte ptr [ecx + 4]; movzx ecx, byte ptr [ecx + 2]; or eax, edx; or eax, ecx;
+00256DBF SetFields_00256DBF func  # mechanical: writes fields: xor edx, edx; cmp byte ptr [ecx], dl; je loc_00256DC9; movzx edx, byte ptr [ecx + 2]; loc_00256DC9:; xor eax, eax; mov a
+00256DD1 SetFields_00256DD1 func  # mechanical: writes fields: xor edx, edx; cmp byte ptr [ecx], dl; jne loc_00256DDB; movzx edx, byte ptr [ecx + 2]; loc_00256DDB:; xor eax, eax; mov 
+00257EEC TailFragment_00257EEC func  # mechanical: jumps into other code: mov eax, dword ptr [esp + 8]; mov edx, dword ptr [eax]; test edx, 0xf0000; push esi; mov ecx, 0xf00000; mov eax, dat_001
+0025D223 Wrap_XGAsm_DisassembleToString_0025D223 func  # mechanical: calls XGAsm_DisassembleToString: push ebp; mov ebp, esp; push dword ptr [ebp + 0x10]; lea ecx, [ebp + 0x10]; push dword ptr [ebp + 0xc]; push dword ptr [
+00276791 Expr_SetAtAtArg0_4_208To0_00276791 func  # mechanical: body: mov eax, dword ptr [esp + 4]; mov eax, dword ptr [eax + 4]; and dword ptr [eax + 0x208], 0; ret 4
+00285DBD SetFields_00285DBD func  # mechanical: writes fields: cmp dword ptr [esp + 4], 0; mov eax, dword ptr [ecx + 0x14]; je loc_00285DCC; or eax, 0x400000; loc_00285DCC:; ret 4
+002ABA6A SetFields_002ABA6A func  # mechanical: writes fields: push ebp; mov ebp, esp; push ecx; movsx eax, word ptr [eax + ecx*2]; mov ecx, dword ptr [ebp + 8]; mov dword ptr [ebp - 
+002BF4F2 Expr_SetM0ToByteSwapArg0Shl8OrArg1_ReturnThis_002BF4F2 func  # mechanical: body: movzx edx, byte ptr [esp + 8]; mov eax, ecx; movzx ecx, word ptr [esp + 4]; shl ecx, 8; or ecx, edx; bswap ecx; mov dword ptr [eax], ecx; re
+002BF632 SetFields_002BF632 func  # mechanical: writes fields: push ecx; add ecx, 8; mov dword ptr [esp], ecx; mov eax, 1; mov ecx, dword ptr [esp]; xadd dword ptr [ecx], eax; inc eax
+002BF653 Expr_GetWordMCAndArg0Ne0_002BF653 func  # mechanical: body: xor eax, eax; mov ax, word ptr [ecx + 0xc]; and eax, dword ptr [esp + 4]; neg ax; sbb eax, eax; neg eax; ret 4
+002BF6C3 Expr_GetWordM0AndArg0Ne0_002BF6C3 func  # mechanical: body: xor eax, eax; mov ax, word ptr [ecx]; and eax, dword ptr [esp + 4]; neg ax; sbb eax, eax; neg eax; ret 4
+002BFD75 Wrap_XNet_IsValidUnicastAddr_002BFD75 func  # mechanical: calls XNet_IsValidUnicastAddr: push esi; mov esi, ecx; lea ecx, [esp + 8]; call XNet_IsValidUnicastAddr; test eax, eax; je loc_002BFD9F; mov eax, dword
+002CFCAD TailFragment_002CFCAD func  # mechanical: jumps into other code: push ebp; mov ebp, esp; push ecx; mov al, byte ptr [ecx + 7]; cmp al, 0xff; je loc_002CFCC8; mov ecx, dword ptr [ecx + 0
+0003B950 ikMainLeg__NullsubArgs4_0003B950 func  # mechanical: empty, pops 0x4 bytes of arguments (class from RTTI)
+00046E80 ikMain__NullsubArgs4_00046E80 func  # mechanical: empty, pops 0x4 bytes of arguments (class from RTTI)
+002260A0 lzhufLoader__Expr_Get0_002260A0 func  # mechanical: body: xor al, al; ret (class from RTTI)
+00226040 lzssLoader__Expr_Get0_00226040 func  # mechanical: body: xor al, al; ret (class from RTTI)
+001518B0 rtti__cFastPool_VcBodyCollInfo_Dyne1__Deprecated__NullsubArgs4_001518B0 func  # mechanical: empty, pops 0x4 bytes of arguments (class from RTTI)
+001519C0 rtti__cFastPool_VcWheelCollInfo_Dyne1__Deprecated__NullsubArgs4_001519C0 func  # mechanical: empty, pops 0x4 bytes of arguments (class from RTTI)
+00118990 rtti__cTPeerAllocator_VcNetPeer__0BA__Net__SetMember8To0_00118990 func  # mechanical: this+0x8 = 0x0 (class from RTTI)
+001189A0 rtti__cTPeerAllocator_VcNetPeer__0BA__Net__Expr_SetM8ToM8Plus1_001189A0 func  # mechanical: body: inc dword ptr [ecx + 8]; ret (class from RTTI)
+001189B0 rtti__cTPeerAllocator_VcNetPeer__0BA__Net__VirtualForward_001189B0 func  # mechanical: calls through a vtable/function pointer: mov edx, dword ptr [ecx + 8]; mov eax, dword ptr [ecx]; push edx; call dword ptr [eax + 4]; ret (class from RTTI)
+0020C8EB UnreachedCode_0020C8EB func  # mechanical: 3 bytes of code that no decoded path reaches (no call, jump or table points here)
+0020CAAE UnreachedCode_0020CAAE func  # mechanical: 3 bytes of code that no decoded path reaches (no call, jump or table points here)
+002147D3 UnreachedCode_002147D3 func  # mechanical: 33 bytes of code that no decoded path reaches (no call, jump or table points here)
+0021558C CodeSecData_0021558C  # mechanical: 20 bytes of data inside .text that no decoded code refers to
+00216003 CodeSecData_00216003  # mechanical: 45 bytes of data inside .text that no decoded code refers to
+00216190 CodeSecTable_00216190  # mechanical: table of 3 pointers into .text (jump/pointer table no decoded code refers to)
+0021619C UnreachedCode_0021619C func  # mechanical: 75 bytes of code that no decoded path reaches (no call, jump or table points here)
+00216219 CodeSecData_00216219  # mechanical: 31 bytes of data inside .text that no decoded code refers to
+002177B6 UnreachedCode_002177B6 func  # mechanical: 20 bytes of code that no decoded path reaches (no call, jump or table points here)
+0021798B UnreachedCode_0021798B func  # mechanical: 5 bytes of code that no decoded path reaches (no call, jump or table points here)
+0021799C UnreachedCode_0021799C func  # mechanical: 2 bytes of code that no decoded path reaches (no call, jump or table points here)
+00217DEA UnreachedCode_00217DEA func  # mechanical: 5 bytes of code that no decoded path reaches (no call, jump or table points here)
+00217E06 UnreachedCode_00217E06 func  # mechanical: 26 bytes of code that no decoded path reaches (no call, jump or table points here)
+00217E39 UnreachedCode_00217E39 func  # mechanical: 2 bytes of code that no decoded path reaches (no call, jump or table points here)
+00217E7E UnreachedCode_00217E7E func  # mechanical: 2 bytes of code that no decoded path reaches (no call, jump or table points here)
+00217E85 UnreachedCode_00217E85 func  # mechanical: 2 bytes of code that no decoded path reaches (no call, jump or table points here)
+00217EBB UnreachedCode_00217EBB func  # mechanical: 2 bytes of code that no decoded path reaches (no call, jump or table points here)
+00217F51 UnreachedCode_00217F51 func  # mechanical: 50 bytes of code that no decoded path reaches (no call, jump or table points here)
+00219E7D UnreachedCode_00219E7D func  # mechanical: 5 bytes of code that no decoded path reaches (no call, jump or table points here)
+00219FD4 UnreachedCode_00219FD4 func  # mechanical: 3 bytes of code that no decoded path reaches (no call, jump or table points here)
+0021A2BD UnreachedCode_0021A2BD func  # mechanical: 3 bytes of code that no decoded path reaches (no call, jump or table points here)
+0021A37F UnreachedCode_0021A37F func  # mechanical: 3 bytes of code that no decoded path reaches (no call, jump or table points here)
+0021C4C9 UnreachedCode_0021C4C9 func  # mechanical: 71 bytes of code that no decoded path reaches (no call, jump or table points here)
+0021DC36 UnreachedCode_0021DC36 func  # mechanical: 3 bytes of code that no decoded path reaches (no call, jump or table points here)
+0021E097 UnreachedCode_0021E097 func  # mechanical: 3 bytes of code that no decoded path reaches (no call, jump or table points here)
+0021E198 UnreachedCode_0021E198 func  # mechanical: 3 bytes of code that no decoded path reaches (no call, jump or table points here)
+0021ECFE UnreachedCode_0021ECFE func  # mechanical: 3 bytes of code that no decoded path reaches (no call, jump or table points here)
+0021EE1A UnreachedCode_0021EE1A func  # mechanical: 3 bytes of code that no decoded path reaches (no call, jump or table points here)
+00227A61 UnreachedCode_00227A61 func  # mechanical: 3 bytes of code that no decoded path reaches (no call, jump or table points here)
+00227B64 UnreachedCode_00227B64 func  # mechanical: 3 bytes of code that no decoded path reaches (no call, jump or table points here)
+0022D461 CodeSecData_0022D461  # mechanical: 3 bytes of data inside .text that no decoded code refers to
+0022D4A8 UnreachedCode_0022D4A8 func  # mechanical: 8 bytes of code that no decoded path reaches (no call, jump or table points here)
+00235050 UnreachedCode_00235050 func  # mechanical: 16 bytes of code that no decoded path reaches (no call, jump or table points here)
+0023DE37 UnreachedCode_0023DE37 func  # mechanical: 9 bytes of code that no decoded path reaches (no call, jump or table points here)
+00252479 UnreachedCode_00252479 func  # mechanical: 1 bytes of code that no decoded path reaches (no call, jump or table points here)
+00252959 UnreachedCode_00252959 func  # mechanical: 1 bytes of code that no decoded path reaches (no call, jump or table points here)
+002626E4 UnreachedCode_002626E4 func  # mechanical: 1 bytes of code that no decoded path reaches (no call, jump or table points here)
+002627EA UnreachedCode_002627EA func  # mechanical: 1 bytes of code that no decoded path reaches (no call, jump or table points here)
+002627FB UnreachedCode_002627FB func  # mechanical: 1 bytes of code that no decoded path reaches (no call, jump or table points here)
+00276C25 CodeSecData_00276C25  # mechanical: 715 bytes of data inside XGRPH that no decoded code refers to
+0027A92C UnreachedCode_0027A92C func  # mechanical: 16 bytes of code that no decoded path reaches (no call, jump or table points here)
+00284312 UnreachedCode_00284312 func  # mechanical: 5 bytes of code that no decoded path reaches (no call, jump or table points here)
+002887E8 UnreachedCode_002887E8 func  # mechanical: 66 bytes of code that no decoded path reaches (no call, jump or table points here)
+002A0F4C UnreachedCode_002A0F4C func  # mechanical: 76 bytes of code that no decoded path reaches (no call, jump or table points here)
+002AF0A6 CodeSecData_002AF0A6  # mechanical: 4058 bytes of data inside WMADEC that no decoded code refers to
+002BC1B3 UnreachedCode_002BC1B3 func  # mechanical: 78 bytes of code that no decoded path reaches (no call, jump or table points here)
+002BCD89 UnreachedCode_002BCD89 func  # mechanical: 61 bytes of code that no decoded path reaches (no call, jump or table points here)
+002BF739 UnreachedCode_002BF739 func  # mechanical: 5 bytes of code that no decoded path reaches (no call, jump or table points here)
+002C0963 UnreachedCode_002C0963 func  # mechanical: 5 bytes of code that no decoded path reaches (no call, jump or table points here)
+002C25BC UnreachedCode_002C25BC func  # mechanical: 1 bytes of code that no decoded path reaches (no call, jump or table points here)
+002C264C UnreachedCode_002C264C func  # mechanical: 10 bytes of code that no decoded path reaches (no call, jump or table points here)
+002C3218 UnreachedCode_002C3218 func  # mechanical: 10 bytes of code that no decoded path reaches (no call, jump or table points here)
+002C330F UnreachedCode_002C330F func  # mechanical: 5 bytes of code that no decoded path reaches (no call, jump or table points here)
+002C3FB6 UnreachedCode_002C3FB6 func  # mechanical: 5 bytes of code that no decoded path reaches (no call, jump or table points here)
+002C9617 UnreachedCode_002C9617 func  # mechanical: 54 bytes of code that no decoded path reaches (no call, jump or table points here)
+002CC03E UnreachedCode_002CC03E func  # mechanical: 15 bytes of code that no decoded path reaches (no call, jump or table points here)
+002CC943 CodeSecData_002CC943  # mechanical: 42 bytes of data inside XNET that no decoded code refers to
+002CD718 CodeSecTable_002CD718  # mechanical: table of 2 pointers into XPP (jump/pointer table no decoded code refers to)
+002D2914 CodeSecData_002D2914  # mechanical: 52 bytes of data inside XPP that no decoded code refers to
+002D3CE2 CodeSecData_002D3CE2  # mechanical: 2 zero bytes after the last function of the section (fill)
+002147E3 Wrap__abstract_sw_002147E3 func  # mechanical: calls _abstract_sw: push ecx; fnstsw word ptr [esp]; fnclex; push dword ptr [esp]; call _abstract_sw; pop ecx; pop ecx; ret
+002161BD VirtualForward_002161BD func  # mechanical: calls through a vtable/function pointer: lea ecx, [ecx]; mov al, byte ptr [esi + 3]; and edx, ecx; mov byte ptr [edi + 3], al; mov al, byte ptr [esi + 2]; shr ec
+0021C502 SehFunclet_0021C502 func  # mechanical: SEH filter/handler block (uses the parent frame's ebp): mov byte ptr [ebp - 0x90], 0xff; call CRT87_HypExp; or bl, bl
+0027A932 VirtualForward_0027A932 func  # mechanical: calls through a vtable/function pointer: push ebp; mov ebp, esp; pop ebp; jmp dword ptr [dat_002A08E4]
+002A0F4F Wrap_GetFileSize_002A0F4F func  # mechanical: calls GetFileSize: mov eax, dword ptr [esp + 4]; push esi; xor esi, esi; push esi; push dword ptr [eax + 0x60]; call GetFileSize; cmp eax, 
+002BCD8E TailFragment_002BCD8E func  # mechanical: jumps into other code: mov eax, dword ptr [esp + 4]; test eax, eax; je loc_002BCD9A; mov edx, dword ptr [eax]; jmp loc_002BCDA0; loc_002BCD9A:;
+002BCDB3 Expr_GetMinusBoolMAF0MinusThisPlusAF0Ne0AndMAF0_002BCDB3 func  # mechanical: body: add ecx, 0xaf0; mov edx, dword ptr [ecx]; mov eax, edx; sub eax, ecx; neg eax; sbb eax, eax; and eax, edx; ret
+002C961A Expr_SetM8ToArg0_002C961A func  # mechanical: body: mov eax, dword ptr [esp + 4]; mov dword ptr [ecx + 8], eax; ret 4
+002C9624 Expr_SetM8ToM8MinusArg0_002C9624 func  # mechanical: body: mov eax, dword ptr [esp + 4]; sub dword ptr [ecx + 8], eax; mov eax, dword ptr [ecx + 8]; ret 4
+002C9631 Expr_SetM1CToArg0_SetM20ToArg1_SetM24ToArg2_002C9631 func  # mechanical: body: mov eax, dword ptr [esp + 4]; mov dword ptr [ecx + 0x1c], eax; mov eax, dword ptr [esp + 8]; mov dword ptr [ecx + 0x20], eax; mov eax, dword
+002C9649 Expr_SetM24ToM24Plus1_002C9649 func  # mechanical: body: inc dword ptr [ecx + 0x24]; ret
+00243828 CodeSecData_00243828  # mechanical: 84-byte table of small flag bytes (09 09 11 91 ...) after a function; nothing refers to it
+002A0F95 UnreachedCode_002A0F95 func  # mechanical: 3 bytes of code that no decoded path reaches (no call, jump or table points here)
+002BC1B8 UnreachedCode_002BC1B8 func  # mechanical: 73 bytes of code that no decoded path reaches (no call, jump or table points here)
+002C2651 UnreachedCode_002C2651 func  # mechanical: 5 bytes of code that no decoded path reaches (no call, jump or table points here)
+002C321E UnreachedCode_002C321E func  # mechanical: 4 bytes of code that no decoded path reaches (no call, jump or table points here)
+002CC043 UnreachedCode_002CC043 func  # mechanical: 10 bytes of code that no decoded path reaches (no call, jump or table points here)
+002BC1BD GetMemberWordAE8_002BC1BD func  # mechanical: returns the word at this+0xAE8
+002BC1C5 Expr_SetWordMAE8ToWordMAE8Plus1_002BC1C5 func  # mechanical: body: lea eax, [ecx + 0xae8]; inc word ptr [eax]; movzx eax, word ptr [eax]; ret
+002BC1D2 Expr_SetWordMAE8ToWordMAE8Minus1_002BC1D2 func  # mechanical: body: lea eax, [ecx + 0xae8]; dec word ptr [eax]; movzx eax, word ptr [eax]; ret
+002BC1DF GetMemberWordAEA_002BC1DF func  # mechanical: returns the word at this+0xAEA
+002BC1E7 Expr_SetWordMAEAToWordMAEAPlus1_002BC1E7 func  # mechanical: body: lea eax, [ecx + 0xaea]; inc word ptr [eax]; movzx eax, word ptr [eax]; ret
+002BC1F4 Expr_SetWordMAEAToWordMAEAMinus1_002BC1F4 func  # mechanical: body: lea eax, [ecx + 0xaea]; dec word ptr [eax]; movzx eax, word ptr [eax]; ret
+0024387C CodeSecData_0024387C  # mechanical: 136 bytes of data inside D3D that no decoded code refers to
+002C3221 UnreachedCode_002C3221 func  # mechanical: 1 bytes of code that no decoded path reaches (no call, jump or table points here)
+002CC048 UnreachedCode_002CC048 func  # mechanical: 5 bytes of code that no decoded path reaches (no call, jump or table points here)
+00214308 UnreachedCode_00214308 func  # mechanical: 4 bytes of code that no decoded path reaches (no call, jump or table points here)
+002ADC28 WmaConstTable_002ADC28  # 0x20, 0, 1, 2, 3, 4, 5 (seven dwords), then the WMA decoder's HRESULT table: E_FAIL, E_OUTOFMEMORY, E_INVALIDARG, 0x80040000..0x80040004 (WMA-specific errors); unreferenced
