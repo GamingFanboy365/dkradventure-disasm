@@ -4622,3 +4622,36 @@
 000FC1B0 cSkyScattering__Update func  # called by cEnvironment::Update: samples the scattering for the sun, sky and ambient colours and saturates them
 001D1A60 cLandscape__SetShaderConstants func  # frustum and lighting constants for the terrain vertex shader
 00054DE0 cWorldMarkerRenderable__Draw func  # render callback of cWorldMarkerRenderable: textured quad facing the camera
+001C9590 Store__cArchive__CheckMagic func  # "Could not read Magic from Archive '%s'", "Bad Magic in Archive", "Incomplete archive '%s' - you must rebuild it"
+001FF590 NServer_ParseMessage func  # dispatches on the message type character; 'Unknown message type: %c - skipping this message'
+001FF310 NServer_ParseTweakMessage func  # quoted name, '%s%s' path, type name, then the per-type value reader
+001FD2A0 NServer_ParseTypeName func  # 'Unrecognised type %s'
+001FD120 NServer_ReadToken func  # skips whitespace, copies up to a limit; '!Truncated [%s]'
+002014F0 TweakSaver_WriteAssignment func  # writes '\t%s = %s;' and quotes values with spaces or quotes; no caller
+001308C0 Coffee_DebugPrintTree func  # recursive: prints '%s (0x%x)' for a node and its children
+001658C0 luaY_index func  # Lua 5.0 lparser.c: '[' expr ']'
+0017BE10 DynamicCreate_SerialiseObject func  # '_DYN_CREATE_' group: creates the object by class name on load, writes the class name on save
+0017B9B0 DynamicCreateManager__CreateByName func  # "Class '%s' not registered in DynamicCreateManager"
+000525A0 Effects_SpawnSmallProjectile func  # looks up the 'SmallProjectile' effect and starts it at a position
+001B6880 Crayon_CreateMissingTexture func  # static initialiser: the 'missing' placeholder texture
+0007AF90 LobbyScreen_AddPlayerRow func  # called by LobbyScreen_UpdatePlayerList
+001A2B70 Plancake_RenderThumbnail func  # draws a page into a new 'Thumbnail' render-target texture; no caller
+00188200 Plancake__cDOSprite__SetSprite func  # slot 0x28: looks the sprite name up in the atlas and stores it
+001AEFC0 Plancake__cDOStretchSprite__SetSprite func  # also finds the '%s_ANCHOR_%s' and '%s_ADD_%s' pieces
+00075DF0 cControlOptions__OnItemChanged func  # slot 0x27: 'ID_VIBRATION' swaps the ID_VIBRATION_ON / ID_VIBRATION_OFF objects
+00072F90 cAudioOptions__OnItemChanged func  # slot 0x27: 'ID_MUSIC_VOLUME' moves 'ID_MUSIC_SLIDER'
+00074070 cControlOptions__UpdateVibrationText func
+001872A0 Plancake__cDisplayObject__HandleAction func  # slot 0x18: passes a named action to the object's handler; returns handled
+00188D80 Plancake__cDOKeyboardTextEntry__HandleAction func  # 'enter' and 'back' keys of the on-screen keyboard
+001925F0 Plancake__cFenderProject__Serialise func  # 'mPath'
+00194EE0 Plancake__cDisplayObjectList__Serialise func  # 'Children' group, creating each child by class name
+001B2E90 Quark__cBehaviourMomentumBounce__BindFields func  # particle fields 'AngularVelocity' and 'FloorPlane'
+001B3650 Quark__cBehaviourStreak__BindFields func  # particle fields 'Position', 'Velocity' and 'ScreenPositionInxMax'
+000704D0 Decal__cDecalManager__LoadTextures func  # called by Load: one Crayon texture per 'Texture' entry
+00054260 MetallicaFX__cFX_Manager__SerialiseEffects func  # the 'Effect' groups; used by Load and SaveEffects
+00109020 cScriptTrigger__CallHandler func  # builds the {Trigger, Agent, Vehicle} table and calls the Lua handler; used by OnEnter and OnLeave
+001F4ED0 cMemProfiler__WriteReport func  # called by LoadGameWorld off-disc: XML report with a 'Warnings' group
+000E0400 cSoundManager__LoadObjectSounds func  # the 'Character' and 'Vehicle' sound sets
+00074520 cStateWeaponDealerScreen__RefreshSlots func  # fills the weapon slot texts ('EMPTY' for free slots)
+00074C20 cStateGarageScreen__RefreshSlots func  # fills the garage slot texts ('EMPTY' for free slots)
+00095F30 Oats__cSerialiseTweakVar__BuildPath func  # tweak path of the current group; indexed groups get a '%02d.' prefix
