@@ -7439,3 +7439,33 @@
 000E4850 cDistSortFXPool_Vehicle__AddSFX func  # slot 18, vehicle pool
 000E4E30 cDistSortFXPool_Vehicle__RemoveSFX func  # slot 19, vehicle pool
 000E4420 cSoundManager__FindSoundSetId func  # (name): case-insensitive search of the {id, name} table at +0x2EC; returns the id, -1 when absent
+000E5AF0 SoundVolumeBlock__ctor func  # ten floats set to 0.8; the master-volume blocks in cSoundDatabase__ctor
+000E59F0 SoundParamPair__ctor func  # two cSoundParams (+8, +0x34) with 0.5 / 6.0 / 0.25 / 1.0 defaults; cSoundDatabase__ctor (probable)
+000E6390 ProjectileSFX__ctor func  # loop sound handle -1, 0.1 fade, inactive; cObjectProjectile__ctor
+000E5900 ProjectileSFX__SetBlueprint func  # (sound blueprint): keeps it and points at its loop (+0x20) and impact (+0x4C) params; squared radius at +0x20
+000E5660 ProjectileSFX__Init func  # active (+0x1C) when the blueprint has a loop sound with a positive radius; cObjectProjectile__Init
+000E8590 ProjectileSFX__UpdateLoop func  # plays or moves the loop sample while the listener is inside its radius; cObjectProjectile__ExecuteMove
+000E8610 ProjectileSFX__PlayImpact func  # stops the loop, then plays the impact sound picked by surface (sound database +0x1C4 table) if in range
+000E7F60 cSoundObjectPool__StopById func  # (&id): stops the pooled sample whose id (+0x178) matches and resets the id to -1
+000E6620 WeaponSFX__ctor func  # two sound handles at -1 with 0.1 fades; cObjectWeapon__ctor
+000E8A90 WeaponSFX__PlayFire func  # (position): fire sound when in range of the listener; cObjectWeapon__Fire
+000E8B30 WeaponSFX__PlaySecondary func  # (position): second weapon sound (blueprint +0x54/+0x60), same range test; cObjectWeapon__Fire
+000E8510 DelayedSFX__Update func  # (dt): counts down two timers and plays the queued pooled samples when they run out
+000DD2F0 DelayedSFXArray4__Update func  # DelayedSFX__Update on four 0x40-byte entries (data reference only)
+000E8BB0 cVehicleSFX__UpdateSurfaceSound func  # (surface index): switches to the sound database's per-surface entry (+0x84 table) and plays it (probable)
+000EA530 SurfaceTypeSound__ctor func  # element constructor of SurfaceTypeSoundArray (0x2C bytes)
+000EAB20 VehicleSoundModel__ctor func  # element constructor of VehicleSoundModelArray (0x34 bytes)
+000E6800 CharacterSound__ctor func  # element constructor of CharacterSoundArray (0x17C bytes): name and a run of cSoundParams
+000EA470 WheelSurfacePatch__ctor func  # element constructor of WheelSurfacePatchArray (0xB0 bytes)
+000E69F0 EngineSoundPatch__ctor func  # element constructor of EngineSoundPatchArray (0xFC bytes)
+000EA920 TurboSoundPatch__ctor func  # element constructor of TurboSoundPatchArray (0x4C bytes)
+000EA720 TransmissionSoundPatch__ctor func  # element constructor of TransmissionSoundPatchArray (0x6C bytes)
+000EAB60 WeaponSounds__ctor func  # element constructor of WeaponSoundArray (0x78 bytes)
+000E7080 ProjectileSounds__ctor func  # element constructor of ProjectileSoundArray (0x58 bytes): name, loop params, unit volume/pitch
+000E6F70 ExplosionSoundPatch__ctor func  # element constructor of ExplosionSoundPatchArray (0x7C bytes): name, two cSoundParams, radius 5
+000E6780 BulletImpactSurface__ctor func  # element constructor of BulletImpactSurfaceArray (0x48 bytes): name and one cSoundParams
+000E0670 SharedSoundSet_Update func  # creates the shared sound set at 003300D8 on first use, then updates it; cStateGameWorld__Update
+000E09B0 VehicleSFXSet__Destroy func  # moves the set (+0) back under the shared set and deletes it; cSoundManager__dtor
+000E0250 ReverbEffects__Destroy func  # detaches the two reverb camera effects (+4, +8) via the shared set; cSoundManager__dtor
+000E0170 ReverbEffects__ctor func  # small and large reverb camera effects registered with the shared set; cSoundManager__ctor; keeps this at 003300CC
+000E02C0 SoundSetHolder__Load func  # (owner): stores it (+0x58) and loads the named sound set (+0x1C) into the shared set; cSoundManager__LoadObjectSounds
