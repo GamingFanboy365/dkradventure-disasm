@@ -1950,3 +1950,21 @@
 00218B9C _except1 func  # CRT: floating-point exception for a one-argument function
 00218C3C _except2 func  # CRT: floating-point exception for a two-argument function
 00218D8C _sptype func  # CRT: classifies a double (infinity, NaN, ...)
+0021DCEE _get_osfhandle func  # CRT: file descriptor -> OS handle, EBADF (9) if not open
+0021A0AE _write_lk func  # CRT: WriteFile, text-mode CR/LF translation through a 1 KB buffer
+0021A239 _write func  # CRT: locks the descriptor around _write_lk
+0021EAA3 _read_lk func  # CRT: ReadFile with text-mode translation
+0021EC7A _read func  # CRT: locks the descriptor around _read_lk
+0021DB20 _lseeki64_lk func  # CRT: 64-bit SetFilePointer
+0021DBA1 _lseeki64 func  # CRT: locking wrapper
+0021E0A2 _lseek_lk func  # CRT: 32-bit SetFilePointer
+0021E114 _lseek func  # CRT: locking wrapper
+0021ED25 _close_lk func  # CRT: CloseHandle (stdout/stderr sharing a handle closed once)
+0021EDA6 _close func  # CRT: locking wrapper
+0021DA92 _beginthread func  # CRT: unreferenced; allocates the per-thread data (0x88 bytes) and CreateThread
+0021D9C4 _endthread func  # CRT: closes the thread handle and ExitThread(0)
+0021A03B _mtinit func  # CRT: thread-notify routine and the main thread's per-thread data
+0021D32C _XcptFilter func  # CRT: per-thread exception-action table, falls back to UnhandledExceptionFilter
+0033A7E0 __pioinfo  # CRT: low-level I/O handle table (32 entries of 40 bytes per block)
+0033A7C4 _nhandle  # CRT: number of file descriptors
+0021A426 calloc func  # CRT: (count, size), zero-filled; allocates the per-thread data in _mtinit and _beginthread
