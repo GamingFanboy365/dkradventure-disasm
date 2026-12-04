@@ -23,14 +23,14 @@ Adventure**, a GameCube Diddy Kong Racing sequel that was never made.
 ## Progress
 
 <!-- progress:start -->
-**Overall completion: 94.83%** `███████████████████░`
+**Overall completion: 95.78%** `███████████████████░`
 
 | Area | Classified | Named | Class known | Completion | Functions named |
 |---|---|---|---|---|---|
-| Game code (.text) | 99.87% | 93.95% | 1.13% | **94.52%** | 20,022 / 24,076 |
-| XDK libraries | 99.15% | 96.32% | 0.00% | **96.32%** | 3,257 / 4,006 |
-| **All code** | 99.70% | 94.36% | 0.93% | **94.83%** | 23,279 / 28,082 |
-| **Code that runs** (seen in xemu) | — | 98.61% | 0.86% | **99.04%** | 5,302 / 5,641 |
+| Game code (.text) | 99.87% | 95.16% | 0.47% | **95.40%** | 20,392 / 24,076 |
+| XDK libraries | 99.15% | 97.62% | 0.00% | **97.62%** | 3,304 / 4,006 |
+| **All code** | 99.70% | 95.59% | 0.39% | **95.78%** | 23,696 / 28,082 |
+| **Code that runs** (seen in xemu) | — | 99.32% | 0.33% | **99.49%** | 5,387 / 5,641 |
 
 Of the named functions, 4,622 (2.68% of all code) are trivial stubs and accessors with mechanical names that only describe the body (`nullsub_`, `ReturnZero_`, `GetMember10_`, `SetMember4_`, `CtorZero8_`, ...).
 
