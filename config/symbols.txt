@@ -1925,3 +1925,6 @@
 00218F9E _input func  # CRT scanf engine
 00215FA0 memmove func  # CRT: overlap-safe copy (rep movsd, backwards when needed)
 0021E46B _shl_12 func  # CRT internal: shifts a 96-bit mantissa left by one (float parsing)
+00132C90 StrCatN func  # (dest, src, max): appends at most max characters
+00220D80 Cov_ErrorCodeName func  # unreferenced: (code 0..16) -> "OK", "UNKNOWN_ERROR", "END_OF_FILE", ... "BAD_CHECKSUM", else "Eeek! Bogus error code!"
+00220D50 CovBase__AppendErrorText func  # unreferenced: (text): appends ", text" to the 127-character message at +0x15

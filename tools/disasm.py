@@ -289,6 +289,53 @@ class Disassembler:
             self.jump_tables[table] = n
             self.data_refs.add(table)
 
+    def repair_jump_tables(self, weak_seeds):
+        """A data-pointer seed can land inside a jump table that the descent
+        had not reached yet (a 16-byte aligned entry that happens to match a
+        value in .data).  The table reader then stops at the decoded bytes.
+        When the next dword is a plausible case target and the code there was
+        only ever reached from such a seed, discard that decoding and read the
+        rest of the table."""
+        jumps = {}
+        for a, (_sz, mn, ops, _raw) in self.insns.items():
+            if mn == "jmp" and "*4" in ops:
+                t = self.mem_operand_jt_from_text(ops)
+                if t in self.jump_tables:
+                    jumps[t] = a
+        repaired = 0
+        for table, jva in jumps.items():
+            p = table + 4 * self.jump_tables[table]
+            if p not in self.insns or p not in weak_seeds or self.xrefs.get(p):
+                continue
+            v = self.u32(p)
+            if v is None or not (jva - 0x10000 < v < table) or v not in self.insns:
+                continue
+            # drop the bogus run: from p up to the next instruction reached
+            # from elsewhere
+            va = p
+            gone = set()
+            while va in self.insns and (va == p or not self.xrefs.get(va)):
+                nxt = va + self.insns[va][0]
+                del self.insns[va]
+                self.funcs.discard(va)
+                self.labels.discard(va)
+                gone.add(va)
+                va = nxt
+            for refs in self.xrefs.values():
+                refs -= gone
+            work = []
+            n = self.jump_tables.pop(table)
+            self.read_jump_table(jva, table, work)
+            self.trace(work)
+            repaired += self.jump_tables.get(table, 0) - n
+        if repaired:
+            log(f"  repaired jump tables: {repaired} more entries")
+
+    @staticmethod
+    def mem_operand_jt_from_text(ops):
+        m = re.search(r"\+ 0x([0-9a-f]+)\]", ops)
+        return int(m.group(1), 16) if m else None
+
     def note_data_ref(self, frm, tgt):
         if self.in_image(tgt):
             self.data_refs.add(tgt)
@@ -358,7 +405,11 @@ class Disassembler:
             seeds = [v for v in seeds if v not in self.insns]
             if seeds:
                 self.funcs.update(seeds)
-                self.trace(seeds)
+                # trace() pops from the end: hand it the seeds highest
+                # address first so code is traced in address order.  A switch
+                # then reads its jump table before a later seed that lands on
+                # the table can decode the entries as instructions.
+                self.trace(sorted(seeds, reverse=True))
                 added = True
 
     PROLOGUES = [
@@ -525,6 +576,7 @@ class Disassembler:
         log(f"  data ptrs: {len(self.insns)} insns, {len(self.funcs)} funcs ({time.time()-t0:.1f}s)")
         self.sweep_gaps()
         log(f"  gap sweep: {len(self.insns)} insns, {len(self.funcs)} funcs ({time.time()-t0:.1f}s)")
+        self.repair_jump_tables(set(ptrs) - self.call_targets)
         # library names that land on a decoded instruction are function entries
         # (names that land on data, e.g. D3D render-state globals, stay labels)
         self.funcs.update(a for a in self.lib_names if a in self.insns)
