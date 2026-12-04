@@ -1,5 +1,6 @@
 # Tables and strings inside code sections that are not code.
 # start    end (exclusive)   # contents
 00247890 0024D984  # D3D: render-state/register tables, NV097 method-name strings and messages, to the end of the section
+0028C170 002A081C  # DSOUND: DSP effects/Dolby images and their tables, to the end of the section
 00276C28 00279AA4  # XGRPH: shader assembler strings and opcode tables, to the end of the section
 002AF0A6 002BBD74  # WMADEC: Huffman and decoder constant tables, to the end of the section
