@@ -18435,7 +18435,6 @@
 001A1D80 Plancake__cTopLevelPage__RouteAction func  # was Plancake__cTopLevelPage__vfunc_1E; display-object slot 0x1E (action, direction): the base version tries the object's handler (slot 0x64) then passes the action up to the parent (slot 0x1E with 0) or down to the focused child +0xA4 (with 1); the top-level page ends the upward chain at Plancake__cDisplayManager__HandleAction and forwards downward to +0xA4 (probable)
 001AF1D0 Plancake__cDOStretchSprite__OnAddedToParent func  # was Plancake__cDOStretchSprite__vfunc_26; display-object slot 0x26 (owner, arg) that Plancake__cDisplayObjectList__AddNamed calls on a newly linked child (base recurses via CallVfunc26): base behaviour then Plancake__cDOStretchSprite__RebuildLayout (probable)
 001994D0 Plancake_MessagePtr_Reset func  # (this = message pointer slot): frees the old 0x24-byte message (its mStringData cString at +0x10) and stores/returns a new zeroed one; Plancake__cDisplayObject__Serialise then fills it with Plancake_SerialiseMessage ('mMessageID'); cDOButton/cDOColourPicker/ListBox ctors set its id (8, 0xB, 0xC) (probable)
-0019A130 Plancake_StrategyIterator_Next func  # (this = current strategy*): advances to the next strategy through the +0x30 list link (null at the end); caller Plancake_SetAspectRecursive
 0019CA70 Plancake_AspectModifierValue_SetCustomRect func  # this = the mModifier value of a cDSAspectModifier (+0x60): allocates the 16-byte custom rect (+8) if needed, copies the rect into it and sets mode (+0) to 5 (custom); only caller Plancake__cDSAspectModifier__SetModifierRect (probable)
 001A1800 Plancake__cDisplayManagerEditor__SaveUndoRect func  # (object): copies the object's rect (+0x78) into +0x194, the rect Plancake__cDisplayManagerEditor__CommitRectChangeUndo later stores in the undo entry; caller OnMouseDown (probable)
 001A1A00 Plancake_SelectHandles_BeginDrag func  # this = editor select-handle set: (x*, y*, handle*): stores the grab point (+0x20/+0x24), the target's (+0x2C) rect (+0x78) at +0x10 and screen rect (cDisplayObject__GetScreenRect) at +0, and the grabbed handle (+0x28) that Plancake_SelectHandles_Drag uses; caller OnMouseDown (probable)
@@ -18493,7 +18492,7 @@
 001F0A60 Net__cSession__ConstructPlayerNames func  # unreferenced: builds 4 cStrings with 0x40-char inline buffers (stride 0x4c), the player-name slots used by Net__cSession__SetPlayerName (probable)
 001F02B0 cPointerArray__Fill func  # unreferenced: (value): data[i] = value for i < count (+4), data +8 (probable)
 001F02E0 cPointerArray__Clear func  # unreferenced: data[i] = 0 for i < count (+4), data +8 (probable)
-0020FD0E Xapi_GetCurrentPrcb func  # mov eax, fs:[0x20]; ret. NOTE the listing merges the next routine (0x20FD15, jmp target of Xapi_PatchKernel): finds the 'INIT' section header and installs a code descriptor for it via func_00211C64 (probable)
+0020FD0E Xapi_GetCurrentPrcb func  # mov eax, fs:[0x20]; ret (KeGetCurrentPrcb inlined as a routine)
 00211C0D XapiShutdownNotification func  # the routine of the HalRegisterShutdownNotification record 0x32973C registered by XapiInitProcess: hooks IdexChannelObject +0x10/+0x14 at DPC level, waits event 0x32974C while the channel is busy, restores the GDT entry saved at 0x332C18 (probable)
 00211BF1 XapiIdexIdleCallback func  # installed by XapiShutdownNotification in IdexChannelObject +0x14: clears +0x20 and KeSetEvent(0x32974C) (probable)
 00211C64 Xapi_SwapGdtCodeDescriptor func  # (lo, hi): sgdt, cli, xchg of GDT entry 1 (selector 8) with the new descriptor, far jump to reload CS; returns the old one (probable)
@@ -18829,7 +18828,6 @@
 0019A310 cIntMapNode__ctor_3 func  # identical to cIntMapNode__ctor (links 0, +8/+0xC = pair key/value)
 0019A260 cHashMapInsertResult__Copy_6 func  # identical to cHashMapInsertResult__Copy (12-byte iterator + inserted flag byte)
 0019BAB0 cIntHashMap__EraseAt_2 func  # identical body to cIntHashMap__EraseAt (count, used buckets, cList__Remove, node freed through the allocator at +0x14)
-001A0730 Plancake_StrategyIterator_Next_2 func  # identical to Plancake_StrategyIterator_Next (0019A130): advances through the +0x30 link, null at the end
 001BF1F0 CountedArray__DeleteObjectsAt4_5 func  # identical to CountedArray__DeleteObjectsAt4 (delete[] of the polymorphic array at +4 via the first element's vector deleting dtor, flag 3)
 001C1130 CollisionGroup__Reset_3 func  # identical to CollisionGroup__Reset (g_CollisionPoints +0x48 = 0, +0/+4 = 0)
 001C7150 CollPairTableRows__vector_deleting_dtor_2 func  # identical body to CollPairTableRows__vector_deleting_dtor (001C70E0)
@@ -19028,3 +19026,76 @@
 001DE440 WahooNode__FreeFacemes func  # unreferenced: WahooFacemeList_DeleteRange over the +0x4c array (count +0x48), count 0, delete[] the array; the per-node cleanup WahooNode__vector_deleting_dtor does for its 0x50-byte nodes (probable)
 001E0840 WahooFacemeList_DeleteAll func  # unreferenced: cdecl (list): WahooFacemeList_DeleteRange over data (+8) .. data + count (+4), count = 0 (probable)
 001DF340 Wahoo_LockVertices func  # unreferenced: stdcall (buffer, first, count, flags): cVertexBuffer__Lock at first * 0x34 (Wahoo/Pingu vertex size), returns the pointer; same as Pingu__cPinguMesh__LockVertexRange (probable)
+001DA2A0 cVariant__Clear func  # was auto-named Plancake__cDataRegisterItem__dtor; frees the value of a variant by its type tag (+0: strings freed, owned objects deleted) and zeroes type and value; cVariant__Set calls it before changing type
+00170570 Oats__cSerialise__IsSaving func  # was Plancake__cSerialiseDisplay__method_00170570; returns the saving flag +0x5C (set by Oats__cSerialiseBIN__RewindForSave); 66 callers test it before writing
+000795D0 cStateMultiplayerMain__HostSession func  # calls g_pSessionManager vtable slot 1 (cLanSessionManager__HostSession, no args) and returns its bool; sits between cStateMultiplayerMain methods (probable)
+000795F0 cStateMultiplayerMain__JoinSession func  # was cStateMultiplayerMain__method_000795F0; passes its arg to g_pSessionManager slot 2 (cLanSessionManager__JoinSession(idx), ret 4), clears +0x6C on success; called from cHostSearchJoin_MessTarget__HandleMessage
+00079560 cStateMultiplayerMain__StartSessionSearch func  # if g_pSessionManager slot 3 (cLanSessionManager__vfunc_03: find task state==1) is false, clears +0x64 and calls slot 5 (-> Net__cLANFindSession__Start) (probable)
+000795A0 cStateMultiplayerMain__RestartSessionSearch func  # was cStateMultiplayerMain__method_000795A0; g_pSessionManager slot 6 (stop find-session task) then slot 5 (Net__cLANFindSession__Start), clears +0x64/+0x68 (found-session count/selection); called from cHostSearchJoin_MessTarget__HandleMessage (probable)
+00177F60 Oats__cSerialiseXML__SaveToStream func  # was Oats__cSerialiseXML__vfunc_34; XML-only slot 0x34 (stream): calls the stream's slot 4 with (0, 0, 0) (rewind) then Oats__cXMLDocument__SaveFile(this->+0x70 document, stream) (probable)
+00172330 Oats__cXMLNode__GetDocument func  # was Oats__cXMLElement__method_00172330; walks node->+4 (parent) up from itself and returns the first node whose type (+8) is 0 (document), else 0; every caller then calls Oats__cXMLDocument__SetError on the result (Element/Attribute Parse, SetAttribute, ReadValue)
+00151530 cFastPool_BodyCollInfo__Alloc func  # was rtti__cFastPool_VcBodyCollInfo_Dyne1__Deprecated__vfunc_01; slot 1: returns 0 when the free count (+0xC) is 0, else hands out element base(+4) + next(+0x10)*0x7C (BodyCollInfo size, as in cFastPool_BodyCollInfo__Resize), next++, count--
+00151580 cFastPool_WheelCollInfo__Alloc func  # was rtti__cFastPool_VcWheelCollInfo_Dyne1__Deprecated__vfunc_01; same as cFastPool_BodyCollInfo__Alloc with 0x90-byte WheelCollInfo elements
+00168B00 lua_RandomNext func  # advances the Lua random seed dat_00324174 = (FixedMul15(seed, dat_00324178) + 1) & (dat_002EF7CC - 1) and returns it: the exact step inlined at the top of lua_math_random; sits between lua_load and luaL_where; no callers (probable)
+0013CA20 D3DDevice__Clear func  # HRESULT wrapper: forwards its 6 args (Count, pRects, Flags, Color, Z, Stencil) to D3DDevice_Clear, returns S_OK; same style as D3DDevice__SetRenderTarget / D3DDevice__SetTexture beside it; no callers (probable)
+0013CB90 D3DTexture__LockRect func  # HRESULT wrapper: D3DTexture_LockRect(this, level, pLocked, pRect, flags), returns S_OK; next to D3DTexture_GetSurfaceLevel wrapper; no callers (probable)
+0013CC00 D3DSurface__LockRect func  # HRESULT wrapper: D3DSurface_LockRect(this, pLocked, pRect, flags), returns S_OK; no callers (probable)
+0013CBD0 D3DIndexBuffer__Lock func  # HRESULT wrapper (this, offset, size, ppData, flags): *ppData = this->Data(+4) + offset, returns S_OK - the inline Xbox index-buffer Lock (no wait), next to the D3DDevice_CreateIndexBuffer wrapper; no callers (probable)
+0013BC70 cRenderTargetStack__EmitIfCurrent func  # (target): if the top of the stack (+0x14[+0x10]) is non-null and equals target, emits the signal0 at +0x5C; same stack fields as cRenderTargetStack__Push/Pop/ClearCurrent next to it; no callers (probable)
+0019A130 cIntrusiveList30Iterator__PreIncrement func  # was Plancake_StrategyIterator_Next; (this = iterator holding the current entry): entry = entry->(+0x30) - 0x30, or 0 at the end (the 0x30-offset twin of cIntrusiveList60Iterator__PreIncrement); caller Plancake_SetAspectRecursive walking the strategy list (strategy link at +0x30)
+001A0730 cIntrusiveList30Iterator__PreIncrement_2 func  # was Plancake_StrategyIterator_Next_2; identical to cIntrusiveList30Iterator__PreIncrement (0019A130): follows the +0x30 link, null at the end
+0019B0A0 Plancake__cGridTextRow__scalar_deleting_dtor func  # calls Plancake__cGridTextRow__dtor then operator_delete if (flag&1); no xrefs (unreferenced compiler-generated)
+001BF090 Crayon_FencedSlotRing__scalar_deleting_dtor func  # calls Crayon_FencedSlotRing__dtor then operator_delete if (flag&1)
+001BF580 ModelShaderCache__scalar_deleting_dtor func  # calls ModelShaderCache__dtor then operator_delete if (flag&1)
+001C0DC0 Heap__scalar_deleting_dtor func  # calls Heap_ReleaseAll (inlined dtor) then operator_delete if (flag&1) (probable)
+001D0680 ExtensionPathMap__scalar_deleting_dtor func  # calls ExtensionPathMap__Clear (inlined dtor) then operator_delete if (flag&1) (probable)
+001D06F0 Store__cFileSystemArchive__scalar_deleting_dtor_2 func  # twin of Store__cFileSystemArchive__scalar_deleting_dtor (001D0AB0) with dtor inlined to Store__cFileSystemArchive__Close; no xrefs (probable)
+001ABCA0 cPooledList__Clear_13 func  # EraseRange_13(begin=[this], end=this+4): same shape as cPooledList__Clear_16
+001ABCC0 cPooledList__Clear_14 func  # EraseRange_14(begin=[this], end=this+4): same shape as cPooledList__Clear_16
+001B8DE0 Quark__cParticleField__Bind32 func  # tail-calls Quark__cParticleField__Bind(layout, name, size 4, align 4); 32-bit sibling of cParticleField__ctor_bind128 helpers
+0019BE70 Oats__cPointerMap__dtor_3 func  # Oats__cPointerMap__Clear_3 then operator_delete_array(bucket array [this+4]-4): same shape as Oats__cPointerMap__dtor
+00199C90 cStringMapNode__scalar_deleting_dtor_3 func  # frees cString at +8 then operator_delete if (flag&1): twin of cStringMapNode__scalar_deleting_dtor (string dtor inlined to cString__Free) (probable)
+001D0240 cStringMapNode__scalar_deleting_dtor_4 func  # identical to 00199C90; cString at +8 (probable)
+001E2360 Yoke_StopAllRumble func  # loops pads 0-3 calling Yoke__cDeviceManager__SetRumble(pad, motor 0/1, 0); called by cStateGameWorld__Deactivate
+001E7470 B1Model_DestroyResourceManager func  # clears dat_003320E4 and calls g_pB1ModelResourceManager's deleting dtor (slot 0, flag 1); called by cAppResources__dtor
+001EE280 Net_UpdateTasks func  # if g_pSession, calls Net__cTaskManager__UpdateTasks(g_pSession, arg) (probable)
+001F0250 Net__cAddr__NotEquals func  # returns !Net__cAddr__Equals(this, other)
+001F0A40 Net__cSessionPeer__GetPlayerRecord func  # returns this + 0x66C + i*0x50 (player record array, stride 0x50, cf. Net__cSessionPeer__ReadPlayerNames)
+001F0680 Net__cSessionPeer__SetPlayerCount func  # stores arg to +0x668 (player count) when < 5 (probable)
+001F6F30 D3DDevice8__SetTransform func  # inline COM-style wrapper: D3DDevice_SetTransform(state, matrix), returns 0; next to LumberJack_CreateProfilers (probable)
+001F6F50 D3DDevice8__GetTransform func  # inline COM-style wrapper: D3DDevice_GetTransform(state, matrix), returns 0; twin of 001F6F30 (probable)
+001F3540 ProfileNode__ResetTotals func  # zeroes +0xB0/+0xB4/+0xB8/+0xF4 accumulators; called by Profiler_Reset, next to ProfileNode__ClearFrame (probable)
+001E0C70 Yoke__cDeviceManager__FreePads func  # operator delete[] of +0x64 array and nulls it; between Yoke__cDeviceManager__ApplyDeadZone and UpdateRumble (probable)
+001DCC10 Wahoo_SortArray func  # (count at +0, items at +4): Wahoo_QuickSortByKey(items, 0, count-1) (probable)
+001DCC30 Wahoo_SortList func  # (list): Wahoo_QuickSortByKey(list+8 items, 0, count(+4)-1) (probable)
+001E3EE0 TweakVar_RegisterColourRGB func  # TweakVar_RegisterColour(name, &c.r, &c.g, &c.b) with r,g,b at +0,+4,+8 of the passed colour (probable)
+001F0280 Net__cNetCore__AddTime func  # +0x560 += arg (probable)
+001F0380 Net__cInputPacket__IsAtEnd func  # returns read position +8 >= size +4 (probable)
+0020FD15 Xapi_InstallInitSectionCodeDescriptor func  # tail-jump target of Xapi_PatchKernel: finds the kernel's 'INIT' section header and installs a code descriptor for it with Xapi_SwapGdtCodeDescriptor (probable)
+001DA920 cVariant__NotEquals func  # (other): !cVariant__Equals(other); starts after the byte switch-index table of cVariant__Equals (0x1DA910, data)
+0021AE00 loc_0021AE00 label  # inside _woutput (jump-table case), not a function start
+0013E2A0 Crayon__cRSManager__SetBlendOp func  # (index): value = table dat_003238C8[index], cached at +0x138, D3DDevice_SetRenderState_Simple with NV2A method 0x350 (BLEND_EQUATION) and the D3D render-state cache dat_0024E8D8; same table/field as the inline path in Crayon__cRSManager__SetState; no callers (probable)
+0013E2D0 Crayon__cRSManager__SetSrcBlend func  # (index): table dat_003238E4, cached +0x108, NV2A method 0x344 (BLEND_FUNC_SFACTOR), cache dat_0024E8A8; same table as Crayon__cRSManager__SetState; no callers (probable)
+0013E300 Crayon__cRSManager__SetDestBlend func  # (index): table dat_00323920, cached +0x10C, NV2A method 0x348 (BLEND_FUNC_DFACTOR), cache dat_0024E8AC; same table as Crayon__cRSManager__SetState; no callers (probable)
+0013E330 Crayon__cRSManager__SetCullMode func  # (index): table dat_00323308, cached +0x25C, tail-jumps to D3DDevice_SetRenderState_CullMode; same table as Crayon__cRSManager__SetState; no callers (probable)
+0013E350 Crayon__cRSManager__SetZFunc func  # (index): table dat_00323314, cached +0xF4, NV2A method 0x354 (DEPTH_FUNC), cache dat_0024E894; same table as Crayon__cRSManager__SetState; no callers (probable)
+0013E380 Crayon__cRSManager__SetAlphaFunc func  # (index): table dat_00323334, cached +0xF8, NV2A method 0x33C (ALPHA_FUNC), cache dat_0024E898; same table as Crayon__cRSManager__SetState; no callers (probable)
+0013E3B0 Crayon__cRSManager__SetShadeMode func  # (index): table dat_00323354, cached +0x118, NV2A method 0x37C (SHADE_MODEL), cache dat_0024E8B8; same table as Crayon__cRSManager__SetState; no callers (probable)
+0013E3E0 Crayon__cRSManager__SetFillMode func  # (index): table dat_0032335C, cached +0x23C, tail-jumps to D3DDevice_SetRenderState_FillMode; same table as Crayon__cRSManager__SetState; no callers (probable)
+0013E400 Crayon__cRSManager__SetFogStart func  # (value): +0x188 and deferred D3D state dat_0024E928 with dirty bit 0x2000 - the FOGSTART slot cRenderCamera__ApplyFogStates writes; twin of Crayon__cRSManager__SetFogTableMode; no callers (probable)
+0013E420 Crayon__cRSManager__SetFogEnd func  # (value): +0x18C and deferred dat_0024E92C (FOGEND), dirty bit 0x2000; no callers (probable)
+0013E440 Crayon__cRSManager__SetFogDensity func  # (value): +0x190 and deferred dat_0024E930 (FOGDENSITY), dirty bit 0x2000; no callers (probable)
+00138660 cRenderCamera__FitWidthToAspect func  # was cRenderCamera__method_00138660; (scale): frustum width (+0x10) = height (+0x14) * viewport aspect (+0xC->+0x58) * view-rect w/h (+0x120/+0x124) * scale, clears +0x114 and the matrices-valid flag +0x21C; caller Plancake__cDisplayObject3D__Draw after cRenderCamera__SetViewRect (probable)
+00138690 cRenderCamera__FitHeightToAspect func  # (scale): frustum height (+0x14) = width (+0x10) / (viewport aspect * view-rect w/h * scale); inverse twin of cRenderCamera__FitWidthToAspect, clears +0x114/+0x21C; no callers (probable)
+0018ED90 Plancake__cDisplayObject3D__SetClipPlanes func  # (near, far): copies the render camera (+0xF4) view block, sets its +0x38/+0x3C (camera +0x48/+0x4C, the near/far planes cRenderCamera__UpdateProjectionMatrix reads) and applies it with cRenderCamera__SetView; twin of Plancake__cDisplayObject3D__SetFixedCamera; no callers (probable)
+00186880 cRect__ScreenToLocal func  # (cDrawState*): rough inverse of Plancake__cDrawState__LocalToScreenRect on this {x, y, w, h}: w /= state.w * 0.5, h /= state.h * 0.5, x/y from (v - 1) / (2 * size) - origin; no callers (probable)
+00186840 cRect__ScaleWidthAboutCentre func  # (scale): x -= (w * scale - w) * 0.5, w *= scale on a {x, y, w, h} rect; same family as cRect__ShrinkAboutCentre (probable)
+00186860 cRect__ScaleHeightAboutCentre func  # (scale): y -= (h * scale - h) * 0.5, h *= scale; height twin of cRect__ScaleWidthAboutCentre (probable)
+00131860 IsAsciiAlpha func  # (c): 1 for 'A'-'Z' / 'a'-'z', else 0; next to IsDigit / IsWhitespace; callers luaX_lex, match_class, Oats__cXMLBase__ReadName, Oats__cXMLNode__Identify
+00131890 IsAsciiAlnum func  # (c): 1 for 'A'-'Z', 'a'-'z', '0'-'9'; callers readname, match_class, Oats__cXMLBase__ReadName, TweakParser_IsNameChar
+00131760 FloorPowerOfTwo func  # (n): 1 << index of the highest set bit, -1 for 0; no callers (probable)
+00131C70 FormatSignPrefix func  # register args (ecx flags*, eax out**, edx count*): writes '+' (flag 2) or ' ' (flag 4) and bumps the output pointer and count - the same sign code inlined at the top of FormatIntDigits next to it; no callers (probable)
+00132DC0 Utf8_SkipBackToLeadByte func  # (char**): steps the pointer back over 10xxxxxx continuation bytes to the lead byte of the previous character; no callers; the backward step of Utf8_PrevChar without the decode (probable)
+00132B10 Utf8_PrevSequenceLength func  # (end pointer): number of bytes of the UTF-8 character just before it (1 + continuation bytes 10xxxxxx); counterpart of Utf8_SequenceLength; no callers (probable)
+00136650 cString__GetByteLength func  # strlen of the text pointer (+0), 0 when null; callers Oats__cXMLElement__Parse (after ReadValue) and Plancake__cDOTextEntry__HandleInput (after cString__Truncate) (probable)
+00136790 cString__IsRootedPath func  # (cString*): skips leading whitespace (Utf8_SkipWhitespace; null text -> the empty string dat_00330FA8) and returns 1 when it starts with '\' or '/'; no callers (probable)

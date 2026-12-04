@@ -79,6 +79,7 @@ class Disassembler:
         self.byte_tables = {}      # addr -> length
         self.names = {}            # addr -> name
         self.user_names = {}
+        self.forced_labels = set()  # "ADDR name label" lines: never a function start
         self.comments = {}
         self.xrefs = collections.defaultdict(set)
         self.strings = {}          # addr -> decoded text
@@ -120,6 +121,8 @@ class Disassembler:
             into[addr] = parts[1]
             if len(parts) > 2 and parts[2] == "func":
                 self.funcs.add(addr)
+            elif len(parts) > 2 and parts[2] == "label":
+                self.forced_labels.add(addr)
 
     # -- analysis --------------------------------------------------------
     def find_rtti(self):
@@ -683,6 +686,10 @@ class Disassembler:
         for f in pad:
             self.funcs.discard(f)
             del self.insns[f]
+        for f in self.forced_labels:
+            if f in self.funcs:
+                self.funcs.discard(f)
+                self.labels.add(f)
         self.find_strings()
         self.sorted_insns = sorted(self.insns)
         self.sorted_funcs = sorted(self.funcs)

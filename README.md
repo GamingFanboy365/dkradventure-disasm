@@ -23,14 +23,14 @@ Adventure**, a GameCube Diddy Kong Racing sequel that was never made.
 ## Progress
 
 <!-- progress:start -->
-**Overall completion: 96.62%** `███████████████████░`
+**Overall completion: 96.72%** `███████████████████░`
 
 | Area | Classified | Named | Class known | Completion | Functions named |
 |---|---|---|---|---|---|
-| Game code (.text) | 99.87% | 96.13% | 0.34% | **96.30%** | 20,835 / 24,076 |
+| Game code (.text) | 99.87% | 96.26% | 0.32% | **96.42%** | 20,904 / 24,076 |
 | XDK libraries | 99.15% | 98.13% | 0.00% | **98.13%** | 3,349 / 4,010 |
-| **All code** | 99.70% | 96.48% | 0.28% | **96.62%** | 24,184 / 28,086 |
-| **Code that runs** (seen in xemu) | — | 99.54% | 0.22% | **99.65%** | 5,428 / 5,641 |
+| **All code** | 99.70% | 96.59% | 0.27% | **96.72%** | 24,253 / 28,086 |
+| **Code that runs** (seen in xemu) | — | 99.55% | 0.22% | **99.66%** | 5,432 / 5,641 |
 
 Of the named functions, 4,622 (2.68% of all code) are trivial stubs and accessors with mechanical names that only describe the body (`nullsub_`, `ReturnZero_`, `GetMember10_`, `SetMember4_`, `CtorZero8_`, ...).
 
@@ -110,6 +110,9 @@ function's size ends at its last instruction, so they do not count as code.
 Names are applied in this priority order:
 
 1. `config/symbols.txt`: hand-written names. **Add your findings here.**
+   A line ends in `func` to force a function start, or `label` to stop the
+   disassembler from treating an address as one (a jump-table case inside
+   a larger function).
 2. `build/xdk_symbols.txt`: XDK library functions matched by signature.
 3. Analysis passes: Lua bindings (`Lua_Game_SetGameTime`,
    `Lua_Agent_Ride`, `lua_string_format`, `LuaRegister_*`, `LuaDispatch_*`,

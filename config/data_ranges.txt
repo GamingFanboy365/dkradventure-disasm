@@ -4,3 +4,4 @@
 0028C170 002A081C  # DSOUND: DSP effects/Dolby images and their tables, to the end of the section
 00276C28 00279AA4  # XGRPH: shader assembler strings and opcode tables, to the end of the section
 002AF0A6 002BBD74  # WMADEC: Huffman and decoder constant tables, to the end of the section
+001DA910 001DA920  # .text: byte switch-index table of cVariant__Equals
