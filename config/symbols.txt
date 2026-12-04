@@ -4535,3 +4535,26 @@
 0021C2CE __InternalCxxFrameHandler func
 0021E39F _ValidateRead func
 0021E3BA _ValidateWrite func
+002151C0 strcspn func  # used by luaO_chunkid
+00215AB0 strpbrk func  # used by Lua's string.find to look for pattern specials
+00215BBC flsall func  # flushes every open stream
+00215C91 fflush func
+00215CE1 _flushall func
+00216A2F _UnwindNestedFrames func  # C++ exception handling
+00216C85 GetRangeOfTrysToCheck func
+00216E89 xtoa func  # shared by _itoa, _ltoa and _ultoa
+00216EC7 _itoa func  # no caller
+00216EF1 _ltoa func  # no caller
+00216F18 _ultoa func  # no caller
+00216F32 x64toa func  # shared by _i64toa and _ui64toa
+00216F9F _i64toa func  # no caller
+00216FD0 _ui64toa func  # no caller
+00216FEB eh_vector_constructor_iterator func  # (ptr, size, count, ctor, dtor): unwinds the built elements on a throw
+00217035 eh_vector_constructor_iterator_finally func
+0021705F __ArrayUnwind func
+002170BD eh_vector_destructor_iterator func  # (ptr, size, count, dtor), last element first
+00217105 eh_vector_destructor_iterator_finally func
+0021B875 __FrameUnwindToState func
+0021BB95 CallCatchBlock func
+0021C5FA _stbuf func  # temporary buffer for vfprintf
+0021DA18 _threadstart func  # entry of threads made by _beginthread
