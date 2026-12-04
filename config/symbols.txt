@@ -2006,3 +2006,21 @@
 0021D6ED __updatetmbcinfo func  # CRT: refreshes the thread's multibyte code-page info under lock 0xd
 0021D87B _setmbcp func  # CRT: sets the multibyte code page (-4 = current ANSI), lock 0xd
 0032BE10 _iob  # CRT: stdio FILE table (32 bytes each)
+0021AE70 _output_write_char func  # CRT (output.c write_char): putc into the stream, count in *esi, -1 on error
+0021AEA3 _output_write_multi_char func  # CRT (output.c write_multi_char): repeats a character (padding)
+0021AEC7 _output_write_string func  # CRT (output.c write_string)
+0021A610 _woutput_write_char func  # CRT (woutput write_char): _putwc_lk, count in *esi
+0021E22D _putwc_lk func  # CRT: wide character out; text-mode streams convert through wctomb
+0021E2F2 fputwc func  # CRT: locks the stream around _putwc_lk
+0021EE6C _flswbuf func  # CRT: wide _flsbuf (flag checks, _getbuf, _write)
+0021E33F wctomb func  # CRT: "C" locale: characters above 0xFF fail with EILSEQ (0x2A)
+0021D5FA ungetc func  # CRT: unreferenced; locks the stream around _ungetc_lk
+0021DF6D _open_osfhandle func  # CRT: unreferenced; wraps an OS handle in a new descriptor (_alloc_osfhnd)
+0021E005 _fclose_lk func  # CRT: _flush, _freebuf, _close
+0021E051 fclose func  # CRT: locks the stream around _fclose_lk
+0021EE41 _freebuf func  # CRT: frees a CRT-allocated stream buffer
+00215B31 _flush func  # CRT: writes out a dirty stream buffer
+00215B8E _fflush_lk func  # CRT: _flush, then _commit for commit-mode streams
+0021A2E4 _commit func  # CRT: flushes the descriptor's OS buffers
+0021A39E _ioinit func  # CRT: unreferenced; allocates the first 32 descriptors (0x500 bytes)
+0021A403 _ioterm func  # CRT: unreferenced; frees the descriptor table blocks
