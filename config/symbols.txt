@@ -5364,3 +5364,21 @@
 000702A0 MetallicaFX__cBeamManager__FindType func  # by hashed name; 0x40 bytes per beam type
 00069120 MetallicaFX__cBeamManager__FindTypeByName func  # (C string)
 0006E070 MetallicaFX__cBeamManager__CreateBeam func  # (segments, type)
+00201130 NFile__Writer__WriteHeading func  # '\n%s:\n'
+002010E0 NFile__Writer__WriteError func  # '!%s: %s\n'
+00051A80 cSkidmarkManager__SerialiseDebugOptions func  # 'Render Skidmarks' switch
+0005BD50 cSmokeStackManager__SerialiseDebugOptions func  # 'Render Smoke Stacks' switch
+00073B70 cStateStartPositionScreen__FindListBox func  # 'ID_STARTPOS_LISTBOX'; unreferenced copy
+00171A90 Oats__cHTMLWriter__BeginTHead func
+00171AA0 Oats__cHTMLWriter__BeginTBody func
+00171720 Oats__cHTMLWriter__BeginHeading func  # (level): 'H%ld'
+00174F40 Oats__cHTMLWriter__WriteHeading func  # (level, text): opening tag, text, closing tag
+00171680 Oats__cHTMLWriter__BeginLink func  # (href, name): 'A' with HREF and optional NAME
+00171500 Oats__cHTMLWriter__BeginParagraph func  # (align): optional ALIGN attribute from a table of names
+00186AF0 Plancake__cLayerRef__Serialise func  # 'mDocument', 'mLayer'
+000B2B00 LuaDispatch_AgentMethod func  # method index from the upvalue; 'self' is table[0]; "Call to function %s:%s didn't have a 'self'"
+000AE660 Lua_IsVehicleProxy func  # table whose 'Class' field is 'cVehicleProxy'
+001FD6D0 NServer_ParseListLengthMessage func  # quoted name, count -> OnListLength
+001FD5B0 NServer_ParseListMessage func  # quoted name -> OnList
+001FD610 NServer_ParseStartListMessage func  # quoted name -> OnStartList
+001FD670 NServer_ParseEndListMessage func  # quoted name -> OnEndList
