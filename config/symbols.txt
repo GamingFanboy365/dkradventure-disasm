@@ -7319,3 +7319,12 @@
 001F6060 Profiler_DrawScale func  # (probable) evenly spaced vertical marker bars across the profiler panel (+0x30 divisions)
 001F3570 ProfilerLayout__ctor func  # default profiler layout: colour from 003221A8, 2 columns, 40 rows, sizes 0.25 / 0.025 / 0.75
 001F3B60 ProfileNode__AccumulateFrame func  # keeps the node's peak frame time (+0xB0), adds the frame's seconds to the running total (+0xB8) and counts frames (+0xF4)
+001D3E10 Tooter_WaveBankFormatToWaveFormat func  # (packed format, out WAVEFORMATEX): unpacks the wave bank's mini format (bits 0-1 tag, 2-4 channels, 5-30 sample rate, 31 bit depth); tag 1 becomes Xbox ADPCM (0x69, 36-byte blocks per channel, 64 samples per block)
+001D4FC0 Tooter__cWaveBank__BindVoice func  # (probable) (buffer, entry index): points the DirectSound buffer at the entry's data inside the loaded bank and sets its format, play region and loop region; cSoundObjectSample__StartVoice
+001D41B0 Tooter__cVoiceManager__DetachIdleBuffers func  # SetBufferData(0, 0) on every 2-D and 3-D voice buffer that is not playing
+001D4220 Tooter__cVoiceManager__WaitUntilStopped func  # (probable) (owner): finds the voice owned by the object and spins on GetStatus until it stops playing
+001D5100 Tooter_CalcPitch func  # (params): pitch in DirectSound units, 4096 per octave of (rate x frequency scale / reference), clamped to -32767..8191; -32767 when the rate is zero
+001D3590 Tooter__cSoundObjectStream__FindFreePacket func  # (out index): the current packet if it has completed, else the first of the four packets (12 bytes each from +0x168) whose status is not E_PENDING (0x8000000A); false when all are queued
+001D3510 Tooter__cSoundObjectStream__SubmitPacket func  # (packet index): XMEDIAPACKET for that slice of the stream buffer (+0x164 base, +0x198 slice size), status pending, passed to the stream object's Process (+0x2B0, vtable +0x10); returns the HRESULT
+001D2C90 Tooter__cSoundObjectXB__ScheduleRepeat func  # (probable) for sounds flagged 0x20 at +0xB8: mode 3 stops (state 0xC); mode 2 picks the next start delay at random between +0xD4 and +0xD8 when a random roll passes the chance at +0xE0
+001D3D00 Tooter_ReadFile func  # (file, buffer, size, out bytes read, overlapped or 0): ReadFile; with no OVERLAPPED it supplies its own and waits with GetOverlappedResult when the read is pending (ERROR_IO_PENDING); returns an HRESULT. Tooter_LoadWaveBank
