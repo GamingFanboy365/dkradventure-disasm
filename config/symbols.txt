@@ -1968,3 +1968,29 @@
 0033A7E0 __pioinfo  # CRT: low-level I/O handle table (32 entries of 40 bytes per block)
 0033A7C4 _nhandle  # CRT: number of file descriptors
 0021A426 calloc func  # CRT: (count, size), zero-filled; allocates the per-thread data in _mtinit and _beginthread
+002195E0 _input_continued func  # CRT: second half of _input, starting at its __except block (alloca failure -> malloc(0x20)); split off because the SEH scope table points here
+00218F2C _hextodec func  # CRT (input.c): hex digit character -> value
+00218F81 _whiteout func  # CRT (input.c): skips white space on the input stream, counting characters
+0021CE4D __strgtold12 func  # CRT: string -> 12-byte long double (sign, digits, exponent)
+0021E4C6 __mtold12 func  # CRT: decimal mantissa digits -> 12-byte long double
+0021EA2D __multtenpow12 func  # CRT: multiplies a 12-byte long double by a power of ten (tables at 0x32C870 / 0x32C9D0)
+0021E80B __ld12mul func  # CRT: 12-byte long double multiply
+0021C858 _ld12cvt func  # CRT: 12-byte long double -> IEEE using a format descriptor
+0021C9B0 _ld12tod func  # CRT: descriptor at 0x32C5E0 (53-bit mantissa, bias 1023)
+0021C9C6 _ld12tof func  # CRT: descriptor at 0x32C5F8 (24-bit mantissa, bias 127)
+0021C9DC _ld12told func  # CRT: 12-byte -> 10-byte long double
+0021CA58 _atodbl func  # CRT: __strgtold12 + _ld12tod
+0021CA85 _atoldbl func  # CRT: unreferenced; __strgtold12 + _ld12told
+0021CAB3 _atoflt func  # CRT: __strgtold12 + _ld12tof
+002173C5 _fassign func  # CRT: scanf float store, _atodbl or _atoflt
+0021CC19 _fltout2 func  # CRT: __dtold then $I10_OUTPUT with 17 digits
+0021CB5F __dtold func  # CRT: double -> 12-byte long double
+00218546 _raise_exc func  # CRT: fills the floating-point exception record and RaiseException
+002176B3 _cfltcvt func  # CRT (cvt.c): printf float formatting: 'e'/'E' -> _cftoe, 'f' -> _cftof, else _cftog
+002174CF _cftoe func  # CRT: _fltout2, _fptostr, _cftoe2
+00217426 _cftoe2 func  # CRT: writes the mantissa and the "e+000" exponent
+002175D4 _cftof func  # CRT: _fltout2, _fptostr, _cftof2
+0021752D _cftof2 func  # CRT: fixed-point digits with leading zeros
+00217626 _cftog func  # CRT: %g: chooses e or f style from the exponent and precision
+0021CAE0 _fptostr func  # CRT: rounds the digit string to the requested precision
+00217403 _shift func  # CRT: memmove inside the number buffer
