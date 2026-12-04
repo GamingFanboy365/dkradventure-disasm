@@ -5161,7 +5161,7 @@
 0011A2B0 MetallicaFX__cSkidmarkManager__Render func  # under the 'Render Skidmarks' profile scope
 00181D50 Pingu__cPinguData__CreateMeshes func
 000F8F40 TerrainChunk_IntersectTriangle func
-000E7650 cDistSortFXPool__SortByDistance func
+000E7650 cVehicleSFX__SetVehicle func  # (vehicle or 0): binds the vehicle sound set to a vehicle (engine bank, gear count capped at +0x134), rebinds its sub-sounds; called by the vehicle pool updates
 000D8AA0 TrackNet_ReadNodes func
 00202CF0 cBoxTree__Build func  # from the 'STO' data
 00202A90 cBoxTree__ComputeNodeBounds func
@@ -7410,3 +7410,32 @@
 000D23D0 Wittgenstein__cFrontalParams__ResetFollow func  # restores +0x5C..+0x70 to the defaults
 000D5010 Wittgenstein__cBrain__StartBehaviour func  # (request): finds or creates the behaviour slot and starts it; returns its handle (brain message 0x4000002)
 000D5140 Wittgenstein__cBrain__GetBehaviourState func  # (name): FindBehaviour, then its +8 (0 when absent)
+0011E560 Abacus__cPIDController__ctor func  # (gain, ..., output min -1, max 1); two of them in cCerebellum (+4, +0x34) and one in cPathFinder_Follower
+0011BBC0 Abacus__cPIDController__Reset func  # clears output, integral, derivative and the previous error; sets the first-sample flag
+0011E5B0 Abacus__cPIDController__Update func  # (error, ..., dt): P (+0x10), I (+0x14) and D (+0x18) terms each clamped to -1..1, summed into the output (probable)
+0011E4D0 Abacus__cPIDController__SetOutput func  # (value, dt): clamps to -1..1, then slews towards it by the rate at +8 (probable)
+001220C0 Abacus__cPIDController__UpdateScalar func  # (error, dt): Update with the same error for all three terms
+000D2620 Wittgenstein__cCerebellum__ResetThrottlePID func  # Reset +4, then one zero update (no caller)
+000D2640 Wittgenstein__cCerebellum__ResetSteeringPID func  # Reset +0x34, then one zero update (no direct caller)
+000D2E60 Wittgenstein__cCerebellum__UpdateSteering func  # heading error to the target direction or point, through FastSin into the steering PID (+0x34)
+000D31D0 Wittgenstein__cCerebellum__UpdateThrottle func  # speed error into the throttle PID (probable)
+000D3410 Wittgenstein__cCerebellum__UpdateAimVector func  # +0x80: from the pitch angle (+0x94) or towards the target point (+0x68), scaled by +0x10
+000D5250 Wittgenstein__cCerebellum__Update func  # steering, throttle and aim, then clears the one-shot flags (+0x9D/+0x9E); no caller (inlined in cBrain__FillControls)
+000D69C0 Wittgenstein__cBrain__FillControls func  # runs the cerebellum and copies its outputs and flags (+0x14C) into the agent's control block; cObjectAgentAI__UpdateControl
+000DC2F0 cSoundManager__CreateAmbientAndMusic func  # cAmbientSFX (+0x90) and cMusicSFX (+0x8C) added to their collections (+0x80/+0x84) with priority 3
+000DFE40 CharacterSFXPool__Create func  # four cCharacterSFX (0x14C bytes; the fourth of kind 1) added to the cDistSortFXPool<cObjectCharacter> at +0
+000DFF50 CharacterSFXPool__Destroy func  # removes and deletes the four, re-parents the sound set (+0x14) under the shared set at 003300D8
+000DFFD0 CharacterSFXPool__Update func  # gathers characters near the listener (object list +0x80) inside the radius (+0x18) and hands the nearest to the pool
+000E0E60 CharacterSFXPool__UpdateWithVolume func  # pushes the volume (+0x1C) into both sets, then Update (data reference only)
+000E0A00 VehicleSFXPool__Create func  # four cVehicleSFX (0x164 bytes) for the cDistSortFXPool<cObjectVehicle>
+000E0B10 VehicleSFXPool__Destroy func  # vehicle twin of CharacterSFXPool__Destroy
+000E0B90 VehicleSFXPool__Update func  # gathers nearby vehicles and assigns them to the vehicle sound sets
+000E1260 VehicleSFXPool__UpdateWithVolume func  # vehicle twin of CharacterSFXPool__UpdateWithVolume
+000E4CF0 CharacterSFXPool__InsertSorted func  # (object, distance): moves the record into distance order in the list at +0x11C
+000E4DB0 VehicleSFXPool__InsertSorted func  # vehicle twin
+000E5340 cCharacterSFX__SetCharacter func  # (character or 0): binds the set to the character's sound bank (+0x23C) and starts/stops it
+000E4770 cDistSortFXPool_Character__AddSFX func  # slot 18: new distance record (FLT_MAX) in the list, then AddObject with priority 3
+000E4D70 cDistSortFXPool_Character__RemoveSFX func  # slot 19: drops the record and the sound object
+000E4850 cDistSortFXPool_Vehicle__AddSFX func  # slot 18, vehicle pool
+000E4E30 cDistSortFXPool_Vehicle__RemoveSFX func  # slot 19, vehicle pool
+000E4420 cSoundManager__FindSoundSetId func  # (name): case-insensitive search of the {id, name} table at +0x2EC; returns the id, -1 when absent
