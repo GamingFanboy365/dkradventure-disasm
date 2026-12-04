@@ -23,16 +23,16 @@ Adventure**, a GameCube Diddy Kong Racing sequel that was never made.
 ## Progress
 
 <!-- progress:start -->
-**Overall completion: 98.22%** `████████████████████`
+**Overall completion: 99.09%** `████████████████████`
 
 | Area | Classified | Named | Class known | Completion | Functions named |
 |---|---|---|---|---|---|
-| Game code (.text) | 99.87% | 98.14% | 0.15% | **98.21%** | 22,174 / 24,075 |
-| XDK libraries | 99.15% | 98.26% | 0.00% | **98.26%** | 3,416 / 4,010 |
-| **All code** | 99.70% | 98.16% | 0.13% | **98.22%** | 25,590 / 28,085 |
+| Game code (.text) | 99.87% | 98.91% | 0.15% | **98.98%** | 23,269 / 24,074 |
+| XDK libraries | 99.15% | 99.62% | 0.00% | **99.62%** | 3,928 / 4,010 |
+| **All code** | 99.70% | 99.03% | 0.13% | **99.09%** | 27,197 / 28,084 |
 | **Code that runs** (seen in xemu) | — | 99.99% | 0.01% | **99.99%** | 5,635 / 5,641 |
 
-Of the named functions, 5,048 (2.92% of all code) are trivial stubs and accessors with mechanical names that only describe the body (`nullsub_`, `ReturnZero_`, `GetMember10_`, `SetMember4_`, `CtorZero8_`, `JmpTo_`, ...).
+Of the named functions, 6,635 (3.78% of all code) are trivial stubs and accessors with mechanical names that only describe the body (`nullsub_`, `ReturnZero_`, `GetMember10_`, `SetMember4_`, `CtorZero8_`, `JmpTo_`, `Expr_GetM8PlusM4Times4_`, ...). Almost none of them is called from anywhere. 362 of those are only named by category (`SetFields_`, `GetExpr_`, `Wrap_<callee>_`, `SehFunclet_`, ...), with the body in the comment.
 
 *Code that runs* = functions observed executing in xemu (`config/coverage.txt`, from `tools/coverage.py`). 
 *Classified* = code-section bytes that are either decoded instructions or data the code refers to (padding excluded); the rest is still unknown. *Named* = function bytes with a real name. *Class known* = the class a function belongs to is known (virtual functions from RTTI, other methods from `this` calls), but not what it does. *Completion* = named + ½ class-known, by bytes. Regenerate with `make progress`.
@@ -150,6 +150,7 @@ Names are applied in this priority order:
 | `tools/make_retail.py` | Re-encodes the entry point/import table for retail kernels and writes a shareable `.bps` patch (unverified; needs a signature-skipping BIOS) |
 | `tools/patch_debug.py` | Makes a developer-mode copy of the executable (reads `Debug.xml` on disc boots; `--level-select` restores the hidden level select) |
 | `tools/progress.py` | Progress metrics; updates the table above |
+| `tools/naming/` | Mechanical names for tiny unreferenced bodies: `smallbodies.py` collects them, `accessors2.py` names exact shapes, then whole expressions via `symeval.py` (a small symbolic evaluator), then a category |
 | `tools/luadoc.py` | Generates `docs/LUA_API.md` |
 | `tools/api_surface.py` | Generates `docs/PLATFORM.md` from the disassembly |
 | `tools/archive.py` | List/extract the `.bin`/`.imp` archives (with LZSS) as raw files; `tools/assets.py` converts them |

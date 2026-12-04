@@ -39,6 +39,7 @@ def tier(name):
 
 
 # names generated from a trivial body (see README); they count as named
+CATEGORY_NAMES = r"SehFunclet|Wrap_\w+|TailFragment|VirtualForward|SetFields|InitFields|GetExpr|TestExpr|GetFloatExpr"
 MECHANICAL = re.compile(r"^(nullsub|ReturnThis|ReturnZero|ReturnOne|ReturnTrue|ReturnFalse|"
                         r"GetMember(Ptr|Float|Byte|Word)?[0-9A-F]+|SetMember(Byte|Float)?[0-9A-F]+|"
                         r"ClearMember[0-9A-F]+|CtorZero[48]|CtorFromArg|CopyMember0ToArg|"
@@ -46,7 +47,14 @@ MECHANICAL = re.compile(r"^(nullsub|ReturnThis|ReturnZero|ReturnOne|ReturnTrue|R
                         r"SetGlobalToThis_\w+|StoreMemberPtrToArg[0-9A-F]+|GetMemberPlus[0-9A-F]+_[0-9A-F]+|"
                         r"GetIndirect[0-9A-F]+_[0-9A-F]+|JmpTo_\w+|GetGlobalFloat_\w+|ReturnConst[0-9A-F]+|"
                         r"ReturnThisIgnoreArg|ReturnArg|IncMember[0-9A-F]+|DecMember[0-9A-F]+|GetCountedArrayEnd|"
-                        r"GetElement[0-9A-F]+|GetInlineElement[0-9A-F]+)_[0-9A-F]{8}$")
+                        r"GetElement[0-9A-F]+|GetInlineElement[0-9A-F]+|"
+                        # second pass (tools: accessors2/symeval): exact shapes, then expressions, then categories
+                        r"NullsubArgs[0-9A-F]+|ReturnByte[0-9A-F]+|ReturnMinusOne|ReturnAddrOf_\w+|ReturnFloatArg|"
+                        r"Get(Inline)?ElementPtr\w*|GetInlineDwordPtr\w*|SetMember\w*To\w+|StoreVtable\w*|"
+                        r"GetMember\w+|CopyMember\w+|ReadKpcr\w+|ForwardTo\w+|GetIndirect\w+|CopyCtor4|IsMember\w+|"
+                        r"UnlockCrtLock[0-9A-F]+|SetGlobal_\w+|AllocGlobal_\w+|SetMemberPair0|CtorZeroFields|ZeroFields|"
+                        r"GetArgMember\w+|GetTableEntry_\w+|GetWordElement\w+|Expr_\w+|" + CATEGORY_NAMES + r")_[0-9A-F]{8}$")
+CATEGORY = re.compile(r"^(" + CATEGORY_NAMES + r")_[0-9A-F]{8}$")
 
 LABEL = re.compile(r"^(?:glabel )?([A-Za-z_][A-Za-z0-9_]*):?$")
 
@@ -170,11 +178,15 @@ def main():
                        f"| {ex['count_named']:,} / {ex['count']:,} |")
     mech = [f for f in funcs if MECHANICAL.match(f["name"])]
     mech_bytes = sum(int(f["size"]) for f in mech)
+    cat = [f for f in mech if CATEGORY.match(f["name"])]
     all_bytes = sum(int(f["size"]) for f in funcs)
     out.append("")
     out.append(f"Of the named functions, {len(mech):,} ({mech_bytes / all_bytes * 100:.2f}% of all code) are "
                "trivial stubs and accessors with mechanical names that only describe the body "
-               "(`nullsub_`, `ReturnZero_`, `GetMember10_`, `SetMember4_`, `CtorZero8_`, `JmpTo_`, ...).")
+               "(`nullsub_`, `ReturnZero_`, `GetMember10_`, `SetMember4_`, `CtorZero8_`, `JmpTo_`, "
+               "`Expr_GetM8PlusM4Times4_`, ...). Almost none of them is called from anywhere. "
+               f"{len(cat):,} of those are only named by category (`SetFields_`, `GetExpr_`, `Wrap_<callee>_`, "
+               "`SehFunclet_`, ...), with the body in the comment.")
     out.append("")
     out.append("*Code that runs* = functions observed executing in xemu "
                "(`config/coverage.txt`, from `tools/coverage.py`). ")
