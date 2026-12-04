@@ -7153,3 +7153,98 @@
 000CB460 cVehicleWeaponSet__RemoveWeapon func  # (weapon definition, slot): clears the entry; if it was the selected one, unmounts it
 000CB500 cVehicleWeaponSet__Update func  # (input, dt): fires the mounted weapons from the input bits, cycles the primary/secondary selection (bits 2 and 3 of +0x44) and tells the HUD (message 3)
 000C50D0 cVehicleWeaponSet__RefreshWeaponNames func  # (probable) copies the selected and the other carried weapon names into the owner's display record (+0x64)
+000CC060 cVehicleArmour__ApplyDamage func  # (damage record: +0 position, +0xC direction, +0x18 amount, +0x1C radius): pushes the car, takes the amount off every armour panel whose box the sphere touches, the rest off the health (+0x84); at zero sends anim event 7 to the driver and explodes the vehicle; then damages the attached components. With the debug option at g_pDebugConfig+0x17 it draws the sphere, direction and the panel boxes hit
+000CE4E0 AABB_OverlapsSphere func  # (box min/max, centre, radius): true when the sphere's bounding cube overlaps the box
+000C2530 cObjectVehicleComponent__ApplyDamage func  # (damage record): prints 'Damaged component - %f', adds the amount to +0x1DC when the sphere touches the part's box; breaks the part off at its strength limit, loosens it at the lower limit
+000C1DE0 cObjectVehicleComponent__BreakOff func  # (also break the child): removes the part from its vehicle's list, turns it into a free physics object (object list 0xB) with the vehicle's velocity at that point; optionally does the same to the part hanging off it
+000B8820 cObjectVehicleComponent__Loosen func  # first time only: marks the part loose (+0x278) and zeroes its wobble state
+000BB160 cObjectVehicle__ForgetComponent func  # (part): clears the part's entry in the 17-entry list at +0x428
+000C4670 cVehicleArmour__BreakOffComponents func  # (bit mask): breaks off every attached part whose bit is set (remote vehicle sync)
+000C4530 cVehicleArmour__BlowOffComponent func  # (index, origin, throw): hits the part with 1000 damage so it breaks off, then optionally throws it away from the origin with a random speed and spin
+000BE520 cVehicleArmour__BlowOffWheel func  # (wheel index, origin, throw): detaches the wheel from the suspension and optionally throws it away from the origin
+000C77A0 cVehicleArmour__Explode func  # (strength): kicks the body upwards off-centre, blows off one random wheel and two random parts, starts the smoke stack
+000CA700 cVehicleArmour__Kill func  # full-strength explosion, health 0, wreck state 1 (remote vehicles)
+000C7A80 cVehicleArmour__UpdateWreck func  # (dt): wreck state machine at +0x8C: 1 exploded, second weaker explosion after a delay -> 2, -> 3 once the timer runs out or the wreck has come to rest
+000CCA70 cVehicleArmour__OnContact func  # (contact): turns an impact above a threshold into damage at the contact point; a hard hit on a dead vehicle can also knock a wheel off and set off a weapon
+000F25A0 cSoundDatabase__ctor func  # 0x244-byte object new'd in cSoundManager__ctor: stores this in g_pSoundDatabase, three master-volume blocks filled with 0.8, zeroes every count/array pair read by ParseSoundDatabase
+000F27A0 cSoundDatabase__SaveXml func  # opens the sound database file for writing (mode 2), cSaveXML ctor/Open, ParseSoundDatabase, Close
+000F3AE0 cSoundDatabase__SaveIfRequested func  # if the 'SaveSoundDatabaseXML' tweak flag (+0x240) is set: cSoundDatabase__SaveXml and clear the flag; called from cSoundManager__Update
+0032D1E0 g_pSoundDatabase  # the 0x244-byte sound database (written by its ctor, read by every sound lookup, cleared when it is deleted)
+000F6390 cSoundDatabase__FindWheelSurfacePatch func  # this+0x184 -> WheelSurfacePatchMap_Find (tail jump)
+000F63A0 cSoundDatabase__FindEnginePatch func  # this+0x18C -> EngineSoundPatchMap_Find
+000F63B0 cSoundDatabase__FindTurboPatch func  # this+0x194 -> TurboSoundPatchMap_Find
+000F63C0 cSoundDatabase__FindTransmissionPatch func  # this+0x19C -> TransmissionSoundPatchMap_Find
+000F63D0 cSoundDatabase__FindWeaponSounds func  # this+0x1A4 -> WeaponSoundMap_Find
+000F63E0 cSoundDatabase__FindProjectileSounds func  # this+0x1AC -> ProjectileSoundMap_Find
+000F4FD0 WheelSurfacePatchMap_Find func  # (name): case-insensitive search of the 0xB0-byte Wheels/SurfacePatches records, first record when absent; Serialise_WheelSound
+000F5070 EngineSoundPatchMap_Find func  # (name): same over the 0xFC-byte Vehicles/EnginePatches records; Serialise_VehicleSoundModel
+000F5110 TurboSoundPatchMap_Find func  # (name): same over the 0x4C-byte Vehicles/TurboPatches records
+000F51B0 TransmissionSoundPatchMap_Find func  # (name): same over the 0x6C-byte Vehicles/TransmissionPatches records
+000F5250 WeaponSoundMap_Find func  # (name): same over the 0x78-byte Weapons/Types records; ParseWeaponBlueprint
+000F52F0 ProjectileSoundMap_Find func  # (name): same over the 0x58-byte Projectiles/Types records; Serialise_ProjectileBlueprint
+000F6E20 Serialise_WheelSurfacePatches func  # ParseSoundDatabase 'Wheels'/'SurfacePatches' (+0x184): resizes on load, ParseSoundSample per 0xB0-byte entry
+000F7070 Serialise_EngineSoundPatches func  # ParseSoundDatabase 'EnginePatches' (+0x18C): ParseEngineSoundSetup per 0xFC-byte entry
+000F72B0 Serialise_TurboSoundPatches func  # ParseSoundDatabase 'TurboPatches' (+0x194): Serialise_EngineSoundPatch per 0x4C-byte entry
+000F74E0 Serialise_TransmissionSoundPatches func  # ParseSoundDatabase 'TransmissionPatches' (+0x19C): Serialise_TransmissionSoundPatch per 0x6C-byte entry
+000F6990 Serialise_VehicleSoundModels func  # ParseSoundDatabase 'Vehicles'/'Model' (+0xFC): Serialise_VehicleSoundModel per 0x34-byte entry
+000F6BD0 Serialise_CharacterSoundTypes func  # ParseSoundDatabase 'Characters'/'Types' (+0x104): Serialise_CharacterSounds per 0x17C-byte entry
+000F7710 Serialise_WeaponSoundTypes func  # ParseSoundDatabase 'Weapons'/'Types' (+0x1A4): Serialise_WeaponSounds per 0x78-byte entry
+000F7940 Serialise_ProjectileSoundTypes func  # ParseSoundDatabase 'Projectiles'/'Types' (+0x1AC): Serialise_ExplosionSoundPatch per 0x58-byte entry
+000F66F0 SurfaceTypeSoundArray__Resize func  # (count, flags): reallocates the 0x2C-byte surface-type sound array, optionally copying the old entries; Serialise_SurfaceTypeSoundMap
+000F6860 VehicleSoundModelArray__Resize func  # same for the 0x34-byte vehicle sound models
+000F6A90 CharacterSoundArray__Resize func  # same for the 0x17C-byte character sound types
+000F6CE0 WheelSurfacePatchArray__Resize func  # same for the 0xB0-byte wheel surface patches
+000F6F30 EngineSoundPatchArray__Resize func  # same for the 0xFC-byte engine patches
+000F7180 TurboSoundPatchArray__Resize func  # same for the 0x4C-byte turbo patches
+000F73B0 TransmissionSoundPatchArray__Resize func  # same for the 0x6C-byte transmission patches
+000F75E0 WeaponSoundArray__Resize func  # same for the 0x78-byte weapon sound types
+000F7810 ProjectileSoundArray__Resize func  # same for the 0x58-byte projectile sound types
+000F7A40 ExplosionSoundPatchArray__Resize func  # same for the 0x7C-byte explosion patches; Serialise_ExplosionSoundPatches
+000F7C70 BulletImpactSurfaceArray__Resize func  # same for the 0x48-byte bullet impact surfaces; Serialise_BulletImpactSurfaceMap
+000F57A0 SurfaceTypeSound__Assign func  # element copy used by SurfaceTypeSoundArray__Resize: name string + four dwords
+000F5840 VehicleSoundModel__Assign func  # element copy used by VehicleSoundModelArray__Resize: name string + six dwords
+000F5900 CharacterSounds__Assign func  # element copy used by CharacterSoundArray__Resize (0x17C bytes)
+000F5A30 WheelSurfacePatch__Assign func  # element copy used by WheelSurfacePatchArray__Resize (0xB0 bytes)
+000F5B80 EngineSoundPatch__Assign func  # element copy used by EngineSoundPatchArray__Resize (0xFC bytes)
+000F5D40 TurboSoundPatch__Assign func  # element copy used by TurboSoundPatchArray__Resize (0x4C bytes)
+000F5E10 TransmissionSoundPatch__Assign func  # element copy used by TransmissionSoundPatchArray__Resize (0x6C bytes)
+000F5EE0 WeaponSounds__Assign func  # element copy used by WeaponSoundArray__Resize (0x78 bytes)
+000F5F90 ProjectileSounds__Assign func  # element copy used by ProjectileSoundArray__Resize (0x58 bytes)
+000F6040 ExplosionSoundPatch__Assign func  # element copy used by ExplosionSoundPatchArray__Resize (0x7C bytes)
+000F6A50 CharacterSoundArray__Free func  # destroys the 0x17C-byte entries (string dtor each) and frees the array; called by the sound database destructor
+000F6CA0 WheelSurfacePatchArray__Free func  # same for the 0xB0-byte entries
+000F6EF0 EngineSoundPatchArray__Free func  # same for the 0xFC-byte entries
+000F4270 cResourcePool_Weapon__dtor func  # calls the release callback (+0x20) on every used 0x570-byte slot, frees the flag array and the object array
+000F8930 cResourcePool_ProjectileOpaque__ctor func  # (count, name, flags): count cObjectProjectile (0x50C bytes) re-vtabled to cObjectProjectileOpaque; the 'ProjectilesOpaque' pool
+000F89E0 cResourcePool_ProjectileAlpha__ctor func  # same with cObjectProjectileAlpha__vftable, for the 'ProjectilesAlpha' pool
+000F4410 cResourcePool_ProjectileOpaque__dtor func  # release callback on every used 0x50C-byte slot, then frees both arrays; cProjectileDatabase__dtor
+000F4580 cResourcePool_ProjectileAlpha__dtor func  # identical body for the second projectile pool
+000F44B0 cResourcePool_ProjectileOpaque__Allocate func  # (blueprint): free 0x50C-byte slot + init callback; cObjectWeapon__Fire
+000F4620 cResourcePool_ProjectileAlpha__Allocate func  # identical body for the second projectile pool
+000F15B0 cWeaponManager__FreeBlueprints func  # if the loaded flag (+8) is set: destroys the weapon blueprint array (+4) and clears count and flag
+000F2380 cProjectileDatabase__Find func  # (hashed name): cHashedString__Equals over the 0xB4-byte projectile blueprints, 0 if absent; used by the weapon init callback
+000F8000 cWeaponBlueprint__vector_deleting_dtor func  # (flags): 0x14C-byte records; releases the two model refs (+0x144, +0x148) and five strings per element
+000F80D0 cWeaponBlueprint__operator_assign func  # five strings and every field up to +0x148
+000F8B80 cWeaponBlueprintArray__Resize func  # (count, flags): new array of 0x14C-byte blueprints, optional copy, old array destroyed; LoadWeapons
+000F8B70 cWeaponBlueprintArray__Free func  # vector-deletes the array at +4 if present
+000F82F0 cProjectileBlueprint__vector_deleting_dtor func  # (flags): 0xB4-byte records; releases the model ref at +0xB0 and three strings
+000F83B0 cProjectileBlueprint__operator_assign func  # element copy used by cProjectileBlueprintArray__Resize
+000F8C60 cProjectileBlueprintArray__Resize func  # (count, flags): same pattern for the 0xB4-byte projectile blueprints; LoadProjectileDatabase
+000F8C50 cProjectileBlueprintArray__Free func  # vector-deletes the array at +4 if present
+000F3C30 PointSegment_PerpDistanceSq func  # (a, b, p): squared distance from p to its projection on segment ab; -1.0 when the projection falls outside the segment
+000F3D20 PointSegment_DistanceSq func  # (a, b, p): squared distance from p to the segment, clamping to either end; cObjectAgentAI__FireAt and the projectile hit tests
+000F3E70 PointSegment_IsWithinRadius func  # (a, b, p, radius): PointSegment_DistanceSq <= radius squared; unreferenced
+000F3FD0 FastInvSqrt func  # bit-trick reciprocal square root (0x5F400000 - (i >> 1), one refinement 1.47 - 0.47*x*y*y); used by the tracer quad in cObjectProjectileRenderable__Draw
+000F4010 cString__InsertChar func  # (position, character, grow callback): Utf8_EncodeChar into a temporary string and splices it in; console line editing
+000F4CA0 cFixedString256__ctor_copy func  # (source string): sets up the inline 0x100-byte buffer, then assigns the source text
+000F6250 PointerArray_QuickSort func  # (array, low, high, less): recursive quicksort of a pointer array with a comparison callback
+000F62F0 PointerArray_QuickSort_2 func  # identical to PointerArray_QuickSort (console variable instantiation)
+000F7FA0 PointerArray_Sort func  # (begin, end, less): calls PointerArray_QuickSort when there are at least two elements; cConsole_RegisterCommand
+000F7FD0 PointerArray_Sort_2 func  # identical to PointerArray_Sort; cConsole_RegisterVariable
+000F4170 cConsoleCommand_LessByName func  # sort predicate: cString_ICompare of the names at +4 < 0
+000F4EA0 cConsoleVariable_LessByName func  # sort predicate: cString_ICompare of the names at +0 < 0
+000F6460 cConsoleCommand__ctor func  # (handler, name, description): two inline 256-byte strings at +4 and +0x110
+000F54F0 cConsoleVariable__ctor func  # (name, description, a, b, c): two inline 256-byte strings, three dwords at +0x218..+0x220
+000F54A0 cConsoleLine__Reset func  # empty text and colour (1, 1, 1, 1) at +0x10C; cConsole__ctor and the scroll-back code
+000F49E0 cConsoleLine__operator_assign func  # text plus the four colour floats at +0x10C
+000F7E60 cConsoleLineArray__Resize func  # (count, flags): array of 0x11C-byte console lines; cConsole__ctor
