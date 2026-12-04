@@ -31,10 +31,43 @@
 | `.rdata` | 002D3D00 | 0x45C6C | Constants, strings, vtables, RTTI; **kernel thunk table at the start** |
 | `.data` | 00319980 | 0x1380C | Initialised globals (+0xD774 bss) |
 | `DOLBY` | 0033A900 | 0x716C | Dolby Digital encoder DSP image |
-| `.XTLID` | 00341A80 | 0x11A8 | XDK title-ID / library-ID table |
+| `.XTLID` | 00341A80 | 0x11A8 | XDK library function table (see below) |
 
 Entry point: `0x00209677` (`_mainXapiStartup`). The image is signed with dev
 keys, and the entry point is XOR'd with the debug key `0x94859D4B`.
+
+### `.XTLID`: which SDK functions were linked
+
+The linker leaves a table of the SDK functions and globals that ended up in
+the image. It is not loaded at run time, but it identifies library code
+without signatures.
+
+| Offset | Size | Field |
+|---|---|---|
+| 0 | 4 | 0 |
+| 4 | 4 | XDK build number: `0x161B` = 5659 |
+| 8 | 8 × 564 | Entries: `u32 id`, `u32 address` |
+
+`id >> 16` is the library and `id & 0xFFFF` is the function's index within
+that library. The index counts every function the SDK header declares,
+including ones this game did not link, so the gaps between entries matter.
+
+| Library | Entries | Header | Index order |
+|---|---|---|---|
+| 1 | 67 | `xbox.h` (XAPI) | Declaration order |
+| 2 | 94 | `winbase.h` (XAPI) | Declaration order |
+| 4 | 72 | `winsockx.h` (Winsock, XNet) | Declaration order |
+| 8 | 64 | `d3d8.h` | Alphabetical by class, then method; inherited `D3DResource` methods get an index in each class |
+| 9 | 69 | `d3dx8math.h` | Alphabetical (`D3DXColor…`, `D3DXMatrix…`, `D3DXPlane…`, `D3DXQuaternion…`, `D3DXVec2/3/4…`), inline functions included |
+| 0xB | 173 | `dsound.h` (DirectSound, WMA, XFile/XWave) | Alphabetical |
+| 0xD | 25 | `xgraphics.h` | Alphabetical |
+
+Functions that signatures had already named act as anchors. A gap between two
+anchors that holds exactly as many declared functions as it has indices names
+everything in it; each such name was then checked against the body (argument
+count, callees). About 180 names in `config/symbols.txt` come from this table
+and carry an `XTLID lib:index` comment. It also showed one wrong signature
+match: the function at `0x0020F2E6` labelled `XNetStartup` is `Sleep`.
 
 ### Engine namespaces (from RTTI)
 These are the codenames of Climax's engine modules. The number is how many

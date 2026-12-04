@@ -69,9 +69,9 @@ another machine has to provide.
 | `ReadFile` | 2 |
 | `SetFilePointer` | 2 |
 | `SetThreadPriority` | 2 |
+| `Sleep` | 2 |
 | `XGetVideoFlags` | 2 |
 | `XNetGetEthernetLinkStatus` | 2 |
-| `XNetStartup` | 2 |
 | `fclose` | 2 |
 | `fopen` | 2 |
 | `fseek` | 2 |
@@ -296,7 +296,7 @@ another machine has to provide.
 | `htons` | 4 |
 | `WSAStartup` | 3 |
 | `XNetGetTitleXnAddr` | 3 |
-| `XNetStartup_002BC699` | 3 |
+| `XNetStartup` | 3 |
 | `ioctlsocket_thunk` | 3 |
 | `select` | 3 |
 | `socket_thunk` | 3 |
