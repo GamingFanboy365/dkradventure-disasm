@@ -1921,3 +1921,7 @@
 00085010 cTerrainGrid__WorldToCell func  # (x, z, out column, out row): cell indices clamped to the grid
 00046830 cMatrix44__GetRotation33 func  # (out): upper-left 3x3 of a 4x4 matrix
 000961D0 cDebugLineOptions__Add func  # (name): names the next option slot (0x2c bytes each, count +0x45c) and creates its 0x148-byte entry (InitDebugLineOptions)
+00214B43 sscanf func  # CRT: string FILE (_IOREAD|_IOSTRG, length from strlen) handed to _input (LoadSkelFile)
+00218F9E _input func  # CRT scanf engine
+00215FA0 memmove func  # CRT: overlap-safe copy (rep movsd, backwards when needed)
+0021E46B _shl_12 func  # CRT internal: shifts a 96-bit mantissa left by one (float parsing)
