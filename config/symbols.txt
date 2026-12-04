@@ -1236,8 +1236,8 @@
 00147270 Dyne1__cBody__UpdateVelocities func  # momenta -> velocities (+0x1C..) via mass and inertia
 00145380 Dyne1__cBody__AddScaledForce func    # slot 2: (scale, vector) accumulates into +0x204
 0014D350 Dyne1__cBody__Reset func             # slot 8: clears forces, momenta and velocities (cPhysicalVehicle ctor)
-00147DC0 Dyne1__cBody__StopMotion func        # slot 0x11: clears forces and momenta, recomputes velocities
-001453F0 Dyne1__cBody__GetTransform func      # slot 0x10: copies the matrix (+0x10..)
+00147DC0 Dyne1__cBody__SetState func  # slot 0x11 (state): clears forces and momenta, restores position and orientation from a GetState block and recomputes the derived values
+001453F0 Dyne1__cBody__GetState func  # slot 0x10 (out): the 0x3c-byte state block: position and orientation (+0x10..+0x40) and the two mode words (+0x1f0, +0x1f4)
 001E81A0 B1Model__cB1Model__Load func  # slot 1: (path) opens the .rom, falls back to 'missing.rom', B1Model_LoadModelData
 # Bass::cResourceManager<Data, Id> slots, every instantiation (1 FindByData, 2 FindById, 3 Add, 4 AddRefHandle, 5 AddRef, 6 ReleaseHandle: deletes owned data at refcount 0, 7 Release, 8 Lock, 9 Unlock)
 000850E0 rtti__cResourceManager_VcPinguData_Pingu__VcPinguIdentifier_2__Bass__Lock func
@@ -4349,3 +4349,28 @@
 0005E670 MetallicaFX__cSmokeStack_Fire__UpdateParticle func  # (particle, dt): returns whether the particle is still alive
 0005DB00 MetallicaFX__cSmokeParticle__SetRandomAtlasCell func  # picks one cell of the 4x4 sprite sheet at random and writes its four UV corners (+0x50..+0x6c)
 0005DA10 MetallicaFX__cSmokeParticle__UpdateAlpha func  # fade in and out from age (+0x24) over life (+0x28) into the alpha bytes +0x4b and +0x4f
+00040380 ikMain__Apply func  # slot 2: runs slot 4 (Apply) of every joint in the list at +0x14; the overrides write the solved matrices back to the skeleton
+000403B0 ikMain__Prepare func  # slot 3: runs slot 2 (Prepare) of every joint; the overrides read the current bone matrices first
+00040330 ikMain__OnEvent func  # slot 6 (type, a, b, c): forwards an event to slot 3 of every joint
+0003B080 ikMain__GetBoneMatrix func  # (bone index): 64-byte matrix in the skeleton's pose array
+0003AE40 ikJoint__Prepare func  # slot 2: empty in the base class
+00046260 ikJoint__OnEvent func  # slot 3 (type, a, b, c): empty in the base class
+00046270 ikJoint__Apply func  # slot 4: empty in the base class
+00030D80 ikCom__OnEvent func  # slot 4 (type, a, b, c): type 6 sets +0x5c
+0014C9A0 Dyne1__cWheel__Reset func  # slot 1: clears the suspension, spin and contact state and recomputes the world-space mount point and axes from the body matrix
+0014CB40 Dyne1__cWheel__Update func  # slot 2 (dt): world-space axes from the body matrix, spin angle advanced and wrapped (Float_Wrap)
+0014BBE0 Dyne1__cCarWheel__ResolveContacts func  # slot 3 (dt): walks the wheel's contact list (+0xb0), merging contacts with nearly the same normal and keeping the deepest
+0014C0D0 Dyne1__cCarWheel__ClampSuspension func  # slot 4: holds the suspension travel (+8) between its limits (+0x60, +0x64), pushing the overshoot into the body (+0xf8) along the suspension axis
+001514C0 Dyne1__cWheel__GetStateSize func  # slot 5: 0x24 bytes
+00146B80 Dyne1__cWheel__GetState func  # slot 6 (out): the nine state words (+8..+0x20, +0x28, +0x2c)
+00146BC0 Dyne1__cWheel__SetState func  # slot 7 (in): restores them and recomputes the world-space vectors
+00022F10 Dyne1__cBody__GetStateSize func  # slot 0xF: 0x3c bytes
+000CEA40 Dyne1__cVehicle__GetStateSize func  # slot 0xF: 0xa4 bytes (body state, suspension block and the control values)
+00145310 Dyne1__cBody__AccumulateCorrection func  # slot 3 (vector): merges a per-axis position correction into +0x1b4, adding same-signed parts and keeping the larger of opposing ones
+001479F0 Dyne1__cBody__CheckAtRest func  # slot 4: unless static, compares the linear and angular speed with the rest thresholds once contacts exist
+00145AE0 Dyne1__cCar__ResetControls func  # slot 0x12: zeroes the steering, throttle and brake inputs (+0x288..+0x2ac, +0x5c4)
+0014B0C0 Dyne1__cCar__RampControls func  # slot 0x13 (dt): moves the applied steering, throttle and brake values towards their inputs at the handling rates (Float_RampTowards)
+0014B250 Dyne1__cCar__RampControlsAlt func  # slot 0x14 (dt): the same ramps with a second set of rates
+0014D7B0 Dyne1__cCar__BlendHandling func  # slot 0x15: each handling value = low + (high - low) * (1 - factor at +0x684)
+000B8AA0 cPhysicalVehicle__EnableCollision func  # slot 0x16: Smash__cCollidable__Enable
+000C3DC0 cPhysicalVehicle__SetControls func  # slot 0x17 (input, dt): copies steering, throttle, brake and handbrake from the driver's input block, or releases them when the input is flagged idle
