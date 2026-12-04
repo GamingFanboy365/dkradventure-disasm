@@ -4984,3 +4984,29 @@
 00210765 lstrcmpiA func  # used by the shader assembler in XGRPH for its keywords
 002129F5 xapi_CompareStringA func  # (flags, s1, n1, s2, n2): bit 0 = ignore case
 002108E5 XGetAVPack func  # HalBootSMCVideoMode
+0003B0D0 CharacterSkeleton_MapBone func  # (generic bone 0..0x1E, skeleton type 0..7): bone index in that skeleton
+00042700 cCharacterAnimation__SendEvent func  # (event, target, three params): passes an animation event to the state machine, the IK chains and every listener
+000424A0 cCharacterAnimation__HandleEvent func  # switches animation state on mount, dismount, enter and leave events
+00012D10 cObjectCharacter__SendAnimEvent func  # forwards to cCharacterAnimation__SendEvent when the character has an animation object
+0008EE00 Message_Send func  # (scope, target, message, three params): scope 3 = one receiver, otherwise every viewport's player
+00182420 Pingu__cPinguData__BeginRender func  # (instance): renderer, fade alpha, lighting mode
+00182A50 Pingu__cPinguData__DrawOpaque func  # (instance)
+00182AF0 Pingu__cPinguData__DrawAlpha func  # (instance): the last +0x38 meshes are the translucent ones
+00182830 Pingu__cPinguRenderer__ApplyState func  # sends the dirty world matrix, colour and light settings to the Savage renderer
+00181F40 Pingu__cPinguMesh__Draw func  # one 0x70-byte mesh entry
+00182050 Pingu__cPinguMesh__DrawTextured func  # binds up to three textures and the shader set, then draws
+00181A30 Pingu__cPinguMesh__DrawStrips func  # 0x34-byte vertices, one strip per index range
+00181840 Pingu__cPinguMesh__CreateVertexBuffer func
+001817F0 Pingu__cPinguMesh__Free func
+00181990 Pingu__cPinguMesh__LockVertices func  # (for writing)
+00181D20 Pingu__cPinguVertexLock__Lock func
+001817D0 Pingu__cPinguVertexLock__Unlock func
+00182700 Pingu__cPinguInstance__Load func
+00181CA0 Pingu__cPinguInstance__Refresh func
+0011C880 Matrix34_Multiply func  # (out, a, b): 3x3 product plus transformed translation
+000593B0 Pingu__cPinguRenderParams__Init func  # identity matrix and cleared colour/fade/light fields (0x168 bytes); also used by Bantam groups
+001E50D0 TweakVar__TweakNode__AttachToPath func  # (path): walks or creates the path nodes and links this node under the last one
+0003F830 ikMain__GetMappedBoneMatrix func  # (generic bone, out): CharacterSkeleton_MapBone, then that bone's matrix
+00076B70 cStateWeaponDealerScreen__SetMode func  # 0 = browse, 1 = buy ('ID_BUY'), 2 = sell
+00113150 Serialise_OptionalString func  # reads a string attribute; 'None' becomes empty
+0010C080 Inventory_CreateItemList func  # (re)creates the 'InventoryItems' list with its three callbacks
