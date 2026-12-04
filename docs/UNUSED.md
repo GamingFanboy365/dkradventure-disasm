@@ -888,6 +888,14 @@ multi-platform.
   by its own uncalled setup function). The other blend types are used; their
   out-of-line setup functions lack callers only because the game inlines
   them.
+- **Network info overlay.** `cNetInfoBC::Draw` would draw a debug panel
+  of network information at (40, 350): it measures its text once, draws a
+  translucent grey background and prints coloured lines
+  (`PrintfColour`, `PrintText`). The draw function is never called.
+- **AI blackboard messages.** The Wittgenstein AI has a blackboard that
+  agents could post timed messages to (`cBlackboard::PostMessage`,
+  `ExpireMessages`, `FindMessage`, with a pool of 0x20-byte messages). None
+  of the three is referenced, so the AI never communicates this way.
 - **Software Doppler and distance roll-off.** The Tooter sound layer has
   `Tooter_ApplyDoppler` (pitch from the source and listener speeds along
   the line between them) and `Tooter_ApplyDistanceRolloff` (linear volume
