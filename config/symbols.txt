@@ -2195,3 +2195,30 @@
 002215B0 ArkLoader__CloseArchive func  # frees the directory, closes and deletes the archive file
 00223E90 Cov_CreateDirectories func  # (path): creates each missing directory along the path (DirectoryCreator)
 00224890 lzhufSaver__OpenFile func  # unreferenced: MemSaver with 1024-byte buffers, lzhuf_StartHuff
+0021F010 HalfLifeDecay func  # (half life, dt): 0.5 ^ (dt / half life); Quark damping behaviours
+# --- render camera (0x220 bytes; class name unknown): frustum at +0x10, view rect +0x118, colour/depth targets +0x150/+0x154, matrices +0x15c/+0x19c/+0x1dc ---
+0013BAD0 cRenderCamera__ctor func  # frustum defaults, full view rect (0x3221A8); used by the bloom, shadow, impostor and projection-image code
+0013AC00 cRenderCamera__UpdateMatrices func  # view, projection, then view * projection (+0x1dc); sets the valid flag (+0x21c)
+00139130 cRenderCamera__UpdateViewMatrix func  # +0x15c = inverse of the camera's rotation (+0x24) and position (+0x18)
+00139060 cRenderCamera__UpdateProjectionMatrix func  # +0x19c from the frustum width/height and the near (+0x48) and far (+0x4c) planes
+001385C0 cRenderCamera__SetViewRect func  # (rect of 4 floats) -> +0x118, matrices invalid
+00138600 cRenderCamera__SetRenderTargets func  # (colour, depth) -> +0x150 / +0x154, matrices invalid
+00138630 cRenderCamera__GetViewMatrix func  # +0x15c
+00138640 cRenderCamera__GetProjectionMatrix func  # +0x19c
+00138650 cRenderCamera__GetViewProjectionMatrix func  # +0x1dc
+0013AC70 cFrustum__ctor func  # width 1, height 1 / aspect, identity rotation, near 1, far 1000; planes not valid (+0x104)
+00138760 cFrustum__UpdatePlanes func  # corner points from the width/height at unit distance (+0, +4), position (+8) and rotation (+0x14), then the planes (+0x40); sets +0x104
+001386C0 cFrustum__GetFovX func  # 2 * atan(width / 2)
+001386D0 cFrustum__SetFovX func  # width = 2 * tan(angle / 2)
+00138710 cFrustum__GetFovY func
+00138720 cFrustum__SetFovY func
+001BCD30 Savage__cTriStrip__AddVertex func  # (position, ...): appends a vertex and grows the strip's bounding box (+4); beams, projected shadows, HUD map strips
+00132C50 StrFindChar func  # jumps to Utf8_FindChar
+00146450 TextParser_NextToken func  # (cursor, out token start): skips whitespace and // comments, returns the token start and leaves the cursor after the token (Dyne1 parameter text, ParseFloatPair)
+0011E2C0 cQuaternion__SetFromMatrix33 func  # (m): trace method, else the largest diagonal element
+00189A90 Plancake__cDrawState__DrawSprite func  # (x, y, w, h in the object's -1..1 space, colour, ...): scales to the object's screen rect (+0..+0xc), alpha (+0x10), depth (+0x14); sprite renderer
+00189EA0 Plancake__cDrawState__DrawText func  # same mapping, through the font renderer
+00184640 Plancake__cDrawState__LocalToScreenRect func  # (rect): (x + 1) * w / 2 + x0 ..., sizes scaled by w / 2, h / 2
+001969F0 Plancake__cDOListBox__InsertItem func  # (item {id, text, two values}, index or -1 to append)
+00188720 Plancake__cDOListBox__SetSelectedIndex func  # (index) -> +0x108, then ValidateSelection
+001883E0 Plancake__cDOListBox__ValidateSelection func  # moves the selection off disabled items, updates the bound value (+0xb4) and the scroll position

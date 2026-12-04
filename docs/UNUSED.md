@@ -769,12 +769,12 @@ multi-platform.
   vtable left. Paths select a "filesystem" by a `name|` prefix, and
   `Cov_RegisterProtocol` has no caller, so no filesystem is ever registered;
   none of these functions ran in any xemu session and no `.ark` file is on
-  the disc or inside the `.imp` archives. The game reads everything through its
-  own `Store` file systems
-  (`.imp` archives). Other leftover strings: `ArkLoader::mInstanceCount = %d:
-  can't have more than one archive open at a time!`, `******** Warning:
-  non-linear archive access is BAAAAD ********`, `Lazy saver files are
-  identical`, and the options `noassert`, `nocopy` and `hash`.
+  the disc or inside the `.imp` archives. The game reads everything through
+  its own `Store` file systems. Other leftover strings:
+  `ArkLoader::mInstanceCount = %d: can't have more than one archive open at a
+  time!`, `******** Warning: non-linear archive access is BAAAAD ********`,
+  `Lazy saver files are identical`, and the options `noassert`, `nocopy` and
+  `hash`.
 - **Tweak-variable system** (`TweakVar::*`, `NServer::TweakInterface`): live
   editing of values, probably from a PC over the network.
 - **Profilers**: `LumberJack::cCPUProfiler`, `cGPUProfiler`,
