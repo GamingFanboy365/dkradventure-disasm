@@ -5317,3 +5317,18 @@
 00157BB0 Goblin__cSpriteRenderer__DrawSprite func  # (sprite, texture): one quad in its own push-buffer run
 00157C50 Goblin__cSpriteRenderer__AddToBatch func
 00154370 Gabe__cB1Flare__Draw func
+001D9F00 cVariant__Serialise func  # (name, serialiser): switch over the 20 value types, by value or through a pointer (bit 28)
+001A5740 Plancake__cDataRegister__Serialise func  # serialises every entry; clears the register afterwards unless the display manager is in edit mode
+0018C220 Plancake_ChildList_GetFirst func  # first display object of a child list, or null when it is empty
+0019ADC0 Plancake__cDisplayObject__GetNextSibling func
+000852D0 cNetDebugObjectInfo__ctor_copy func
+0003AD40 ikChain__AddJoint func  # (position, bone, 3x3 orientation, parent): appends one joint; called from CharacterAnimation_CreateIK
+000E96B0 SFX_PlayPooledSample func  # takes a free pooled sample from the sound manager and starts it with a new play id
+00146D70 cPhysicalProperties__SetDefaults func  # identity inertia, zero offset, mass 1, scale 1, 0.3 / 0.2 / 0.3 coefficients
+001B1420 Quark__cParticleSystem__AllocParticle func  # (out offset): next free slot in the ring of particles, or null when the pool is full
+001B1500 Quark__cParticleSystem__ActivateParticle func  # (offset): runs every behaviour's per-particle init, marks the slot live
+001D0B80 Store_TranslateWin32Error func  # GetLastError code -> errno-style code, through a byte table
+00140FC0 cVertexBufferHeap__Allocate func  # (buffer, size, ...): fills the D3D vertex buffer header and registers the resource
+001187E0 cSortedPtrSet__InsertUnique func  # returns (position, inserted); used for the sigslot sender sets
+00193C00 Plancake__cDisplayObjectList__Remove func  # (object, keep): unlinks it, clears focus references, optionally destroys it
+00200370 TweakParser__ReadChar func  # returns the pushed-back character if there is one, else reads from the stream
