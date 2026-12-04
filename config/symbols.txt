@@ -85,7 +85,7 @@
 0021820E _isctype func
 0032C278 _pctype
 0032C280 __mb_cur_max
-00218EB2 _control87 func                 # FPU control word
+00218EB2 _ctrlfp func                    # CRT: (new, mask) on the raw x87 control word, returns the old one; used by ceil, modf and the math error handlers
 # formatted output (fake string FILE: _flag 0x42, _cnt INT_MAX or caller's count)
 0021AF1D _output func                    # printf-family formatter ("(null)")
 0021A6AC _woutput func                   # wide formatter
@@ -828,7 +828,7 @@
 0020F03D WaitForSingleObjectEx func  # XAPI: NtWaitForSingleObjectEx with a timeout from XapiFormatTimeOut
 0020F2BA WaitForSingleObject func  # XAPI: WaitForSingleObjectEx(h, ms, FALSE)
 0021094C XapiFormatTimeOut func  # ms -> negative 100 ns LARGE_INTEGER, INFINITE -> NULL
-0021490F modf func  # CRT: _control87 save/restore, splits a double into fraction and integer part
+0021490F modf func  # CRT: _ctrlfp save/restore, splits a double into fraction and integer part
 001D20A0 cMutex__Unlock func  # ReleaseMutex(*this); job manager and thread-safe pools
 001D2080 cMutex__Lock func  # (this, wait): WaitForSingleObject(*this, wait ? INFINITE : 0)
 00120030 FastSin func  # 4,096-entry table (step 2*pi/4096, scale 0x4422F983 = 4096/2pi) with linear interpolation, odd symmetry
@@ -1618,7 +1618,7 @@
 00214004 _CIacos func  # x87 wrapper: argument to the stack, acos
 002140D0 _CIasin func  # x87 wrapper for asin
 0021430C _CIpow func  # two-argument x87 wrapper; lua_math_pow
-0021483C ceil func  # _control87 rounding mode; lua_math_ceil
+0021483C ceil func  # _ctrlfp rounding mode; lua_math_ceil
 00215582 fmod func  # lua_math_mod
 002153EB iscntrl func  # _isctype(c, _CONTROL 0x20) or _pctype; luaX_lex, match_class
 0021457A _atoi64 func  # Oats SerialiseS64 / SerialiseU64
@@ -2039,3 +2039,70 @@
 00215A87 rand func  # CRT: seed * 0x343FD + 0x269EC3, bits 16..30
 0021825D __fpecode func  # CRT: &per-thread floating-point exception code (+0x5c)
 00218266 __pxcptinfoptrs func  # CRT: &per-thread exception-information pointer (+0x58)
+00079010 PlayerSetup__dtor func  # five cStrings (+0x00, +0x2c, three 0x2c apart up to +0xdc)
+0007AA30 PlayerProfile__dtor func  # cStrings at +0x00, +0x2c, +0x58, +0x84 and nine 0x28 apart up to +0x224
+000717A0 PlayerProfileArray__dtor func  # 16 profiles of 0x35c bytes, last first: PlayerSetup at +0x250, then the profile
+00132B40 Utf8_EncodedLength func  # (code point): bytes needed, 1 below 0x80, 2 up to 11 bits, then one more per 5 bits
+00131EC0 cList__SwapNodes func  # (a, b): exchanges two nodes of a doubly linked list, fixing head (+0) and tail (+8); handles adjacent nodes
+00021680 cVector3__NormaliseUnchecked func  # divides by the length without the zero test of cVector3__Normalise
+00050010 cMatrix33__GetTransposed func  # (out): out = transpose(this)
+0020D274 GetProcessHeap func  # XAPI: returns the process heap handle (calloc, free)
+0013B790 Crayon__cRSManager__SetState func  # (state lo, state hi, mask lo, mask hi): 64-bit packed render state; only the fields selected by the mask are sent to D3D (cull mode, blend, z, alpha test ...) and cached
+0013C510 Crayon__cRSManager__SetDefaultState func  # SetState(0, all bits)
+000ACE90 cPooledList__Erase func  # (out next, node): unlinks the node, returns it to the free list (+0x14), count (+0x1c) down; from cObjectLists__RemoveObject
+00069C50 cPooledList__EraseRange func  # (out, first, last): cPooledList__Erase for every node in the range (trail manager)
+00085460 cPooledPairList__AllocNode func  # (pair): takes a node from the free list (+0x14), copy-constructs the 8-byte value at node+8; 0 when the pool is full
+000211B0 Vector3_Scale func  # (out, v, s)
+000210B0 Vector3_Add func  # (out, a, b)
+00026060 Vector3_Mul33 func  # (out, m, v): out = m * v (each row dotted with v)
+000468D0 Matrix33_Scale func  # (out, m, s)
+001DF400 Vector3_Swap func  # (a, b)
+00026230 cQuaternion__Normalise func  # divides the four components by the length unless it is 0
+00050C00 cMatrix34__SetIdentity func  # copies g_Matrix34Identity (3x3 rotation + translation)
+00322168 g_Matrix34Identity  # 12 floats: identity rotation, zero translation
+00131E40 StringHash31 func  # (text, ignore case): h = h * 31 + c; the case-insensitive form lower-cases A-Z and masks the result to 31 bits
+00059640 RatioToFixed32 func  # (a, b): clamp(a / b, 0, 1) * 2^32 as an integer (view Render functions)
+000E4C00 cSoundObjectSet__GetInstance func  # creates the 0x264-byte singleton on first use
+002107E8 lstrcpynA func  # XAPI: (dst, src, max) under an SEH frame
+00215AF0 _chkstk func  # CRT: stack probe for large frames and alloca (eax = size)
+0021E3EC __addl func  # CRT: (a, b, out sum): 32-bit add, returns the carry
+0021E40D __add_12 func  # CRT: 96-bit add of two _LDBL12 mantissas
+0021C6DE _IncMan func  # CRT: (mantissa, bit): rounds a mantissa up at the given bit
+00214327 pow func  # CRT: loads the arguments, falls into pow_common
+00214330 pow_common func  # CRT: fyl2x + 2^x, special cases; error opcode 0x1d
+002144F5 _isintTOS func  # CRT: pow helper: cl = 0 not an integer, 1 odd, 2 even
+0021464F _fpreset func  # CRT: fninit, default precision, clears pending FP exception state
+00217704 _setdefaultprecision func  # CRT: _controlfp(0x10000, 0x30000): 53-bit precision
+0021467A _abstract_cw func  # CRT: x87 control word (bx) -> portable _controlfp flags
+0021470C _hw_cw func  # CRT: portable flags (ebx) -> x87 control word
+0021479A _abstract_sw func  # CRT: x87 status word -> portable flags
+002147F4 _control87 func  # CRT: (new, mask)
+00214826 _controlfp func  # CRT: _control87 without the denormal-control bit
+00214A37 _initterm func  # CRT: calls each non-null function pointer in [eax, end)
+00214A4F doexit func  # CRT: (quick, return to caller): atexit/onexit functions last-first, then the terminator tables
+00214B13 exit func  # CRT: doexit(0, 0)
+00214B1F _exit func  # CRT: doexit(1, 0)
+00214B2B _cexit func  # CRT: doexit(0, 1); unreferenced
+00214B37 _c_exit func  # CRT: doexit(1, 1); unreferenced
+0021419B _onexit_lk func  # CRT: appends to the atexit table (0x33A8F8..0x33A8F4), doubling it with realloc
+0021421B __onexitinit func  # CRT: allocates the first 32 atexit slots
+00214A25 _lockexit func  # CRT: _lock(8)
+00214A2E _unlockexit func  # CRT: _unlock(8)
+00217D31 _msize func  # CRT: size of a heap block (under the heap lock)
+00213F17 type_info__scalar_deleting_dtor func  # CRT
+00213F33 type_info__operator_eq func  # CRT: compares the decorated names (+9)
+00213FF0 type_info__raw_name func  # CRT: decorated name at +8
+00213FF4 type_info__ctor_copy func  # CRT: private copy constructor (vtable only)
+00213FFF type_info__operator_assign func  # CRT: private, returns this
+00214B80 _aulldvrm func  # CRT: unsigned 64-bit divide returning quotient (edx:eax) and remainder (ebx:ecx)
+00214C15 _copysign func  # CRT
+00214C36 _chgsign func  # CRT
+00214C5C _scalb func  # CRT: ldexp(x, exp)
+00217AFD __fload_withFB func  # CRT libm: loads the double at [edx], widening NaN/infinity by hand
+00217ACD __load_CW func  # CRT libm: control word = (caller's rounding bits) | 0x7f
+00217AB8 __twoToTOS func  # CRT libm: 2^st(0) via frndint / f2xm1 / fscale
+00217AE4 __convertTOStoQNaN func  # CRT libm: 7 if the NaN is already quiet, else quiets it and returns 1 (domain error)
+00217A7B __startOneArgErrorHandling func  # CRT libm: builds the exception record and calls __87except
+00217A64 __startTwoArgErrorHandling func  # CRT libm: same with the second argument stored
+0021CD70 __87except func  # CRT libm: (opcode, record, control word): maps the error to _except1/_except2
+00217B8D __check_overflow_exit func  # CRT libm: range checks the result before returning (pow)

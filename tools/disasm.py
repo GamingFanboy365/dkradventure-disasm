@@ -40,6 +40,7 @@ from xboxkrnl import EXPORTS  # noqa: E402
 # Sections that contain x86 code.  The rest are data even though the XBE
 # marks almost everything EXECUTABLE.
 CODE_SECTIONS = [".text", "D3D", "D3DX", "XGRPH", "DSOUND", "WMADEC", "XNET", "XPP"]
+BITWISE_MNEMONICS = frozenset(("and", "or", "xor", "test"))
 
 PAD_BYTES = {0xCC, 0x90}
 
@@ -231,6 +232,8 @@ class Disassembler:
                         tgt = op.imm & 0xFFFFFFFF
                         if x86.X86_GRP_CALL in groups or x86.X86_GRP_JUMP in groups:
                             continue
+                        if insn.mnemonic in BITWISE_MNEMONICS:
+                            continue  # a bit mask, never an address
                         self.note_data_ref(va, tgt)
                     elif op.type == x86.X86_OP_MEM and op.mem.base == 0 and op.mem.index == 0:
                         self.note_data_ref(va, op.mem.disp & 0xFFFFFFFF)
@@ -1431,11 +1434,16 @@ class Disassembler:
 
     HEX = re.compile(r"0x[0-9a-f]+")
 
-    def symbolize(self, op_str):
+    def symbolize(self, op_str, mnemonic=None):
         def rep(m):
             v = int(m.group(), 16)
             s = self.sym(v)
             return s if s else m.group()
+        if mnemonic in BITWISE_MNEMONICS:
+            # the immediate of and/or/xor/test is a bit mask: keep it as a number
+            head, sep, last = op_str.rpartition(", ")
+            if sep and "[" not in last:
+                return self.HEX.sub(rep, head) + sep + last
         return self.HEX.sub(rep, op_str)
 
     def comment_for(self, insn_va, op_str):
@@ -1480,7 +1488,7 @@ class Disassembler:
                     f.write(f"{name}:\n")
             if is_code and va in self.insns:
                 size, mn, ops, raw = self.insns[va]
-                text = f"{mn} {self.symbolize(ops)}".rstrip()
+                text = f"{mn} {self.symbolize(ops, mn)}".rstrip()
                 cmt = self.comment_for(va, ops)
                 f.write(f"/* {va:08X} {raw.hex(' '):<30} */  {text:<48}{cmt}\n".rstrip() + "\n")
                 va += size
