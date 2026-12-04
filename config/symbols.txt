@@ -7091,3 +7091,13 @@
 00093480 cResourcePool_Weapon__PurgeStale func  # per frame from cStateGameWorld__Update: when the pool is nearly full, checks every fourth slot and frees the old ones
 000C0CB0 cVehicleRenderComp__ctor func  # element of the 'RenComps' pool (0x1B8 bytes): four Crayon::cLightInfluenceData and a cString
 000D1C10 cVehicleRenderComp__vector_deleting_dtor func
+
+# --- Wittgenstein maker: creates AI parts from a type id (see docs/ENGINE.md, "AI parts") ---
+000D5840 Wittgenstein__cMaker__CreateAction func  # ids below 10000: 2 UseVehicleDoor, 3 FollowerStuckCheck, 4 UseVehiclePrimary, 5 VehicleUpsideDownCheck
+000D7050 Wittgenstein__cMaker__CreateBehaviour func  # ids 10000-19999, in the order of the script enum; 1 (SimpleVehicle) and 4 (VehicleRace) share a constructor
+000D3A70 Wittgenstein__cMaker__CreatePathFinder func  # ids 30000-39999: 2 Follower, 4 TargetBased, 5 NVidiaFollower
+000D71B0 Wittgenstein__cMaker__Create func  # dispatches on the id range to the three factories; 20000-29999 creates nothing
+000D7240 Wittgenstein__cMakeRequest__Execute func  # queued form used by cMakerJob::Run: creates the part, optionally calls its slot 1, marks the request done
+000D2800 Wittgenstein__cBehaviourSlot__Start func  # runs the behaviour's Start (slot 3) if it is loaded and idle, otherwise sets the "start pending" bit
+000D50D0 Wittgenstein__cExecutableContainer__RemoveBehaviour func  # (id): stops it if running, deletes it and clears the slot
+000D5160 Wittgenstein__cExecutableContainer__StopBehaviour func  # (id, restart): restart re-runs Start; otherwise calls Stop (slot 4) or sets the "stop pending" bit

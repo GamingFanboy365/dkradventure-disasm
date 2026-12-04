@@ -128,6 +128,26 @@ Characters are built by `CreateObjectCharacter` → `CreateCharacterComponents`
 (body, animation, collision skin, renderer) and `CharacterAnimation_CreateIK`
 (IK chains: spine, legs, animal legs, rider, rider legs, arms, weapon).
 
+## AI parts
+
+An agent's brain (`Wittgenstein::cBrain`) is built from parts that
+`Wittgenstein::cMaker` creates from a numeric type id. The id range selects
+the factory:
+
+| Ids | Factory | Types in this build |
+|---|---|---|
+| 0-9999 | `cMaker::CreateAction` | 2 `UseVehicleDoor`, 3 `FollowerStuckCheck`, 4 `UseVehiclePrimary`, 5 `VehicleUpsideDownCheck` |
+| 10000-19999 | `cMaker::CreateBehaviour` | 0 `Idle`, 1 `SimpleVehicle`, 2 `SimpleTail`, 3 `VehicleEvade`, 4 `VehicleRace`, 5 `CharacterRace`, 6 `VehicleRam`, 7 `NavigateToPoint`, 8 `NVidiaChase` |
+| 20000-29999 | none | Nothing is created for this range |
+| 30000-39999 | `cMaker::CreatePathFinder` | 2 `Follower`, 4 `TargetBased`, 5 `NVidiaFollower` |
+
+The behaviour numbers are the values of the script enum used by
+`Agent:SetBehaviour`. Ids 1 and 4 run the same constructor, so
+`SimpleVehicle` and `VehicleRace` are one class here. Action ids 0 and 1 and
+path-finder ids 0, 1 and 3 are accepted by the switch but create nothing.
+Requests can also be queued and are then built on the job thread by
+`cMakerJob::Run`.
+
 ## Scripting
 
 Lua 5.0 (`../libs/Lua/Lua5Core`) with float numbers. Each world has
