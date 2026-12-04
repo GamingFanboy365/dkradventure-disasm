@@ -1840,3 +1840,16 @@
 0016F8C0 LuaState_LoadScriptFile func  # (path): opens the file through the file system ("Failed to open script file '%s'") and compiles it with luaL_loadfile
 000A9480 LuaState_ToPointer func  # (index): lua_topointer (ValueToString)
 0016FF90 cLuaScriptManager__AddScript func  # allocates a 0x54-byte script record and links it into both script lists (RunScriptInChildState)
+00133420 cString__Reserve func  # (length): if the buffer is too small, grows it to the next power of two (at least 4) via cString__SetCapacity
+001332B0 cString__SetCapacity func  # (capacity): reallocates the buffer, keeping the text (truncated if it no longer fits)
+000224C0 cString_GrowCallback func  # (string, length): cString__Reserve; the grow function passed to cString__Assign (435 uses)
+001F74A0 ProfileList__Begin func  # (out iterator): first entry (list node at +4 of each entry), 0 if empty
+001F74C0 ProfileList__End func  # (out iterator): the list's sentinel as an entry pointer
+001F7550 ProfileList__Iterator__PostIncrement func  # (out old value): advances to the next entry, returns the previous one
+00077900 cString__Length func  # character count (UTF-8), 0 for a null string
+00133830 Utf8_CharOffset func  # (text, character index): byte offset of that character (a negative index counts the whole string)
+00135C50 cString__ctor_range func  # (text, byte count, flags): copy of the first bytes of a buffer
+001362A0 cString__SubString func  # (out, start, count): characters start..start+count, -1 = to the end
+00133150 cString__FindLastChar func  # (character): index of its last occurrence, -1 if absent
+00132930 Utf8_DecodeChar func  # (text): code point of the first UTF-8 character, without advancing
+000E4330 cSoundEnvironment__ctor func  # two lists, a sound-object collection and a pool of 3 (cSoundManager's per-environment sounds)
