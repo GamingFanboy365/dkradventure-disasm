@@ -1909,3 +1909,11 @@
 00140530 cPushBufferWriter__Begin func  # (vertex count, primitive): D3DDevice_BeginPush for count x stride dwords and writes the draw header
 00140180 cVertexBuffer__SetStream func  # (stream, stride): D3DDevice_SetStreamSource with this buffer
 001A5680 Plancake__cDataRegister__Clear func  # deletes every registered item
+0004F900 cBoundingBox__AddSphere func  # (centre, radius): grows min/max to include the sphere (collision skins)
+00131910 Unicode_ToLower func  # (code point): lower case for A-Z, Latin-1 and Latin Extended-A capitals
+00020770 RandomFloatSigned func  # (scale): random value in [-scale, scale)
+000260C0 Vector3_ApproxEqual func  # (other): every component within the tolerance at 0x2D4C70
+000EEDB0 cConsole__Printf func  # (console, ..., format, ...): formats into a 256-byte buffer and cConsole__AddEntry
+001E1070 Yoke__GetAnalogButtonState func  # (pad state, button): 1, 3, 2 or 0 from the current/previous analog button bytes (IsPressed)
+001E10B0 Yoke__GetDigitalButtonState func  # (pad state, button mask): 1, 3, 2 or 0 from the digital button words (IsPressed)
+001C7B50 cArray__FreeIfOwned func  # deletes the buffer when the owns flag (+0xc) is set
