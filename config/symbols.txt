@@ -7101,3 +7101,55 @@
 000D2800 Wittgenstein__cBehaviourSlot__Start func  # runs the behaviour's Start (slot 3) if it is loaded and idle, otherwise sets the "start pending" bit
 000D50D0 Wittgenstein__cExecutableContainer__RemoveBehaviour func  # (id): stops it if running, deletes it and clears the slot
 000D5160 Wittgenstein__cExecutableContainer__StopBehaviour func  # (id, restart): restart re-runs Start; otherwise calls Stop (slot 4) or sets the "stop pending" bit
+000BCEF0 cPhysicalVehicle__ApplyAirForces func  # used when fewer than half the wheels touch: gravity scaled by +0x7DC (rising) or +0x7E0 (falling), then pitch/roll/yaw air-control torques
+000BD0F0 cPhysicalVehicle__ApplyGroundForces func  # used when at least half the wheels touch: steering yaw torque and the speed-dependent turn assist
+000BE310 cVehicleFootprint__Rebuild func  # unions the boxes of the vehicle's 17 component slots (+0x428, box at +0x1C4) and stores four corner points
+000B84C0 cObjectVehicle__CalcBoundingRadius func  # largest corner distance of the box at +0x5AC/+0x5B8, stored at +0x5C4
+000BB8F0 cObjectVehicle__SteerWheelBone func  # rotates a wheel bone about Y by the steering angle (+0x29C of the physical vehicle) times the wheel's steer factor
+000BE400 cVehicleArmour__GetFraction func  # (index): current/maximum of one 32-byte armour entry, clamped to 0..1; used by cHUDPlayerHealth__DrawBars
+000BB690 cObjectVehicle__OffsetWheelBoneBySuspension func  # (wheel bone, wheel index, paired index or -1): suspension travel of one wheel, or the mean of a pair, applied along the bone's up axis
+000BB7D0 cObjectVehicle__TiltAxleBone func  # rotates an axle bone about X by the height difference of its two wheels
+000B8900 cObjectWheel__GetSkidmarkPoints func  # (probable) fills a strip of points across the tyre width at the contact patch for cObjectVehicle__UpdateSkidmarks
+000BB9D0 cObjectVehicle__ArePartsSettled func  # (probable) false while any animated component still moves faster than a threshold; used by cPhysicalVehicle__CheckAtRest
+000B8610 cObjectVehicle__GetOrientedBounds func  # (box, position, orientation): copies the local box at +0x5AC and the results of slots 0x11 and 0x12
+000B7AE0 cAgentSpawnParams__ctor func  # (probable) defaults for cMissionAgent__Spawn: zero position, identity orientation, -1, 10000, 0.5
+000B8EC0 cVehicleWeaponSet__ValidateSelection func  # for both groups of three slots: if the selected slot is empty, select the first filled one, or -1
+000B8450 cVehicleRenderComp__Init func  # (probable) init callback of the 'RenComps' pool: owner, fade range from the globals at 0031F9F8
+000BCAC0 cObjectWheel__InitFromSetup func  # init callback of the 'ObjWheels' pool: vehicle, wheel blueprint, tyre data; sets the collision shape from the wheel radius
+000CEFE0 cResourcePool_Wheel__dtor func  # releases every used slot (elements 0x4E0 apart), then frees the flags and the element array
+000CF150 cResourcePool_ObjectComp__dtor func  # same, elements 0x578 apart
+000CF390 cResourcePool_Turret__dtor func  # same, elements 0x614 apart
+000CF610 cResourcePool_Vehicle__dtor func  # same, elements 0x768 apart
+000D0550 cResourcePool_ObjectComp__scalar_deleting_dtor func  # dtor + operator delete
+000D0570 cResourcePool_Turret__scalar_deleting_dtor func  # dtor + operator delete
+000D0590 cResourcePool_Wheel__scalar_deleting_dtor func  # dtor + operator delete
+000D05B0 cResourcePool_Vehicle__scalar_deleting_dtor func  # dtor + operator delete
+000CC960 DestroyVehicleResourcePools func  # deletes the RenderComp, ObjectComp, Turret, Wheel and Vehicle pools and clears their globals (cVehicleManager dtor)
+000CF110 cResourcePool_Wheel__Free func  # (element): index = (element - base) / 0x4E0; clears the used flag and calls the release callback. No caller: every user has it inlined
+000CF2A0 cResourcePool_ObjectComp__Free func  # same, element size 0x578; no caller
+000CF4C0 cResourcePool_Turret__Free func  # same, element size 0x614 (cVehicleWeaponSet)
+000CF5D0 cResourcePool_RenderComp__Free func  # same, element size 0x1B8; no caller
+000CF740 cResourcePool_Vehicle__Free func  # same, element size 0x768; no caller
+000F43A0 cResourcePool_Weapon__Free func  # same, element size 0x570; no caller (cWeaponManager has its own copy at 000EACA0)
+000EACA0 cWeaponManager__FreeWeapon func  # (weapon): returns a 0x570-byte weapon to the manager's pool and calls the release callback
+000CBF90 VehiclePool_ReleaseVehicle func  # release callback of the 'ObjVehicles' pool: leaves object list 0xF, drops the IK entry, frees the object comps, render comps, weapons and wheels
+000B8550 VehiclePool_GetVehicleAge func  # age callback of the 'ObjVehicles' pool: always the constant at 002D4D6C
+000BCB90 WheelPool_ReleaseWheel func  # release callback of the 'ObjWheels' pool: leaves object list 0xB unless the wheel is flagged at +0x4A4
+000B88E0 WheelPool_GetWheelAge func  # age callback of the 'ObjWheels' pool: +0x4DC, or the constant when +0x4D8 is set
+000EBAF0 TurretPool_ReleaseTurret func  # release callback of the 'Turrets' pool: leaves object list 0xB and releases its weapon effect (+0x3F4)
+000F3670 TurretPool_InitTurret func  # init callback of the 'Turrets' pool
+000C1C60 ObjectCompPool_InitComp func  # init callback of the 'ObjComps' pool (a vehicle part that has come off): default physical properties
+000BBB30 ObjectCompPool_ReleaseComp func  # release callback of the 'ObjComps' pool: leaves object list 0xB, clears +0x1EC
+000B87E0 ObjectCompPool_GetCompAge func  # age callback of the 'ObjComps' pool: the float at +0x570
+000B8430 RenderCompPool_ReleaseComp func  # release callback of the 'RenComps' pool: subtracts a constant from +0x2C
+000B8440 RenderCompPool_GetCompAge func  # age callback of the 'RenComps' pool: always the constant at 002D4D6C
+000BA8A0 cObjectVehicle__FreeObjectComps func  # returns the parts listed at +0x428 (count +0x424) to the ObjComps pool when they are no longer attached
+000BA920 cObjectVehicle__FreeRenderComps func  # returns the six render comps at +0x46C to their pool
+000BA980 cObjectVehicle__FreeWheels func  # returns the six wheels at +0x484 to their pool
+000C98B0 cObjectVehicle__UnmountWeapons func  # forwards to the weapon set at +0x68; no caller
+000C9310 cVehicleWeaponSet__Mount func  # (slot, weapon name): frees what the slot holds, then creates the named weapon (slot 2: a turret from the pool) and attaches it at the body's mount point
+000C9490 cVehicleWeaponSet__UnmountAll func  # frees the primary and secondary weapon and sets their selection to -1 (the turret branch inside the loop can never run: the loop stops at slot 2)
+000CB3F0 cVehicleWeaponSet__AddWeapon func  # (slot, weapon name): stores the weapon definition in the slot's first empty entry (3 per slot, +0x28) and mounts it if the slot had no selection
+000CB460 cVehicleWeaponSet__RemoveWeapon func  # (weapon definition, slot): clears the entry; if it was the selected one, unmounts it
+000CB500 cVehicleWeaponSet__Update func  # (input, dt): fires the mounted weapons from the input bits, cycles the primary/secondary selection (bits 2 and 3 of +0x44) and tells the HUD (message 3)
+000C50D0 cVehicleWeaponSet__RefreshWeaponNames func  # (probable) copies the selected and the other carried weapon names into the owner's display record (+0x64)
