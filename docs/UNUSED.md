@@ -435,6 +435,11 @@ Both worlds ship an "AID 1.05" file holding one track named
 weapon shop; NRhino's has four, forming a loop about 50 units across. Both
 look like test exports rather than real racing lines.
 
+The executable holds the `.aid` loader twice. `Wittgenstein::cTrackNet::Load`
+calls the copy at `TrackNet_LoadAIDFile`; an identical second copy
+(`TrackNet_LoadAIDFile_2`, with its own parse, segment and tree-building
+functions) sits in the character code and nothing calls it.
+
 ### SRhino models not placed in the level
 `Worlds/SRhino/Models/` holds 173 models (by base name). Only 85 of them are
 named in the level's instance model table

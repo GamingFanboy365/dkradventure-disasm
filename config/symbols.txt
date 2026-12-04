@@ -4383,3 +4383,54 @@
 000CCBF0 VehiclePool_InitVehicle func  # callback stored by CreateVehicleResourcePools: names the vehicle, applies its handling, places the body, registers its extension path and adds it to the object lists
 000F2FA0 ProjectilePool_InitProjectile func  # callback stored by CreateWeaponObjectList: sets a pooled projectile up from its blueprint (bounds, weapon FX)
 000C5CB0 cObjectVehicle__SetupArmourNodes func  # (armour level): looks the armour and component nodes up by name in the model hierarchy and rebuilds the bounds (SetArmourLevel, VehiclePool_InitVehicle)
+000DBD30 TrackNet_LoadAIDFile func  # opens the file, checks the 'AID 1.05' header, parses its tracks
+000DBC00 TrackNet_ParseTracks func  # one 0x48-byte track object per track in the file
+000DB8C0 TrackNet_ReadTrack func  # copies the track name, reads the nodes, builds segments and the search tree
+000D99F0 TrackNet_BuildSegments func  # per node pair: normalised direction, cTransform and bounds
+000DB750 TrackNet_BuildTree func  # collects every segment and builds the bounding tree
+000DB0A0 TrackNet_BuildTreeNode func  # recursive: splits the segment list into two 0x28-byte child nodes
+000DA920 cVector3Array__Resize func  # 12-byte elements
+0002E4E0 TrackNet_LoadAIDFile_2 func  # second copy of the 'AID 1.05' loader, in the character code; no caller
+0002E400 TrackNet_ParseTracks_2 func  # copy of TrackNet_ParseTracks, only reached from the uncalled loader copy
+0002E0C0 TrackNet_ReadTrack_2 func  # copy of TrackNet_ReadTrack, only reached from the uncalled loader copy
+00027850 TrackNet_BuildSegments_2 func  # copy of TrackNet_BuildSegments, only reached from the uncalled loader copy
+0002DA40 TrackNet_BuildTree_2 func  # copy of TrackNet_BuildTree, only reached from the uncalled loader copy
+0002D3E0 TrackNet_BuildTreeNode_2 func  # copy of TrackNet_BuildTreeNode, only reached from the uncalled loader copy
+0002BB90 cVector3Array__Resize_2 func  # 12-byte elements
+00120920 Matrix44_Invert func  # general 4x4 inverse by row elimination
+00041900 ik_DebugDrawTwoBone func  # debug lines for the two-bone solve: joint axes rotated by 0, 90, 180 and 270 degrees
+00139BA0 TGA_Decode func  # reads the TGA header (image type, colour map), allocates a 0x400-byte palette and copies the pixel rows
+0013AAD0 Texture_LoadTGA func  # opens the file, decodes it with TGA_Decode and creates the texture
+001237A0 Quaternion_Slerp func  # (out, a, b, t): clamps the dot product, acos/sin weights; falls back to Quaternion_Lerp for small angles
+001240B0 Quaternion_Lerp func  # (out, a, b, t): componentwise
+00129710 cQuaternion__MultiplyTo func  # (other, out)
+0003C2E0 Matrix33_FromAxisAngle func  # (out, axis x, y, z, angle); identity when the angle is about zero
+0011DD30 cOrientedBox__GetAABB func  # min/max over the eight corners (centre, three axes, three extents)
+00129C90 cKeyTrack__GetBoneKey func  # (key, out): looks up one bone's rotation and position through 8/16/32-bit index tables
+00129D60 cKeyTrack__GetFrameRotations func  # fills a pose with one frame's rotations (16-byte quaternions), honouring the bone mask
+00129F90 cKeyTrack__GetFrameRotationsRemapped func  # as GetFrameRotations, through a bone remap table
+00129B20 cKeyTrack__Allocate func  # allocates the key, index and value arrays; called by LoadAnimationFile
+00039000 cKeyTrack__TimeToKey func  # walks the key durations; returns the key index and the time left in it
+0012A370 cAnimPose__CopyMasked func  # sets every mask entry, then copies positions and rotations from another pose
+0012A6E0 AnimBlendOp_GetChildFlags func  # ORs the flags of both child ops, masked with 0x780
+0012C410 AnimSkeleton_UpdateBone func  # (rotation, position, bone, skeleton): combines with the parent bone (0x134-byte bones)
+0012C7A0 AnimPose_BlendLerpAndApply func  # lerps positions and rotations (shortest path) of two poses and updates each bone
+0012CC90 AnimPose_BlendLerpAndApply_2 func  # variant used by the weighted blend op
+0012D220 AnimPose_BlendSlerp func  # lerps positions and slerps rotations of two poses for every masked bone
+0012D720 AnimBlendOp_BlendRootMotion func  # slerps and renormalises the root rotation of two ops and combines the result
+0012DFC0 AnimBlendOp_EvalPose func  # evaluator: one fixed frame of a key track
+0012E0B0 AnimBlendOp_EvalFrame func  # evaluator: samples two neighbouring frames at a given time and blends them
+0012E210 AnimBlendOp_EvalPlay func  # evaluator: playing animation with key tracking and root motion
+0012E6A0 AnimBlendOp_EvalPlayBlended func  # evaluator: as EvalPlay with a slerp blend between frames
+0012EAD0 AnimBlendOp_EvalBlend func  # evaluator: blends the poses of two child ops
+0012ECD0 AnimBlendOp_EvalBlendWeighted func  # evaluator: weighted blend of two child ops
+0012F640 AnimBlendOp_SetupPose func  # stores track and frame, evaluator AnimBlendOp_EvalPose; no caller
+0012F680 AnimBlendOp_SetupFrameNormalised func  # time = fraction * track length, evaluator AnimBlendOp_EvalFrame; no caller
+0012F6C0 AnimBlendOp_SetupFrame func  # stores track and time, evaluator AnimBlendOp_EvalFrame; no caller
+0012F700 AnimBlendOp_SetupPlay func  # starts a track (from the end when flag 1 is set), evaluator AnimBlendOp_EvalPlay
+0012F800 AnimBlendOp_SetupPlay_2 func  # variant of AnimBlendOp_SetupPlay; no caller
+0012F950 AnimBlendOp_SetupPlay_3 func  # variant of AnimBlendOp_SetupPlay starting at a given time; no caller
+0012FA60 AnimBlendOp_SetupPlay_4 func  # variant of AnimBlendOp_SetupPlay starting at a given time; no caller
+0012FFC0 AnimBlendOp_SetupBlend func  # two child ops, evaluator AnimBlendOp_EvalBlend; no caller
+00130000 AnimBlendOp_SetupBlend_2 func  # variant of AnimBlendOp_SetupBlend; no caller
+00130040 AnimBlendOp_SetupBlendWeighted func  # weight 0 or 1 passes one child through, else evaluator AnimBlendOp_EvalBlendWeighted; no caller
