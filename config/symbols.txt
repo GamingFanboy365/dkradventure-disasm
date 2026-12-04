@@ -5332,3 +5332,35 @@
 001187E0 cSortedPtrSet__InsertUnique func  # returns (position, inserted); used for the sigslot sender sets
 00193C00 Plancake__cDisplayObjectList__Remove func  # (object, keep): unlinks it, clears focus references, optionally destroys it
 00200370 TweakParser__ReadChar func  # returns the pushed-back character if there is one, else reads from the stream
+000BFE40 cObjectVehicle__EmitContactParticles func  # walks the body's contact list; particle type from the contact material
+00157450 Goblin__cSpriteRenderer__EndBatch_2 func
+00160B60 LoadNumber func  # lundump: four bytes, swapped through ezgetc when S->swap; 'unexpected end of file in %s'
+00160770 luaH_index func  # ltable: static index(); "invalid key for `next'"
+00160800 luaH_next func  # ltable: array part, then hash part
+00169550 errfile func  # lauxlib: "cannot read '%s'"; no caller left
+00162330 fixjump func  # lcode: 'control structure too long'
+00163B80 lparser_check func  # lparser check(): next token if it matches, else "`%s' expected"
+00179F20 DynamicCreate_FindObjectId func  # pointer -> id; "Pointer value '0x%x' (%d) not found in dynamic create map."
+00179F90 DynamicCreate_FindObjectInfo func  # pointer -> class info; '... not found in dynamic create INFO map'
+001DCD80 Wahoo__cWahooFacemeRenderable__DrawProfiled func  # the draw call inside a 'faceme' profiler scope
+001E5920 Lego__cComplexObjectDef__ctor func  # root part named 'Root'
+001E4500 TweakVar_DebugDump func  # 'debug dump...'; no caller left
+000DD1E0 cSoundId__Serialise func  # (serialiser, name): 'Bank' as an enum of the loaded banks, then the sound as an enum of that bank's names
+00081D60 FormatIPAddressFromInt func  # '%d.%d.%d.%d' into a static buffer; no caller left
+00206AB0 Net__cAddress__ToString func  # '%d.%d.%d.%d' into the same static buffer
+000AFF10 VehicleLight_GetBlueprintName func  # 0..3 -> HeadLightBP, TailLightBP, BrakeLightBP, ReverseLightBP
+00062BB0 MetallicaFX__cRope__CreateBeam func  # 'Rein' beam type; unreferenced copy, inlined into cAnimalReins::CreateBeam
+00062BE0 MetallicaFX__cRope__Update func  # resets the node masses, integrates each node, solves the constraints, copies the node positions into the beam
+00062C60 MetallicaFX__cAnimalReins__CreateBeam func  # called from LoadEffectsSetup
+00062C90 MetallicaFX__cAnimalReins__Update func  # called from cWorldEffectManager__Update while the beam exists
+00060C20 MetallicaFX__cAnimalReins__DestroyBeam func
+00060C40 MetallicaFX__cAnimalReins__SetAnchor func  # forwards to the rope
+00060A50 MetallicaFX__cRope__SetAnchor func  # (position, which): 0 start, 1 end, 2 and 3 the two hand points
+0005D4C0 MetallicaFX__cAnimalReins__SetHandPoint func  # (position, weight, index); called from cObjectAgentLocal__UpdateReins
+0005D0B0 MetallicaFX__cRope__ResetNodeMasses func
+00060990 MetallicaFX__cRope__SolveConstraints func  # iteration count from the IK singleton
+000686E0 MetallicaFX__cRope__IntegrateNode func
+0006B1E0 MetallicaFX__cBeamManager__DestroyBeam func
+000702A0 MetallicaFX__cBeamManager__FindType func  # by hashed name; 0x40 bytes per beam type
+00069120 MetallicaFX__cBeamManager__FindTypeByName func  # (C string)
+0006E070 MetallicaFX__cBeamManager__CreateBeam func  # (segments, type)
