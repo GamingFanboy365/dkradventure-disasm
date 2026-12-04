@@ -1882,3 +1882,21 @@
 0011ED00 Abacus__cBinCurve1D__Init func  # (bin count, ...): allocates the bins, then sets the range
 0013C850 cRenderTargetStack__Push func  # (target): pushes it and makes it current (bloom, env-map back buffer, clipped display objects)
 0013C880 cRenderTargetStack__Pop func  # restores the previous render target
+00025990 Float_Abs func  # (pointer to float): |value|
+0003EFB0 cCharacter__FindAttachedOfKind func  # (kind): first attached object whose kind (+8) matches
+000E9110 Tooter__cSoundObject__SetPosition func  # (position): stores it (and the previous one at +0x1c when tracking velocity), flags +0x34 |= 4; returns whether it changed
+0013BBE0 cRenderHookList__Add func  # (hook, enabled): appends and renumbers the enabled hooks (bloom, HUD/camera presets, display-manager editor, env-map back buffer)
+0013BC30 cRenderHookList__Remove func  # (hook): unlinks and renumbers the rest
+0017AC40 Core__cHashTable97__ctor func  # 97 buckets of 16 bytes on the global heap (dynamic-create maps, particle factories)
+00077B30 cMessage__IsNamed func  # (name): case-sensitive compare with the message name at +0x24 (front-end screen message handlers)
+000206F0 RandomInt func  # (range): steps the fixed-point random generator at 0x31A2D8, returns a value in 0..range-1
+00071280 cBoundingBox__AddPoint func  # (point): grows min (+0) / max (+0xc) to include it
+001077B0 cRingBuffer16__Push func  # (item): under the mutex at +0x10, copies a 16-byte item into the next free slot; fails when full
+00132EB0 cList__Clear func  # unlinks every node
+001330F0 cString__FindChar func  # (character, start index): first occurrence at or after start, -1 if absent
+00133740 Utf8_CompareN func  # (a, b, count): compares up to count characters, returns the difference
+00135960 cTextBuffer__AppendFormat func  # (format, ...): formats at the write pointer (+0x400) and advances it by the characters written
+001BC840 ModelShaderCache_Get func  # (shader index, variant): cached LoadModelShaders result, loaded on first use
+00021D30 cTransform__Set func  # (position, 3x3 orientation)
+00024260 cIntArray__ctor_copy func  # copies a counted array of 32-bit values
+000246D0 Float_Wrap func  # (value pointer, min, max): wraps the value into [min, max)
