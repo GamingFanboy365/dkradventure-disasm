@@ -83,8 +83,15 @@ class Disassembler:
         self.xrefs = collections.defaultdict(set)
         self.strings = {}          # addr -> decoded text
         self.lib_names = {}
+        self.data_ranges = []      # (start, end) of tables inside code sections
         if symbols_path and os.path.exists(symbols_path):
             self.load_symbols(symbols_path)
+            dr = os.path.join(os.path.dirname(symbols_path), "data_ranges.txt")
+            if os.path.exists(dr):
+                for l in open(dr):
+                    f = l.split("#")[0].split()
+                    if len(f) >= 2:
+                        self.data_ranges.append((int(f[0], 16), int(f[1], 16)))
         if lib_symbols_path and os.path.exists(lib_symbols_path):
             self.load_symbols(lib_symbols_path, into=self.lib_names)
 
@@ -403,13 +410,15 @@ class Disassembler:
                     if b in PAD_BYTES:
                         va += 1
                         continue
-                    if self.looks_like_prologue(va) or self.validates_as_code(va):
+                    if (self.looks_like_prologue(va) and not self.garbage_start(va)) \
+                            or self.validates_as_code(va):
                         seeds.append(va)
                     # skip to the next decoded instruction
                     nxt = va + 1
                     while nxt < end and nxt not in self.insns and nxt not in self.claimed_data:
                         if self.x.read(nxt - 1, 1)[0] in (0xCC, 0x90, 0xC3) and \
-                                (self.looks_like_prologue(nxt) or self.validates_as_code(nxt)):
+                                ((self.looks_like_prologue(nxt) and not self.garbage_start(nxt))
+                                 or self.validates_as_code(nxt)):
                             seeds.append(nxt)
                         nxt += 1
                     va = nxt
@@ -447,7 +456,26 @@ class Disassembler:
 
     BAD_MNEMONICS = {"in", "out", "insb", "insd", "outsb", "outsd", "hlt", "cli", "sti",
                      "arpl", "bound", "into", "les", "lds", "aaa", "aas", "daa", "das",
-                     "aam", "aad", "salc", "int1", "iretd", "lock", "wait", "sahf", "lahf"}
+                     "aam", "aad", "salc", "int1", "iretd", "lock", "wait", "sahf", "lahf",
+                     "retf", "pushal", "popal"}
+
+    def garbage_start(self, va, count=8):
+        """True when the first few instructions at va decode as data
+        (add [eax], al pairs, privileged or never-compiled opcodes, or a
+        run of identifier text such as a register or opcode name table)."""
+        head = self.x.read(va, 8)
+        if len(head) == 8 and all(0x30 <= c <= 0x39 or 0x41 <= c <= 0x5A or
+                                  0x61 <= c <= 0x7A or c == 0x5F for c in head):
+            return True
+        p = va
+        for _ in range(count):
+            insn = self.decode_at(p)
+            if insn is None or insn.mnemonic in self.BAD_MNEMONICS or insn.bytes[:2] == b"\0\0":
+                return True
+            if x86.X86_GRP_RET in set(insn.groups) or insn.id == x86.X86_INS_JMP:
+                return False
+            p += insn.size
+        return False
 
     def validates_as_code(self, va, limit=4096, packed=False):
         """Speculatively decode from va; accept only clean straight-line code
@@ -456,7 +484,7 @@ class Disassembler:
         prev = self.x.read(va - 1, 1)
         if not packed and va % 16 and not (prev and prev[0] in (0xCC, 0x90)):
             return False
-        if self.x.read(va, 2) == b"\0\0":
+        if self.x.read(va, 2) == b"\0\0" or self.garbage_start(va):
             return False
         p = va
         n = 0
@@ -561,6 +589,8 @@ class Disassembler:
     def run(self, extra_seeds=()):
         t0 = time.time()
         self.claimed_data = set()
+        for lo, hi in self.data_ranges:
+            self.claimed_data.update(range(lo, hi))
         self.call_targets = set()
         self.imm_code_ptrs = set()
         self.find_rtti()
@@ -572,6 +602,7 @@ class Disassembler:
                 seeds.append(a)
         for s in self.code_secs:
             seeds.append(s.vaddr)
+        seeds = [v for v in seeds if v not in self.claimed_data]
         self.funcs.update(seeds)
         self.trace(seeds)
         log(f"  descent: {len(self.insns)} insns, {len(self.funcs)} funcs ({time.time()-t0:.1f}s)")
@@ -580,8 +611,11 @@ class Disassembler:
         interior = set()
         for a, (sz, *_rest) in self.insns.items():
             interior.update(range(a + 1, a + sz))
+        # (and one whose first instructions decode as data is a pointer into
+        # a table that happens to sit in a code section)
         ptrs = [p for p in self.scan_code_pointers()
-                if p not in self.insns and p not in interior]
+                if p not in self.insns and p not in interior
+                and not self.garbage_start(p)]
         del interior
         self.funcs.update(ptrs)
         self.trace(ptrs)
@@ -1567,6 +1601,20 @@ class Disassembler:
             f.write(f"\n/* {s.vsize - s.raw_size:#x} bytes of zero-initialised data (not stored in file) */\n")
             f.write(f"/* {end:08X} */  .skip {s.vsize - s.raw_size:#x}\n")
 
+    def code_end(self, a, limit):
+        """End of the function at a: its last decoded instruction (jump
+        tables in between included) plus the int3/nop padding after it.
+        Data that follows a function up to the next one is not its code."""
+        end = a
+        i = bisect.bisect_left(self.sorted_insns, a)
+        while i < len(self.sorted_insns) and self.sorted_insns[i] < limit:
+            v = self.sorted_insns[i]
+            end = max(end, v + self.insns[v][0])
+            i += 1
+        while end < limit and self.x.read(end, 1)[0] in (0xCC, 0x90):
+            end += 1
+        return end
+
     def write_tables(self, outdir):
         with open(os.path.join(outdir, "functions.csv"), "w") as f:
             f.write("address,section,size,name,xrefs\n")
@@ -1574,6 +1622,7 @@ class Disassembler:
             for i, a in enumerate(fl):
                 s = self.code_sec(a)
                 end = fl[i + 1] if i + 1 < len(fl) and self.code_sec(fl[i + 1]) is s else s.vaddr + s.raw_size
+                end = self.code_end(a, end)
                 f.write(f"{a:08X},{s.name},{end - a},{self.names[a]},{len(self.xrefs.get(a, ()))}\n")
         with open(os.path.join(outdir, "vtables.csv"), "w") as f:
             f.write("address,class,offset,entries\n")
