@@ -888,6 +888,15 @@ multi-platform.
   by its own uncalled setup function). The other blend types are used; their
   out-of-line setup functions lack callers only because the game inlines
   them.
+- **Software Doppler and distance roll-off.** The Tooter sound layer has
+  `Tooter_ApplyDoppler` (pitch from the source and listener speeds along
+  the line between them) and `Tooter_ApplyDistanceRolloff` (linear volume
+  fall-off between a minimum and maximum distance). Neither is referenced;
+  3D sounds use DirectSound's own positioning instead.
+- **An older instanced-scenery renderer.** `FieldInstanceBatches` and
+  `InstanceBatch` load and draw per-field instance batches with a distance
+  fade. They are an older version of the `cFieldInstances` code that the
+  terrain uses, with a different layout, and nothing calls them.
 - **Streamed sound banks.** `StreamBankList` would load a list of streamed
   sound banks, but its constructor is never called and the
   `StreamBanks.xml` it expects is not on the disc.
@@ -955,6 +964,10 @@ asset fails to load), `clip.bog`, `Seethru.bog`, `white.bog`, and
   inserted*, *A PocketStation memory card is inserted* and *Old version of
   MCSERV.IRX* / *MCMAN.IRX* (the PS2 memory-card IOP modules), next to a
   Unix-style errno list. The Xbox file system never produces those codes.
+- **Shift-JIS conversion.** `String_ToShiftJIS` turns a string into
+  full-width Shift-JIS characters (`Ascii_ToShiftJIS`: digits, letters and
+  punctuation to their two-byte forms), the encoding PS2 memory-card save
+  titles use. Nothing calls it on the Xbox.
 - A Winsock version check message, from the PC build of the networking code.
 - `SoundDatabase.xml` has separate `<PS2>`, `<PC>` and `<Xbox>` volume
   tables.
