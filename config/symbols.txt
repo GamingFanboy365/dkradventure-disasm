@@ -1858,3 +1858,14 @@
 0011DAA0 cMatrix33__SetFromQuaternion func  # (quaternion): rotation matrix from a unit quaternion (rigid bodies, camera orientation)
 0011E1C0 cPlane__SetFromPoints func  # (a, b, c): normalised normal of the triangle and distance at +0xc; degenerate triangles skip the divide
 00132B80 StrCat func  # (dest, src): appends, returns dest
+001FDE10 NServer_WriteQuotedString func  # (text): writes it in single quotes, escaping ' and \ with a backslash
+00040100 DebugLines_AddLineIfEnabled func  # (from, to, colour): cDebugLines__AddLine only when g_pDebugConfig+0x16 is set
+00139B20 cNamedEntryArray__FindIndex func  # (name): case-insensitive search of 0x2c-byte entries whose name pointer is first (sprites, radar textures, beam types)
+00132110 Crc32_Buffer func  # (data, length, crc): table-driven CRC-32 over a buffer (binary serialiser, archive index)
+000213E0 Vector3_RotateByCurrentTransform func  # (in, out): multiplies by the rotation part of g_CurrentTransform
+00020730 RandomFloat func  # (scale): steps the fixed-point random generator at 0x31A2D8, returns value/range * scale
+00024320 Vector3_Lerp func  # (out, a, b, t)
+001318E0 IsWhitespace func  # (character): space, tab, CR, LF, form feed, vertical tab
+00132E30 cList__InsertBefore func  # (position node or 0 = append at the end, new node)
+0013F940 cVertexBuffer__Lock func  # (offset, size, out pointer, flags, already locked): pointer into the vertex buffer data
+00131DF0 StrCopyN func  # (dest, src, max): copies at most max characters and terminates
