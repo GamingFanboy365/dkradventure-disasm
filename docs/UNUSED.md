@@ -566,9 +566,13 @@ leftover string in the padding of an SRhino instance file
   DK-branded barrel). These fit the pirate-lagoon and jungle-ruins areas from
   the pitch.
 - **`ddkr3.wma` and `d.wma`**: loose music files on the disc (duplicated
-  inside `archive.imp`). Only `ddkr2.wma` is referenced, by the level scripts
-  and the XBE (`d:\Sound\music\ddkr2.wma`). The other two have no reference
-  found *(unverified; they may be picked by a hash or ID)*.
+  inside `archive.imp`) that the game can never play. Music is a streamed
+  sound (`Sound.MusicStart{Filename = ...}`): `cSoundObjectStreamBase::SetFile`
+  builds the path from the script's file name, but
+  `cSoundObjectStream::Load` then overwrites it with the hard-coded
+  `d:\Sound\music\ddkr2.wma` before opening the stream. Every music
+  stream therefore plays `ddkr2.wma`, and the scripts only ask for `DDKR2`
+  anyway.
 - Diddy-specific code states: `cStateDiddySplash`, `cStateDiddyOverlays` and
   `cStatePauseMenuDiddyMain`, which back `Game.SetupDiddySplash()` and
   `Game.SetupDiddyOverlays()` in the scripts.
