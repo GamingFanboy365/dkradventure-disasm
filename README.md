@@ -43,7 +43,7 @@ Adventure**, a GameCube Diddy Kong Racing sequel that was never made.
 | Vtables named from RTTI | 948 (class hierarchy in `asm/classes.txt`) |
 | Lua bindings recovered | 85 engine functions, 80 object methods (Vehicle/Agent/Trigger), 83 standard-library functions |
 | XDK symbols | ~650 (D3D8, DSound, XGraphics, XNet, XAPI), via XbSymbolDatabase |
-| Kernel imports named | 167 (all) |
+| Kernel imports named | 163 (all) |
 
 ## Setup
 
