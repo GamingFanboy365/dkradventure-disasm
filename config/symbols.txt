@@ -1928,3 +1928,25 @@
 00132C90 StrCatN func  # (dest, src, max): appends at most max characters
 00220D80 Cov_ErrorCodeName func  # unreferenced: (code 0..16) -> "OK", "UNKNOWN_ERROR", "END_OF_FILE", ... "BAD_CHECKSUM", else "Eeek! Bogus error code!"
 00220D50 CovBase__AppendErrorText func  # unreferenced: (text): appends ", text" to the 127-character message at +0x15
+00215238 isalpha func  # CRT: _isctype mask 0x103
+00215266 isupper func  # CRT: mask _UPPER 1
+0021528F islower func  # CRT: mask _LOWER 2
+002152B8 isdigit func  # CRT: mask _DIGIT 4
+002152E1 isxdigit func  # CRT: mask _HEX 0x80
+0021530F isspace func  # CRT: mask _SPACE 8
+00215338 ispunct func  # CRT: mask _PUNCT 0x10
+00215361 isalnum func  # CRT: mask 0x107
+0021538F isprint func  # CRT: mask 0x157
+002153BD isgraph func  # CRT: mask 0x117
+00215429 __iscsymf func  # CRT: letter or '_'
+00215466 __iscsym func  # CRT: letter, digit or '_'
+00214C72 _logb func  # CRT: math error opcode 0x25 (OP_LOGB)
+00214D5D _nextafter func  # CRT: math error opcode 0x26 (OP_NEXTAFTER)
+00215824 frexp func  # CRT: (x, int *exp), opcode 0x17 (OP_FREXP)
+002158D0 ldexp func  # CRT: (x, int exp), opcode 0x19 (OP_LDEXP)
+00218A4C _umatherr func  # CRT: looks the opcode up in the 29-entry function-name table and calls matherr
+00218AEA _handle_qnan1 func  # CRT: one-argument NaN handling, errno = EDOM (0x21)
+00218B3D _handle_qnan2 func  # CRT: two-argument NaN handling
+00218B9C _except1 func  # CRT: floating-point exception for a one-argument function
+00218C3C _except2 func  # CRT: floating-point exception for a two-argument function
+00218D8C _sptype func  # CRT: classifies a double (infinity, NaN, ...)
