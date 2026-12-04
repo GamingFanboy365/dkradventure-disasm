@@ -720,6 +720,9 @@ multi-platform.
   `LoadGameWorld` opens it to show "You must set LoadThreaded to No in
   Debug.xml" when a debug option needs unthreaded loading. On a disc boot
   nothing found so far opens it.
+  The console also has a tab-completion lister (`cConsole__ListCompletions`)
+  that prints every command and variable starting with the typed text; nothing
+  calls it, so completion was never wired to the console's input.
 - **`/User.xml` is never read.** `LoadUserXml` / `Serialise_UserXml`
   (`UserName`, `HostIP`, `UserType`) have no callers; the values stay at
   the defaults set in `cAppBase_Load` (`<Unknown>`, `127.0.0.1`). `UserType` takes
