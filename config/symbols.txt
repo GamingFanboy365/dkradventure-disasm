@@ -5083,3 +5083,28 @@
 00077CA0 Plancake__cDisplayObject__GetParent_c func  # slot 8
 00184FD0 Plancake__cDisplayObject__SetPosition func  # slot 0x1B (x, y) at +0x78; tells the layer
 00185010 Plancake__cDisplayObject__SetSize func  # slot 0x1C (width, height) at +0x80; tells the layer
+00037290 cWeaponInventory__TakeWeapon_2 func  # identical second copy
+0003F9A0 cObjectAgent__GetHeadPos_2 func
+000ACF40 cMissionAgentPool__Alloc_2 func  # the same pool template for another element type
+000B8060 cMissionAgentPool__Alloc_3 func
+000E4BD0 cSoundObjectSet__GetInstance_2 func
+000E7DD0 Tooter__cSoundObjectPool__FindFreeSample_2 func
+001445A0 cNodeList__FindByName_2 func
+001DC370 Wahoo__cWahooMesh__DrawStrips func  # same code as Pingu__cPinguMesh__DrawStrips
+000FF250 TerrainChunk_IntersectSegment func  # (start, end, out): walks the cells the segment crosses and tests their triangles
+001DC620 Wahoo_CullNodeRecursive func  # visibility bitset and frustum test per tree node, then its meshes and children
+00135D00 Core__cStringPath__Resolve func  # joins a relative path to the current one ('\\' or '/' separated) and walks the path-node tree
+000514A0 cInlineVertexWriter__ctor_2 func
+0012A2A0 cInlineVertexWriter__ctor_3 func
+00192F30 Plancake__cDisplayObjectList__HandleInput func  # passes input to the children, then moves focus for the four direction inputs (5..8)
+001A5330 Plancake_PickObjectsAtPoint func  # recursive: collects display objects whose rectangle contains the point
+0019E460 Plancake_SetAspectRecursive func  # (object, aspect): tells the object, its strategies and all children
+00077CC0 Plancake__cDisplayObject__SetAspect func  # slot 0x21
+00115370 cNetObjectManager__OnPacket func  # packet signal handler connected in the constructor
+00114880 cNetObjectManager__HandleMessage func  # (address, packet, peer, type): 0x45 = clock sync, then the object sync types
+001EE940 Net__cDOManager__SendObjectUpdates func  # called from Net::cWorker::Update; packet type 0xE per distributed object
+001196A0 MetallicaFX__cSkidmarkStrip__AddPoint func  # extends the strip's bounding box and vertex pairs
+0011A160 MetallicaFX__cSkidmarkStrip__Extend func
+0017A770 DynamicHierarchy_ReadNode func  # recursive: class name, object, children
+0017AF40 DynamicHierarchy_Read func
+0017A6D0 DynamicHierarchy_AddClassEntry func
