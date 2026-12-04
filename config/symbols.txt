@@ -7328,3 +7328,14 @@
 001D3510 Tooter__cSoundObjectStream__SubmitPacket func  # (packet index): XMEDIAPACKET for that slice of the stream buffer (+0x164 base, +0x198 slice size), status pending, passed to the stream object's Process (+0x2B0, vtable +0x10); returns the HRESULT
 001D2C90 Tooter__cSoundObjectXB__ScheduleRepeat func  # (probable) for sounds flagged 0x20 at +0xB8: mode 3 stops (state 0xC); mode 2 picks the next start delay at random between +0xD4 and +0xD8 when a random roll passes the chance at +0xE0
 001D3D00 Tooter_ReadFile func  # (file, buffer, size, out bytes read, overlapped or 0): ReadFile; with no OVERLAPPED it supplies its own and waits with GetOverlappedResult when the read is pending (ERROR_IO_PENDING); returns an HRESULT. Tooter_LoadWaveBank
+001CF520 Path_IsRelative func  # (cString): true unless the path starts with / or \
+001CAFD0 Path_MakeAbsolute func  # (path, out): prefixes '/' to a relative path and turns every separator into the file system's own (+4)
+001CE290 Store__cFileSystem__ResolvePath func  # (path, out, ...): absolute paths go through Path_MakeAbsolute; relative ones get the directory registered for their extension (cExtensionPaths__Find), lower-cased
+001D04A0 ExtensionPathMap_LowerBound func  # (begin, end, key, ...): binary search of the 0x1C-byte (extension, directory) entries by name
+001D07C0 ExtensionPathMap__Insert func  # (out iterator+inserted flag, key): finds the key, inserting a new entry when absent
+001D09B0 cExtensionPaths__Lookup func  # (extension): the directory string of the extension's entry, creating an empty one if needed
+001D03E0 ExtensionPathMap__InsertAt func  # (position, entry): constructs a 0x1C-byte entry at the end or shifts the tail up one and copies it in
+001D0370 ExtensionPathMap__Erase func  # (position): shifts the following entries down one and shrinks the count
+001CCC70 ExtensionPathMap__Clear func  # releases every entry's directory and name strings and frees the array
+001D0530 ArchiveDirectory__vector_deleting_dtor func  # (flags): 0x38-byte directories: subdirectories (+0x28) recursively, file entry array (+0x24), name string
+001CC730 Store__cFileSystemArchive__Close func  # closes the index file and every open handle, then deletes the directory tree; the archive's destructor
