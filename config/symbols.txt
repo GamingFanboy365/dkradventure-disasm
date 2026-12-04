@@ -8364,3 +8364,76 @@
 0022D280 __dyn_atexit_dtor_00331794 func  # atexit callback: destroys the static object at 00331794 (cString__dtor)
 0022D290 __dyn_atexit_dtor_003317C8 func  # atexit callback: destroys the static object at 003317C8 (cString__dtor)
 0022D450 __dyn_atexit_dtor_003321A8 func  # atexit callback: destroys the static object at 003321A8 (cString__dtor)
+0027A776 DSound_operator_new func  # operator new for one DirectSound source file: CMemoryManager_MemAlloc(size, 'DSob' tag, zeroed)
+0027A787 DSound_operator_new_2 func  # operator new for one DirectSound source file: CMemoryManager_MemAlloc(size, 'DSob' tag, zeroed)
+0027A798 DSound_operator_delete func  # operator delete: CMemoryManager_MemFree
+00282F7B DSound_operator_new_3 func  # operator new for one DirectSound source file: CMemoryManager_MemAlloc(size, 'DSob' tag, zeroed)
+00282F8C DSound_operator_new_4 func  # operator new for one DirectSound source file: CMemoryManager_MemAlloc(size, 'DSob' tag, zeroed)
+00282F9D DSound_operator_delete_2 func  # operator delete: CMemoryManager_MemFree
+0028937A DSound_operator_new_5 func  # operator new for one DirectSound source file: CMemoryManager_MemAlloc(size, 'DSob' tag, zeroed)
+0028938B DSound_operator_delete_3 func  # operator delete: CMemoryManager_MemFree
+00289AAA DSound_operator_new_6 func  # operator new for one DirectSound source file: CMemoryManager_MemAlloc(size, 'DSob' tag, zeroed)
+00289ABB DSound_operator_delete_4 func  # operator delete: CMemoryManager_MemFree
+0028A60E DSound_operator_new_7 func  # operator new for one DirectSound source file: CMemoryManager_MemAlloc(size, 'DSob' tag, zeroed)
+0028A61F DSound_operator_delete_5 func  # operator delete: CMemoryManager_MemFree
+0028B2BB DSound_operator_new_8 func  # operator new for one DirectSound source file: CMemoryManager_MemAlloc(size, 'DSob' tag, zeroed)
+0028B2CC DSound_operator_delete_6 func  # operator delete: CMemoryManager_MemFree
+0028BDF3 DSound_operator_new_9 func  # operator new for one DirectSound source file: CMemoryManager_MemAlloc(size, 'DSob' tag, zeroed)
+0028BE04 DSound_operator_delete_7 func  # operator delete: CMemoryManager_MemFree
+0027A757 DSound_RemoveEntryList func  # unlinks a LIST_ENTRY and points it back at itself
+0027A7A9 CIrql_Raise func  # raises to DISPATCH_LEVEL when the current IRQL (fs:0x24) is lower; remembers the old IRQL
+0027A7CB CIrql_Lower func  # restores the IRQL saved by CIrql_Raise
+0027A7F7 DSound_SaveFloatingPointState func  # nested: KeSaveFloatingPointState on the first call when running in a thread
+0027A81C DSound_RestoreFloatingPointState func  # nested counterpart: KeRestoreFloatingPointState on the last call
+0027A8A3 DSound_FloatToLong func  # cvttss2si
+0027A8AC DSound_AmplitudeToMillibels func  # <= 0 -> -10000, >= 1 -> 0, else 2000 * log10(x)
+00280827 CMemoryManager_PhysicalAlloc func  # (size, alignment, protect, zero): MmAllocateContiguousMemoryEx; adds the size to the usage counter at [002A08D0]; optional clear
+00280876 CMemoryManager_PhysicalFree func  # subtracts the size from the usage counter, MmFreeContiguousMemory
+0027C687 DSound_AddRefPtr func  # (p): p->AddRef() if not null, returns p
+0027A871 DSound_CRefCount_Delete func  # vtable slot 3 of the DirectSound ref-counted classes: zero the count, call the deleting destructor
+0027C72B DSound_CRefCount_scalar_deleting_dtor func  # resets the vtable (00304CD4) and frees with CMemoryManager_MemFree when flag & 1
+0027AEA8 CDirectSound_ctor func  # vtable 00304D10, refcount 2, stores itself in CDirectSound::m_pDirectSound (002A08A8), empty list at +0x10
+0027D963 CDirectSound_scalar_deleting_dtor func  # vtable slot 0
+0027AF0C CDirectSound_dtor func  # called by CDirectSound_scalar_deleting_dtor
+0027AEC5 CDirectSound_AddRef func  # vtable slot 1, under the DirectSound critical section
+0027F1E0 CDirectSound_Release func  # vtable slot 2: when the count drops to the internal references, stops and releases the four internal buffers (+0x18)
+0027C717 CDirectSoundStream_AddRef_thunk func  # this-adjusting thunk (-4) of the stream's second interface
+0027C721 CDirectSoundStream_Release_thunk func  # this-adjusting thunk (-4)
+0027FB5C CDirectSoundBuffer_CreateInstance func  # (DSBUFFERDESC, out): allocates the 0xE0-byte buffer (vtable 00304D7C) and initialises it; CDirectSound_CreateSoundBuffer
+00280C23 CStdFileStream_Open func  # CreateFileA wrapper storing the handle; HRESULT from GetLastError
+00280C7C CStdFileStream_Attach func  # (handle): wraps an existing file handle without owning it (flag 1: Close only forgets it); XFileCreateMediaObjectEx
+00280C9F CStdFileStream_Close func  # closes the handle (or frees the memory-backed variant, flag 2)
+00280CD7 CStdFileStream_Read func  # ReadFile; ERROR_IO_PENDING tolerated
+00280D6B CStdFileStream_Write func  # WriteFile with HRESULT conversion
+00280DD2 CStdFileStream_Seek func  # SetFilePointer, or the in-memory position when flag 2 is set
+00280E4D CStdFileStream_GetSize func  # GetFileSize
+00280E8E CStdFileStream_SetEndOfFile func  # SetEndOfFile
+00280BC7 DSound_SwapWord func  # 16-bit byte swap (AIFF data)
+00280BE1 DSound_SwapDword func  # 32-bit byte swap (AIFF headers)
+00280EC5 CRiffChunk_ctor func  # zeroes the six fields
+00280EDC CRiffChunk_Open func  # (parent, id, stream): finds a chunk inside 'RIFF' or 'FORM' (AIFF, +4 for the form type)
+00280F8C CRiffChunk_Read func  # (offset, buffer, size, out read): reads within the chunk bounds
+0028104E CWaveFile_ReadFormatChunk func  # 'fmt ' chunk into the WAVEFORMATEX at +0x40
+002810DC CWaveFile_ReadAiffCommonChunk func  # AIFF 'COMM' chunk, converted to a PCM format (XAudioCreatePcmFormat)
+00281231 CWaveFile_ReadWsmpLoop func  # 'wsmp' (DLS) loop region
+002812CF CWaveFile_ReadSmplLoop func  # 'smpl' loop region
+0028136A CWaveFile_ReadAiffInstLoop func  # AIFF 'INST' chunk sustain loop via the MARK chunk
+00282031 CWaveFile_GetLoopRegion func  # wsmp, else smpl (WAV) or INST (AIFF); converts to ADPCM block units for format 0x69
+00281E29 CWaveFile_Open func  # (path, ...): opens the stream, checks RIFF/WAVE or FORM/AIFF, reads the format and locates 'data'
+00281539 CWaveFile_Close func  # closes the stream and frees the format (+0x40)
+00281DF1 CWaveFile_ctor func  # both chunks reset, file type and format cleared
+00281E19 CWaveFile_dtor func  # Close, then the stream's Close
+00282246 CWaveFile_ReadSample func  # (offset, buffer, size): reads from the data chunk and byte-swaps AIFF data
+002820B8 CWaveFile_SwapAiffData func  # byte-swaps by the format's bit depth (+0x40 +0xE)
+00281554 DSound_ConvertAiffSamples func  # (buffer, size, bits): swaps 16-bit samples or flips the sign of 8-bit ones
+002815BE DSound_WriteWaveHeader func  # (format, data size, out buffer, size): RIFF/WAVE/'fmt '/'data' header
+0028162C DSound_CreateWaveHeader func  # allocates ('DSda') and fills a wave header
+00280779 DSound_GetWaveFormatSize func  # 16 for WAVE_FORMAT_PCM, else 18 + cbSize
+00280792 ImaAdpcm_NextStepIndex func  # step index + index table entry (0028C1C0), clamped to 0..88
+002807B5 ImaAdpcm_IsValidStepIndex func  # 0 <= index < 89
+002809BA DSound_PcmFormatToWaveFormat func  # fills a PCM WAVEFORMAT from the internal format (channels, bits, rate) (probable)
+002809E3 DSound_IsValidPcmFormat func  # PCM tag, 1/2/4/6 channels, 8/16 bits, consistent block align (probable)
+0027AAFE XWaveFileCreateMediaObject_Open func  # CWaveFile_Open on the object's file (+0xC)
+0027AB13 XWaveFileCreateMediaObjectEx_Open func  # CWaveFile_Open with a caller-supplied handle
+0027AB28 XFileCreateMediaObject_Open func  # CStdFileStream_Open on the object's stream (+0xC)
+0027AB49 XFileCreateMediaObjectEx_Attach func  # CStdFileStream_Attach on the object's stream
