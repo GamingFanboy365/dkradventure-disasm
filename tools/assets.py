@@ -936,7 +936,7 @@ def terrain(src, dst, objects=False):
 # --- sprite atlases (.bed) ------------------------------------------------------
 def parse_bed(data):
     """Return (texture names, (width, height), entries).  An entry is
-    (name, points [(u, v) in 1/65536 of the texture], link): link is the index
+    (name, points [(u, v) in 1/100000 of the texture], link): link is the index
     of another entry or None.  Fonts name a one-point entry after the
     character code and link it to the glyph's four-point rectangle."""
     ntex = data[1]
@@ -1001,9 +1001,9 @@ def sprites(src, dst):
                     rect = entries[link][1]        # font glyph -> its rectangle
                 if len(rect) < 3:
                     continue
-                us = [u * W / 65536 for u, _ in rect]
-                vs = [v * H / 65536 for _, v in rect]
-                box = (int(min(us)), int(min(vs)), int(round(max(us))), int(round(max(vs))))
+                us = [u * W / 100000 for u, _ in rect]
+                vs = [v * H / 100000 for _, v in rect]
+                box = (round(min(us)), round(min(vs)), round(max(us)), round(max(vs)))
                 if box[2] <= box[0] or box[3] <= box[1]:
                     continue
                 label = f"glyph_{name}" if name.isdigit() and len(pts) < 3 else name

@@ -538,7 +538,8 @@ as props usually are.
 u8 1, u8 texture count, texture names (C strings, ".tga" source names;
 the texture is the .bog with the same base name)
 u16 atlas width, u16 atlas height, u16 entry count
-entry: u16 point count n, n x (u32 u, u32 v) in 1/65536 of the texture,
+entry: u16 point count n, n x (u32 u, u32 v) in 1/100000 of the texture (`LoadBedFile`
+       multiplies by 1e-5),
        C-string name, u16 link (index of another entry, 0xFFFF = none)
 ```
 
@@ -546,12 +547,24 @@ Sprites are usually 4-point rectangles. Fonts store each character as a
 one-point entry named by its character code (`"65"` = A) that links to the
 glyph's rectangle. `python3 tools/assets.py sprites extracted/ out/` cuts
 every named sprite and glyph into its own PNG (775 in total).
+`python3 tools/metasprites.py extracted/ out/` writes the composites: atlas
+JSON and annotated sheets, the nine-slice boxes (`<group>_ANCHOR_NW` ...
+`_SE` entries, drawn by a layout sprite with `BoxName="<group>"`), and
+every layout layer drawn at 640x480.
 
 `.fex` is the front-end layout as XML (layers, objects, rectangles,
 focus order), `.fpj` a project listing fonts and `.fex` documents, and
 `.feb` the same layout in the engine's binary object format (the
 `0x00020040` header and `F0 0D AB CD` / `DE AD DC BA` object markers of the
 archive index). Every layer and object ID of each `.fex` is also in its `.feb`.
+
+Layout rectangles (`mRect`, a sprite's `Rct`) are in the parent object's
+-1..1 space with y up: a child with X=-1 Y=-1 W=2 H=2 fills its parent. A
+layer's root is the screen. `mJustify` is a bit field: bits 0-1 horizontal
+(0 left, 1 centre, 2 right), bit 4 vertical centring. The `.fpj` project
+lists the fonts a document's `mFont` indexes. Its string file
+(`Strings/text_*.txt`) only holds `NONE`, so every `mpStringName` is the
+literal text.
 
 ## Named points (`.pts`, "POINT 1.00")
 
