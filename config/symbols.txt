@@ -9624,7 +9624,6 @@
 002D065E USBD_RootHubDeviceDisconnected func  # XPP: root-hub adapter: USBD_DeviceDisconnected(this=[ctx-0x14], port) (probable)
 002D0598 USBD_DeviceReenumerate func  # XPP: disconnect + reconnect (USBD_DeviceDisconnected then USBD_DeviceConnected) of the same port (probable)
 002D0420 USBD_RemoveDeviceTree func  # XPP: for a hub node walks children calling class RemoveDevice (+0xC) or freeing them (probable)
-002D03AA USBD_RemoveDevice func  # XPP: clears the device's connected bit, unlinks it, frees its address and tree node (probable)
 002D0472 USBD_StartNextEnumeration func  # XPP: takes the next node from the pending list (dat_0033232C) into dat_00332330, enum stage 0x80, waits for the debounce time (probable)
 002D0E5C USBD_EnumTimerDpc func  # XPP: DPC set up by CDeviceTree__Init; dispatches on enum timer state dat_00332328 (1 reset, 2 stage 1, 3 stage 4) (probable)
 002D01E8 USBD_SetEnumWatchdog func  # XPP: KeSetTimer(dat_00332300, 5 s, DPC dat_003322E4), timer state 1 (probable)
@@ -9635,7 +9634,6 @@
 002D0D11 USBD_EnumStage4 func  # XPP: enum stage 4; reopens endpoint 0 at the new address and requests the configuration descriptor (probable)
 002D0C58 USBD_EnumStage5 func  # XPP: enum stage 5; checks wTotalLength (<=0x50) and requests the full configuration descriptor (probable)
 002D0A11 USBD_EnumStage6 func  # XPP: enum stage 6; parses the configuration descriptor interfaces (type 4) and creates interface nodes (probable)
-002D0776 USBD_EnumStage7 func  # XPP: enum stage 7; AddComplete: sets the connected bit for the device type, finishes or continues composite interfaces, starts next enumeration (probable)
 002D06A4 USBD_EnumStage8 func  # XPP: enum stage 8; enumeration failure: disables the port (OHCD_RootHub_DisablePort / USBHUB_ResetOrDisablePort) (probable)
 002D0671 USBD_EnumStage9 func  # XPP: enum stage 9; port-disable completion, then USBD_EnumStage10 (probable)
 002D05DD USBD_EnumStage10 func  # XPP: enum stage 0xA; frees the failed node and address, optionally retries, starts next enumeration (probable)
@@ -10327,16 +10325,6 @@
 00282B29 CLightHRTFSource_CalcAngles func  # light-HRTF twin of CFullHRTFSource_CalcAngles (single azimuth angle); called only by SetLightHRTF4/5Channel (probable)
 00282C11 CLightHRTFSource_CalcFrontRearMix func  # light-HRTF twin of CFullHRTFSource_CalcFrontRearMix (probable)
 00282D31 CLightHRTFSource_GetFilterPair func  # 3-degree azimuth quantization -> left/right coefficient pointers in 0x29EA28 table (probable)
-002BBF69 XNetInAddrToString func  # thunk (3 args, ret 0xC) jumps to loc_002BBDF2 -> func_002C22FE which formats dotted-decimal ("a.b.c.d", '.'=0x2E) into a caller buffer of size <=16; that is XNetInAddrToString(ina, pchBuf, cchBuf), not XNetInAddrToXnAddr
-002BC2AD XNetInAddrToXnAddr func  # impl loc_002C03A8 (3 args): zeroes a 36-byte XNADDR + 8-byte XNKID, 127.0.0.1 -> own address via XNet_GetTitleXnAddr, else copies the security association's XNADDR (+0xC4); that is XNetInAddrToXnAddr, not XNetTsAddrToInAddr
-002BC2C4 XNetUnregisterInAddr func  # impl loc_002C0CD6 (1 arg): looks up the security association for the IN_ADDR (func_002BFDFE) and releases/deletes it (func_002C09E1 / func_002C0968); not XNetInAddrToServer
-002BC2CF XNetConnect func  # impl loc_002C0D2A (1 arg): finds the security association, moves state 1->2 and starts key exchange (func_002C0BBF); returns WSAEINVAL otherwise; not XNetInAddrToString
-002BC2DA XNetGetConnectStatus func  # returns 3 (XNET_CONNECT_STATUS_LOST) when the stack is down; impl loc_002C0446 maps SA state 2->0 IDLE, 3..5->1 PENDING, >=6->2 CONNECTED, missing->3 LOST; not XNetUnregisterInAddr
-002BBF74 XNetDnsLookup func  # impl loc_002C4347 (3 args): encodes the host name as DNS labels (func_002C3DB2), allocates an XNDNS block (pool tag 'NETt'), sends the query (func_002C402E); not XNetXnAddrToMachineId
-002BBF8B XNetDnsRelease func  # impl loc_002C3FBB (1 arg): unlinks the XNDNS (+0x20) from the DNS lookup list (+0xA88) and frees it; not XNetConnect
-002BBF96 XNetQosListen func  # impl loc_002C5278 takes 5 args (ret 0x14): finds the registered key by XNKID (func_002BF238), flag 0x10 releases, else allocates the listen block (tag 'NETG'); not XNetGetConnectStatus (1 arg)
-002BBFA5 XNetQosLookup func  # thunk pops 12 args (ret 0x30), impl loc_002C5B5E builds the QoS probe set (tag 'NETH', XNet_RandBytes nonce); 12 args = XNetQosLookup, not XNetDnsLookup (3 args)
-002BBFD5 XNetQosRelease func  # impl loc_002C5438 (1 arg) unlinks the XNQOS (+0x60) from the QoS list (+0xA8C) and frees it (func_002C51AD); not XNetDnsRelease
 002C037F XNet_RouteFlushAll func  # XNet: walks the route list at +0xA78 calling XNet_RouteRemove; called on stack reset/cleanup (probable)
 002C0493 XNet_SecSendPacket func  # XNet: ESP-style encapsulation: DES/3DES CBC (XNet_DesCbcCrypt) + HMAC-SHA trailer, then XNet_IpSend (probable)
 002C06C8 XNet_KeyExSend func  # XNet: builds key-exchange message 0x5800/0x5801 (pool tag 'NETq'), DH public value, HMAC (probable)
@@ -10635,12 +10623,6 @@
 00273900 XGAsm_PP_InputFile__PushIf func  # max 0x14 levels (E_FAIL), stores condition and clears the else flag
 0027393E XGAsm_PP_InputFile__ElseIf func  # E_FAIL with no open level or a second else; inverts the condition
 0027397A XGAsm_PP_InputFile__PopIf func  # E_FAIL with no open level
-000DD5C0 SoundSetTable__Serialise func  # this is the SoundSetTable object at 003300C4, not cSoundManager (object at 003300C4, see SoundSetTable__ctor) (serialiser) from LoadSampleBanksXml: entry count -> +0x2E0, {id, name} table (+0x2E8) and its enum (+0x2EC, searched by cSoundManager__FindSoundSetId), Serialise_SampleBankList per 0x5C-byte entry
-000E0370 SoundSetTable__LoadByName func  # thiscall on the SoundSetTable at 003300C4, not cSoundManager; (name): cSoundManager__FindSoundSetId, then SoundSetHolder__Load on that 0x5C-byte entry with the running counter +0x2E4, which it increments
-000E24D0 Wittgenstein__cRoutePlanner__Update func  # (dt) called from cBrain__Execute; mode (+0x7C) 0 runs cRoutePlanner__UpdateOnTrack
-0015CDC0 resize func  # ltable.c resize(L,t,nasize,nhsize): setarrayvector+setnodevector then re-inserts old array slice/nodes (inlined luaH_set 'table index is nil'); called by func_0015D020 which is the real rehash (numuse+luaO_log2+resize)
-00161950 error_expected func  # was luaX_token2str; it is lparser.c error_expected: inlined token2str then luaO_pushfstring("`%s' expected") + luaX_syntaxerror; called by check_match
-00168D50 luaL_getmetafield func  # was luaL_callmeta; body is lauxlib.c luaL_getmetafield (lua_getmetatable, pushstring event, rawget, nil -> pop 2 return 0 else remove -2 return 1); the real luaL_callmeta is 00168DB0 which calls it
 0011BA40 cPlane__Translate func  # (offset): d -= dot(normal, offset); the per-plane step of cFrustum__TranslatePlanes (probable)
 0011BCB0 Vector3_ClosestPointOnLine func  # (a, b, p, out): out = a + (b-a) * dot(p-a, b-a)/|b-a|^2, unclamped
 0011BD60 Line_ClosestPoint func  # (line {origin, direction}, p, out): projection of p on the infinite line (same maths as Vector3_ClosestPointOnLine)
@@ -10723,3 +10705,164 @@
 001425B0 D3DTexture__GetLevelDesc func  # HRESULT wrapper (this, level, pDesc): Get2DSurfaceDesc, returns S_OK; no callers (probable)
 001425D0 D3DVertexBuffer__Lock func  # HRESULT wrapper (this, offset, size, ppData, flags): *pp = D3DVertexBuffer_Lock2(this, flags) + offset, S_OK; no callers (probable)
 001425F0 D3DSurface__GetDesc func  # HRESULT wrapper (this, pDesc): D3DSurface_GetDesc, returns S_OK; no callers (probable)
+002D03AA IUsbDevice__RemoveComplete func  # was USBD_RemoveDevice (earlier draft of this file); XPP: called by class drivers (XID_FreeNode, hub close completion) when removal finishes; clears the device's connected bit, unlinks it, frees its address and tree node (probable)
+002D0776 IUsbDevice__AddComplete func  # was USBD_EnumStage7 (earlier draft of this file); XPP: enum stage 7 (writes 7 to dat_003322B3); called by XID/hub drivers with the AddDevice status: sets the connected bit for the device type, finishes or continues composite interfaces, starts next enumeration (probable)
+002BBF69 XNetInAddrToString func  # thunk (3 args, ret 0xC) jumps to loc_002BBDF2 -> func_002C22FE which formats dotted-decimal ("a.b.c.d", '.'=0x2E) into a caller buffer of size <=16; that is XNetInAddrToString(ina, pchBuf, cchBuf), not XNetInAddrToXnAddr
+002BC2AD XNetInAddrToXnAddr func  # impl loc_002C03A8 (3 args): zeroes a 36-byte XNADDR + 8-byte XNKID, 127.0.0.1 -> own address via XNet_GetTitleXnAddr, else copies the security association's XNADDR (+0xC4); that is XNetInAddrToXnAddr, not XNetTsAddrToInAddr
+002BC2C4 XNetUnregisterInAddr func  # impl loc_002C0CD6 (1 arg): looks up the security association for the IN_ADDR (func_002BFDFE) and releases/deletes it (func_002C09E1 / func_002C0968); not XNetInAddrToServer
+002BC2CF XNetConnect func  # impl loc_002C0D2A (1 arg): finds the security association, moves state 1->2 and starts key exchange (func_002C0BBF); returns WSAEINVAL otherwise; not XNetInAddrToString
+002BC2DA XNetGetConnectStatus func  # returns 3 (XNET_CONNECT_STATUS_LOST) when the stack is down; impl loc_002C0446 maps SA state 2->0 IDLE, 3..5->1 PENDING, >=6->2 CONNECTED, missing->3 LOST; not XNetUnregisterInAddr
+002BBF74 XNetDnsLookup func  # impl loc_002C4347 (3 args): encodes the host name as DNS labels (func_002C3DB2), allocates an XNDNS block (pool tag 'NETt'), sends the query (func_002C402E); not XNetXnAddrToMachineId
+002BBF8B XNetDnsRelease func  # impl loc_002C3FBB (1 arg): unlinks the XNDNS (+0x20) from the DNS lookup list (+0xA88) and frees it; not XNetConnect
+002BBF96 XNetQosListen func  # impl loc_002C5278 takes 5 args (ret 0x14): finds the registered key by XNKID (func_002BF238), flag 0x10 releases, else allocates the listen block (tag 'NETG'); not XNetGetConnectStatus (1 arg)
+002BBFA5 XNetQosLookup func  # thunk pops 12 args (ret 0x30), impl loc_002C5B5E builds the QoS probe set (tag 'NETH', XNet_RandBytes nonce); 12 args = XNetQosLookup, not XNetDnsLookup (3 args)
+002BBFD5 XNetQosRelease func  # impl loc_002C5438 (1 arg) unlinks the XNQOS (+0x60) from the QoS list (+0xA8C) and frees it (func_002C51AD); not XNetDnsRelease
+002A0AA0 WMADEC_InterlockedDecrement func  # xadd -1 on [ecx], returns the new value; 9 callers in the WMA XMO code
+002A0E9A CWMAXMediaObject__Seek func  # vtable 00304DAC slot 7 (XFileMediaObject::Seek): returns the current position +0x44 in *pdwAbsolute
+002A2067 WMA_UpdateNewPayload func  # esi=tWMAFileStateInternal: packet/payload state machine (+0xc8) calling WMA_ParsePacketHeader / WMA_ParsePayloadHeader; returns cWMA_NoMoreFrames(6)/NoMoreDataThisTime(0x12)/BadPacketHeader(4)/DRMUnsupported(0xe) (probable)
+002A2224 WMA_HdrStateSizeError func  # unreferenced SDK stub: prints "** Internal Error: sizeof(tWMAFileHdrStateInternal) = %d." (0xc4) and returns cWMA_BadArgument (probable)
+002A223B WMA_HdrStateSizeError_2 func  # unreferenced SDK stub: same sizeof(tWMAFileHdrStateInternal) internal-error print, returns 0 (probable)
+002A2251 WMAFileDecodeClose func  # (phstate): WMARawDecClose, frees the licence blob +0xb8, the extended content descriptors (+0xa8, 0xe-byte entries) and the 0x160-byte state
+002A2338 WMAFileDecodeCreate func  # (phstate, context): closes any old state, malloc(0x160) zeroed, stores the callback context at +0xc0/+0xc4, state = 1
+002A2384 WMAFileDecodeInfo func  # (hstate, tWMAFileHeader*): version, sample-rate enum (48000..8000 -> 0..6, else cWMA_BadSamplingRate 7), channels, duration, packet size, first packet, has-DRM, bitrate
+002A245F WMAFileContentDesc func  # (hstate, tWMAFileContDesc*): copies title/author/copyright/description/rating (lengths at +0..+8, buffers at +0xa..+0x1a) from the Content Description object via WMA_ReadBytes
+002A26BD WMAFileExtendedContentDesc func  # (hstate, &pECDesc): returns the extended content description table at +0xa8 (count + 0xe-byte ECD_DESCRIPTORs), cWMA_BadArgument when hstate is NULL (probable)
+002A272F WMAFileSeek func  # (hstate, msTime): packet index = time / (duration / packets) (rounded up past multiples of 16), re-parses packet+payload headers, WMARawDecReset, returns actual time
+002A27FF WMAFileDecodeData func  # (hstate): drives WMA_UpdateNewPayload and WMARawDecDecodeData/WMARawDecStatus, handling WMA_E_LOSTPACKET (0x80040001) / WMA_E_BROKEN_FRAME (0x80040002) / ONHOLD (0x80040004)
+002A297C WMAFileGetPCM func  # (hstate, pLeft, pRight, maxSamples): WMARawDecGetPCM, de-interleaves stereo into two buffers when pRight != pLeft+1, adds to the sample count +0x154
+002A2A43 WMARawDecCBGetData func  # raw-decoder input callback passed to WMARawDecInit by WMAFileDecodeInit: returns the next payload bytes, advancing packets/payloads through WMA_UpdateNewPayload (probable)
+002A2D75 WMAFileDecodeInit func  # (hstate): WMA_ParseAsfHeader(state, 1), WMARawDecInit(&+0x158, ..., WMARawDecCBGetData), detects "DRM" content encryption (+0x150), computes the last packet offset
+002A2E80 WMA_SwapWordBytesArray func  # (u16 *p, count): swaps the two bytes of each 16-bit word in place
+002A2EA0 WMA_Time100nsToMs func  # (lo, hi): lo/10000 + hi*429496.7296 (QWORD of 100 ns units -> ms); used for the ASF play duration / preroll (probable)
+002A2ED9 WMA_ReadBytes func  # (state, offset, count, dst): copies count bytes through WMAFileCBGetData in chunks of <=0x80 bytes, returns bytes copied (probable)
+002A2F4C WMA_LoadObjectHeader func  # (state, GUID*, QWORD *size): reads a 0x18-byte ASF object header (GUID + size) at the current offset and advances it
+002A3003 WMA_LoadHeaderObject func  # reads the 0x1e-byte ASF Header Object, checks GUID 75B22630-668E-11CF-A6D9-00AA0062CE6C (dat_002ADCF0) and reserved bytes 1/2, stores the header size
+002A30F4 WMA_LoadPropertiesObject func  # ASF File Properties Object (8CABDCA1-A947-11CF-8EE4-00C00C205365): packet count, play duration (WMA_Time100nsToMs), preroll, packet size (min==max required)
+002A31AD WMA_LoadAudioObject func  # ASF Stream Properties Object (B7DC0791-A9B7-11CF-8EE6-00C00C205365, also 818D0D47-...): WAVEFORMATEX of the WMA audio stream (version, channels, rate, bitrate, block align, encode options)
+002A34A4 WMA_LoadEncryptionObject func  # ASF Content Encryption Object (2211B3FB-BD23-11D2-B4B7-00A0C955FC6E): secret data, protection type (e.g. "DRM"), key id, licence URL
+002A36AA WMA_LoadContentDescriptionObject func  # ASF Content Description Object (75B22633-...): the 5 string lengths at +0x9c..+0xa4 and their file offset +0x98
+002A374A WMA_LoadExtendedContentDescObject func  # ASF Extended Content Description Object (D2D0A440-E307-11D2-97F0-00A0C95EA850): mallocs the descriptor table (+0xa8) of 0xe-byte name/type/value entries
+002A3A9C WMA_LoadLicenseStoreObject func  # ASF object 8FA7857B-DDC0-11D3-B6BD-00C04F610D62: length + malloc'd blob at +0xb4/+0xb8 (freed by WMAFileDecodeClose) (probable)
+002A3B7D WMA_LoadMarkerObject func  # (state, size, iMarker): ASF Marker Object entry iMarker (offset QWORD, time QWORD, entry length, send time, flags, description) into the buffer at +0xb0 (probable)
+002A3D32 WMA_GetMarkerObject func  # unreferenced: rescans the header objects for the Marker Object (F487CD01-A951-11CF-8EE6-00C00C205365) and loads entry iMarker (probable)
+002A3DE1 WMA_ParseAsfHeader func  # (state, fFull): Header Object then dispatches each object by GUID to the Properties/Audio/Encryption/ContentDesc/ExtContentDesc/LicenseStore loaders
+002A3F4A WMA_ParsePacketHeader func  # parses an ASF data-packet header (error-correction byte 0x80/0x02, length-type flags, padding, send time, duration, multiple-payload flag) (probable)
+002A4352 WMA_ParsePayloadHeader func  # parses the next payload header of the packet (stream number, media object number/offset with 1/2/4-byte length types, replicated data, compressed payloads) (probable)
+002A464C WMA_WideToAnsi func  # (dst, src, count): copies the low byte of each UTF-16 char and terminates; unreferenced (probable)
+002A4676 WMADebugMessage func  # vfprintf(stderr, fmt, ...) used for the WMA SDK internal-error messages
+002A468D WMARawDecInit func  # (phdec, context, pfnGetData, version, ..., ...): malloc(4) handle, audecNew, audecInit; maps WMA_E_NOTSUPPORTED (0x80040000) through
+002A4707 WMARawDecClose func  # (phdec): audecDelete + free handle
+002A4733 WMARawDecReset func  # (hdec): audecReset, E_INVALIDARG on NULL
+002A4751 WMARawDecDecodeData func  # (hdec): audecDecodeData, E_INVALIDARG on NULL
+002A476F WMARawDecStatus func  # (hdec): audecDecode (frame state machine), E_INVALIDARG on NULL (probable)
+002A4794 WMARawDecGetPCM func  # (hdec, pcSamples, pBuf, cbBuf): audecGetPCM, E_INVALIDARG on NULL
+00259604 XGAsm_TokensToMicrocode func  # recursive (macro expansion): walks vs.1.1 tokens, maps opcodes to MAC/ILU fields, expands m4x4/m3x3 ('matrix macro expands to use out-of-range constant register (c96, etc)'), EXP/LOG/FRC macros and their warnings, '+' pairs ('Can't pair first instruction.', 'Invalid instruction combination...'); called by XGAsm_CompileVertexShader
+0025943D XGAsm_GetRegisterTypeBase func  # D3D register type (token bits 28-30) -> unified index base: input 0x00, const 0x20, a0 0xF0, temp 0xE0, rastout 0x10/0x14, attrout 0x13/0x17, texcrdout 0x19 (probable)
+002594C1 XGAsm_ConstantIndexToSlot func  # c-96..c95 -> 0..0xBF (index + 0x60, negative 12-bit indices wrap) (probable)
+002594E1 XGAsm_GetUnifiedRegisterIndex func  # register token -> unified register number via XGAsm_GetRegisterTypeBase / XGAsm_ConstantIndexToSlot (probable)
+0025953D XGAsm_IsTempRegisterIndex func  # unified index 0xE0..0xEF (r0-r15) (probable)
+0025955B XGAsm_IsConstantRegisterIndex func  # unified index 0x20..0xDF (probable)
+00259589 XGAsm_IsOutputRegisterIndex func  # unified index 0x10..0x1F (probable)
+002595A1 XGAsm_RecordTempRegisterWrite func  # (dest token, byte mask[16]): ORs the write mask (token bits 16-19) into the entry of a temp register; used for the EXP/LOG/FRC scratch-register search ('No temporary register available ...') (probable)
+002595ED XGAsm_IsInRange2To6 func  # value in [2,6]; used by XGAsm_TokensToMicrocode (probable)
+00258D2B XGAsm_OpcodeUsesInputA func  # byte table 0x276F18 indexed by the MAC opcode (probable)
+00258D41 XGAsm_OpcodeUsesInputB func  # byte table 0x276F28 indexed by the MAC opcode (probable)
+00258D57 XGAsm_OpcodeUsesInputC func  # byte table 0x276F38 by MAC opcode, or any ILU opcode (ILU reads input C) (probable)
+00258D80 XGAsm_GetOutputInfo func  # fills 6 bytes: MAC/ILU write masks and temp/output register selections of an instruction (probable)
+00258DFE XGAsm_SetOutputInfo func  # writes merged output info back into the instruction; fails when the two units need different temp registers (probable)
+00258E6D XGAsm_MergeOutputs func  # combines the output fields of two instructions (XGAsm_GetOutputInfo x2, XGAsm_SetOutputInfo); 'Outputs can't be combined' path of XGAsm_CombineInstructions (probable)
+00258469 XGAsm_GetInputReadMasks func  # per input A/B/C: components read, from the MAC/ILU opcode tables 0x276F48/0x276F78/0x276FA8/0x276FC0 and the write masks (probable)
+00258506 XGAsm_SwizzleToComponentMap func  # (readMask, x,y,z,w selects, out[4]): selected component per read lane, -1 where unused (probable)
+00258556 XGAsm_GetInputSwizzleMaps func  # (instr, out[3][4]): XGAsm_GetInputReadMasks then XGAsm_SwizzleToComponentMap for the A, B and C swizzle fields (probable)
+002586B3 XGAsm_IsIdentityComponentMap func  # every used lane selects its own component (probable)
+002586F0 XGAsm_GetComponentMapFill func  # fill component for unused lanes of a map (first used lane, or the identity) (probable)
+00258732 XGAsm_SetInputSwizzles func  # (instr, maps[3][4]): writes the A/B/C swizzle fields back, filling unused lanes (probable)
+002588E6 XGAsm_MergeInputSwizzles func  # merges the component maps of two instructions, fails on a conflicting lane; 'Input swizzles can't be combined' (probable)
+00258F17 XGAsm_CombineInstructions func  # (out, i1, i2, out error): merges MAC and ILU halves, inputs (XGAsm_OpcodeUsesInputA/B/C), swizzles and outputs; error codes 0x7B/0x7C... for 'Opcodes/Inputs can't be combined' (probable)
+00257F3C XGAsm_ConvertMacMovToIluMov func  # rewrites a MAC MOV (opcode 0x2000000) as an ILU MOV (0x20000000) taking input C, so it can pair with a MAC op (probable)
+0025922D XGAsm_TryPairInstructions func  # XGAsm_CombineInstructions; on failure converts either MOV to the ILU form (XGAsm_ConvertMacMovToIluMov) and retries (probable)
+0025B605 XGAsm_InstructionReadsOutputOf func  # (i1, i2): true when i2 reads a temp/output written by i1 (XGAsm_GetOutputInfo + input-use tables) (probable)
+0025B969 XGAsm_TryPairAdjacent func  # unless dependent, XGAsm_TryPairInstructions, also with an ADD commuted by XGAsm_CommuteAddOperands (probable)
+00258092 XGAsm_CommuteAddOperands func  # MAC ADD only: copy with the A and C inputs swapped (probable)
+00258A07 XGAsm_TryMergeMulAddToMad func  # first is MUL (0x4000000), second ADD (0x6000000) of its result with the same destination -> one MAD (probable)
+002582EB XGAsm_TryFoldMov func  # second instruction is a MAC MOV of the temp just written with an identity swizzle (XGAsm_IsIdentitySwizzleForMask): retarget the first instruction's output (probable)
+00258200 XGAsm_IsIdentitySwizzleForMask func  # (mask, negate, x,y,z,w): no negate and every written lane selects itself (probable)
+0025823F XGAsm_InstructionReadsConstant func  # any used input (A/B/C) has mux 3 (constant register) (probable)
+002582AD XGAsm_CanShareConstantRead func  # two instructions read the same constant (index field 0x1FE0000 and a0-relative bit) or not both read constants (probable)
+00258407 XGAsm_SameInputRegister func  # (mux, reg, ..., i1, mux2, ..., i2): compares one input operand of two instructions (temp number / input index / constant index + a0 flag) (probable)
+0025B9DC XGAsm_TryMergeIdenticalInputs func  # same MAC and ILU opcode with identical input fields -> one instruction with the union of the write masks (probable)
+0025BC15 XGAsm_TryMergeSameOperation func  # same opcodes and same input registers (XGAsm_SameInputRegister x3), merges swizzles (XGAsm_MergeInputSwizzles) and write masks (probable)
+0025BDFA XGAsm_TryMergeAdjacent func  # XGAsm_TryMergeIdenticalInputs || XGAsm_TryFoldMov (probable)
+0025BEAE XGAsm_TryCombineAdjacent func  # XGAsm_TryPairAdjacent || XGAsm_TryMergeAdjacent || XGAsm_TryMergeMulAddToMad || XGAsm_TryMergeSameOperation (probable)
+0025BE2C XGAsm_OptPass_MergeAdjacent func  # compacts the program merging neighbours with XGAsm_TryMergeAdjacent; XGAsm_OptimizeMicrocode (probable)
+0025BEFA XGAsm_OptPass_PairAdjacent func  # same loop with XGAsm_TryPairAdjacent (probable)
+0025BF89 XGAsm_OptPass_CombineAdjacent func  # same loop with XGAsm_TryCombineAdjacent (probable)
+002564E0 XGAsm_FloatEqualEps func  # (a, b, eps): |a - b| <= eps; used by the pipeline model (probable)
+00256637 XGAsm_RegisterTimes__Init func  # 13 registers x 4 components set to -6 (probable)
+0025665C XGAsm_RegisterTimes__SetWrite func  # (latency, mask, reg, time): records ready times for the written components (probable)
+002566B7 XGAsm_PipelineModel__Init func  # fills the 13x4 per-component tables with default float/stall values (0x41 'A'), stores the shader type at +0x700 (probable)
+00256732 XGAsm_PipelineModel__Advance func  # shifts the per-component timing tables by one slot (probable)
+002567AE XGAsm_PipelineModel__RecordWrite func  # (latency, reg, mask, time, unit stall type 0x43/0x44/0x45/0x47/0x48): updates per-component ready times and stall reasons (probable)
+00256D72 XGAsm_PipelineModel__GetComponentStall func  # (reg, comp, isILU, out stallType): returns the component's stall time (probable)
+002565F4 XGAsm_GetMacLatencyType func  # 0 when an ILU op is present, else table 0x276FD8 by MAC opcode (probable)
+0025A3FC XGAsm_CycleCounter__Reset func  # clears flags, XGAsm_RegisterTimes__Init (+0x20), XGAsm_PipelineModel__Init (+0x1C0), time = 0 (probable)
+0025C2E3 XGAsm_CycleCounter__Init func  # (shaderType, count): +0x10 = (type == 1), then XGAsm_CycleCounter__Reset (probable)
+0025A433 XGAsm_CycleCounter__RecordWrites func  # records the MAC/ILU/output writes of an instruction in the register-time table (probable)
+0025A57B XGAsm_CycleCounter__RecordWritesPipelined func  # same through XGAsm_PipelineModel__RecordWrite (probable)
+0025A6BD XGAsm_CycleCounter__GetReadStall func  # max XGAsm_PipelineModel__GetComponentStall over the read components (probable)
+0025D267 XGAsm_CycleCounter__ComputeStall func  # stall before an instruction: max over inputs A/B/C (0x25CBF8/0x25CC5C/0x25CCC4) with stall type (probable)
+0025D3AD XGAsm_CycleCounter__AddInstruction func  # (instr, out cycles, out stallType): ComputeStall, advance time, record writes; used per line of the '/* %3d %c %.2f */' listing (probable)
+0025655F XGAsm_CycleCounter__GetFinalStall func  # stall type 0x20/0x4A/0x4B/0x4C and time for the end of the program ('Final Stall: %c %.2f') (probable)
+000DD5C0 SoundSetTable__Serialise func  # this is the SoundSetTable object at 003300C4, not cSoundManager (object at 003300C4, see SoundSetTable__ctor) (serialiser) from LoadSampleBanksXml: entry count -> +0x2E0, {id, name} table (+0x2E8) and its enum (+0x2EC, searched by cSoundManager__FindSoundSetId), Serialise_SampleBankList per 0x5C-byte entry
+000E0370 SoundSetTable__LoadByName func  # thiscall on the SoundSetTable at 003300C4, not cSoundManager; (name): cSoundManager__FindSoundSetId, then SoundSetHolder__Load on that 0x5C-byte entry with the running counter +0x2E4, which it increments
+000E24D0 Wittgenstein__cRoutePlanner__Update func  # (dt) called from cBrain__Execute; mode (+0x7C) 0 runs cRoutePlanner__UpdateOnTrack
+0015CDC0 resize func  # ltable.c resize(L,t,nasize,nhsize): setarrayvector+setnodevector then re-inserts old array slice/nodes (inlined luaH_set 'table index is nil'); called by func_0015D020 which is the real rehash (numuse+luaO_log2+resize)
+00161950 error_expected func  # was luaX_token2str; it is lparser.c error_expected: inlined token2str then luaO_pushfstring("`%s' expected") + luaX_syntaxerror; called by check_match
+00168D50 luaL_getmetafield func  # was luaL_callmeta; body is lauxlib.c luaL_getmetafield (lua_getmetatable, pushstring event, rawget, nil -> pop 2 return 0 else remove -2 return 1); the real luaL_callmeta is 00168DB0 which calls it
+00104A10 cRingBuffer16__Resize func  # (capacity, flags): new[] 16*n, copies the old items when flag 2; called by cRingBuffer16__ctor, cRingBuffer16__ctor_NoMutex and TerrainLoadQueue__ctor
+001076A0 cRingBuffer16__ctor func  # (capacity): cRingBuffer16__Resize, head/count = 0, cMutex at +0x10; the ring cRingBuffer16__Push / Pop work on
+001063C0 cRingBuffer16__ctor_NoMutex func  # (capacity): cRingBuffer16__Resize, head/count = 0, no mutex (probable)
+001076F0 cRingBuffer16__dtor func  # locks/unlocks and closes the mutex at +0x10, delete[] the items
+00107720 cRingBuffer16__Pop func  # (out item): under the mutex, copies items[head] and advances head (count--); false when empty; used by cLandscape__method_00101700 (the terrain loader)
+00108630 TerrainLoadQueue__ctor func  # (capacity): cRingBuffer16 ctor that also stores this at dat_0032E658 (the terrain load request queue); called by cLandscape__ctor
+00108D30 TerrainLoadQueue_Destroy func  # deletes the dat_0032E658 ring (mutex close, delete[] items) and clears it; called by Terrain_DestroyPoolManagers
+00100500 TerrainMaterialLookup__Load func  # field part flag 2 (+0xB8 of the field): reads the 0x2000-byte material lookup file into a Terrain__cMaterialLookupPoolManager node (+0x10C), state +0x110 = 3; called by Terrain__cField__LoadData (probable)
+00100610 TerrainMaterialLookup__RequestUnload func  # unload branch of flag 2 in Terrain__cField__LoadData: state +0x110 = 4 and pushes request {1, +0x114, 2} on the dat_0032E658 load queue (probable)
+00100E60 TerrainField_RequestUnloadFiles func  # unload branch of flag 1 (TerrainField_LoadFiles) in Terrain__cField__LoadData: state +0x54 = 4 and queues request {1, field, 1} on dat_0032E658 (probable)
+001073E0 Terrain__cRenderChunkPoolManager__AllocNode func  # same body as Terrain__cMaterialLookupPoolManager__method_00107390; sits between the tree-node/material-lookup and coll-skin pool allocators in the order of the pool manager ctors (probable)
+001075A0 cSkyScattering__scalar_deleting_dtor func  # clears dat_0032E3F4 (the pointer cSkyScattering__ctor sets), optional delete
+001075D0 cTerrainGrid__scalar_deleting_dtor func  # inlined cTerrainGrid__dtor (delete[] cells, clear dat_0032E3F8), optional delete
+00107170 SunLight_Destroy func  # restores the Crayon__cLight vtable at +0x20 on the dat_0032E240 SunLight and deletes it, clears the pointer (cf. SunLight__dtor) (probable)
+00107610 TerrainVertexHeap__scalar_deleting_dtor func  # func_00140F70 then clears dat_00330B74 (the 0x974*n vertex heap Terrain_CreatePools creates), optional delete (probable)
+0010E380 cMatrix44__Assign func  # (other): 16-float copy with a self-assignment check; element copy of the Bantam view arrays (func_00125780) (probable)
+0011B4F0 cMatrix44__ctor_FromFloats func  # (16 floats): stores the arguments in order, returns this (probable)
+0011B6F0 cMatrix34__ctor_FromFloats func  # (12 floats): stores the arguments in order, returns this (probable)
+0011B120 cMatrix44__TransposeInPlace func  # swaps the six off-diagonal pairs (1/4, 2/8, 3/12, 6/9, 7/13, 11/14)
+0011B9F0 Segment_GetEndPoint func  # (out): origin (+0) + delta (+0xC); same {origin, delta} layout as Segment_ClosestPoint (probable)
+001C35D0 Smash__cCollSkinHullSphere__Load func  # (file, offset): Smash__cCollSkinHull__Load into the +0x78 hull, then the sphere skin at +0x150 loads (virtual slot 6 = Smash__cCollSkinSphere__Load); called by LoadHullFile (.hsc) for each entry (probable)
+001C38E0 Smash__cCollSkinKDTree__SetTriangles func  # (count, triangles, tree, ...): stores +0x78..+0x84 and copies the tree's 0x18-byte bounds to +0x60; Pingu__cPingu__LoadCollision, TerrainField_LoadCollision (probable)
+001C3940 Smash__cCollSkinKDTree__ValidateNormals func  # true when every 0x5c-byte triangle's normal length lies within the two tolerance constants (probable)
+001C73B0 CollPairTableRows__Free func  # delete[]s each row's cells, then the count-prefixed row array (probable)
+001C7520 CollPairTableRows__Free_2 func  # identical to CollPairTableRows__Free (probable)
+001C70E0 CollPairTableRows__vector_deleting_dtor func  # flags&2: delete[] each row's cells and the count-prefixed array; else frees one row (probable)
+0003E170 cVehicleIK__FastenDoor func  # this=cVehicleIK (ikControl+0xE4): if the target part index +0x14 != -1, re-fastens that vehicle part (vehicle+0x428[i], the inverse of cObjectVehicleComponent__Loosen) and sets +0x14=-1; cCharacterAnimStateDriving__Exit (probable)
+00045700 cVehicleIK__LoosenDoor func  # this=cVehicleIK: Monster has none; else cObjectVehicle__GetIKTarget(+0x18 entry index) gives the part index into +0x14, cObjectVehicleComponent__Loosen on vehicle+0x428[i], wakes the vehicle physics; part tables for entry indices 0/1/7/8 are the door parts (_doorFL) (probable)
+000457A0 cVehicleIK__SwingDoor func  # (dir, ?): this=cVehicleIK; loosens the +0x14 part, moves its hinge angle (+0x18 of part+0x258) by rate*dt*dir clamped to the setup's limits (+0xB0/+0xB4), faster for Monster/Rig; entry indices 7/8 swing reversed; returns 1 when at the limit; driving/scripted anim state updates (probable)
+0003E1C0 VehicleApproach_Begin func  # (vehicle, entryIndex, charPos): object at ikControl+0xF0; stores vehicle +4, index +8, state +0xC=0, decides side +0x10 from the dot of (charPos-vehiclePos) with the vehicle axis (always 1 for 5/6), +0x14 = index==4; ikControl__HandleEvent case that sets ikControl+0xEC=2 (probable)
+00045930 VehicleApproach_Update func  # (moveInput): object at ikControl+0xF0; walks the character to cObjectVehicle__GetIKTarget(+8) entry point (Monster/'' offsets), writes the move vector into input+0x90/+0x98, when within range sets state 1, cVehicleIK__LoosenDoor and sends ikControl event 3; cCharacterBody__Update while ikControl+0xEC==2 (probable)
+000BAEB0 cObjectVehicle__GetRumbleStrength func  # (motor 0/1) returns float; cObjectAgentLocal__method_000A4FF0 calls it twice on the agent's vehicle (+0x13C, type 3) and feeds the result to Yoke__cDeviceManager__SetRumble; uses the physical car (+0x50) speed/slip, a random jitter (FixedMul15 LCG) and damage (+0x554, +0x418) (probable)
+000B8B40 cPhysicalVehicle__IsRevInBand func  # (x238 - x234) / (x22C - x234) inside [+0x5B4, +0x5B8]; called on the physical car by cObjectVehicle__GetRumbleStrength and the unreferenced func_000BDBB0 (probable)
+000FB1F0 Terrain__cField__Render func  # from cLandscape__RenderTerrain; needs LOD state (+0x64, set by Terrain__cField__method_000F93D0), loaded textures (+0x8C/+0x98, state 3), sets g_pTerrainRenderer origin (+0x80) and size (+0x58), BeginDebugDraw, walks the quadtree root (+0x50) with func_000F9E00, EndDebugDraw (probable)
+000F9E00 TerrainQuadtree_RenderNode func  # recursive: frustum test of the node sphere (Frustum_ClassifySphere), four children (+0x18..), leaf (+0x38 == -1.0) drawn with func_000F98D0; root call from Terrain__cField__Render (probable)
+000F98D0 TerrainQuadtree_DrawLeaf func  # sets g_pTerrainRenderer chunk state (+0x68..+0x7C, +0x38) from the leaf node and draws it (func_001D1770 / func_001D17A0); TerrainQuadtree_RenderNode (probable)
+000CCA10 cObjectVehicle__SetupLights func  # from VehiclePool_InitVehicle: for each of the blueprint's lights (+0x46C count, 0x30-byte entries at +0x470, cf. cVehicleBlueprint__dtor) calls func_000CC370 on the light set at +0x4AC (probable)
+000CC370 VehicleLightSet__SetupLight func  # (index, light entry): copies the entry's position into slot index of +0xC, looks the light blueprint up by name (cVehicleManager__FindLightBlueprint) and copies its 0x1C-byte halo layers, then func_00154710; cObjectVehicle__SetupLights (probable)
+000C9270 cVehicleManager__FindLightBlueprint func  # RENAME: was cVehicleManager__method_000C9270; (name) cHashedString__Equals over the 0x1F4-byte cVehicleLightBlueprint array (+0x48, count +0x4C), returns the entry or 0
+000BB390 cObjectVehicle__AllocRenderComps func  # from VehiclePool_InitVehicle; counterpart of cObjectVehicle__FreeRenderComps: allocates one render comp per blueprint model (+0x1AC count) into +0x46C from g_pRenderCompPool, finds its mount node by name (cNodeList__FindByName) and unions its bounds into +0x5AC
+00141340 cVertexBufferHeap__ctor func  # (size, bSetGlobal): optionally sets the global heap dat_00330DB0 = this, empty cList at +0xc, size at +4/+8, handle from g_pRenderManager+0x1B8 vfunc +4; called by Terrain_CreatePools; same fields as cVertexBufferHeap__Allocate
+00140F70 cVertexBufferHeap__dtor func  # BlockUntilNotBusy on each buffer in the +0xc list, releases the +0x1B8 handle (vfunc +8), clears dat_00330DB0 if it is this; called by Terrain_DestroyPoolManagers
+00141160 cVertexBufferHeap__ReleaseAll func  # pops +0x18 buffers off the +0xc list, returns their size to +8, unbinds stream 0; unreferenced copy of the loop inlined in Crayon_ReleaseFrameResources
+00142920 cSingleton_VertexBufferHeap__dtor func  # clears the global vertex-buffer heap dat_00330DB0 if it is this; same shape as cSingleton_RenderManager__dtor (probable)
+00140290 Crayon_FencedSlotRing__Allocate func  # (size): advances the slot index (+0xc mod +4, wrap sets +0x10), takes size bytes at +0x18 of +0x14 capacity, waits on the 0x20-byte slot's resource and re-headers it (XGSetVertexBufferHeader/Register); called by Savage__cTriStrip__Begin
+001405F0 Crayon_FencedSlot__Init func  # (offset, size, base): fills a 0x20-byte slot (+8 offset, +0xc size, D3D vertex buffer at +0x14, registered flag +0x10); same layout as the slots Crayon_FencedSlotRing__Allocate re-headers; no callers (probable)
+00142CB0 Crayon_FencedSlot__vector_deleting_dtor func  # MSVC vector deleting dtor for the 0x20-byte slot array: BlockUntilNotBusy on each element's +0x14 resource when +0x10 is set, then delete[]; matches Crayon_FencedSlotArray__Free
