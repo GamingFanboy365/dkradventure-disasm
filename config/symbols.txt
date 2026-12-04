@@ -7054,3 +7054,40 @@
 0028092A CMemoryManager_DumpUsage func  # body of DirectSoundDumpMemoryUsage
 00285A2C CMemoryManager_SlopAlloc func  # the non-pool path of CMemoryManager_MemAlloc
 00285C49 CMemoryManager_SlopFree func  # the 'slop' path of CMemoryManager_MemFree
+
+# --- Resource pools (cMemProfiler scope 'ResourcePools'): fixed arrays with a used flag per slot and age-based purging; see docs/STRUCTS.md ---
+0033000C g_pVehiclePool  # 'ObjVehicles': cObjectVehicle, 0x768 bytes each
+00330010 g_pRenderCompPool  # 'RenComps': 0x1B8 bytes each
+00330014 g_pTurretPool  # 'Turrets': cTurretWeapon, 0x614 bytes each
+00330018 g_pObjectCompPool  # 'ObjComps': cObjectVehicleComponent, 0x578 bytes each
+0033001C g_pWheelPool  # 'ObjWheels': cObjectWheel, 0x4E0 bytes each
+000D2190 cResourcePool_Vehicle__ctor func  # (count, name, ...): allocates and constructs the element array and the used flags
+000CF6B0 cResourcePool_Vehicle__Allocate func  # first free slot after the last one handed out; marks it used and runs the init callback (+0x1C)
+000CF8C0 cResourcePool_Vehicle__TryPurge func  # (index, maxAge): frees the slot if it is used and its age callback (+0x24) is not above maxAge; runs the release callback (+0x20)
+000D0A30 cResourcePool_Vehicle__EnsureFree func  # (count, maxAge): purges slots until count are free; true on success
+000D1A00 cResourcePool_Wheel__ctor func  # (count, name, ...): allocates and constructs the element array and the used flags
+000CF080 cResourcePool_Wheel__Allocate func  # first free slot after the last one handed out; marks it used and runs the init callback (+0x1C)
+00092A00 cResourcePool_Wheel__TryPurge func  # (index, maxAge): frees the slot if it is used and its age callback (+0x24) is not above maxAge; runs the release callback (+0x20)
+000D06B0 cResourcePool_Wheel__EnsureFree func  # (count, maxAge): purges slots until count are free; true on success
+00093540 cResourcePool_Wheel__PurgeStale func  # per frame from cStateGameWorld__Update: when the pool is nearly full, checks every fourth slot and frees the old ones
+000CF2E0 cResourcePool_Turret__ctor func  # (count, name, ...): allocates and constructs the element array and the used flags
+000CF430 cResourcePool_Turret__Allocate func  # first free slot after the last one handed out; marks it used and runs the init callback (+0x1C)
+000CF800 cResourcePool_Turret__TryPurge func  # (index, maxAge): frees the slot if it is used and its age callback (+0x24) is not above maxAge; runs the release callback (+0x20)
+000D0870 cResourcePool_Turret__EnsureFree func  # (count, maxAge): purges slots until count are free; true on success
+000D1AB0 cResourcePool_ObjectComp__ctor func  # (count, name, ...): allocates and constructs the element array and the used flags
+000CF210 cResourcePool_ObjectComp__Allocate func  # first free slot after the last one handed out; marks it used and runs the init callback (+0x1C)
+00092A70 cResourcePool_ObjectComp__TryPurge func  # (index, maxAge): frees the slot if it is used and its age callback (+0x24) is not above maxAge; runs the release callback (+0x20)
+000D0790 cResourcePool_ObjectComp__EnsureFree func  # (count, maxAge): purges slots until count are free; true on success
+00093600 cResourcePool_ObjectComp__PurgeStale func  # per frame from cStateGameWorld__Update: when the pool is nearly full, checks every fourth slot and frees the old ones
+000D1B60 cResourcePool_RenderComp__ctor func  # (count, name, ...): allocates and constructs the element array and the used flags
+000CF540 cResourcePool_RenderComp__Allocate func  # first free slot after the last one handed out; marks it used and runs the init callback (+0x1C)
+000CF860 cResourcePool_RenderComp__TryPurge func  # (index, maxAge): frees the slot if it is used and its age callback (+0x24) is not above maxAge; runs the release callback (+0x20)
+000D0950 cResourcePool_RenderComp__EnsureFree func  # (count, maxAge): purges slots until count are free; true on success
+000D1F60 cResourcePool_RenderComp__dtor func  # releases every used slot, then frees the flags and the element array
+000F6500 cResourcePool_Weapon__ctor func  # (count, name, ...): allocates and constructs the element array and the used flags
+000F4310 cResourcePool_Weapon__Allocate func  # first free slot after the last one handed out; marks it used and runs the init callback (+0x1C)
+000929A0 cResourcePool_Weapon__TryPurge func  # (index, maxAge): frees the slot if it is used and its age callback (+0x24) is not above maxAge; runs the release callback (+0x20)
+000D05D0 cResourcePool_Weapon__EnsureFree func  # (count, maxAge): purges slots until count are free; true on success
+00093480 cResourcePool_Weapon__PurgeStale func  # per frame from cStateGameWorld__Update: when the pool is nearly full, checks every fourth slot and frees the old ones
+000C0CB0 cVehicleRenderComp__ctor func  # element of the 'RenComps' pool (0x1B8 bytes): four Crayon::cLightInfluenceData and a cString
+000D1C10 cVehicleRenderComp__vector_deleting_dtor func

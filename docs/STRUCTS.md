@@ -106,6 +106,41 @@ Defaults come from `cDebugConfig_ctor`.
 | `+0x04` | int | length, or -1 if not measured yet |
 | `+0x08` | flags | bit 0: owns the buffer (freed by `cString__dtor`) |
 
+## Resource pools (`cResourcePool_*`, 0x34 bytes)
+
+`CreateVehicleResourcePools` and `CreateWeaponObjectList` make one pool per
+object type. The class is a template, so every type has its own copy of each
+method.
+
+| Global | Label | Element | Size |
+|---|---|---|---|
+| `g_pVehiclePool` | `ObjVehicles` | `cObjectVehicle` | 0x768 |
+| `g_pWheelPool` | `ObjWheels` | `cObjectWheel` | 0x4E0 (36 slots) |
+| `g_pTurretPool` | `Turrets` | `cTurretWeapon` | 0x614 |
+| `g_pObjectCompPool` | `ObjComps` | `cObjectVehicleComponent` | 0x578 (110 slots) |
+| `g_pRenderCompPool` | `RenComps` | render component | 0x1B8 (36 slots) |
+| (in `cWeaponManager`) | | `cObjectWeapon` | 0x570 |
+
+| Offset | Field |
+|---|---|
+| 0x00 | Capacity |
+| 0x04 | Element array |
+| 0x08 | One "used" byte per slot |
+| 0x0C | Reserve: `Allocate` fails once the free count is not above this |
+| 0x10 | Free count |
+| 0x14 | Index of the slot handed out last |
+| 0x18 | Cursor of the per-frame purge (cycles 0..3) |
+| 0x1C | Init callback, run on allocation |
+| 0x20 | Release callback |
+| 0x24 | Age callback: returns how long the element has been out of use |
+| 0x2C | Label |
+| 0x30 | Low-water mark of the free count |
+
+Elements are never freed explicitly. `PurgeStale` runs every frame for
+weapons, wheels and components and, when the pool is nearly full, releases
+slots whose age is past a limit that shrinks as the pool fills.
+`EnsureFree(count, maxAge)` does the same on demand before a vehicle spawns.
+
 ## Class sizes
 
 Subsystem objects are created inside memory-profiler scopes (`cMemProfiler__Push("cFoo")`,
