@@ -4386,7 +4386,7 @@
 000D99F0 TrackNet_BuildSegments func  # per node pair: normalised direction, cTransform and bounds
 000DB750 TrackNet_BuildTree func  # collects every segment and builds the bounding tree
 000DB0A0 TrackNet_BuildTreeNode func  # recursive: splits the segment list into two 0x28-byte child nodes
-000DA920 cVector3Array__Resize func  # 12-byte elements
+000DA920 cListNodePool__Init_19 func  # identical to cListNodePool__Init (12-byte nodes, element ctor func_000D7F40); was cVector3Array__Resize
 0002E4E0 TrackNet_LoadAIDFile_2 func  # second copy of the 'AID 1.05' loader, in the character code; no caller
 0002E400 TrackNet_ParseTracks_2 func  # copy of TrackNet_ParseTracks, only reached from the uncalled loader copy
 0002E0C0 TrackNet_ReadTrack_2 func  # copy of TrackNet_ReadTrack, only reached from the uncalled loader copy
@@ -8533,7 +8533,7 @@
 00078F10 cAudioOptions__SetSliderValue func  # callers cAudioOptions__OnItemChanged/vfunc_14; clamps arg to 0..1, looks up item via cNamedEntryArray__FindIndex and lerps the slider widget ([+0xF8]) bar extents (probable)
 00059E10 AttachedEffectArray__Resize func  # array resize template (elem 0x38, ctor func_00059510, copy func_00058F90); only caller Serialise_AttachedEffectList (probable)
 00058F90 AttachedEffect__Assign func  # element copy used by AttachedEffectArray__Resize (probable)
-000A28D0 Lua_PushCachedObjectProxy func  # looks up registry table named by dat_0031E728 (same key as Lua_CacheObjectProxy), indexes it by numeric id, leaves proxy or nil on stack; callers Lua_Agent_GetVehicle, cScriptTrigger__CallHandler, cScreenTrigger__OnEnter (probable)
+000A28D0 Lua_PushCachedObjectProxy func  # looks up globals table (LUA_GLOBALSINDEX) named by dat_0031E728 (same key as Lua_CacheObjectProxy), indexes it by numeric id, leaves proxy or nil on stack; callers Lua_Agent_GetVehicle, cScriptTrigger__CallHandler, cScreenTrigger__OnEnter (probable)
 00091090 cHUD__QueueMessage func  # only caller HUD_DebugMessage; allocs node (func_00094340) and links it at head/tail of per-slot list [this+idx*0x20] then cHUD__method_0008DE50(idx) (probable)
 00120E30 cMatrix44__PreMultiplyRotation33 func  # (m33): rotation rows (stride 0x10) of this = m * rotation; same arithmetic as 0x120F60 with 4x4 row stride (probable)
 00120F60 cMatrix33__PreMultiply func  # (m): this = m * this; nine dot products of m's rows with this' columns (counterpart of cMatrix33__MultiplyInPlace)
@@ -9019,7 +9019,7 @@
 0005B480 cWeaponFx_Manager__scalar_deleting_dtor func  # no xrefs; frees [+0x14]/[+4] arrays, clears g_pWeaponFx_Manager, deletes this if flags&1
 0005B610 cSingleton_FX_Manager__Destroy func  # caller cWorldEffectManager__dtor; destroys and deletes g_pFX_Manager then nulls it (same shape as cSingleton_SmokeStackConfig__Destroy)
 0005B670 cSingleton_WeaponFx_Manager__Destroy func  # deletes g_pWeaponFx_Manager (frees [+0x14]/[+4]) and nulls it
-000A2870 Lua_UncacheObjectProxy func  # registry[dat_0031E728][id] = nil (pushstring/gettable/pushnumber/pushnil/settable); callers cObjectAgent__ReleaseVehicle etc.; inverse of Lua_CacheObjectProxy
+000A2870 Lua_UncacheObjectProxy func  # globals[dat_0031E728][id] = nil (pushstring/gettable/pushnumber/pushnil/settable); callers cObjectAgent__ReleaseVehicle etc.; inverse of Lua_CacheObjectProxy
 00087EB0 cPooledPairList__Insert func  # cPooledPairList__AllocNode then links the new node before iterator arg (or at head/tail), returns iterator; caller cSortFunctor_DistanceSort__Insert (probable)
 000ACE00 cPooledIntList__Insert func  # same body as cPooledPairList__Insert but with cPooledIntList__AllocNode_13; caller cObjectLists__AddPhysical (probable)
 0005D520 MetallicaFX__cFXPerlinNoise__Noise func  # no xrefs; single-sample Perlin integer hash 1-(((n<<13)^n)*(n*n*15731+789221)+1376312589 & 0x7fffffff)/1073741824; the per-sample core of cFXPerlinNoise__SmoothedNoise
@@ -9480,7 +9480,7 @@
 0005AA10 cSingleton_FXPerlinNoise__Destroy func  # operator_delete(g_pFXPerlinNoise) and null it (same as inlined in cWorldEffectManager__dtor)
 00071860 cFrontEndResources__scalar_deleting_dtor func  # clears g_pFrontEndResources then operator_delete if flag&1
 00071C50 cSingleton_FrontEndResources__Destroy func  # operator_delete(g_pFrontEndResources) and null it
-00071C20 cGameDescription__scalar_deleting_dtor func  # PlayerProfileArray__dtor(this+0xC) then operator_delete if flag&1 (same +0xC member as cSingleton_GameDescription__Destroy)
+00071C20 cGameDescriptionData__scalar_deleting_dtor func  # PlayerProfileArray__dtor(this+0xC) then operator_delete if flag&1 (same +0xC member as cSingleton_GameDescription__Destroy); does not clear g_pGameDescription
 00071BF0 PlayerProfileEntry__scalar_deleting_dtor func  # 0x35C slot of PlayerProfileArray: PlayerSetup__dtor(+0x250), PlayerProfile__dtor(this), delete if flag&1 (probable)
 00072140 PlayerProfileEntry__Assign func  # PlayerProfile__operator_assign(+0) then func_00071D30 on +0x250 (vehicle/PlayerSetup part); per-slot form of PlayerSetupTable__Copy (probable)
 00071220 cBoundingBox__GetRadiusSq func  # 0.25*|max(+0xC)-min(+0)|^2 (dat_002D58C4 = 0.25)
@@ -9490,14 +9490,8 @@
 00084DD0 cGameTimeManager__scalar_deleting_dtor func  # clears g_pGameTimeManager then operator_delete if flag&1
 00086B10 cSingleton_GameTimeManager__Destroy func  # operator_delete(g_pGameTimeManager) and null it
 0007A0B0 cEnvironmentDatabase__dtor func  # cString__Free on +0x28/+0x1C/+0x10/+4 and clears g_pEnvironmentDatabase (body of cEnvironmentDatabase__scalar_deleting_dtor without the delete)
-000DD5C0 SoundSetTable__Serialise func  # this is the SoundSetTable object at 003300C4, not cSoundManager (object at 003300C4, see SoundSetTable__ctor) (serialiser) from LoadSampleBanksXml: entry count -> +0x2E0, {id, name} table (+0x2E8) and its enum (+0x2EC, searched by cSoundManager__FindSoundSetId), Serialise_SampleBankList per 0x5C-byte entry
-000E0370 SoundSetTable__LoadByName func  # thiscall on the SoundSetTable at 003300C4, not cSoundManager; (name): cSoundManager__FindSoundSetId, then SoundSetHolder__Load on that 0x5C-byte entry with the running counter +0x2E4, which it increments
-000E24D0 Wittgenstein__cRoutePlanner__Update func  # (dt) called from cBrain__Execute; mode (+0x7C) 0 runs cRoutePlanner__UpdateOnTrack
-0015CDC0 resize func  # ltable.c resize(L,t,nasize,nhsize): setarrayvector+setnodevector then re-inserts old array slice/nodes (inlined luaH_set 'table index is nil'); called by func_0015D020 which is the real rehash (numuse+luaO_log2+resize)
 0015D020 rehash func  # ltable.c rehash: numuse(t,&na,&nh) -> resize(L,t,na,luaO_log2(nh)+1); same sequence inlined in newkey; no callers (needs old 'rehash' at 0015CDC0 renamed to resize)
 00160270 luaX_token2str func  # llex.c luaX_token2str: token < FIRST_RESERVED(0x101) -> luaO_pushfstring("%c"), else token2string[] table dat_002F2C74
-00161950 error_expected func  # was luaX_token2str; it is lparser.c error_expected: inlined token2str then luaO_pushfstring("`%s' expected") + luaX_syntaxerror; called by check_match
-00168D50 luaL_getmetafield func  # was luaL_callmeta; body is lauxlib.c luaL_getmetafield (lua_getmetatable, pushstring event, rawget, nil -> pop 2 return 0 else remove -2 return 1); the real luaL_callmeta is 00168DB0 which calls it
 00168DB0 luaL_callmeta func  # lauxlib.c luaL_callmeta: abs index (> LUA_REGISTRYINDEX), luaL_getmetafield, pushvalue(obj), lua_call(1,1), return 1
 00143F70 BoundingSphereBuilder__Init func  # clears the builder: box +0x24 = +1e30 / +0x30 = -1e30, centroid sum (+0x3C..) and count (+0x4C) 0, extreme-point distances FLT_MAX (+0x60...); first step of func_001DB7E0's bounding sphere (Ritter) (probable)
 00144010 BoundingSphereBuilder__AddPoint func  # (point): cBoundingBox__AddPoint on +0x24, adds to the centroid sum, count++, tracks the min/max extreme points per axis; called by func_001DB7E0 (probable)
@@ -9700,3 +9694,151 @@
 002D2948 OHCD_fUpdateFrameCounter func  # XPP: called first by OHCD_fDpc; extends the 16-bit HCCA frame number and handles frame overrun (probable)
 002D2E01 OHCD_fProcessAbortList func  # XPP: SOF work: completes abort URBs (+0x430) whose ED pause frame has passed (probable)
 002D2E88 OHCD_fProcessCloseList func  # XPP: SOF work: frees EDs and completes close URBs (+0x434) whose pause frame has passed (probable)
+
+00049FB0 Vector3_ApproxEqual_2 func  # (a, b): |a-b| below the epsilon dat_002D5554 on all three axes -> 1 else 0; used by ikMountMesh__FindTriangle
+0003F2E0 Matrix33_FromVectorToVector_2 func  # same algorithm as Matrix33_FromVectorToVector (normalise both vectors, Vector3_ApproxEqual -> g_Matrix33Identity, cross + _CIacos(dot) -> Matrix33_FromAxisAngle), ret 0x1c; no callers (dead variant) (probable)
+0004B1F0 ikJointTurn__UpdateNoiseSpring func  # only caller ikJointTurn__Process: three damped springs (state +0..+0x14, init flag +0x18) driven by an LCG random (FixedMul15 on dat_0031B824) and the character's turn/lean values (+0x730..+0x754, skipped when type +0x1F0 == 2) (probable)
+0009F240 cGameDescription__scalar_deleting_dtor func  # PlayerProfileArray__dtor(this+0xC), clears g_pGameDescription, delete if flag&1
+0009D690 cLayerManager__scalar_deleting_dtor func  # clears g_pLayerManager then operator_delete if flag&1
+0009E750 cSingleton_LayerManager__Destroy func  # operator_delete(g_pLayerManager) and null it
+0009E880 cExtensionPaths__scalar_deleting_dtor func  # clears g_pExtensionPaths, func_001CD9C0 (member dtor), delete if flag&1 (same body as cSingleton_ExtensionPaths__Destroy)
+0009E8F0 cDebugConfig__scalar_deleting_dtor func  # cString__Free(+0x3C), clears g_pDebugConfig, delete if flag&1 (same body as cSingleton_DebugConfig__Destroy)
+000B51C0 AgentProxy_Release func  # (proxy): resets the spawned agent (+0x68) and its object (+0x6C), then returns the proxy to the pool at g_pMissionResources+0x34 (func_000B7F60); counterpart of VehicleProxy_Release (probable)
+000B4380 CameraClass_Release func  # (camera): func_0001EC20 on +8, then cList__Remove/PushFront moves it from the used to the free list of the pool at g_pMissionResources+0x94 (probable)
+000AA280 Lua_AgentProxy_GC func  # lua_touserdata(-1), settop(-2), AgentProxy_Release; referenced from LuaClass_Agent__Register (same shape as Lua_VehicleProxy_GC) (probable)
+000AA370 Lua_TriggerProxy_GC func  # lua_touserdata(-1), settop(-2), TriggerProxy_Release; referenced from LuaClass_Trigger__Register (probable)
+000AA460 Lua_CameraClass_GC func  # lua_touserdata(-1), settop(-2), CameraClass_Release; referenced from LuaRegister_CameraClass (probable)
+000A63B0 cVehicleProxy__ctor func  # element ctor used by rtti__cPoolNonThreadSafe_VcVehicleProxy__0BA__ctor: zeroes +0x44/+0x60/+0x64, inits +0x68 (func_00078530), clears vehicle +0x1B0 and flags +0x1B8
+000AB460 cLuaVM__GetGlobal func  # (name): lua_pushstring(name), lua_gettable(L, LUA_GLOBALSINDEX 0xFFFFD8EF) on [this+0] lua_State (probable)
+000B78A0 cMissionAgentPool__FreeNode_3 func  # identical to cMissionAgentPool__FreeNode
+000B8140 MissionAgent_Create func  # cMissionAgentPool__Alloc_3, clears +0x68, cMissionAgent__ResetSpawn, sets flag 8 in +0x44, returns the agent (probable)
+0008AA60 Debug_SpawnRandomObjectsAroundViewport func  # no xrefs; (count, radius): checks free capacity in dat_0032D3A4+0xCC, takes the main viewport camera target (vfunc 0x44) and for each spawn picks a random type 0..2 (func_0010C1F0), random distance < radius and random 0-360 deg yaw (cMatrix33__SetRotationY), places it via vfunc 0x40 (probable)
+000DD5C0 SoundSetTable__Serialise func  # this is the SoundSetTable object at 003300C4, not cSoundManager (object at 003300C4, see SoundSetTable__ctor) (serialiser) from LoadSampleBanksXml: entry count -> +0x2E0, {id, name} table (+0x2E8) and its enum (+0x2EC, searched by cSoundManager__FindSoundSetId), Serialise_SampleBankList per 0x5C-byte entry
+000E0370 SoundSetTable__LoadByName func  # thiscall on the SoundSetTable at 003300C4, not cSoundManager; (name): cSoundManager__FindSoundSetId, then SoundSetHolder__Load on that 0x5C-byte entry with the running counter +0x2E4, which it increments
+000E24D0 Wittgenstein__cRoutePlanner__Update func  # (dt) called from cBrain__Execute; mode (+0x7C) 0 runs cRoutePlanner__UpdateOnTrack
+0015CDC0 resize func  # ltable.c resize(L,t,nasize,nhsize): setarrayvector+setnodevector then re-inserts old array slice/nodes (inlined luaH_set 'table index is nil'); called by func_0015D020 which is the real rehash (numuse+luaO_log2+resize)
+00161950 error_expected func  # was luaX_token2str; it is lparser.c error_expected: inlined token2str then luaO_pushfstring("`%s' expected") + luaX_syntaxerror; called by check_match
+00168D50 luaL_getmetafield func  # was luaL_callmeta; body is lauxlib.c luaL_getmetafield (lua_getmetatable, pushstring event, rawget, nil -> pop 2 return 0 else remove -2 return 1); the real luaL_callmeta is 00168DB0 which calls it
+00189130 Plancake__cDOString__MeasureString func  # (cString*): selects the font (g_pFontManager[+0x150]) and size (+0x14C * display manager scale) on g_pFontRenderer and returns the string's width; 0 for empty; used by the measuring helpers below and cDOTextEntry
+0018DD00 Plancake__cDOString__MeasureText func  # width of the object's own text (+0x130) via MeasureString; 0 when there is no text; no callers (probable)
+0018DC60 Plancake__cDOString__MeasureSubstring func  # (count): width of the first count characters of the text (+0x130) via MeasureString; called by cDOTextEntry__Draw (cursor position)
+0018DD50 Plancake__cDOString__MeasureChar func  # (codepoint): Utf8_EncodeChar into a temp string and MeasureString; called by cDOTextEntry__Draw
+0018DDF0 Plancake__cDOString__DrawSimple func  # if text (+0x130): font from +0x150/+0x154, colour +0x170 or +0x180 (by +0x190 flag) alpha-scaled, cDrawState__DrawText over the full -1..1 rect, then slot 0x2A; no callers (older cDOString__Draw variant) (probable)
+0017FF00 cIntHashMap__Insert func  # (out iterator+inserted flag, key/value pair): cIntHashMap__Find, if absent cHashMap__AllocNode_2 and cList__PushFront into the bucket, count++; called by DynamicCreate_SerialiseObject
+00180620 cIntHashMap__Insert_2 func  # same body with cIntHashMap__Find_2 / cHashMap__AllocNode; called by DynamicCreateManager__CreateByName, func_0017AE20, func_00180870
+00180740 cIntHashMap__Insert_3 func  # same pattern with cIntHashMap__Find_4 and a cString value (func_0017F0F0 node ctor); called by func_001808A0
+001804D0 Oats__cStringMap__Insert func  # (out iterator+inserted flag, key): Oats__cStringMap__Find, if absent StringHash31 bucket, placement-new node (func_0017CE70), cList__PushFront, count++; called by func_0017ACC0
+00180350 Oats__cStringMap__Insert_2 func  # same pattern with Oats__cStringMap__Find_2 (node ctor func_0017DCE0); called by DynamicHierarchy_AddClassEntry
+0017FE90 cIntHashMap__ctor func  # (bucket count): new[] count 16-byte buckets (cIntrusiveList__ctor_41 via VectorConstructorIterator), global-heap allocator vtable at +0x14, size fields 0; called by Serialise_DynamicHierarchy (probable)
+00176120 Oats__cXMLAttribute__Parse func  # TinyXML TiXmlAttribute::Parse: name via func_00175AF0, '=', value in '' or "" (or up to whitespace), entities decoded; called by cXMLDeclaration__Parse/cXMLElement__Parse
+00175AF0 Oats__cXMLBase__ReadName func  # TinyXML ReadName(p, name*): letter or '_' first, then alnum/'_'/'-'/':' chars copied into the cString; returns the end pointer or 0; called by cXMLAttribute__Parse and cXMLElement__Parse
+00175470 Oats__cXMLDocument__SetError_2 func  # (code): error flag +0x28 = 1, +0x2C = code, +0x30 = description from the table dat_00324218; called by cXMLAttribute__Parse, cXMLElement__SetAttribute, cXMLNode__Parse
+001725E0 Oats__cXMLText__Blank func  # TinyXML TiXmlText::Blank: true if every character of the value (+0x14) is whitespace; called by cXMLElement__ReadValue to drop whitespace-only text
+00152920 Font__cKerningTable__Load func  # called by LoadKerningFile: opens the file for reading, reads a 4-byte version, Alloc, then 191 rows of 191 bytes and 3 dwords; reads 2 more dwords only when the version == 1.1f (dat_002F2700)
+001527D0 Font__cKerningTable__Save func  # 0 callers (cut tool code): adds a "\" prefix to the path, opens it for writing, writes version 1.1f (dat_002F2700), 191x191 kerning bytes and 5 dwords; exact mirror of Font__cKerningTable__Load
+00151FA0 Font__cKerningTable__Alloc func  # Free, then new[0x2FC] row table and 191 rows of 191 zeroed bytes; called by Font__cKerningTable__Load
+00151E70 cFont__GlyphStats__Add func  # (float*): sum of squares +0, sum +4, count +8, min +0xC, max +0x10; called by cFont__BuildGlyphTable (probable)
+00151EE0 cFont__IsGlyphBlank func  # (char c): 0x1C-byte glyph entry c has +0xC == +0x10 == 0 and +0x14 == +0x18 == 1.0; called by LoadKerningFile (probable)
+00143240 Crayon_FencedSlotArray__Resize func  # (count, flags): new[] of 0x20-byte elements built by VectorConstructorIterator; on release calls D3DResource_BlockUntilNotBusy on each element's resource at +0x14; called by Crayon_FencedSlotRing__ctor (probable)
+00143200 Crayon_FencedSlotArray__Free func  # waits on each element's D3D resource (BlockUntilNotBusy) and then deletes the 0x20-byte element array; tail-called by Crayon_FencedSlotRing__dtor (probable)
+00140EC0 Crayon_FencedSlotRing__ctor func  # (count, ...): gets a handle from the g_pRenderManager+0x1B8 manager (vfunc +4), then Crayon_FencedSlotArray__Resize(count); called by Savage__cSavageRenderer__ctor (probable)
+00140F10 Crayon_FencedSlotRing__dtor func  # releases the handle through g_pRenderManager+0x1B8 (vfunc +8), then Crayon_FencedSlotArray__Free; called by Savage__cSavageRenderer__dtor (probable)
+001550C0 Gabe__cB1Halo__ComputeViewInfo func  # from the current camera (g_pRenderTargetStack): offset to the halo position, distance (+0x18), depth along view dir (+0x1C), normalised direction and facing dots; called by Gabe__cB1Halo__Draw and Gabe__cB1SunHalo__Draw (probable)
+0022D480 D3D_CopyDwordsNonTemporal func  # (dst, src, dwords): rep movsd to 32-byte align, then prefetchnta + MMX movntq 64-byte blocks; copies user vertices/push buffers for DrawVerticesUP and RunPushBuffer (probable)
+0022D510 D3D_CopyDwordsNonTemporalAfterHeader func  # (dst, src, bytes): MMX movntq copy that writes the first source dword at dst+4 (after a push header) then 64-byte blocks; unreferenced twin of D3D_CopyDwordsNonTemporal (probable)
+0022E450 D3D_BitsPerPixelOfFormat func  # format table 0x243828 [fmt] & 0x3C (probable)
+0022E490 D3D_BitsPerPixelOfResource func  # format table 0x243828 [resource Format byte +0xD] & 0x3C (probable)
+0022E4C0 D3D_GetLinearHeight func  # ((Size >> 12) & 0xFFF) + 1 (probable)
+0022E4E0 D3D_GetSurfaceWidth func  # Size ? (Size & 0xFFF)+1 : 1 << USize (Format bits 20-23) (probable)
+0022E510 D3D_GetSurfaceHeight func  # Size ? ((Size>>12) & 0xFFF)+1 : 1 << VSize (Format bits 24-27) (probable)
+0022F1C0 D3D_CommonSetViewport func  # (ecx=device, edx=push) from SelectVertexShader/SetDepthClipPlanes/ZEnable/MultiSampleAntiAlias/SetScreenSpaceOffset: GetViewportOffsetAndScale -> NV097 0xA20 viewport offset, 0xAF0 scale, 0x394 clip min/max (probable)
+0022F3B0 D3D_CommonSetControl0 func  # NV097 0x290 SET_CONTROL0 from D3DRS_YuvEnable (color-space convert), Z format of the depth buffer (0x2B/0x2D); called by ZEnable, YuvEnable, SetRenderTarget (probable)
+0022F410 D3D_CommonSetAntiAliasingControl func  # NV097 0x1D7C from D3DRS_MultiSampleMask<<16 | SampleAlpha | MultiSampleAntiAlias enable (probable)
+0022F460 D3D_CommonSetOcclusionCull func  # NV097 0x1D84 SET_OCCLUDE_ZSTENCIL_EN from D3DRS_StencilCullEnable / OcclusionCullEnable / StencilEnable / StencilFail (probable)
+00230520 D3DDevice_GetRenderState func  # (state, *value) = D3D_g_RenderState[state]
+00230570 D3DDevice_GetTextureStageState func  # (stage, type, *value) = D3D_g_DeferredTextureState[stage*32+type]
+00230750 D3DDevice_GetVertexBlendModelView func  # (count, pModelViews, pComposite): copies count matrices from device+0x9B0 and composite from +0xAB0, returns dirty-mask bit 31 inverted
+002309F0 D3DDevice_GetScreenSpaceOffset func  # (*x, *y) = device+0xEE8/+0xEEC minus the bias constant used by SetScreenSpaceOffset (probable)
+00230A30 D3DDevice_GetStipple func  # copies the 32-dword stipple pattern from device+0x196C (probable)
+00230920 D3D_ReadDisplayCrcAtVBlank func  # vblank path: while armed (0x250EF4) reads NV PRAMDAC 0x680840 checksum into 0x250EF8[] and steps the 0x680844 test-control selector 0x410/0x411 (probable)
+00230980 D3D_GetDisplayCrc func  # arms 0x250EF4, KeWaitForSingleObject on device vblank event until done, returns the 3 captured checksums (probable)
+00230AC0 D3D_GetRefreshRate func  # returns 50 or 60 Hz from the display mode (+0x820 timing 0x1312D00) or AV flags 0x400000 (probable)
+0023C540 D3D_IsCompressedFormat func  # true for D3DFMT_DXT1 (0x0C), DXT3 (0x0E), DXT5 (0x0F) (probable)
+00230CC0 D3D_IsCompressedResource func  # D3D_IsCompressedFormat(resource Format byte +0xD) (probable)
+00230BE0 D3D_IsDepthFormat func  # format table 0x243828 bit 0x40 (set for 0x2A-0x2F, the D24S8/F24S8/D16/F16 formats) (probable)
+00230C00 D3D_IsSwizzledFormat func  # format table 0x243828 bit 0x01 (probable)
+00230C60 D3D_IsSwizzledResource func  # format-table bit 0x01 of resource Format byte (probable)
+00230C80 D3D_IsRenderTargetResource func  # format-table bit 0x80 of resource Format byte (probable)
+00230CA0 D3D_IsDepthResource func  # format-table bit 0x40 of resource Format byte (probable)
+00230C40 D3D_IsSurfaceResource func  # (Common & 0x70000) == 0x50000 (D3DCOMMON_TYPE_SURFACE) (probable)
+00230D00 D3D_GetSurfacePitch func  # (surface): Size ? (Size>>24 +1)*64 : width*bpp/8, DXT1 width*2, DXT3/5 width*4; 12 callers (InitializeFrameBuffers, CopyRects, Reset, SetRenderTarget...) (probable)
+00230E80 D3D_Push3Subchannel func  # out-of-line push-buffer inline: header ((ecx+0x60)<<13)+edx = count 3 on subchannel ecx, three stack values (probable)
+00230EE0 D3D_PushMatrix4x3 func  # out-of-line push-buffer inline: header method+0x300000 (12 dwords) then copies 12 dwords from edx (probable)
+00230F50 D3D_ReleaseResourceInline func  # out-of-line copy of the D3DResource_Release refcount step (Common -= 0x80000, D3D_DestroyResource at zero) (probable)
+00230FB0 D3D_SetResourceFenceTime func  # sets resource (or its parent +0x14) Lock field +8 to device current time +0x2C (probable)
+00231540 D3DDevice_GetRasterStatus func  # reads NV PCRTC raster 0x600808 (&0x7FF): InVBlank=1 when past the front-buffer height, else ScanLine (probable)
+002343A0 D3D_AllocResourceMemory_8 func  # identical to D3D_AllocResourceMemory: XMemAlloc(size, 0x80800000 | allocator type from flags 0x400/0x200) (probable)
+00231690 D3DDevice_SetCopyRectsState func  # (D3DCOPYRECTSTATE*, D3DCOPYRECTROPSTATE*): stores the two 8-dword structs at device+0x191C/+0x193C and pushes image-blit subchannel setup, jump table on Operation, NV 0x2FC SET_OPERATION (probable)
+002301E0 D3DDevice_GetCopyRectsState func  # (D3DCOPYRECTSTATE*, D3DCOPYRECTROPSTATE*): copies the 8-dword blocks from device+0x191C/+0x193C (written by D3DDevice_SetCopyRectsState) (probable)
+002315B0 D3D_SetCopyRectsRopState func  # (push, rop state, op): pushes ROP/pattern objects on subchannels 2/4/5 (0x190, 0x18C, 0x300 pattern) for D3DDevice_SetCopyRectsState (probable)
+00231830 D3D_PushImageBlitRects func  # (count, src rects, dst points): per rect pushes subchannel-2 method 0x300 x3 (point in, point out, size) (probable)
+002325D0 D3DDevice_GetIndices func  # returns AddRef'd index buffer at device+0x79C and *BaseVertexIndex = device+0x1C (probable)
+00232480 D3DDevice_GetPalette2 func  # (stage): AddRef'd palette from device+0xF88[stage] (the palette array freed in CDevice_UnInit next to the textures) (probable)
+00232670 D3D_GetVisibilityTestSlot func  # (index): lazily XMemAlloc's a 0x1000-byte block per index>>8 at device+0x7D0[], returns 16-byte slot; used by EndVisibilityTest / D3DPushBuffer_EndVisibilityTest (probable)
+00232780 D3DDevice_SetTimerCallback func  # (ULONGLONG time, callback, context): KeRaiseIrqlToDpcLevel, compares against rdtsc, returns 0x8876082A if already past, else CMiniport_SetTimerCallback (probable)
+0023E4B2 CMiniport_SetTimerCallback func  # (ecx=miniport+0x1C18) stores callback/context, converts cycles to ns (*1e9 / 733333333) and arms the PTIMER alarm; clear path when callback is NULL (probable)
+002328F0 D3DDevice_SetVertexBlendModelView func  # (count, pModelViews, pInverseModelViews, pComposite): copies into device+0x9B0/+0xAB0, sets dirty bit 0x80000000, pushes NV097 0x480 matrices via BeginStateBig (probable)
+00232A20 D3DDevice_Nop func  # pushes NV097 method 0x100 NO_OPERATION with 0 (probable)
+00233050 D3D_AllocPersistSurface func  # (w,h,format): D3D_InitializeTextureFormat then MmAllocateContiguousMemoryEx(size+0x40) with surface header Common 0x81050001 at the start; for D3DDevice_PersistDisplay (probable)
+002CE982 XID_AllocOpenDevice func  # XPP: pops an open-device instance from the free list dat_00332208 (link +0xA7) (same sequence inlined in XID_fOpenDevice); unreferenced (probable)
+002CE994 XID_FreeOpenDevice func  # XPP: pushes an open-device instance back on dat_00332208 (link +0xA7); unreferenced (probable)
+002CE9AC XID_SetEnumWatchdog func  # XPP: KeSetTimer(dat_00332258, 5 s, DPC dat_00332280) before each XID enumeration request (probable)
+002CE9D3 XID_EnumWatchdogDpc func  # XPP: DPC (4 args) installed by XID_AddDevice; cancels the pending enumeration URB dat_00332220 via IUsbDevice__CancelRequest (probable)
+002CE9E4 XID_FreeNode func  # XPP: clears the device extension, IUsbDevice__RemoveComplete, frees the XID node (count dat_00332202--) (probable)
+002CEA07 XID_FindNode func  # XPP: finds the connected XID node (0x16-byte entries at dat_00332204) for a device type and port; used by XID_fOpenDevice (probable)
+002CEA71 XID_fOpenEndpoints func  # XPP: opens default endpoint (URB 0x82) and the interrupt IN endpoint (URB 2, type 3) of an XID device for XInputOpen (probable)
+002CEB1C XID_fCloseEndpoints func  # XPP: self-chaining completion that closes default (URB 0xC3), interrupt IN (+0xC) and OUT (+0x10) endpoints (URB 0x43), then KeSetEvent (probable)
+002CEFA1 XID_fBeginCloseEndpoints func  # XPP: sets the closing flag (+0xA2 |=4) and starts XID_fCloseEndpoints with the embedded URB (+0x82); called by XID_fCloseDevice and XID_RemoveDevice (probable)
+002CEBCD XID_fInputComplete func  # XPP: completion of the interrupt-IN URB: copies the report through the device type's handler (+0x24), bumps the packet number (+8), resubmits (probable)
+002CEC89 XID_fClearInputStall func  # XPP: on input error issues URB 5 (set endpoint state) then resubmits the interrupt-IN URB (0x41) with XID_fInputComplete (probable)
+002CED13 XID_ProcessGamepadData func  # XPP: report handler referenced from the gamepad device-type table (2CD788): copies report +0x34 -> +0x14 and calls XAutoPowerDownResetTimer when a button/analog changes (probable)
+002CED65 XID_ProcessIRDongleData func  # XPP: report handler referenced from the IR dongle device-type table (2CD7D0): copies report and calls XAutoPowerDownResetTimer (probable)
+002CEFBF XID_fSetStateComplete func  # XPP: completion of the output (rumble) URB built by XID_fSetState; on stall issues set-endpoint-state with XID_fClearOutputStallComplete (probable)
+002CEDB6 XID_fClearOutputStallComplete func  # XPP: completion after clearing an output endpoint stall, finishes with XID_fOutputComplete (probable)
+002CED89 XID_fOutputComplete func  # XPP: stores USBD_Win32FromUsbdStatus of the URB, KeSetEvent + ObfDereferenceObject of the caller's event (probable)
+002CF228 XID_fSetState func  # XPP: XInputSetState worker: references the caller's event (ObReferenceObjectByHandle ExEventObjectType), sends the output report via interrupt OUT (0x41) or SET_REPORT control (0x200) (probable)
+002CF528 XID_fOpenDevice func  # XPP: XInputOpen worker: XID_FindNode (ERROR_DEVICE_NOT_CONNECTED 0x48F), ERROR_SHARING_VIOLATION if open, takes an instance from dat_00332208, XID_fOpenEndpoints, starts input polling; twin of XID_fCloseDevice (probable)
+002CEE1C XID_SyncIoComplete func  # XPP: completion routine KeSetEvent(context) used by XInputGetCapabilities/XID_fOpenDevice (probable)
+002CEE2D XID_SyncIoWait func  # XPP: KeWaitForSingleObject 50 ms; on timeout cancels the URB (IUsbDevice__CancelRequest) and waits again (probable)
+002CF434 XID_EnumXidDescriptorComplete func  # XPP: completion of the XID descriptor request (bLength>=8, type 0x42): looks up the device type (GetTypeInformation2), stores subtype/report sizes, AddComplete (probable)
+002CF356 XID_EnumHidDevice func  # XPP: for an HID-class interface (class 3) with protocol 1 sends SET_PROTOCOL (0x21/0x0B) then continues with XID_EnumKeyboardSetIdle, else the other HID path (probable)
+002CF043 XID_EnumKeyboardSetIdle func  # XPP: sends SET_IDLE (0x21/0x0A) with completion XID_EnumKeyboardComplete (probable)
+002CEE7A XID_EnumKeyboardComplete func  # XPP: finishes HID enumeration as device type 2 (GetTypeInformation2), AddComplete (probable)
+002CF0CE XID_EnumMouseSetIdle func  # XPP: second HID path: SET_IDLE (0x21/0x0A) with completion XID_EnumMouseComplete (probable)
+002CEF04 XID_EnumMouseComplete func  # XPP: finishes HID enumeration as device type 4 (GetTypeInformation2), AddComplete (probable)
+002CFFD2 USBD_CalculateBandwidth func  # XPP: bit time of a transfer: (bytes + overhead {0,9,13}[type]) * 0x38 / 6; used by OHCD init and endpoint scheduling (probable)
+002D020A USBD_CancelEnumWatchdog func  # XPP: KeCancelTimer(dat_00332300) (followed in the same block by the reset-complete handler) (probable)
+002D1843 USBHUB_ResetOrDisablePort func  # XPP: external hub counterpart of OHCD_RootHub_ResetPort/DisablePort: class SET/CLEAR_FEATURE on a port with completion USBHUB_ResetPortComplete or USBHUB_DisablePortComplete (probable)
+002D14DB USBHUB_ResetPortComplete func  # XPP: completion installed by USBHUB_ResetOrDisablePort for a reset; cancels the hub timer and reports to the enumeration callback (probable)
+002D1507 USBHUB_DisablePortComplete func  # XPP: completion installed by USBHUB_ResetOrDisablePort for a disable; cancels the hub timer, calls USBD_EnumStage9 (probable)
+002D15BE USBHUB_TimerDpc func  # XPP: DPC installed by USBHUB_AddDevice (KeInitializeDpc dat_00332438); acts on the hub timer state dat_00332454 (probable)
+002D162F USBHUB_SetTimer func  # XPP: KeSetTimer(dat_00332410) with a timeout chosen by state (0/3/other), stores state in dat_00332454 (probable)
+002D194C USBHUB_CloseEndpoints func  # XPP: closes the hub's interrupt endpoint (URB 0x43) with completion USBHUB_CloseDefaultEndpoint (probable)
+002D192A USBHUB_CloseDefaultEndpoint func  # XPP: closes the default endpoint (URB 0xC3) with completion USBHUB_CloseComplete (probable)
+002D17E0 USBHUB_CloseComplete func  # XPP: frees the hub slot (dat_00332462--), then IUsbDevice__RemoveComplete or AddComplete(0x80000100) on a failed add (probable)
+002D1FB6 USBHUB_GetConfigDescriptorComplete func  # XPP: completion of USBHUB_AddDevice's GET_DESCRIPTOR(config) into dat_003323A8: validates, opens the interrupt endpoint, SET_CONFIGURATION (probable)
+002D1F3A USBHUB_SetConfigurationComplete func  # XPP: requests the hub class descriptor into dat_003323A8 with completion USBHUB_GetHubDescriptorComplete (probable)
+002D1E8F USBHUB_GetHubDescriptorComplete func  # XPP: reads bNbrPorts (dat_003323AA, capped at 7), arms the power-on timer, AddComplete(success), starts port power-up (probable)
+002D1B15 USBHUB_StatusChangeComplete func  # XPP: completion of the interrupt-IN status change poll (URB 0x41): latches the changed-port bitmap and starts USBHUB_ProcessNextPort (probable)
+002D1D0C USBHUB_ProcessNextPort func  # XPP: picks the next changed port and sends GET_STATUS (hub 0xA0 or port 0xA3) or re-arms the interrupt poll (probable)
+002D1A0F USBHUB_GetPortStatusComplete func  # XPP: completion of the port GET_STATUS (0xA3); retries 3 times, then USBHUB_ProcessPortStatus (probable)
+002D1BE1 USBHUB_GetHubStatusComplete func  # XPP: completion of the hub GET_STATUS (0xA0); clears hub change bits (probable)
+002D1692 USBHUB_ProcessPortStatus func  # XPP: handles port change bits with CLEAR_FEATURE C_PORT_CONNECTION/ENABLE/SUSPEND/OVER_CURRENT (0x10..0x13), reports connect/disconnect (probable)
+002D1A6A USBHUB_ClearFeatureComplete func  # XPP: completion of CLEAR_FEATURE; retries up to 3 times, then USBHUB_ProcessNextPort (probable)
+002D152B USBHUB_DisablePortForConnect func  # XPP: CLEAR_FEATURE(PORT_ENABLE) (0x23/1/1) on a newly connected port with completion USBHUB_PortConnected (probable)
+002D1E0F USBHUB_PortConnected func  # XPP: calls USBD_DeviceConnected for the port and clears C_PORT_CONNECTION (CLEAR_FEATURE 0x10) (probable)
+002D1DDF USBHUB_ClearConnectChangeComplete func  # XPP: continues with USBHUB_ProcessPortStatus or USBHUB_ProcessNextPort (probable)
+002D2A5B OHCD_fCompleteUrb func  # XPP: unlocks the URB buffer (MmLockUnlockBufferPages), removes it from the cancel list, completes it (probable)
+002D2BFD OHCD_fProcessDoneTd func  # XPP: frees a retired TD (OHCD_fFreeTd) and finishes the URB when its last TD retires (probable)
+0011B790 Vector4_Scale_2 func  # identical to Vector4_Scale: (out, s, v): out = s * v (four floats)
+003300BC g_pTrackNetData                 # TrackNetData*: set by TrackNetData__ctor, cleared by cTrackNet__Clear/dtor
