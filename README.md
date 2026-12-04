@@ -16,6 +16,9 @@ Adventure**, a GameCube Diddy Kong Racing sequel that was never made.
   (agents, characters, riding, configs, input codes)
 - [docs/ENGINE.md](docs/ENGINE.md): how the engine fits together (start-up,
   state machine, the frame, the object model, scripting, worlds)
+- [docs/PLATFORM.md](docs/PLATFORM.md): the Xbox functions the game's own
+  code calls (Direct3D, DirectSound, XAPI, Winsock, input), i.e. what a port
+  would have to replace
 
 ## Progress
 
@@ -57,6 +60,7 @@ make            # check hash, XDK signatures, disassemble into asm/, verify, pro
 make info       # print XBE header, sections and linked XDK libraries
 make extract DDK=/path/to/ddk   # unpack archive/nrhino/srhino into extracted/
 make luadoc     # regenerate docs/LUA_API.md (uses extracted/ for usage marks)
+make platform   # regenerate docs/PLATFORM.md (platform functions the game calls)
 make progress   # recompute the progress table in this README
 ```
 
@@ -137,6 +141,7 @@ Names are applied in this priority order:
 | `tools/patch_debug.py` | Makes a developer-mode copy of the executable (reads `Debug.xml` on disc boots; `--level-select` restores the hidden level select) |
 | `tools/progress.py` | Progress metrics; updates the table above |
 | `tools/luadoc.py` | Generates `docs/LUA_API.md` |
+| `tools/api_surface.py` | Generates `docs/PLATFORM.md` from the disassembly |
 | `tools/archive.py` | List/extract the `.bin`/`.imp` archives (with LZSS); raw files only, no format conversion yet |
 | `tools/xboxkrnl.py` | Kernel export ordinal table (from nxdk, CC0) |
 

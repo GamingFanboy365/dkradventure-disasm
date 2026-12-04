@@ -6,7 +6,7 @@ XBSDB_URL := https://github.com/Cxbx-Reloaded/XbSymbolDatabase.git
 
 XBSDB_CLI := $(XBSDB)/build/projects/cli/XbSymbolDatabaseCLI
 
-.PHONY: all check info xdk xdk-cli disasm verify progress extract luadoc debug-xbe retail clean
+.PHONY: all check info xdk xdk-cli disasm verify progress extract luadoc platform debug-xbe retail clean
 
 ifdef NOXDK
 all: check disasm verify progress
@@ -53,6 +53,9 @@ extract:
 
 luadoc:
 	$(PYTHON) tools/luadoc.py $(if $(wildcard extracted),--scripts extracted)
+
+platform:
+	$(PYTHON) tools/api_surface.py asm docs/PLATFORM.md
 
 # Developer-mode copy of the executable (see docs/DEBUG.md); DEVKIT=1 for the experimental devkit patch
 debug-xbe: check
