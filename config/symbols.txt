@@ -462,7 +462,6 @@
 000792D0 cObjectAgent__SetStartNode func        # Agent:SetStartNode
 00016CF0 cObjectAgent__SetScriptAnimControl func  # Agent:AnimateNormally / AnimateUnderScriptControl
 000418B0 cObjectAgent__AttachToVehicle func     # Agent:AttachToVehicle
-00031820 cObjectAgent__Break func               # Agent:Break
 0001D4E0 cObjectAgent__DriveVehicle func        # Agent:DriveVehicle
 00037350 cObjectAgent__EquipWeapon func         # Agent:EquipWeapon
 0003FA20 ikControl__GetHeadPos func          # used by Agent:GetHeadPos (Lua_Agent_GetHeadPos passes character+0x60 -> cCharacterAnimation+4, the ikControl)
@@ -7349,7 +7348,6 @@
 0002AC40 TrackRoute__Init_2 func  # copy of TrackRoute__Init, only reached from the uncalled loader copy
 0002AC90 TrackRoute__CollectNodes_2 func  # copy of TrackRoute__CollectNodes, only reached from the uncalled loader copy
 0002A8D0 TrackNet_ReadNodes_2 func  # node reader of the uncalled loader copy; 32 bytes shorter than TrackNet_ReadNodes (a slightly different node layout: fields at +0x1C/+0x64 instead of +0x24/+0x28), so probably an older version of the format
-0002EB20 cCharacterAnimStateDriving__method_0002EB20 func  # twin of method_0002EAC0 (same calls, different pose angles); both called from cCharacterAnimStateDriving__Enter
 00035EE0 ikControl__FreeArrays func  # frees the two owned arrays at +4/+8 (each: delete[] data, delete header); called by ikControl__dtor
 0009E810 cFontManager__scalar_deleting_dtor func  # dtor body, delete[] +4, clears g_pFontManager, deletes self when flag & 1
 0009F2E0 LumberJack__cDebugLogNode__DestroySingleton func  # destroys and deletes the node held at 0032FE6C, then clears it
@@ -12242,27 +12240,8 @@
 002CBE7F XNet_UdpXmitComplete func  # UDP packet send completion: drop refcount +0x24, unlink, subtract pending bytes +0x3C; sends next queued send request (XNet_UdpSend+XNet_SockCompleteRequest) or signals event (probable)
 002C9F5A XNet_SockSignalEvent func  # if socket flags +0xC & mask: KeSetEvent(sock+0x10) (probable)
 002C94B9 XNet_TcpSetAckPending func  # +0x88 += 0x20000 (ack-pending counter cleared by XNet_TcpSendAck); same inline seen in TcpProcessSegment (probable)
-002D03AA IUsbDevice__RemoveComplete func  # was USBD_RemoveDevice (earlier draft of this file); XPP: called by class drivers (XID_FreeNode, hub close completion) when removal finishes; clears the device's connected bit, unlinks it, frees its address and tree node (probable)
-002D0776 IUsbDevice__AddComplete func  # was USBD_EnumStage7 (earlier draft of this file); XPP: enum stage 7 (writes 7 to dat_003322B3); called by XID/hub drivers with the AddDevice status: sets the connected bit for the device type, finishes or continues composite interfaces, starts next enumeration (probable)
-002BBF69 XNetInAddrToString func  # thunk (3 args, ret 0xC) jumps to loc_002BBDF2 -> func_002C22FE which formats dotted-decimal ("a.b.c.d", '.'=0x2E) into a caller buffer of size <=16; that is XNetInAddrToString(ina, pchBuf, cchBuf), not XNetInAddrToXnAddr
-002BC2AD XNetInAddrToXnAddr func  # impl loc_002C03A8 (3 args): zeroes a 36-byte XNADDR + 8-byte XNKID, 127.0.0.1 -> own address via XNet_GetTitleXnAddr, else copies the security association's XNADDR (+0xC4); that is XNetInAddrToXnAddr, not XNetTsAddrToInAddr
-002BC2C4 XNetUnregisterInAddr func  # impl loc_002C0CD6 (1 arg): looks up the security association for the IN_ADDR (func_002BFDFE) and releases/deletes it (func_002C09E1 / func_002C0968); not XNetInAddrToServer
-002BC2CF XNetConnect func  # impl loc_002C0D2A (1 arg): finds the security association, moves state 1->2 and starts key exchange (func_002C0BBF); returns WSAEINVAL otherwise; not XNetInAddrToString
-002BC2DA XNetGetConnectStatus func  # returns 3 (XNET_CONNECT_STATUS_LOST) when the stack is down; impl loc_002C0446 maps SA state 2->0 IDLE, 3..5->1 PENDING, >=6->2 CONNECTED, missing->3 LOST; not XNetUnregisterInAddr
-002BBF74 XNetDnsLookup func  # impl loc_002C4347 (3 args): encodes the host name as DNS labels (func_002C3DB2), allocates an XNDNS block (pool tag 'NETt'), sends the query (func_002C402E); not XNetXnAddrToMachineId
-002BBF8B XNetDnsRelease func  # impl loc_002C3FBB (1 arg): unlinks the XNDNS (+0x20) from the DNS lookup list (+0xA88) and frees it; not XNetConnect
-002BBF96 XNetQosListen func  # impl loc_002C5278 takes 5 args (ret 0x14): finds the registered key by XNKID (func_002BF238), flag 0x10 releases, else allocates the listen block (tag 'NETG'); not XNetGetConnectStatus (1 arg)
-002BBFA5 XNetQosLookup func  # thunk pops 12 args (ret 0x30), impl loc_002C5B5E builds the QoS probe set (tag 'NETH', XNet_RandBytes nonce); 12 args = XNetQosLookup, not XNetDnsLookup (3 args)
-002BBFD5 XNetQosRelease func  # impl loc_002C5438 (1 arg) unlinks the XNQOS (+0x60) from the QoS list (+0xA8C) and frees it (func_002C51AD); not XNetDnsRelease
 0026CE62 XGAsm_PSEmit_xdd func  # handler table 0x32AD20 slot 0x17 (xdd); next to XGAsm_PSEmit_xdm (slot 0x16)
 0026CF84 XGAsm_PSEmit_xfc func  # handler table 0x32AD20 slot 0x18 (xfc, final combiner); last entry of the table
-000DD5C0 SoundSetTable__Serialise func  # this is the SoundSetTable object at 003300C4, not cSoundManager (object at 003300C4, see SoundSetTable__ctor) (serialiser) from LoadSampleBanksXml: entry count -> +0x2E0, {id, name} table (+0x2E8) and its enum (+0x2EC, searched by cSoundManager__FindSoundSetId), Serialise_SampleBankList per 0x5C-byte entry
-000E0370 SoundSetTable__LoadByName func  # thiscall on the SoundSetTable at 003300C4, not cSoundManager; (name): cSoundManager__FindSoundSetId, then SoundSetHolder__Load on that 0x5C-byte entry with the running counter +0x2E4, which it increments
-000E24D0 Wittgenstein__cRoutePlanner__Update func  # (dt) called from cBrain__Execute; mode (+0x7C) 0 runs cRoutePlanner__UpdateOnTrack
-0015CDC0 resize func  # ltable.c resize(L,t,nasize,nhsize): setarrayvector+setnodevector then re-inserts old array slice/nodes (inlined luaH_set 'table index is nil'); called by func_0015D020 which is the real rehash (numuse+luaO_log2+resize)
-00161950 error_expected func  # was luaX_token2str; it is lparser.c error_expected: inlined token2str then luaO_pushfstring("`%s' expected") + luaX_syntaxerror; called by check_match
-00168D50 luaL_getmetafield func  # was luaL_callmeta; body is lauxlib.c luaL_getmetafield (lua_getmetatable, pushstring event, rawget, nil -> pop 2 return 0 else remove -2 return 1); the real luaL_callmeta is 00168DB0 which calls it
-00036BE0 cCharacterAnimManager__ctor func  # auto-labelled rtti__cAnimProcessCallbackInstance<cSkeletonData,cCharacterAnimManager>::new, but it is the 0x84-byte manager ctor: operator_new(0x84) then this(owner, 0x40, skeleton) in cCharacterAnimState ctors (0x3794C, 0x37BBC); allocates clip/node arrays, stores two cAnimProcessCallbackInstance objects (+0xC -> func_00035AF0, +0x10 -> nullsub_0002F0A0), +0x40 = capacity
 00025B80 Vector3_ClosestPointOnSegment_2 func  # identical to Vector3_ClosestPointOnSegment (0x11BE20); used by Track__FindNearestSegment(_2) and the track code here
 0002ABC0 TrackSegment__ClearSearchFlag func  # clears flag 2 of +0xDC and recurses into the linked previous (+0xD0/+0xCC) and next (+0xD8/+0xD4) segments that still have it; only from TrackSegment__FindNearestLinked (probable)
 0002C0A0 TrackSegment__FindNearestLinked func  # (point, in/out best dist^2, depth, max depth): marks the segment (flag 2 at +0xDC), Vector3_ClosestPointOnSegment_2 between its node positions, keeps it if closer, recurses over the linked segments (+0xD0/+0xD8 8-byte link lists), and at depth 0 TrackSegment__ClearSearchFlag; no outside callers (only recursive refs), and the recursion tests for the flag being set rather than clear (probable)
@@ -12294,14 +12273,6 @@
 00047AF0 Matrix44_Lerp_2 func  # identical to Matrix44_Lerp (0x3ABD0)
 0003A9F0 Matrix44_LerpViaTemp func  # (out, a, b, t): Matrix44_Lerp computed into a stack temporary then copied, so out may alias a or b; no xrefs (probable)
 0003C4D0 Matrix33_LerpClamped func  # (out, a, b, t): t clamped to 0..1, element-wise lerp of two 3x3 matrices through a temporary; no xrefs (probable)
-000C9270 cVehicleManager__FindLightBlueprint func  # was cVehicleManager__method_000C9270; (name) cHashedString__Equals over the 0x1F4-byte cVehicleLightBlueprint array (+0x48, count +0x4C), returns the entry or 0
-000C9080 cVehicleManager__FindHandling func  # was cVehicleManager__method_000C9080; (name) same search over the 0xDB0-byte handling entries (+0x20, count +0x24) that cVehicleManager__dtor re-serialises with ParseVehicleHandling; ParseVehicleList right after FindBlueprint (probable)
-000C8FE0 cVehicleManager__FindChassis func  # was cVehicleManager__method_000C8FE0; (name) cHashedString__Equals over the 0x588-byte entries at +0x10/+0x14 that Serialise_VehicleBlueprint fills from 'Chassis'; ParseVehicleList 'Chassis'
-000C90D0 cVehicleManager__FindWheel func  # was cVehicleManager__method_000C90D0; (name) search over the 0x90-byte 'Wheel' entries (+0x28/+0x2C, Serialise_VehicleBlueprint); ParseVehicleList 'Wheels'
-000C9120 cVehicleManager__FindObjComp func  # was cVehicleManager__method_000C9120; (name) search over the 0x100-byte 'ObjComp' entries (+0x30/+0x34); ParseVehicleList 'ObjectComponents'
-000C9190 cVehicleManager__FindRenComp func  # was cVehicleManager__method_000C9190; (name) search over the 0x64-byte 'RenComp' entries (+0x38/+0x3C); ParseVehicleList 'RenderComponents'
-000C9200 cVehicleManager__FindHardPoint func  # was cVehicleManager__method_000C9200; (name) search over the 0x2C-byte 'HardPoint' entries (+0x40/+0x44); ParseVehicleList 'HardPoints'
-000C92C0 cVehicleManager__FindTurret func  # was cVehicleManager__method_000C92C0; (name) search over the 0x8C-byte cTurretBlueprint entries (+0x50/+0x54); cVehicleWeaponSet__Mount / Init
 000AC800 Lua_PauseTableClosure func  # pushed by Lua_RegisterPauseTable as the 1-upvalue cclosure for each 'Pause' table entry; dispatches through the dat_002E5998 function table by upvalue index (probable)
 000B8890 cVehicleComponent__GetAttachPoint func  # (out pos, out dir): if attached (+0x278) returns +0x264/+0x270, else 0; cObjectVehicle__GetIKTarget (probable)
 000BE730 cVehicleArmour__GetLooseComponentMask func  # bit i set for each component slot i (1..16, vehicle +0x42C) that is attached (+0x250) and loose (+0x278); written to the network state next to cVehicleArmour__GetFraction values and to +0xF0 in cObjectVehicle__Update (probable)
@@ -12309,7 +12280,6 @@
 000B8860 cObjectVehicleComponent__Tighten func  # if loose (+0x278) clears +0x270/+0x280/+0x278 and calls vfunc +0x38; the same code as the un-loosen branch of cObjectVehicle__LoosenAllComponents (probable)
 000C0570 cVehicleLightManager__SetLightFlags func  # (flags byte): for each light (+0xC array of {type, halo}, +0x14 count) enables the halo (+0x78) by type: 0/1 bit 3, 2 bit 1, 3 bit 2, all ANDed with bit 0; stores flags at +0x18; 0 on VehiclePool_ReleaseVehicle (probable)
 000C4B80 cVehicleLightManager__AddToViewports func  # (arg): stores it in the halo group (+0x10) and adds the group to every game-world viewport's halo list (+0x104); called once from cObjectVehicle__Update (+0x4D0 flag) (probable)
-000BE860 cVehicleCollisionCache__ctor func  # was cVehicleConfig__ctor; (name) 0x10-byte object built inside the 'VehicleCollisionCache' mem-profiler scope of ParseVehicleList, stored at config +0x1DC; reads "/Vehicles/%s/%s.hsc" into two counted 16-byte arrays (+0/+4, +8/+0xC), which matches cVehicleConfig__dtor's +0x1DC deletes
 000D6E00 Wittgenstein__cTrackNet__GetSegmentsAtPoint func  # (track index, point): Track__GetSegmentsAtPoint on track[index] of the +0x10 list (count +8, array +0xC), or on track 0 when the index is out of range; called on g_pTrackNet by cRoutePlanner (probable)
 000D6AD0 Wittgenstein__cBrain__DebugDraw func  # cObjectAgentAI__Render tail-jumps here with the brain (+0x178): cRoutePlanner (+0x18) and cCerebellum (+0xD4) debug draws, then cExecutableContainer__DebugDraw
 000DF370 Wittgenstein__cRoutePlanner__DebugDraw func  # (probable) sphere at the point lerped along the current path segment (cPath__DistanceToNode); via cBrain__DebugDraw on brain +0x18 (cRoutePlanner__ctor)
@@ -12333,10 +12303,6 @@
 000FDDB0 cFieldInstances__RequestUnloadInstances func  # unload branch of field part 0x20 (Terrain__cField__LoadInstances) in Terrain__cField__LoadData: state +0xC8 = 4 and queues job {1, field (+0xC4), 0x20} (probable)
 000FDFF0 cFieldInstances__RequestUnloadVeggies func  # unload branch of field part 0x10 (veggie load func_000FDE20, state +0xCC) in Terrain__cField__LoadData: state 4 and job {1, field, 0x10} (probable)
 000F4D20 Vector3_IsWithinSquareXZ func  # (a, b, half size): |a.x - b.x| <= size and |a.z - b.z| <= size; cObjectWeapon__method_000EF890 (probable)
-000FDE20 cFieldInstances__LoadVeggies func  # RENAME: was Terrain__cField__method_000FDE20; called on field +0xB4 (cFieldInstances) for part 0x10 in Terrain__cField__LoadData: reads the veggie block of the field's file, takes instances from g_pVeggiePoolManager per patch (+0x50 records, +0x34 count), state +0xCC = 3
-000D6630 Wittgenstein__cTrackNet__FindNearestNode func  # RENAME: was Wittgenstein__cTrackNet__method_000D6630; (track index, point, out): Track__FindNearestNode on track[index] (track 0 when out of range); twin of Wittgenstein__cTrackNet__GetSegmentsAtPoint
-000EF890 cObjectWeapon__FindAutoAimTarget func  # RENAME: was cObjectWeapon__method_000EF890; (aim origin): debug-draws the aim ray (+0x394 direction, length blueprint +0x120), scans g_pObjectLists' agent (+0x60) and object (+0x40) lists skipping its owner (+0x56C), keeps the one with the smallest perpendicular-distance/along-ray ratio (Vector3_IsWithinSquareXZ prefilter, PointSegment_PerpDistanceSq); cObjectWeapon__SpawnProjectile (probable)
-000EB4C0 cObjectProjectile__DamageVehicle func  # RENAME: was cObjectProjectile__method_000EB4C0; (hit object): if the impact point is behind any of the vehicle's hull planes (+0x2A8, count +0x2B0), picks the nearest damage point (+0x37C, count +0x380) and calls cVehicleArmour__ApplyDamage with the blueprint's damage values (+0x90..+0x9C), state +0x4FC = 0x1D; cObjectProjectile__OnImpact (probable)
 00113950 cNetObjectManager__SendPings func  # (session, local peer): to every other peer not in state 8 (Playing) whose last ping (+0x7e4 stats) is older than dat_002EE158 s, sends a type 0x4B packet with the TicksToSeconds time through its aggregator (+0x50); HandleMessage answers 0x4B with 0x4C
 00114CE0 cNetObjectManager__UpdateLoadSync func  # by local peer state (+0x7d0): 5 Loaded Game -> when all peers are (func_00112040) cNetObjectManager__method_00113880(2); 7 -> when all are, method_00113880(3) + 0x47 sends; 8 -> 0x47 sends; then cNetObjectManager__SendPings (probable)
 00112040 NetSession_AllPeersInState func  # (session, state): true when every connected peer (+0x650 == 2) has peer state +0x7d0 == state; cNetObjectManager__UpdateLoadSync (probable)
@@ -12377,3 +12343,175 @@
 0021A2C0 _write_finally func  # SEH finally/except of _write: _unlock_fhandle, EBADF (errno 9) path
 0021A382 _commit_finally func  # SEH finally/except of _commit: _unlock_fhandle, EBADF (errno 9) path
 000C46C0 cVehicleConfig__ctor func  # the element ctor passed to the vector ctor iterator for the 0x1E4-byte 'Vehicles' array (Serialise_VehicleArmourAndRenderParams); clears fields and sets up the name buffer at +0xC (takes over the name once BE860 is renamed)
+002D03AA IUsbDevice__RemoveComplete func  # was USBD_RemoveDevice (earlier draft of this file); XPP: called by class drivers (XID_FreeNode, hub close completion) when removal finishes; clears the device's connected bit, unlinks it, frees its address and tree node (probable)
+002D0776 IUsbDevice__AddComplete func  # was USBD_EnumStage7 (earlier draft of this file); XPP: enum stage 7 (writes 7 to dat_003322B3); called by XID/hub drivers with the AddDevice status: sets the connected bit for the device type, finishes or continues composite interfaces, starts next enumeration (probable)
+002BBF69 XNetInAddrToString func  # thunk (3 args, ret 0xC) jumps to loc_002BBDF2 -> func_002C22FE which formats dotted-decimal ("a.b.c.d", '.'=0x2E) into a caller buffer of size <=16; that is XNetInAddrToString(ina, pchBuf, cchBuf), not XNetInAddrToXnAddr
+002BC2AD XNetInAddrToXnAddr func  # impl loc_002C03A8 (3 args): zeroes a 36-byte XNADDR + 8-byte XNKID, 127.0.0.1 -> own address via XNet_GetTitleXnAddr, else copies the security association's XNADDR (+0xC4); that is XNetInAddrToXnAddr, not XNetTsAddrToInAddr
+002BC2C4 XNetUnregisterInAddr func  # impl loc_002C0CD6 (1 arg): looks up the security association for the IN_ADDR (func_002BFDFE) and releases/deletes it (func_002C09E1 / func_002C0968); not XNetInAddrToServer
+002BC2CF XNetConnect func  # impl loc_002C0D2A (1 arg): finds the security association, moves state 1->2 and starts key exchange (func_002C0BBF); returns WSAEINVAL otherwise; not XNetInAddrToString
+002BC2DA XNetGetConnectStatus func  # returns 3 (XNET_CONNECT_STATUS_LOST) when the stack is down; impl loc_002C0446 maps SA state 2->0 IDLE, 3..5->1 PENDING, >=6->2 CONNECTED, missing->3 LOST; not XNetUnregisterInAddr
+002BBF74 XNetDnsLookup func  # impl loc_002C4347 (3 args): encodes the host name as DNS labels (func_002C3DB2), allocates an XNDNS block (pool tag 'NETt'), sends the query (func_002C402E); not XNetXnAddrToMachineId
+002BBF8B XNetDnsRelease func  # impl loc_002C3FBB (1 arg): unlinks the XNDNS (+0x20) from the DNS lookup list (+0xA88) and frees it; not XNetConnect
+002BBF96 XNetQosListen func  # impl loc_002C5278 takes 5 args (ret 0x14): finds the registered key by XNKID (func_002BF238), flag 0x10 releases, else allocates the listen block (tag 'NETG'); not XNetGetConnectStatus (1 arg)
+002BBFA5 XNetQosLookup func  # thunk pops 12 args (ret 0x30), impl loc_002C5B5E builds the QoS probe set (tag 'NETH', XNet_RandBytes nonce); 12 args = XNetQosLookup, not XNetDnsLookup (3 args)
+002BBFD5 XNetQosRelease func  # impl loc_002C5438 (1 arg) unlinks the XNQOS (+0x60) from the QoS list (+0xA8C) and frees it (func_002C51AD); not XNetDnsRelease
+00257910 XGAsm_RegisterRenamer__AddInputUses func  # called by BuildDefUse once per input A/B/C with (readMask, mux, temp, x/y/z/w swizzle, slot, regTable, instr): for each read lane links the current value record of the selected component to this use (+2 last use) (probable)
+0025B1E8 XGAsm_RegisterRenamer__AddDefinition func  # called by BuildDefUse for the MAC and ILU temp writes: new value record (++[+8]) stored in the per-component register table for each written component, new live range (++[+0x10]) with mask/temp/instr, then 00257B9E (probable)
+00257B9E XGAsm_RegisterRenamer__SetRangeWriterFlags func  # (range, instr, ?, isIlu): flags +8..+0xB of the live range from the instruction's ILU opcode, MAC opcode bits and write masks (probable)
+00257BFC XGAsm_RegisterRenamer__CanKeepComponents func  # (regTable, temp, range): whether the range's components are free in the target register (or enough free slots when +0xB is clear) (probable)
+00257C75 XGAsm_RegisterRenamer__AssignComponents func  # (regTable, temp, range): claims register components for the range, recording the new component order at +0xC/+0xD; E_FAIL (0x80004005) when none is free (probable)
+0025B29C XGAsm_RegisterRenamer__AssignRange func  # called by Analyze for a value whose range starts at this instruction: CanKeepComponents/AssignComponents or XGAsm_RegisterRenamer__AllocateRegister (probable)
+00257DB5 XGAsm_RegisterRenamer__ReleaseRange func  # called by Analyze: when the range's last use is this instruction, frees its components in the register table (probable)
+00257E32 XGAsm_RegisterRenamer__RemapMask func  # (mask, range): maps a write mask through the range's component permutation (+0xD..+0x10); used by Apply (probable)
+002581A6 XGAsm_RemoveMacHalf func  # (instr): when a MAC opcode is present clears it (dword2 & 0xE1FFE000) and its input fields (dword1), moving the output write mask; used by XGAsm_RegisterTimes__IsComponentReady on a copy of an ADD/MAD + ILU pair (probable)
+000DD5C0 SoundSetTable__Serialise func  # this is the SoundSetTable object at 003300C4, not cSoundManager (object at 003300C4, see SoundSetTable__ctor) (serialiser) from LoadSampleBanksXml: entry count -> +0x2E0, {id, name} table (+0x2E8) and its enum (+0x2EC, searched by cSoundManager__FindSoundSetId), Serialise_SampleBankList per 0x5C-byte entry
+000E0370 SoundSetTable__LoadByName func  # thiscall on the SoundSetTable at 003300C4, not cSoundManager; (name): cSoundManager__FindSoundSetId, then SoundSetHolder__Load on that 0x5C-byte entry with the running counter +0x2E4, which it increments
+000E24D0 Wittgenstein__cRoutePlanner__Update func  # (dt) called from cBrain__Execute; mode (+0x7C) 0 runs cRoutePlanner__UpdateOnTrack
+0015CDC0 resize func  # ltable.c resize(L,t,nasize,nhsize): setarrayvector+setnodevector then re-inserts old array slice/nodes (inlined luaH_set 'table index is nil'); called by func_0015D020 which is the real rehash (numuse+luaO_log2+resize)
+00161950 error_expected func  # was luaX_token2str; it is lparser.c error_expected: inlined token2str then luaO_pushfstring("`%s' expected") + luaX_syntaxerror; called by check_match
+00168D50 luaL_getmetafield func  # was luaL_callmeta; body is lauxlib.c luaL_getmetafield (lua_getmetatable, pushstring event, rawget, nil -> pop 2 return 0 else remove -2 return 1); the real luaL_callmeta is 00168DB0 which calls it
+00036BE0 cCharacterAnimManager__ctor func  # auto-labelled rtti__cAnimProcessCallbackInstance<cSkeletonData,cCharacterAnimManager>::new, but it is the 0x84-byte manager ctor: operator_new(0x84) then this(owner, 0x40, skeleton) in cCharacterAnimState ctors (0x3794C, 0x37BBC); allocates clip/node arrays, stores two cAnimProcessCallbackInstance objects (+0xC -> func_00035AF0, +0x10 -> nullsub_0002F0A0), +0x40 = capacity
+00016980 cCharacterBody__GetParentFrame func  # RENAME: auto-named cCharacterAnimation__method_00016980, but this = cObjectCharacter+0x54 (cCharacterBody): (out m33, out pos, out m44) from the parent object at +0x2A0 (orientation/position vfuncs +0x48/+0x44, cMatrix44__ctor_RotationTranslation) or identity/zero without one (probable)
+0001ABF0 cCharacterBody__SetLocalPosition func  # RENAME: auto-named cCharacterAnimation__method_0001ABF0 (this is the cCharacterBody): (local position) transformed by cCharacterBody__GetParentFrame into the position +0x10..+0x18; the seat offsets of cCharacterAnimStateDriving__Enter, cCharacterBody__UpdateSeatedPose (probable)
+0001AB50 cCharacterBody__SetLocalOrientation func  # RENAME: auto-named cCharacterAnimation__method_0001AB50 (cCharacterBody): (local matrix33) times the parent frame rotation, stored with cCharacterBody__SetOrientation (probable)
+00025E50 cCharacterBody__SetOrientation func  # RENAME: auto-named cCharacterAnimation__method_00025E50 (cCharacterBody): copies the 3x3 to +0x44 and its quaternion (cQuaternion__SetFromMatrix33) to +0x34 (probable)
+00031250 cCharacterAnimStateDriving__SetSeatDirtBike func  # cCharacterBody__SetLocalPosition with the static seat offset (0,0,0) and identity orientation; cCharacterAnimStateDriving__Enter when VehicleIs_DirtBikeXT (probable)
+00031310 cCharacterAnimStateDriving__SetSeatATV func  # seat offset (-0.726, 0.2, -0.626) and identity orientation; cCharacterAnimStateDriving__Enter when VehicleIs_ATVXT (probable)
+000313D0 cCharacterAnimStateDriving__SetSeatBuggy func  # seat offset (-1.2, 0, 0.913) and identity orientation; cCharacterAnimStateDriving__Enter when VehicleIs_BuggyXT (probable)
+0002EAC0 cCharacterAnimStateDriving__SetSeatMonster func  # RENAME: auto-named cCharacterAnimStateDriving__method_0002EAC0: seat offset (-1.853, 0.17, -0.74) and a 90-degree Y rotation via cCharacterBody__SetLocalPosition/SetLocalOrientation; cCharacterAnimStateDriving__Enter when VehicleIs_Monster (probable)
+0002EB20 cCharacterAnimStateDriving__SetSeatRig func  # was cCharacterAnimStateDriving__method_0002EB20 (twin of 0x2EAC0): seat offset (-1.977, 0, 0.913) and a 90-degree Y rotation; cCharacterAnimStateDriving__Enter when VehicleIs_Rig (probable)
+00031820 cCharacterPool__Release func  # was cObjectAgent__Break, but this = cCharacterDatabase+0x754 (the character pool, same layout as cCharacterPool__Create): (character) finds its slot (+8 8-byte {used, character}), frees the preloaded entry whose +0x14 matches the character animation's +0x18 (cCharacterPool__ClaimPreloadedEntry table +0xC), clears the controlling agent (cObjectAgent__SetControlledObject 0), puts the held weapon away, +0x224 = 0 and marks the slot free; reached from Lua_Agent_Break and cAgentProxy__DespawnAgent (probable)
+00031760 cCharacterPool__dtor func  # deletes every slot's character (+8 8-byte entries, vfunc 0 with 1), then the three objects (+0x14/+0x18/+0x1C) of each 0x20-byte preloaded entry (+0xC) and their path cStrings, freeing both arrays; cCharacterDatabase__method_0001B190 (pool at +0x754) and cCharacterPool__scalar_deleting_dtor (probable)
+00023030 cCharacterPool__scalar_deleting_dtor func  # cCharacterPool__dtor then operator delete if flag & 1 (probable)
+000C9270 cVehicleManager__FindLightBlueprint func  # was cVehicleManager__method_000C9270; (name) cHashedString__Equals over the 0x1F4-byte cVehicleLightBlueprint array (+0x48, count +0x4C), returns the entry or 0
+000C9080 cVehicleManager__FindHandling func  # was cVehicleManager__method_000C9080; (name) same search over the 0xDB0-byte handling entries (+0x20, count +0x24) that cVehicleManager__dtor re-serialises with ParseVehicleHandling; ParseVehicleList right after FindBlueprint (probable)
+000C8FE0 cVehicleManager__FindChassis func  # was cVehicleManager__method_000C8FE0; (name) cHashedString__Equals over the 0x588-byte entries at +0x10/+0x14 that Serialise_VehicleBlueprint fills from 'Chassis'; ParseVehicleList 'Chassis'
+000C90D0 cVehicleManager__FindWheel func  # was cVehicleManager__method_000C90D0; (name) search over the 0x90-byte 'Wheel' entries (+0x28/+0x2C, Serialise_VehicleBlueprint); ParseVehicleList 'Wheels'
+000C9120 cVehicleManager__FindObjComp func  # was cVehicleManager__method_000C9120; (name) search over the 0x100-byte 'ObjComp' entries (+0x30/+0x34); ParseVehicleList 'ObjectComponents'
+000C9190 cVehicleManager__FindRenComp func  # was cVehicleManager__method_000C9190; (name) search over the 0x64-byte 'RenComp' entries (+0x38/+0x3C); ParseVehicleList 'RenderComponents'
+000C9200 cVehicleManager__FindHardPoint func  # was cVehicleManager__method_000C9200; (name) search over the 0x2C-byte 'HardPoint' entries (+0x40/+0x44); ParseVehicleList 'HardPoints'
+000C92C0 cVehicleManager__FindTurret func  # was cVehicleManager__method_000C92C0; (name) search over the 0x8C-byte cTurretBlueprint entries (+0x50/+0x54); cVehicleWeaponSet__Mount / Init
+000BE860 cVehicleCollisionCache__ctor func  # was cVehicleConfig__ctor; (name) 0x10-byte object built inside the 'VehicleCollisionCache' mem-profiler scope of ParseVehicleList, stored at config +0x1DC; reads "/Vehicles/%s/%s.hsc" into two counted 16-byte arrays (+0/+4, +8/+0xC), which matches cVehicleConfig__dtor's +0x1DC deletes
+000FDE20 cFieldInstances__LoadVeggies func  # was Terrain__cField__method_000FDE20; called on field +0xB4 (cFieldInstances) for part 0x10 in Terrain__cField__LoadData: reads the veggie block of the field's file, takes instances from g_pVeggiePoolManager per patch (+0x50 records, +0x34 count), state +0xCC = 3
+000D6630 Wittgenstein__cTrackNet__FindNearestNode func  # was Wittgenstein__cTrackNet__method_000D6630; (track index, point, out): Track__FindNearestNode on track[index] (track 0 when out of range); twin of Wittgenstein__cTrackNet__GetSegmentsAtPoint
+000EF890 cObjectWeapon__FindAutoAimTarget func  # was cObjectWeapon__method_000EF890; (aim origin): debug-draws the aim ray (+0x394 direction, length blueprint +0x120), scans g_pObjectLists' agent (+0x60) and object (+0x40) lists skipping its owner (+0x56C), keeps the one with the smallest perpendicular-distance/along-ray ratio (Vector3_IsWithinSquareXZ prefilter, PointSegment_PerpDistanceSq); cObjectWeapon__SpawnProjectile (probable)
+000EB4C0 cObjectProjectile__DamageVehicle func  # was cObjectProjectile__method_000EB4C0; (hit object): if the impact point is behind any of the vehicle's hull planes (+0x2A8, count +0x2B0), picks the nearest damage point (+0x37C, count +0x380) and calls cVehicleArmour__ApplyDamage with the blueprint's damage values (+0x90..+0x9C), state +0x4FC = 0x1D; cObjectProjectile__OnImpact (probable)
+00102A20 Terrain__cTreeNode__UpdateLOD func  # recursive (camera pos, {x, y, z, size} node coords) from Terrain__cField__Run: distance from the camera to the node centre minus its radius (+0x10) against the g_pLandscape LOD distances (+0x28/+0x2c); subdivides into the 4 children (+0x18..+0x24) or selects this node (func_001017B0) with a morph factor (probable)
+001017B0 Terrain__cTreeNode__SelectForRender func  # (morph): requests/loads render chunks (Terrain__cTreeNode__RequestChunk, Terrain__cRenderChunk__Load) for the node and its parent; own chunk ready (state 3) -> +0x38 = morph, returns 1; else all 4 children ready -> selects them, +0x38 = -1, returns 0; else +0x38 = -2, returns 2 (probable)
+0013AD80 FrameThrottle__Sleep func  # object at cRenderManager+0x184, from Crayon__cRenderManager__Present: accumulates a sleep budget (+8) = frame time * factor (+0, set by Crayon__cRenderManager__method_00139380(0.1) in cAppBase_Load), capped by the average frame time (+0x74/+0xa0), then Thread_SleepCurrent with before/after callbacks (+0x20 slots 2/3) and counters +0x38/+0x3c (probable)
+00139450 FrameThrottle__ConsumeSleep func  # subtracts the time actually slept (now - sleep start +0x18) from the sleep budget (+8, clamped) and adds it to the slept total (+0x30); FrameThrottle__Sleep and Present (probable)
+001391A0 Crayon__cRenderManager__ResetFrameTiming func  # zeroes +0x50..+0x58 and +0xa0/+0xa4, stamps ReadTimeStamp into +0x38/+0x40/+0x48, frame-time ring +0x68 = inline +0x78 (5 entries); Crayon__cRenderManager__Init (probable)
+001032A0 cFieldInstances__RenderVeggies func  # (camera) from Landscape_RenderVegetables (ecx = field instances +0xb4): per veggie patch (+0x34 count, {type, count, list} from +0x4c) VeggieBatch__Begin, each instance in range and in front of the camera -> func_00100B30, EndBatch; then cVeggieRenderer__FlushNear
+00100AA0 cVeggieRenderer__BeginFrame func  # (camera -> +0x50): Crayon__cRenderManager__SetRenderer(0), render state 0x4656010, pushes render state 0x40; cFieldInstances__RenderVeggies (probable)
+00102BF0 cVeggieRenderer__FlushNear func  # draws the distance-sorted near list (+0x20, count +0x3c) with cVeggieRenderer__DrawSprite under debug draw / state 0x4036010, clears it, pops render state 0x40; end of cFieldInstances__RenderVeggies (probable)
+00100B30 cVeggieRenderer__SubmitVeggie func  # (instance, distance^2): near ones are frustum tested (Frustum_ClassifySphere, debug sphere when g_pDebugConfig+0x1d), inserted sorted by distance into the near list (+0x20, max 15) for individual drawing; others fade out with distance and go to VeggieBatch__AddSprite (probable)
+001064D0 cPooledList__AllocNode12 func  # (value): node from the free list (+0x14) with a 12-byte payload copy, 0 when full (used +0x1c vs capacity +0x10); veggie near list (probable)
+00107860 cPooledList__Insert12 func  # (out iterator, position, value): cPooledList__AllocNode12 then links before position; same body as cPooledPairList__Insert / cPooledIntList__Insert
+001038D0 cMatrix34__Assign func  # (other): copies 12 floats (0x30 bytes); cVariant__AssignValue Matrix34 case, Pingu__cPinguInstance__UpdateTransform (+0x14 -> +0x54); same body as VehicleLightSpec__Assign
+00103DD0 B1ModelRenderBlock__Assign_2 func  # identical to B1ModelRenderBlock__Assign (0xd4-byte copy); cCharacterProjectable__Project
+001337B0 Utf8_CompareNoCaseN func  # (a, b, count): like Utf8_CompareN but both characters through Unicode_ToLower; ArchiveDirectory__FindChild, cConsole__ListCompletions
+00133A40 Utf8_FindSubStringNoCase func  # (text, needle): Utf8_CompareNoCaseN at each character, same body as Utf8_FindSubString
+001341E0 Utf8_FormatStringArg func  # (spec, text) with the output cursor in edi: copies a %s argument up to the precision (+8), expanding '%%' and '%1'..'%n' from the spec's 128-byte substitution strings (+0x10, count +0x210); returns the byte length (counts only when the cursor is null); Utf8_FormatArgument (probable)
+00132490 Utf8_FormatDecimalU64 func  # (u64 value, min digits, group) with the output cursor in esi: decimal digits via _aulldvrm, zero padded, ',' every 3 digits when grouping; returns the length; Utf8_FormatDouble and the integer formatters (probable)
+00132590 Utf8_FormatInt64 func  # (spec, s64 value): '-' / '+' (flag 2) / ' ' (flag 4) sign then Utf8_FormatDecimalU64 with the precision (+8) and grouping (flag bit 11); Utf8_FormatArgument %d (probable)
+00132610 Utf8_FormatUInt64 func  # (u64 value) with spec in edi: '+' / ' ' sign flags then Utf8_FormatDecimalU64; Utf8_FormatArgument %u (probable)
+0017C420 IsPathSeparatorChar func  # (char): 1 for '\\' or '/', else 0; inline twin of the test in Path_FindSeparator / Path_SkipSeparators; no callers (probable)
+0017C5B0 Oats__cSerialiseXML__SetCurrentNode func  # (node): element stack +0x184[+0x284] = node; setter twin of Oats__cSerialiseXML__GetCurrentNode; no callers (probable)
+0017C5D0 Oats__cSerialiseXML__PushNode func  # (node): ++index +0x284, element stack +0x184[index] = node (the push inlined in BeginGroup); no callers (probable)
+0017C600 cBitArray__SetBit func  # (index): words at +8, word[index>>5] |= 1 << (index & 31); no callers (probable)
+0017C630 cBitArray__ClearBit func  # (index): word[index>>5] &= ~(1 << (index & 31)) on the words at +8; no callers (probable)
+0017C660 cBitArray__TestBit func  # (index): (word[index>>5] & 1 << (index & 31)) != 0 on the words at +8; no callers (probable)
+0017D9C0 cBitArray__SetBitValue func  # (index, bool): sets or clears the bit in the words at +8 (cBitArray__SetBit / ClearBit inlined); no callers (probable)
+0017C6C0 cDwordArray__SetAt func  # (index, value): data (+8)[index] = value; no callers (probable)
+0017D210 ClampRef_S8 func  # (&value, &min, &max): signed byte clamped in place; byte twin of ClampRef; no callers (probable)
+0017D230 ClampRef_U8 func  # (&value, &min, &max): unsigned byte clamped in place (jb/jbe); no callers (probable)
+0017D250 ClampRef_S16 func  # (&value, &min, &max): signed 16-bit clamp in place; no callers (probable)
+0017D280 ClampRef_U16 func  # (&value, &min, &max): unsigned 16-bit clamp in place; no callers (probable)
+0017D2B0 ClampRef_U32 func  # (&value, &min, &max): unsigned 32-bit clamp in place; no callers (probable)
+0017D2D0 ClampRef_S64 func  # (&value, &min, &max): signed 64-bit clamp in place (hi dword jg/jl); no callers (probable)
+0017D310 ClampRef_U64 func  # (&value, &min, &max): unsigned 64-bit clamp in place (ja/jb); no callers (probable)
+0017D350 ClampRef_Double func  # (&value, &min, &max): double clamp in place, returns the pointer; no callers (probable)
+0017C700 cStringIntPair__ctor func  # (key cString*, int*): cString__ctor_shallow key, +0xC = *value; hash-map pair for the int-valued string maps; no callers (probable)
+0017C730 cStringVec4Pair__ctor func  # (key cString*, 16-byte value*): cString__ctor_shallow key, +0xC..+0x18 = value (the DynamicCreateManager class-info pair); no callers (probable)
+0017C760 cIntPair__ctor func  # (int* a, int* b): +0 = *a, +4 = *b; no callers (probable)
+0017C780 cIntPair__ctor_2 func  # identical to cIntPair__ctor; no callers (probable)
+0017C880 cStringIntPair__ctor_copy func  # (pair*): cString__ctor_shallow + copy of +0xC; no callers (probable)
+0017CD20 cStringIntPair__ctor_copy_2 func  # identical to cStringIntPair__ctor_copy; no callers (probable)
+0017CD50 cStringVec4Pair__ctor_copy func  # (pair*): cString__ctor_shallow + copy of the 16 bytes at +0xC; no callers (probable)
+0017CDB0 cIntStringIntTriple__ctor_copy func  # (src*): +0 = src+0, cString__ctor_shallow(+4 from src+4), +0x10 = src+0x10; no callers (probable)
+0017DB20 cIntStringIntTriple__ctor func  # (int*, cStringIntPair*): +0 = *int, cString__ctor_shallow(+4), +0x10 = pair+0xC; no callers (probable)
+0017CE00 cStringMapNode__ctor_copy func  # (node*): links +0/+4 = 0, key cString__ctor_shallow at +8 from node+8, value +0x14; 0x18-byte string-map node; no callers (probable)
+0017CE70 cStringMapNodeVec4__ctor_copy func  # (node*): links 0, key cString at +8, 16-byte value +0x14..+0x20; placement-new'd by Oats__cStringMap__Insert and func_0017DDC0 (probable)
+0017CEF0 cIntMapNode__ctor_copy func  # (node*): links +0/+4 = 0, key/value +8/+0xC copied; no callers (probable)
+0017D040 cIntMapNode__ctor_copy_2 func  # identical to cIntMapNode__ctor_copy; no callers (probable)
+0017DD50 cStringMapNode__ctor func  # (cStringIntPair*): links 0, key cString__ctor_shallow at +8, value +0x14; no callers (probable)
+0017DE10 cStringMapNodeVec4__ctor func  # (cStringVec4Pair*): links 0, key cString at +8, 16-byte value at +0x14; no callers (probable)
+0017DF00 cIntMapNode__ctor func  # (pair*): links +0/+4 = 0, +8/+0xC = pair key/value; no callers (probable)
+0017DCE0 cStringMap__AllocNode func  # (pair node*): 0x18-byte node from the allocator at +0x14 (fails if its size +0x1C < 0x18), placement copy-construct; string-key twin of cHashMap__AllocNode; caller Oats__cStringMap__Insert_2 (probable)
+0017DDC0 cStringMap__AllocNode_2 func  # (pair node*): 0x24-byte node from the allocator at +0x14, placement cStringMapNodeVec4__ctor_copy; no callers (probable)
+0017DC70 cHashMapInsertResult__Copy func  # copies a 12-byte iterator plus the inserted-flag byte (+0xC); the {iterator, bool} result of the Insert functions; no callers (probable)
+0017D530 cString__AppendChar func  # (code point): Utf8_EncodeChar into a buffer, NUL-terminate, cString__Append; no callers (probable)
+0017C920 cString__KeysEqual func  # (cString*, cString*): StrCompare of the two texts (empty string for null) == 0; the string-map key compare; no callers (probable)
+0017C9E0 IntKeysEqual func  # (int*, int*): *a == *b; the int-map key compare; no callers (probable)
+0017D110 cHashNodeAllocator__Alloc func  # (size): 0 if size > node size (+8), else ++count (+0xC) and tail-jumps to vtable slot 0; the allocator object at hash map +0x14 used inline by cHashMap__AllocNode; no callers (probable)
+0017D130 cHashNodeAllocator__Free func  # (node): vtable slot 1 then --count (+0xC); inline body of cHashMap__FreeNode; no callers (probable)
+0017E9D0 cHashBucketArray__SetCapacity func  # (count, flags): like cPointerArray__SetCapacity for the hash map's array of 16-byte list buckets (new[] + VectorConstructorIterator with cIntrusiveList__ctor_38); no callers (probable)
+0017EA40 cHashBucketArray__SetCapacity_2 func  # same body as cHashBucketArray__SetCapacity with cIntrusiveList__ctor_39; no callers (probable)
+0017EAB0 cHashBucketArray__SetCapacity_3 func  # same body as cHashBucketArray__SetCapacity with cIntrusiveList__ctor_40; no callers (probable)
+0017EB90 cHashBucketArray__SetCapacity_4 func  # same body as cHashBucketArray__SetCapacity with cIntrusiveList__ctor_41; no callers (probable)
+0017F420 cHashBucketArray__SetCapacity_5 func  # same body as cHashBucketArray__SetCapacity with cIntrusiveList__ctor_37; reached through the jmp thunk func_0017F8A0 (probable)
+0017F370 cHashBucketArray__ctor func  # (count): +0 = count, +4 = new[] count 16-byte buckets (cIntrusiveList__ctor_38); no callers (probable)
+0017F490 cHashBucketArray__ctor_2 func  # same as cHashBucketArray__ctor with cIntrusiveList__ctor_39; no callers (probable)
+0017F500 cHashBucketArray__ctor_3 func  # same as cHashBucketArray__ctor with cIntrusiveList__ctor_40; no callers (probable)
+0017F5A0 cHashBucketArray__ctor_4 func  # same as cHashBucketArray__ctor with cIntrusiveList__ctor_41; no callers (probable)
+0017F650 Oats__cStringMap__ctor func  # (bucket count, ...): bucket array (cIntrusiveList__ctor_38) + global-heap node allocator at +0x14 with 0x18-byte nodes (+0x1C); same pattern as cIntHashMap__ctor (16-byte nodes); no callers (probable)
+0017FD60 cIntStringMap__ctor func  # (bucket count, ...): bucket array (cIntrusiveList__ctor_40) + node allocator at +0x14 with 0x1C-byte {int, cString} nodes; caller Serialise_DynamicHierarchy (probable)
+0017FD20 cIntHashMap__EraseAt func  # (iterator bucket, _, node): --count (+0xC), --used buckets (+0x10) when the bucket had one node, cList__Remove, frees the node to the allocator at +0x14; inline twin of the erase in cIntHashMap__Set; no callers (probable)
+0017EC00 cDwordArray__SetCount func  # (count, value*): grows the count (+4) by placement-copying *value into data (+8), or shrinks it; caller Oats__cSerialise__SerialiseFloatList (probable)
+0017F610 cDwordArray__SetCountZero func  # (count): cDwordArray__SetCount(count, &0) (probable)
+0017EFC0 cPointerArray__SetCapacity_NoFlags func  # (capacity): cPointerArray__SetCapacity without the flags argument (keeps an existing buffer); same body as cComplexObjectManager__method_00107BB0; no callers (probable)
+0017E290 cHashMapIterator__ctor func  # (bucket*, bucket end, node): stores the three iterator fields; no callers (probable)
+0017E310 cHashMapIterator__ctor_2 func  # identical to cHashMapIterator__ctor; no callers (probable)
+0017F020 cHashMapInsertResult__Copy_2 func  # identical to cHashMapInsertResult__Copy; no callers (probable)
+0017F040 cHashMapInsertResult__Copy_3 func  # identical to cHashMapInsertResult__Copy; no callers (probable)
+0017F060 cHashMapInsertResult__Copy_4 func  # identical to cHashMapInsertResult__Copy; no callers (probable)
+0017F080 cHashMapInsertResult__Copy_5 func  # identical to cHashMapInsertResult__Copy; no callers (probable)
+0017E410 cIntMapNode__ctor_2 func  # identical to cIntMapNode__ctor; no callers (probable)
+0017E020 cIntStringMapNode__ctor func  # (cIntStringIntTriple*): links 0, +8 = int key, cString__ctor_shallow at +0xC, +0x18 = value; no callers (probable)
+0017E520 cIntStringMapNode__ctor_copy func  # (node*): links 0, key +8, cString at +0xC, +0x18 copied; no callers (probable)
+0017F0F0 cIntStringMap__AllocNode func  # (pair node*): 0x1C-byte node from the allocator at +0x14, placement {0, 0, key, cString, value}; caller cIntHashMap__Insert_3 (probable)
+0017E4D0 cStringMapNode__scalar_deleting_dtor func  # cString__dtor of the key at +8, operator_delete if flag 1; no callers (probable)
+0017E5E0 cStringMapNode__scalar_deleting_dtor_2 func  # identical to cStringMapNode__scalar_deleting_dtor; no callers (probable)
+0017E610 cIntStringMapNode__scalar_deleting_dtor func  # cString__dtor of the value at +0xC, operator_delete if flag 1; same shape as cGameDescriptionData__scalar_deleting_dtor; no callers (probable)
+0017F0A0 cStringMap__FreeNode func  # (node): cString__dtor of the key (+8), returns the node to the allocator at +0x14 (slot 1) and drops its count; string-key twin of cHashMap__FreeNode; no callers (probable)
+0017F2F0 cStringMap__FreeNode_2 func  # identical to cStringMap__FreeNode; no callers (probable)
+0017F320 cIntStringMap__FreeNode func  # (node): cString__dtor at +0xC then the allocator free (+0x14 slot 1); no callers (probable)
+00224930 lzssSaver__OpenFile func  # unreferenced twin of lzhufSaver__OpenFile: MemSaver(0x400) at +0xc, opens it, then MemSet of the 0x1011-byte (N+F-1 = 4096+18-1) LZSS text buffer at +0xc4fc (same size lzssLoader__OpenFile clears)
+00224470 MemSaver__FreeBuffers func  # frees every buffer in the chain at +0xa0 except the embedded head (new[] data +4, node), resets +0xac/+0xb0 and current (+0x9c/+0xb4) to the head; from func_002249E0/func_00224EE0 when opening the file failed (probable)
+002249E0 MemSaver__FlushToFile func  # unreferenced: CovBase__OpenFile(name at +0xb8); on error MemSaver__FreeBuffers and false, else jumps to MemSaver__Commit (probable)
+00224EE0 MemSaver__FlushToFileIfChanged func  # unreferenced: FileFinder on the name at +0xb8; if the file exists with the same size (sum of buffer sizes) and every byte matches (Loader slot 9), skips writing; otherwise OpenFile + MemSaver__Commit like func_002249E0 (probable)
+00221F20 MemSaver__GetSize func  # sum of the used sizes (+0xc) of the buffer chain starting at +0xa0 (next +0x10); same loop is inlined in func_00224EE0 (probable)
+00221BA0 lzss_InitTree func  # rson[N+1..N+256] (+0x80f8) and dad[0..N-1] (+0x84f8) = NIL (4096); offsets match lzss_InsertNode's lson +0xf0 / rson +0x40f4 (probable)
+00221650 lzhuf_InitTree func  # same as lzss_InitTree for the lzhuf layout: rson[N+1..] at +0x80e8, dad at +0x84e8 (lzhuf_InsertNode uses +0xe0 / +0x40e4) (probable)
+00222760 lzhufSaver__EncodeChar func  # unreferenced (inlined in Encode): walks from the leaf (prnt table +0xd888) up to the root R=0x272, collecting the code bits, lzhufSaver__PutCode, then lzhuf_Update (classic LZHUF EncodeChar)
+002227B0 lzhufSaver__EncodePosition func  # unreferenced: upper 6 bits through the p_len/p_code tables (0x32CB40/0x32CB80), then the low 6 bits, both via lzhufSaver__PutCode (classic LZHUF EncodePosition)
+00221B70 ByteSwap32 func  # unreferenced: reverses the byte order of the stacked dword (Cov big-endian helpers)
+00221EA0 ByteSwap32_2 func  # unreferenced: same byte reversal of ecx
+00223430 CovEndianLoader__ReadWord func  # unreferenced: wrapped loader (+0xc) slot 0xA ReadWord, bytes swapped (probable)
+00223450 CovEndianLoader__ReadDword func  # unreferenced: wrapped loader (+0xc) slot 0xB ReadDword, bytes swapped (probable)
+002234A0 CovEndianSaver__WriteWord func  # unreferenced: swaps the word and calls the wrapped saver's (+0xc) slot 9 WriteWord (probable)
+002234C0 CovEndianSaver__WriteDword func  # unreferenced: swaps and calls the wrapped saver's slot 0xA WriteDword (probable)
+00223500 CovEndianSaver__WriteFloat func  # unreferenced: identical body to func_002234C0 (swap 32 bits, wrapped saver slot 0xA) (probable)
+00223590 CovCachedFile__ctor func  # (name): 0x11c-byte node: name +0x10, opens it through a Loader, new[]s its whole size (slot 0xE) and reads it (+0/+4 data, +8 size); refcount +0x110, links +0x114/+0x118; only from func_00223680 (probable)
+00223680 CovFileCache_Find func  # (name, create): searches the cached-file list at 0x3329E8 by cString_ICompare; with create, news a 0x11c-byte CovCachedFile and pushes it on the list (probable)
+002244F0 CovFileCache_AddRef func  # unreferenced: (name): CovFileCache_Find(name, 1) and ++refcount (+0x110) (probable)
+002245B0 CovCachedFile__Release func  # (file): --refcount (+0x110); at zero unlinks it from the 0x3329E8 list and frees its data and node (probable)
+00224A10 CovFileCache_Release func  # unreferenced: (name): finds the cached file by name and CovCachedFile__Release (probable)
+00224A50 CovFileCache_Clear func  # unreferenced: releases every entry of the 0x3329E8 cached-file list (probable)
+00224510 CovCacheLoader__OpenFile func  # unreferenced: (name): uses the cached file (+0xac, CovFileCache_Find(name, 1), ++refcount) as the loader's buffer (+0x9c), zeroes the position (probable)
+00224AE0 CovCacheLoader__CloseFile func  # unreferenced: CovCachedFile__Release(+0xac), clears +0xac/+0x9c (probable)
+002240F0 CovChecksumLoader__OpenFile func  # unreferenced: OpenFile, reads the whole file into a CovBuffer (+0xb0), closes it, inits the hash object (+0xac) from the 'hash' option, hashes the data in 1 KB blocks and MemCompares the trailing digest; error 0x10 on mismatch (probable)
+002242F0 CovChecksumSaver__OpenFile func  # unreferenced: OpenFile, inits the hash object (+0xb0) with the 'hash' option; error 1 when that fails ('noassert' check) (probable)
+002243A0 CovChecksumSaver__CloseFile func  # unreferenced: appends the hash object's (+0xb0) digest (slots 3/4) to the file, then closes and deletes it like CovBase__CloseFile (probable)
+00222650 Ark_SetKeepArchiveOpen func  # unreferenced: (flag): closes the open archive (0x3327D4) and stores the flag at 0x32CB39; ArkLoader close path (func_00222680) closes the archive when it is 0 (probable)
+00224D60 ArkLoader__SelectArchive func  # unreferenced: (archive name): no-op if already open (0x3328E8); else looks for a local copy (dir +0xac), copies it unless the 'nocopy' option (Cov_CreateDirectories, '*' pattern at +0xb0), then ArkLoader__OpenArchive (probable)
