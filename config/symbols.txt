@@ -4705,3 +4705,23 @@
 0025E78E XGAssembleShader func  # 11 arguments; used by LoadPixelShader and LoadVertexShader to assemble shader source text
 0025F554 XGBytesPerPixelFromFormat func  # D3DFORMAT -> 4, 2, 1 or 0
 00251480 D3DXGetFVFVertexSize func  # used by cDebugLines::Render
+0002E760 cCharacterAnimStateBase__Init func  # slot 0: stores the animation set and its owner, clears the timer
+0002E7B0 cCharacterAnimStateBase__Exit func  # slot 0xA: called when the state is left
+000376E0 cCharacterAnimStateScripted__PlayAnimation func  # slot 4 (animation, flag): starts the clip through CharacterAnim_PlayByIndex and records it
+00037870 cCharacterAnimStateAnimal__PlayAnimation func
+000378E0 cCharacterAnimStateRider__PlayAnimation func
+00037F70 cCharacterAnimStateDriving__PlayAnimation func
+00037FB0 cCharacterAnimStateRoaming__PlayAnimation func
+0002F620 cCharacterAnimStateScripted__Enter func  # slot 9: called when the state becomes current; looks up the 'Mustang' vehicle IK setup
+0002F710 cCharacterAnimStateAnimal__Enter func
+0002F830 cCharacterAnimStateRider__Enter func
+00031490 cCharacterAnimStateRoaming__Enter func  # plays animation 0 and posts a message when the agent is the player
+000364F0 cCharacterAnimStateDriving__Enter func  # picks the get-in animation by vehicle type (Monster, Rig, DirtBikeXT, ...)
+000FAE90 cCharacterProjectable__GetBounds func  # slot 2 of Odeon::cProjectable: bounding box for the shadow/impostor projection
+000FAFF0 cVehicleProjectable__GetBounds func
+00181700 Pingu__cPinguImpostor__GetBounds func
+001E6FC0 B1Model__cB1ModelImpostor__GetBounds func
+001E70C0 B1Model__cB1AnimModelImpostor__GetBounds func
+00116850 Lego__cBehaviour__Activate func  # slot 0: the behaviour's one-shot action (start an effect, wake a body, emit water)
+00116870 Lego__cBehaviour__Update func  # slot 2: per-frame work (cBehaviourRotation turns its node)
+00116880 Lego__cBehaviour__scalar_deleting_dtor func  # slot 3
