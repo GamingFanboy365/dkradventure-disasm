@@ -359,8 +359,9 @@ class Disassembler:
             self.data_refs.add(tgt)
             self.xrefs[tgt].add(frm)
 
-    def scan_code_pointers(self):
-        """Function pointers stored in data sections (vtables, callbacks)."""
+    def scan_code_pointers(self, any_boundary=False):
+        """Function pointers stored in data sections (vtables, callbacks).
+        any_boundary: return every value that lands in a code section."""
         seeds = []
         for s in self.x.sections:
             if s.name in CODE_SECTIONS:
@@ -373,7 +374,7 @@ class Disassembler:
                     continue
                 prev = self.x.read(v - 1, 1)
                 # accept pointers that sit on a likely function boundary
-                if v == cs.vaddr or (prev and prev[0] in (0xCC, 0x90, 0xC3)) or v % 16 == 0:
+                if any_boundary or v == cs.vaddr or (prev and prev[0] in (0xCC, 0x90, 0xC3)) or v % 16 == 0:
                     seeds.append(v)
         return seeds
 
@@ -619,6 +620,18 @@ class Disassembler:
         del interior
         self.funcs.update(ptrs)
         self.trace(ptrs)
+        # a pointer to an instruction already decoded as the continuation of
+        # another function (e.g. handler tables whose entries sit back to
+        # back after a ret) starts a function when the code before it ends
+        ends_at = {}
+        for a, (sz, mn, *_r) in self.insns.items():
+            ends_at[a + sz] = mn
+        back = [p for p in self.scan_code_pointers(any_boundary=True)
+                if p in self.insns and p not in self.funcs
+                and ends_at.get(p) in ("ret", "jmp")]
+        del ends_at
+        self.funcs.update(back)
+        log(f"  data ptrs into decoded code: {len(back)} more funcs")
         log(f"  data ptrs: {len(self.insns)} insns, {len(self.funcs)} funcs ({time.time()-t0:.1f}s)")
         # function pointers written by code (mov [table], offset fn) that no
         # call or data pointer reaches, e.g. DirectSound's HRTF routine table;
