@@ -4800,3 +4800,34 @@
 0009CD60 cTrgtFind_AIOnFoot__scalar_deleting_dtor func
 0009CD80 cTrgtFind_AIInVehicle__scalar_deleting_dtor func
 00153F20 Gabe__cLightScreenData__Reset func  # slot 1
+001F25A0 cDebugLines__AddLine2D func  # (p0, p1, colour): screen-space line list at +4, count +0xC
+001F2630 cDebugLines__AddMarker2D func  # (position, width, height, colour)
+001F2990 cDebugLines__AddCircle func  # (centre, radius, colour): a circle facing the camera, in 16 segments
+001F37C0 cDebugLines__AddSphere func  # (centre, radius, step, colour): stacked camera-facing circles
+001F2B10 cDebugLines__AddOrientedBox func  # (box, colour): the 12 edges
+001F2C80 cDebugLines__AddAxes func  # (position, 3x3 axes, colour)
+001F2D80 cDebugLines__AddAABB func  # (box, colour)
+001F32F0 cDebugLines__ResetView func  # identity view axes and default distances
+001F3680 cDebugLines__AddLineNormalised func  # 2D line given in -1..1 coordinates
+001F3730 cDebugLines__AddMarkerNormalised func
+0003FFE0 Debug_DrawAABB func  # these wrappers do nothing unless cDebugConfig+0x16 is set
+00040010 Debug_DrawMarker2D func
+000400A0 Debug_DrawSphere func
+000400D0 Debug_DrawCircle func
+00040160 Debug_DrawAxes func  # (position, matrix, scale, colour)
+0011E130 cOrientedBox__GetCorner func  # (out, index 0..7)
+000FF8B0 TerrainChunk_GetHeightAt func  # (position, out contact): bilinear height from the three vertices of the cell's triangle; also fills the contact triangle and surface type
+00107040 TerrainChunk_GetVertexHeight func  # (column, row): locks the vertex buffer (11 vertices per row)
+000FA1D0 TerrainChunk_GetCell func  # (u, v, out column, out row, out fractions): cell index clamped to 0..7
+001CC9F0 Store__cFileCompressorBase__Process func  # the block state machine shared by Read/Write/Seek/Tell
+00040040 Debug_DrawWireSphere func
+00040070 Debug_DrawWireSphere_2 func
+0011E050 cOrientedBox__GetLocalCorner func  # (out, index): +/- the half extents at +0x30
+000C0F00 cObjectVehicle__BuildWheelTransform func  # (wheel, flags): steering yaw, spin and suspension offset into the wheel's bone matrix; called from PreRender
+000BAAC0 cObjectVehicle__UpdateSuspensionOffsets func  # per vehicle type, which wheels share an offset (+0x53C per wheel)
+000BAA20 cObjectVehicle__GetSuspensionOffset func  # (wheel)
+000BD890 cPhysicalVehicle__UpdateEngine func  # engine speed from gear ratio and wheel speed; called from Integrate
+000BD330 cPhysicalVehicle__ComputeSteering func  # steering response curves against input and speed
+0011EC10 cLookupCurve__Evaluate func  # evenly sampled curve: count +8, step +0xC, 1/step +0x10, values +0x14; linear interpolation
+000CC530 cVehicleManager__SpawnVehicle func  # (spawn description): finds the named configuration, picks random variations, builds the vehicle
+000C8F90 cVehicleManager__FindConfig func  # (name): 0x1E4-byte entries at +8
