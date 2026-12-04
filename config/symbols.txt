@@ -5497,3 +5497,22 @@
 002166F1 _NLG_Notify1 func
 002166FA _NLG_Notify func
 00216A1A _CallMemberFunction0 func
+0020DD5F FlushFileBuffers func
+0020D388 DuplicateHandle func
+0020EF43 ReleaseSemaphore func
+00210A29 XLoadSectionA func
+00210A44 XFreeSectionA func
+00212C38 XMemSize func  # XPhysicalSize for physical allocations (attribute bit 31), else LocalSize
+00215D99 __endstdio func
+00216624 _global_unwind2 func
+002171A8 _heap_alloc func
+002171CF _nh_malloc func
+0021C5DF _callnewh func
+002189D7 fpexcept_set_errno func  # CRT fpexcept.c _set_errno: EDOM / ERANGE from the matherr type
+00218CFE _set_exp func
+00218D3D _add_exp func
+00218D28 _get_exp func
+00219B1B _rt_probe_read4 func
+002169EA _JumpToContinuation func
+00216AD1 CatchGuardHandler func
+00216AB7 __CxxLongjmpUnwind func
