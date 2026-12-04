@@ -492,9 +492,29 @@ as props usually are.
   meshes follow the visible models (median 2.5 cm from the nearest visual
   vertex). Collision is simplified: a crate is only its four side walls.
   `python3 tools/assets.py collision extracted/ out/` writes them as OBJ.
-- **`.hsc`** ("CSH\0"): convex hulls for movable props (crates, barrels,
-  bins): u32 1, u32 1, u32 plane count, planes (nx, ny, nz, d), then more
-  data not decoded yet (for a single box: u32 0, a centre and a radius).
+- **`.hsc`** ("CSH\0"): convex hulls for movable props and vehicles
+  (crates, barrels, bins, signs, fences, and each of the 17 vehicles), loaded by
+  `LoadHullFile` / `cVehicleCollisionCache` as a
+  `Smash::cCollSkinHullSphere`: a hull plus a "skin" of spheres. All 154
+  files (63 distinct names) parse exactly:
+
+  ```
+  "CSH\0", u32 version (1), u32 hull count (1 in every file)
+  per hull: u32 plane count, planes (nx, ny, nz, d; inside where n.p + d <= 0)
+            u32 sphere count, spheres (x, y, z, radius)
+  ```
+
+  The normals are unit length. Clipping each plane by all the others gives a
+  closed solid for 58 of the 63 hulls (some vehicle hulls carry a few
+  planes that touch nothing); five (`Turbine`, `TurbineBase`,
+  `TurbineBlades`, `Telegraph_pole`, `Dyn_Fence_Rally_Lrg`) are open, with
+  too few planes to enclose a solid. For most props the hull's bounding box is
+  within a few centimetres of the visible model's and contains all of its
+  vertices; tall props such as `TrafficLights`, `Lamp_Post` and
+  `WaterTower_Support` only cover part of the model. The spheres sit inside
+  the hull, mostly touching its faces (a crate has twelve 4 cm spheres: one at each
+  corner and one halfway up each vertical edge); on vehicles they form a looser contact set.
+  `collision` writes each hull and its spheres as `<name>_hull.obj`.
 - `models.xml` names `.clm` files; there are none on the disc, the game uses
   the `.kdt`/`.hsc` of the same name.
 

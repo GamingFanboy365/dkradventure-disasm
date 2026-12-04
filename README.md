@@ -142,7 +142,7 @@ Names are applied in this priority order:
 | `tools/verify.py` | Byte-exact round-trip check of the listings |
 | `tools/xdksig.py` | XDK library signature matcher (reads XbSymbolDatabase as data) |
 | `tools/make_xiso.py` | Builds an Xbox disc image from the game folder, for xemu |
-| `tools/assets.py` | Converts extracted assets: textures (`.bog`) to DDS/PNG, models (`.pingu`, `.rom`) to OBJ, characters to skinned, animated glTF (`.bac` clips), wave banks (`.xwb`) to WAV, terrain to OBJ + heightmaps, collision meshes to OBJ, sprite atlases to PNGs |
+| `tools/assets.py` | Converts extracted assets: textures (`.bog`) to DDS/PNG, models (`.pingu`, `.rom`) to OBJ, characters to skinned, animated glTF (`.bac` clips), wave banks (`.xwb`) to WAV, terrain to OBJ + heightmaps, collision meshes and convex hulls to OBJ, sprite atlases to PNGs |
 | `tools/coverage.py` | Turns xemu `-d in_asm` logs into `config/coverage.txt` (which functions ran) |
 | `tools/make_retail.py` | Re-encodes the entry point/import table for retail kernels and writes a shareable `.bps` patch (unverified; needs a signature-skipping BIOS) |
 | `tools/patch_debug.py` | Makes a developer-mode copy of the executable (reads `Debug.xml` on disc boots; `--level-select` restores the hidden level select) |
@@ -166,5 +166,5 @@ Names are applied in this priority order:
   XbSymbolDatabase has a signature.
 - Assets (`tools/assets.py`): textures, both model formats, skinned
   characters with animations (glTF), sound banks (WAV), terrain with placed
-  objects (OBJ, heightmaps), collision meshes and sprite atlases are done;
-  still open: the rest of the `.hsc` hull format and vegetation billboards.
+  objects (OBJ, heightmaps), collision meshes, convex hulls and sprite
+  atlases are done; still open: vegetation billboards.

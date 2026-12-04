@@ -38,7 +38,9 @@ sprites    every sprite atlas (.bed) is cut into one .png per named sprite
 
 collision  every collision mesh (.kdt) becomes an .obj.  The file stores
            each triangle as planes (face + 3 edges); the corners are
-           rebuilt by intersecting them.
+           rebuilt by intersecting them.  Every convex hull (.hsc) becomes
+           <name>_hull.obj: the hull's faces (one object) and its sphere
+           skin as low-poly spheres (one object each).
 
 audio      every XACT wave bank (.xwb, "WBND" version 3) becomes one .wav per
            entry (Xbox ADPCM decoded to 16-bit PCM).  The banks carry no
@@ -49,6 +51,7 @@ See docs/FORMATS.md for the formats.
 """
 import argparse
 import os
+import math
 import struct
 import sys
 
@@ -1017,6 +1020,13 @@ def collision(src, dst):
     n = 0
     for d, _, fs in os.walk(src):
         for f in sorted(fs):
+            if f.lower().endswith(".hsc"):
+                rel = os.path.relpath(d, src)
+                os.makedirs(os.path.join(dst, rel), exist_ok=True)
+                hulls = parse_hsc(open(os.path.join(d, f), "rb").read())
+                write_hsc_obj(hulls, os.path.join(dst, rel, f[:-4] + "_hull.obj"), f)
+                n += 1
+                continue
             if not f.lower().endswith(".kdt"):
                 continue
             tris, _nodes = parse_kdt(open(os.path.join(d, f), "rb").read())
@@ -1036,6 +1046,111 @@ def collision(src, dst):
             n += 1
     print(f"{n} collision meshes written to {dst}")
     return 0
+
+
+# --- convex hulls with sphere skins (.hsc, "CSH\0") ---------------------------
+def parse_hsc(data):
+    """Return a list of (planes, spheres) for each hull of a .hsc file.
+
+    Layout: "CSH\0", u32 version (1), u32 hull count (1 in every file), then
+    per hull u32 plane count, planes (nx, ny, nz, d; inside where n.p + d <= 0),
+    u32 sphere count and spheres (x, y, z, radius).  The engine loads it as a
+    Smash::cCollSkinHullSphere: a convex hull plus a "skin" of spheres."""
+    if data[:4] != b"CSH\0":
+        raise ValueError("not a .hsc file")
+    _ver, nh = struct.unpack_from("<2I", data, 4)
+    o = 12
+    hulls = []
+    for _ in range(nh):
+        n = struct.unpack_from("<I", data, o)[0]
+        planes = [struct.unpack_from("<4f", data, o + 4 + 16 * i) for i in range(n)]
+        o += 4 + 16 * n
+        m = struct.unpack_from("<I", data, o)[0]
+        spheres = [struct.unpack_from("<4f", data, o + 4 + 16 * i) for i in range(m)]
+        o += 4 + 16 * m
+        hulls.append((planes, spheres))
+    if o != len(data):
+        raise ValueError("hsc layout not recognised")
+    return hulls
+
+
+def hull_faces(planes, size=1000.0):
+    """One polygon per plane of the convex solid the planes bound: a large
+    square on the plane clipped by every other plane.  Vertices are listed
+    counter-clockwise seen from outside; empty when a plane does not touch
+    the solid (redundant) and open-ended when the planes do not enclose it."""
+    faces = []
+    for i, (a, b, c, d) in enumerate(planes):
+        o = (-a * d, -b * d, -c * d)  # point on the plane
+        ref = (1.0, 0.0, 0.0) if abs(a) < 0.9 else (0.0, 1.0, 0.0)
+        u = (b * ref[2] - c * ref[1], c * ref[0] - a * ref[2], a * ref[1] - b * ref[0])
+        ln = math.sqrt(sum(x * x for x in u))
+        u = tuple(x / ln for x in u)
+        w = (b * u[2] - c * u[1], c * u[0] - a * u[2], a * u[1] - b * u[0])
+        poly = [tuple(o[q] + size * (su * u[q] + sw * w[q]) for q in range(3))
+                for su, sw in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+        for j, (pa, pb, pc, pd) in enumerate(planes):
+            if j == i or not poly:
+                continue
+            dist = [pa * v[0] + pb * v[1] + pc * v[2] + pd for v in poly]
+            out = []
+            for k in range(len(poly)):
+                v0, v1, d0, d1 = poly[k], poly[(k + 1) % len(poly)], dist[k], dist[(k + 1) % len(poly)]
+                if d0 <= 0:
+                    out.append(v0)
+                if (d0 < 0) != (d1 < 0) and d0 != d1:
+                    f = d0 / (d0 - d1)
+                    out.append(tuple(v0[q] + f * (v1[q] - v0[q]) for q in range(3)))
+            poly = out
+        if len(poly) >= 3:
+            faces.append(poly)
+    return faces
+
+
+def _write_sphere(o, k, centre, r, rings=6, segs=8):
+    """Low-poly UV sphere; returns the next vertex index."""
+    x0, y0, z0 = centre
+    o.write("v %.4f %.4f %.4f\n" % (x0, y0 + r, z0))
+    for i in range(1, rings):
+        th = math.pi * i / rings
+        for j in range(segs):
+            ph = 2 * math.pi * j / segs
+            o.write("v %.4f %.4f %.4f\n" % (x0 + r * math.sin(th) * math.cos(ph), y0 + r * math.cos(th),
+                                          z0 + r * math.sin(th) * math.sin(ph)))
+    o.write("v %.4f %.4f %.4f\n" % (x0, y0 - r, z0))
+    top, bot = k, k + 1 + (rings - 1) * segs
+    ring = lambda i, j: k + 1 + (i - 1) * segs + j % segs
+    for j in range(segs):
+        o.write(f"f {top} {ring(1, j + 1)} {ring(1, j)}\n")
+        for i in range(1, rings - 1):
+            o.write(f"f {ring(i, j)} {ring(i, j + 1)} {ring(i + 1, j + 1)} {ring(i + 1, j)}\n")
+        o.write(f"f {bot} {ring(rings - 1, j)} {ring(rings - 1, j + 1)}\n")
+    return bot + 1
+
+
+def write_hsc_obj(hulls, path, name):
+    with open(path, "w") as o:
+        o.write(f"# convex hull and sphere skin from {name} (tools/assets.py)\n")
+        k = 1
+        for h, (planes, spheres) in enumerate(hulls):
+            o.write(f"o hull{h}\n")
+            faces = hull_faces(planes)
+            if spheres and any(abs(c) > 500 for f in faces for v in f for c in v):
+                # the planes leave the solid open: close it at the sphere skin's bounds
+                o.write("# open hull, closed at the bounds of its spheres\n")
+                lo = [min(s[q] - s[3] for s in spheres) for q in range(3)]
+                hi = [max(s[q] + s[3] for s in spheres) for q in range(3)]
+                box = [tuple(float(q == ax) * sg for q in range(3)) + (-hi[ax] if sg > 0 else lo[ax],)
+                       for ax in range(3) for sg in (1, -1)]
+                faces = hull_faces(list(planes) + box)
+            for f in faces:
+                for v in f:
+                    o.write("v %.4f %.4f %.4f\n" % v)
+                o.write("f " + " ".join(str(k + i) for i in range(len(f))) + "\n")
+                k += len(f)
+            for s, (x, y, z, r) in enumerate(spheres):
+                o.write(f"o hull{h}_sphere{s}\n")
+                k = _write_sphere(o, k, (x, y, z), r)
 
 
 # --- XACT wave banks (.xwb, "WBND" v3) and Xbox ADPCM -----------------------
