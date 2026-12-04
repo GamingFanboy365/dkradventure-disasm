@@ -6,13 +6,33 @@ address of, with the number of game functions that do so. Unnamed library
 functions are not listed. This is the part of the Xbox that a port to
 another machine has to provide.
 
-## Xbox kernel imports called directly (1)
+## Xbox kernel imports called directly (21)
 
 | Function | Used by |
 |---|---|
+| `HalReturnToFirmware` | 1 |
+| `KeQueryBasePriorityThread` | 1 |
+| `KeSetBasePriorityThread` | 1 |
+| `KeSetDisableBoostThread` | 1 |
+| `MmAllocateContiguousMemory` | 1 |
+| `MmAllocateContiguousMemoryEx` | 1 |
+| `MmFreeContiguousMemory` | 1 |
+| `MmPersistContiguousMemory` | 1 |
+| `MmQueryAllocationSize` | 1 |
+| `NtQueueApcThread` | 1 |
+| `NtResumeThread` | 1 |
+| `NtSuspendThread` | 1 |
+| `NtYieldExecution` | 1 |
+| `ObReferenceObjectByHandle` | 1 |
+| `ObfDereferenceObject` | 1 |
+| `PsCreateSystemThreadEx` | 1 |
+| `PsTerminateSystemThread` | 1 |
+| `RtlEnterCriticalSection` | 1 |
 | `RtlLeaveCriticalSection` | 1 |
+| `RtlNtStatusToDosError` | 1 |
+| `RtlRaiseException` | 1 |
 
-## XAPI and C runtime (73)
+## XAPI and C runtime (76)
 
 | Function | Used by |
 |---|---|
@@ -48,6 +68,7 @@ another machine has to provide.
 | `ReadFile` | 2 |
 | `SetFilePointer` | 2 |
 | `SetThreadPriority` | 2 |
+| `XGetVideoFlags` | 2 |
 | `XNetGetEthernetLinkStatus` | 2 |
 | `XNetStartup` | 2 |
 | `fclose` | 2 |
@@ -69,7 +90,9 @@ another machine has to provide.
 | `SetWaitableTimer` | 1 |
 | `WaitForSingleObjectEx` | 1 |
 | `WriteFile` | 1 |
+| `XGetLanguage` | 1 |
 | `XGetLaunchInfo` | 1 |
+| `XGetVideoStandard` | 1 |
 | `_aulldvrm` | 1 |
 | `_chkstk` | 1 |
 | `_controlfp` | 1 |

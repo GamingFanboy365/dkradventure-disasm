@@ -4831,3 +4831,156 @@
 0011EC10 cLookupCurve__Evaluate func  # evenly sampled curve: count +8, step +0xC, 1/step +0x10, values +0x14; linear interpolation
 000CC530 cVehicleManager__SpawnVehicle func  # (spawn description): finds the named configuration, picks random variations, builds the vehicle
 000C8F90 cVehicleManager__FindConfig func  # (name): 0x1E4-byte entries at +8
+00226184 RtlLeaveCriticalSection_thunk func
+0022618A RtlEnterCriticalSection_thunk func
+00226190 ObfDereferenceObject_thunk func
+00226196 KeSetBasePriorityThread_thunk func
+0022619C ObReferenceObjectByHandle_thunk func
+002261A2 KeQueryBasePriorityThread_thunk func
+002261A8 KeSetDisableBoostThread_thunk func
+002261AE NtSuspendThread_thunk func
+002261B4 NtResumeThread_thunk func
+002261BA RtlRaiseException_thunk func
+002261C0 NtQueueApcThread_thunk func
+002261C6 NtYieldExecution_thunk func
+002261CC PsTerminateSystemThread_thunk func
+002261D2 PsCreateSystemThreadEx_thunk func
+002261D8 MmPersistContiguousMemory_thunk func
+002261DE MmAllocateContiguousMemory_thunk func
+002261E4 MmFreeContiguousMemory_thunk func
+002261EA RtlNtStatusToDosError_thunk func
+002261F0 HalReturnToFirmware_thunk func
+002261F6 MmAllocateContiguousMemoryEx_thunk func
+002261FC MmQueryAllocationSize_thunk func
+00226202 MmSetAddressProtect_thunk func
+00226208 MmQueryAddressProtect_thunk func
+0022620E ExQueryNonVolatileSetting_thunk func
+00226214 RtlFillMemoryUlong_thunk func
+0022621A NtFreeVirtualMemory_thunk func
+00226220 NtAllocateVirtualMemory_thunk func
+00226226 RtlCompareMemoryUlong_thunk func
+0022622C RtlCompareMemory_thunk func
+00226232 RtlInitializeCriticalSection_thunk func
+00226238 NtQueryVirtualMemory_thunk func
+0022623E NtClose_thunk func
+00226244 NtDuplicateObject_thunk func
+0022624A NtSetInformationFile_thunk func
+00226250 NtCreateIoCompletion_thunk func
+00226256 NtSetIoCompletion_thunk func
+0022625C NtRemoveIoCompletion_thunk func
+00226262 NtQueryDirectoryFile_thunk func
+00226268 NtOpenFile_thunk func
+0022626E RtlInitAnsiString_thunk func
+00226274 NtWaitForSingleObject_thunk func
+0022627A NtReadFile_thunk func
+00226280 NtWriteFile_thunk func
+00226286 NtQueryInformationFile_thunk func
+0022628C NtQueryVolumeInformationFile_thunk func
+00226292 NtFlushBuffersFile_thunk func
+00226298 NtUserIoApcDispatcher_thunk func
+0022629E NtFsControlFile_thunk func
+002262A4 NtDeviceIoControlFile_thunk func
+002262AA NtReadFileScatter_thunk func
+002262B0 NtWriteFileGather_thunk func
+002262B6 IoQueryVolumeInformation_thunk func
+002262BC NtQueryFullAttributesFile_thunk func
+002262C2 FscSetCacheSize_thunk func
+002262C8 FscGetCacheSize_thunk func
+002262CE NtCreateFile_thunk func
+002262D4 MmFreeSystemMemory_thunk func
+002262DA MmAllocateSystemMemory_thunk func
+002262E0 NtCreateEvent_thunk func
+002262E6 ObOpenObjectByName_thunk func
+002262EC NtSetEvent_thunk func
+002262F2 NtClearEvent_thunk func
+002262F8 NtPulseEvent_thunk func
+002262FE NtCreateSemaphore_thunk func
+00226304 NtReleaseSemaphore_thunk func
+0022630A NtCreateMutant_thunk func
+00226310 NtReleaseMutant_thunk func
+00226316 NtWaitForSingleObjectEx_thunk func
+0022631C NtSignalAndWaitForSingleObjectEx_thunk func
+00226322 NtWaitForMultipleObjectsEx_thunk func
+00226328 KeDelayExecutionThread_thunk func
+0022632E NtCreateTimer_thunk func
+00226334 NtSetTimerEx_thunk func
+0022633A NtCancelTimer_thunk func
+00226340 KfLowerIrql_thunk func
+00226346 KeRaiseIrqlToDpcLevel_thunk func
+0022634C IoCreateSymbolicLink_thunk func
+00226352 KeQuerySystemTime_thunk func
+00226358 XcVerifyPKCS1Signature_thunk func
+0022635E XcSHAFinal_thunk func
+00226364 XcSHAUpdate_thunk func
+0022636A XcSHAInit_thunk func
+00226370 HalRegisterShutdownNotification_thunk func
+00226376 IoDeleteSymbolicLink_thunk func
+0022637C NtQuerySymbolicLinkObject_thunk func
+00226382 NtOpenSymbolicLinkObject_thunk func
+00226388 KeInitializeTimerEx_thunk func
+0022638E KeSetTimer_thunk func
+00226394 KeCancelTimer_thunk func
+0022639A KeSetEvent_thunk func
+002263A0 KeWaitForSingleObject_thunk func
+002263A6 KeInitializeDpc_thunk func
+002263AC RtlEqualString_thunk func
+002263B2 XeLoadSection_thunk func
+002263B8 XeUnloadSection_thunk func
+002263BE KeQueryInterruptTime_thunk func
+002263C4 HalInitiateShutdown_thunk func
+002263CA XcHMAC_thunk func
+002263D0 RtlCompareString_thunk func
+002263D6 ExAllocatePoolWithTag_thunk func
+002263DC ExFreePool_thunk func
+002263E2 HalGetInterruptVector_thunk func
+002263E8 KfRaiseIrql_thunk func
+002263EE KeConnectInterrupt_thunk func
+002263F4 KeInitializeInterrupt_thunk func
+002263FA KeStallExecutionProcessor_thunk func
+00226400 MmGetPhysicalAddress_thunk func
+00226406 MmLockUnlockBufferPages_thunk func
+0022640C KeInsertQueueDpc_thunk func
+00226412 MmLockUnlockPhysicalPage_thunk func
+00226418 AvGetSavedDataAddress_thunk func
+0022641E AvSendTVEncoderOption_thunk func
+00226424 AvSetDisplayMode_thunk func
+0022642A AvSetSavedDataAddress_thunk func
+00226430 HalReadWritePCISpace_thunk func
+00226436 KeDisconnectInterrupt_thunk func
+0022643C DbgPrint_thunk func
+00226442 MmClaimGpuInstanceMemory_thunk func
+00226448 KeSaveFloatingPointState_thunk func
+0022644E KeRestoreFloatingPointState_thunk func
+00226454 ExQueryPoolBlockSize_thunk func
+0022645A KeRemoveQueueDpc_thunk func
+00226460 KeSynchronizeExecution_thunk func
+00226466 PhyGetLinkState_thunk func
+0022646C PhyInitialize_thunk func
+00226472 KeWaitForMultipleObjects_thunk func
+00226478 XcDESKeyParity_thunk func
+0022647E XcBlockCryptCBC_thunk func
+00226484 XcKeyTable_thunk func
+0022648A XcModExp_thunk func
+00226490 XcRC4Crypt_thunk func
+00226496 XcRC4Key_thunk func
+0022649C KeSetTimerEx_thunk func
+002264A2 KeQueryPerformanceCounter_thunk func
+002264A8 KeQueryPerformanceFrequency_thunk func
+002264AE MmQueryStatistics_thunk func
+002264B4 KeBugCheck_thunk func
+002264BA RtlUnwind_thunk func
+00227B90 RtlAnsiStringToUnicodeString_thunk func
+00227B96 RtlUnicodeStringToAnsiString_thunk func
+00227B9C IofCompleteRequest_thunk func
+00209EC2 XPhysicalAllocEx func  # MmAllocateContiguousMemoryEx; ERROR_NOT_ENOUGH_MEMORY on failure
+00209EEF XPhysicalSize func  # jmp MmQueryAllocationSize
+00209EF5 XPhysicalProtect func
+00209F0B XQueryMemoryProtect func  # jmp MmQueryAddressProtect
+00209F11 XGetVideoStandard func  # byte 1 of setting 0x103 (factory AV region)
+00209F3A XGetVideoFlags func  # setting 8, masked by AV pack and video standard
+00209F83 XGetLanguage func  # setting 7; falls back by game region when out of range
+002108ED XGetGameRegion func  # setting 0x104
+00210A69 XGetParentalControlSetting func  # setting 0xA
+00210765 lstrcmpiA func  # used by the shader assembler in XGRPH for its keywords
+002129F5 xapi_CompareStringA func  # (flags, s1, n1, s2, n2): bit 0 = ignore case
+002108E5 XGetAVPack func  # HalBootSMCVideoMode

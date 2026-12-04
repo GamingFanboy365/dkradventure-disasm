@@ -353,3 +353,32 @@ EXPORTS = {
     377: "MmDbgReleaseAddress",
     378: "MmDbgWriteCheck",
 }
+
+# Exports with the fastcall calling convention. The .def file writes them
+# in decorated form (@Name@N), so they are listed here by hand.
+EXPORTS.update({
+    20: "ExInterlockedAddLargeStatistic",
+    21: "ExInterlockedCompareExchange64",
+    32: "ExfInterlockedInsertHeadList",
+    33: "ExfInterlockedInsertTailList",
+    34: "ExfInterlockedRemoveHeadList",
+    38: "HalClearSoftwareInterrupt",
+    48: "HalRequestSoftwareInterrupt",
+    51: "InterlockedCompareExchange",
+    52: "InterlockedDecrement",
+    53: "InterlockedExchange",
+    54: "InterlockedExchangeAdd",
+    55: "InterlockedFlushSList",
+    56: "InterlockedIncrement",
+    57: "InterlockedPopEntrySList",
+    58: "InterlockedPushEntrySList",
+    86: "IofCallDriver",
+    87: "IofCompleteRequest",
+    160: "KfRaiseIrql",
+    161: "KfLowerIrql",
+    163: "KiUnlockDispatcherDatabase",
+    250: "ObfDereferenceObject",
+    251: "ObfReferenceObject",
+    307: "RtlUlongByteSwap",
+    318: "RtlUshortByteSwap",
+})
