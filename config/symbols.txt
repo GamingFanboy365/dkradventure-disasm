@@ -1917,3 +1917,7 @@
 001E1070 Yoke__GetAnalogButtonState func  # (pad state, button): 1, 3, 2 or 0 from the current/previous analog button bytes (IsPressed)
 001E10B0 Yoke__GetDigitalButtonState func  # (pad state, button mask): 1, 3, 2 or 0 from the digital button words (IsPressed)
 001C7B50 cArray__FreeIfOwned func  # deletes the buffer when the owns flag (+0xc) is set
+002165F0 _allmul func  # MSVC CRT 64-bit multiply
+00085010 cTerrainGrid__WorldToCell func  # (x, z, out column, out row): cell indices clamped to the grid
+00046830 cMatrix44__GetRotation33 func  # (out): upper-left 3x3 of a 4x4 matrix
+000961D0 cDebugLineOptions__Add func  # (name): names the next option slot (0x2c bytes each, count +0x45c) and creates its 0x148-byte entry (InitDebugLineOptions)
