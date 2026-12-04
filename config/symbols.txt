@@ -7383,3 +7383,30 @@
 0002D390 SortedMap16__Find func  # lower_bound, returns end() unless the key matches; no caller
 0002D330 SortedMap16__Find_2 func  # copy using LowerBound16_ByKey_2; no caller
 0002DC80 SortedMap16__Contains func  # falls back to a linear search (func_00029A20) when the sorted array is empty (+0x24)
+000C5440 cVehicleLightBlueprint__ctor func  # one of the blueprint's four 0x1F4-byte lights (+0x48 array, +0x4C = 4; head/tail/brake/reverse): name string, six 0x1C-byte halo layers with unit scale
+000EE2A0 cTurretBlueprint__ctor func  # one 0x8C-byte entry of the blueprint's turret array (+0x50, count +0x54) read by Serialise_TurretBlueprint: two name strings, defaults
+00146100 Dyne1_GearboxParams_SetDefaults func  # 5 gears, reverse ratio -6, ratios 5/3/2/1 with 4000..10000 rpm bands, plus three tuning floats at +0x7C
+000CE9D0 Dyne1_GearboxParams__ctor func  # just the defaults above
+000D0440 Dyne1_CarSetup__ctor func  # physical properties, gearbox (+0xD0) and car parameter defaults (0xBEC bytes); Dyne1__cCar__ctor
+000C08B0 cVehicleHandlingBlueprint__ctor func  # 0xDB0-byte handling entry of the vehicle blueprint (+0x20 array): car setup plus a name string at +0xBEC (no direct caller; inlined in Serialise_VehicleBlueprint)
+00150EF0 Dyne1__cCar__ResetToDefaults func  # builds a default car setup on the stack and passes it to Dyne1__cCar__Configure (no caller)
+001466A0 TextParser_ReadVector4 func  # ReadVector3 then a fourth float at +0xC; used by Dyne1_ParseDriveAndWheelParams
+001466F0 TextParser_ReadVector4_2 func  # identical copy, second user in Dyne1_ParseDriveAndWheelParams
+0003AC10 ikChain__Reset func  # clears the joint count and resets all 0x20 joint orientations to identity
+0003C740 ikChain__Init func  # (owner, +0xD88 value): stores them, then Reset; CharacterAnimation_CreateIK
+0003DE80 cVehicleIK__ctor func  # (vehicle): 0x20-byte object at cObjectVehicle +0x5CC; allocates its 0xD8C-byte ikChain (+4)
+0003DEB0 cVehicleIK__SetupDefaultJoints func  # resets the chain and adds four joints at y -0.2: (0,0.5), (+-0.31,0.04), (0,0.04); VehiclePool_InitVehicle
+0003D8F0 cIKManager__RegisterVehicleIK func  # appends the vehicle IK object to the manager's pointer array (VehiclePool_InitVehicle)
+00096C60 cTargetFinder__ctor func  # (owner, object list): 0x28-byte target finder kept at cObjectAgent +0x154; +0x20 holds the cTrgtFind_* functor
+0009F800 cObjectAgent__GetTargetFinder func  # returns +0x154; cameras, the AI brain and cObjectAgentLocal
+00094CA0 cTargetFinder__GetTarget func  # the functor's chosen target (+0x10), or 0 when nothing is selected (+8)
+00094CC0 cTargetFinder__GetAimPoint func  # the functor's aim point (functor +4); used by the subject/look-at cameras
+00094CE0 cTargetFinder__OnMessage func  # forwards a message to the functor's slot 1 (e.g. cTrgtFind_PlyrOnFoot__OnMessage)
+000D5500 Wittgenstein__cFrontal__OnMessage func  # brain messages 0x403xxxx: resets/presets and sets the driving parameter block at +8 (speeds, distances, target position)
+000D3530 Wittgenstein__cCerebellum__OnMessage func  # brain messages 0x402000x: flags at +0x9D/+0x9E/+0x78
+000D9320 Wittgenstein__cFrontalParams__SetDefaults func  # default AI driving parameters (0.75 / 50 / 20 / 6 ...); cBrain/cFrontal ctors
+000D80A0 Wittgenstein__cFrontalParams__ResetTarget func  # zeroes the target position block (+0x28..) and its ranges (10, 50)
+000D23A0 Wittgenstein__cFrontalParams__ResetSpeeds func  # restores +0xC..+0x1C to the defaults
+000D23D0 Wittgenstein__cFrontalParams__ResetFollow func  # restores +0x5C..+0x70 to the defaults
+000D5010 Wittgenstein__cBrain__StartBehaviour func  # (request): finds or creates the behaviour slot and starts it; returns its handle (brain message 0x4000002)
+000D5140 Wittgenstein__cBrain__GetBehaviourState func  # (name): FindBehaviour, then its +8 (0 when absent)
