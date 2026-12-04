@@ -4476,3 +4476,62 @@
 0020D309 GlobalAlloc func  # same code as LocalAlloc; no caller
 0020D326 GlobalReAlloc func  # same code as LocalReAlloc; no caller
 00332C20 g_XapiProcessHeap  # heap handle used by LocalAlloc/LocalFree
+0020D44A CreateIoCompletionPort func  # XAPI; identified by its kernel calls (NtCreateIoCompletion); no caller
+0020D4D6 PostQueuedCompletionStatus func  # NtSetIoCompletion; no caller
+0020D504 GetQueuedCompletionStatus func  # NtRemoveIoCompletion; no caller
+0020D5DB Xapi_DirInfoToFindData func  # shared by FindFirstFileA and FindNextFileA
+0020D754 FindNextFileA func  # NtQueryDirectoryFile
+0020D968 SetEndOfFile func  # reads the file position, sets end-of-file and allocation size to it
+0020DAE6 SetFilePointerEx func  # 64-bit seek from start, current position or end
+0020DBAE GetFileInformationByHandle func  # volume serial, file id and network-open information; no caller
+0020DC87 GetFileTime func  # no caller
+0020DCED SetFileTime func  # no caller
+0020DDC4 ReadFileEx func  # NtReadFile with a completion routine; no caller
+0020DE15 WriteFileEx func  # NtWriteFile with a completion routine; no caller
+0020DE66 DeviceIoControl func  # NtDeviceIoControlFile, or NtFsControlFile for file-system codes; no caller
+0020DF64 ReadFileScatter func  # no caller
+0020E051 WriteFileGather func  # no caller
+0020E209 SetFileAttributesA func
+0020E2FA GetFileAttributesExA func  # NtQueryFullAttributesFile; no caller
+0020E4A0 XSetFileCacheSize func  # FscSetCacheSize; no caller
+0020E6E3 MoveFileWithProgressA func  # renames; falls back to copy and delete
+0020E7D3 MoveFileExA func  # no caller
+0020EA70 CopyFileExA func  # opens source and destination and copies through a system-memory buffer
+0020ED52 CopyFileA func  # no caller
+0020EE8C CreateSemaphoreA func  # no caller
+0020EEE7 OpenSemaphoreA func  # no caller
+0020EFC1 OpenMutexA func  # no caller
+0020F0C8 WaitForMultipleObjectsEx func
+0020F2CC WaitForMultipleObjects func  # no caller
+0020F148 SleepEx func  # KeDelayExecutionThread; used by XNetStartup
+0020F19A CreateWaitableTimerA func  # used by Thread::cThread
+0020F1F8 OpenWaitableTimerA func  # no caller
+00210A8E GetDiskFreeSpaceExA func  # no caller
+00210B82 GetVolumeInformationA func  # no caller
+002118E1 XGetDiskClusterSizeA func  # sectors per cluster times bytes per sector; no caller
+00211980 XGetDiskSectorSizeA func  # no caller
+00213516 XapiNukeDirectoryFromHandle func  # recursive: clears attributes and deletes every entry
+00213693 XapiNukeDirectory func  # opens the directory and empties it
+0021342E XCalculateSignatureBeginEx func
+00213483 XCalculateSignatureUpdate func  # no caller
+002134D1 XCalculateSignatureEnd func  # no caller
+00215EA0 _except_handler3 func  # preceded by its 'VC20XC00' marker
+0021605F memmove_cont func  # forward-copy tail of memmove (after its jump tables)
+002161E7 memmove_cont_2 func  # backward-copy tail of memmove
+00217F83 _d_inttype func  # used by _powhlp
+00217FE8 _powhlp func  # special cases for pow_common
+0021822F siglookup func
+0021826F signal func  # no caller
+002183CD raise func  # no caller
+002187EA _handle_exc func  # called by __87except, _except1 and _except2
+00218DE7 _decomp func  # splits a double into mantissa and exponent; used by frexp, ldexp, _logb
+00218ED6 _set_statfp func
+0021B9AE __AdjustPointer func
+0021BD3C BuildCatchObject func  # C++ exception handling
+0021BEB8 __CxxExceptionFilter func  # no caller
+0021BFCA CatchIt func
+0021C031 FindHandlerForForeignException func
+0021C0EF FindHandler func
+0021C2CE __InternalCxxFrameHandler func
+0021E39F _ValidateRead func
+0021E3BA _ValidateWrite func
