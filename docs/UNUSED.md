@@ -861,6 +861,18 @@ multi-platform.
   (`cDebugLines::AddIcosphere`), relative path helpers
   (`Path_ResolveRelative`, `Path_MakeRelative`), and a second copy of the
   Dyne1 body-body and body-world collision responders.
+- **On-foot combat HUD and controls.** Code from the car-combat game for
+  a player who leaves the vehicle is still linked in but never called:
+  `cHUDPlayerHealth` draws the character's health (`CHEALTH_FILL`) and armour
+  (`CARMOUR_FILL`) bars, and both sprites are loaded at boot. The armour bar
+  is a copy of the health bar that still reads the health value.
+  `cObjectAgentLocal` has a weapon-switch button handler that cycles
+  through the on-foot weapons (`cWeaponInventory::NextOnFootWeapon`) and an
+  item-panel handler for a two-slot item selector. Neither is referenced.
+  Also unreferenced: the reticule's lock-on mode
+  (`cHUDReticule::UpdateLockMode`), blowing a weapon off a damaged car
+  (`cVehicleArmour::BlowOffWeapon`, a twin of the wheel version) and the
+  shell-ejection point of a weapon (`cObjectWeapon::GetEjectPointAndDir`).
 - **Manual gear changes.** The Dyne1 car physics has `ShiftUp` and
   `ShiftDown` for its gearbox (one gear up or down from the current target,
   starting a timed shift) and `cCar::SetDriveState`, which picks between
