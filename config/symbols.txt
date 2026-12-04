@@ -4434,3 +4434,45 @@
 0012FFC0 AnimBlendOp_SetupBlend func  # two child ops, evaluator AnimBlendOp_EvalBlend; no caller
 00130000 AnimBlendOp_SetupBlend_2 func  # variant of AnimBlendOp_SetupBlend; no caller
 00130040 AnimBlendOp_SetupBlendWeighted func  # weight 0 or 1 passes one child through, else evaluator AnimBlendOp_EvalBlendWeighted; no caller
+0020A04A RtlZeroHeap func  # XAPI's copy of the NT heap: zero-fills the free blocks of every segment
+0020A110 RtlZeroHeap_filter func  # SEH filter
+0020A11E RtlZeroHeap_except func  # SEH handler
+0020A13F RtlZeroHeap_finally func  # leaves the heap lock
+0020A155 RtlpCreateUnCommittedRange func  # allocates an uncommitted-range descriptor (reserves and commits descriptor pages)
+0020A275 RtlpDestroyUnCommittedRange func  # returns a descriptor to the segment's free list
+0020A296 RtlpInsertUnCommittedPages func
+0020A329 RtlpFindAndCommitPages func  # commits pages from a segment's uncommitted ranges
+0020A4B4 RtlpDestroyHeapSegment func
+0020A4E6 RtlpCoalesceFreeBlocks func  # merges with free neighbours (checks the 0xFEEEFEEE fill)
+0020A78B RtlpInsertFreeBlock func
+0020A885 RtlpGetExtraStuffPointer func
+0020A8E9 RtlDestroyHeap func
+0020A978 RtlpGrowBlockInPlace func  # called by RtlReAllocateHeap
+0020AD76 RtlSizeHeap func  # used by _msize
+0020ADA5 RtlpInitializeHeapSegment func
+0020AEC3 RtlpExtendHeap func  # commits more pages or reserves a new segment
+0020B04A RtlpDeCommitFreeBlock func
+0020B2F4 RtlCreateHeap func  # called by XapiInitProcess and HeapCreate
+0020B343 RtlCreateHeap_cont func  # rest of RtlCreateHeap after its SEH filter
+0020B718 RtlAllocateHeap func  # (heap, flags, size): free lists at heap+0x180, lock at heap+0x580
+0020BE80 RtlAllocateHeap_finally func  # leaves the heap lock
+0020BE93 RtlAllocateHeapSlowly func  # checked allocation path
+0020C6F7 RtlAllocateHeapSlowly_finally func  # leaves the heap lock
+0020C70D RtlFreeHeap func
+0020C8EE RtlFreeHeap_finally func  # leaves the heap lock
+0020C901 RtlFreeHeapSlowly func  # checked free path
+0020CAB1 RtlFreeHeapSlowly_finally func  # leaves the heap lock
+0020CAC4 RtlReAllocateHeap func  # (heap, flags, block, size); used by realloc
+0020D02A RtlReAllocateHeap_cont func  # allocate, copy and free path of RtlReAllocateHeap
+0020D154 RtlReAllocateHeap_except func  # SEH handler
+0020D1DC RtlReAllocateHeap_finally func  # leaves the heap lock
+0020D1F2 HeapCreate func  # no caller
+0020D241 HeapDestroy func  # no caller
+0020D25D HeapFree func  # used by free
+0020D27A LocalAlloc func  # (flags, size) on the process heap; LMEM_ZEROINIT becomes HEAP_ZERO_MEMORY; used by XMemAlloc
+0020D297 LocalReAlloc func  # no caller
+0020D2C3 LocalSize func
+0020D2D7 LocalFree func  # used by XMemFree
+0020D309 GlobalAlloc func  # same code as LocalAlloc; no caller
+0020D326 GlobalReAlloc func  # same code as LocalReAlloc; no caller
+00332C20 g_XapiProcessHeap  # heap handle used by LocalAlloc/LocalFree
