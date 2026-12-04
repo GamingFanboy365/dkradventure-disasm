@@ -269,7 +269,7 @@
 00161470 luaX_read_numeral func            # llex.c: 'malformed number', 'ambiguous syntax (decimal point x string concatenation)'
 000EA7A0 Serialise_TransmissionSoundPatch func  # GearChange, Whine, MinSpeed/MaxSpeed, MinRetriggerTime
 000FA010 TerrainField_LoadCollision func   # <field>.kdt
-0001F090 CreateCharacterComponents func    # cCharacterBody, cCharacterAnimation, cCharacterCollSkin, cRenderCharacter
+0001F090 cObjectCharacter__ctor func    # base cObjectDrivable__ctor, sets cObjectCharacter__vftable; creates cCharacterBody (+0x54), cCharacterCollSkin (+0x50), cRenderCharacter (+0x58), cCharacterAnimation (+0x60, its ikControl at +4); was CreateCharacterComponents;, cCharacterCollSkin, cRenderCharacter
 0015F6A0 luaV_concat func                  # 'string size overflow', 'concatenate'
 000E6870 Serialise_CharacterSounds func    # SoundDatabase.xml Characters: Footsteps, Grunt, Snort, Breath, Jump, GiddyUp, Woah, MonkeyRandom
 001D7880 Sound_InitDirectSound func        # DirectSoundCreate, Sound\dsstdfx.bin, stream thread + mutex
@@ -390,7 +390,7 @@
 0006D150 Serialise_FloaterType func        # Quantity, FloaterSize, Near/FarFade, Activate/DeactivateTime, OBBox
 000E5A30 Serialise_CollisionSounds func    # Small/LargeThreshold, MinRetriggerTime, OffsetEnhance
 001530B0 LoadKerningFile func              # .ker
-00033F40 CreateObjectCharacter func        # memory label 'ObjectCharacter', CreateCharacterComponents
+00033F40 CreateObjectCharacter func        # memory label 'ObjectCharacter', cObjectCharacter__ctor
 001B2640 cBColourFade_InitColour func      # 'cBColourFade::InitColour'
 0010A080 Wahoo_LoadModelFiles func         # /Worlds/../Models/<name>.kdt / .row
 00195130 Plancake_SerialiseTextBox func    # mFont, mColour1/2, mEndColour1/2, mAspect, mExtraWrappingYSpace
@@ -465,7 +465,7 @@
 00031820 cObjectAgent__Break func               # Agent:Break
 0001D4E0 cObjectAgent__DriveVehicle func        # Agent:DriveVehicle
 00037350 cObjectAgent__EquipWeapon func         # Agent:EquipWeapon
-0003FA20 cObjectAgent__GetHeadPos func          # Agent:GetHeadPos
+0003FA20 ikControl__GetHeadPos func          # used by Agent:GetHeadPos (Lua_Agent_GetHeadPos passes character+0x60 -> cCharacterAnimation+4, the ikControl)
 0002E9C0 cObjectAgent__PlayAnim func            # Agent:PlayAnim
 000337D0 cObjectAgent__IsAnimFinished func      # Agent:AnimFinished
 000A5CE0 HideObjectDebugPanel func              # Agent/Vehicle:HideDebugPanel
@@ -1476,8 +1476,8 @@
 00029540 cVector3__ApproxEquals func  # component-wise |a-b| < epsilon
 000294C0 cObjectPhysical__PredictPosition func  # slot 13 (out, time, dist): position + velocity*time, or + facing*dist when not moving
 00024E00 cObjectPhysical__GetVelocity func  # slot 25: body +0x68
-0001F310 cObjectCharacter__UpdateAnimation func  # slot 2A, once per frame (from PreRender): frame time (0.06 s if over 0.1), CharacterSloMo debug action (x0.25), then cCharacterAnimation__Update
-0001EE70 cCharacterAnimation__Update func  # the character component at +0x54: movement, IK (driving/riding), collision; from cObjectCharacter__UpdateAnimation
+0001F310 cObjectCharacter__UpdateAnimation func  # slot 2A, once per frame (from PreRender): frame time (0.06 s if over 0.1), CharacterSloMo debug action (x0.25), then cCharacterBody__Update
+0001EE70 cCharacterBody__Update func  # the 0x2F0-byte cCharacterBody at character+0x54 (cCharacterAnimation is +0x60): movement, IK (driving/riding), collision; from cObjectCharacter__UpdateAnimation
 # cGameSM: a stack of 12-byte entries at +0xC {state, level, ?}; level 0 = none, 1 = entered, 2 = active
 00094B30 cGameSM__SetStateLevel func  # (index, level): steps up with Enter (0->1) / Activate (1->2), down with Deactivate / Exit
 00094BD0 cGameSM__SetStateAt func  # (index, state): stores the state, links it to the machine, level 0
@@ -1775,7 +1775,7 @@
 001FD0D0 NIP__Session__OnString func  # 'entry: string %s[%d] = %s'
 000570D0 cWorldEffectManager__DestroyEffects func  # deletes the reins, beam, decal, skidmark, weapon FX, FX, trail and smoke stack managers (UnloadGameWorldResources and the destructor)
 00043E00 IKManager_FindVehicleSetup func  # (name): searches g_pIKManager's per-vehicle IK setups by vehicle name
-0003A870 cCharacterAnimation__UseVehicleIK func  # applies a vehicle IK setup to the character (Lua_Agent_AttachToVehicle, cObjectAgent__DriveVehicle)
+0003A870 ikControl__UseVehicleIK func  # applies a vehicle IK setup to the character (Lua_Agent_AttachToVehicle, cObjectAgent__DriveVehicle)
 00073650 cStateChangeVehicleScreen__BuildVehicleList func  # HumveeXT, BuggyXT, ATVXT, DirtBikeXT
 000739E0 cStateTimeOfDayScreen__FindControls func  # ID_TIME_LISTBOX and one ID_SPRITE_* per vehicle (HUMMER, DIRTBIKE, BUGGY, ATV)
 00111C80 cScreenTrigger__OnEnter func  # calls the Lua handler with a { Vehicle = ... } table ('cScreenTrigger::EnterEvent')
@@ -4586,7 +4586,7 @@
 000650D0 Quark__cRendererFlutter__RenderParticles func  # called by the renderer's slot 3: one camera-facing quad per particle
 001B42D0 Quark__cRendererSparkStreak__RenderParticles func  # called by the renderer's slot 3: screen-space streaks from each particle's velocity
 001505D0 Dyne1__cCar__Configure func  # copies the 0x88-byte handling block and builds the response curves (Abacus::cBinCurve1D)
-0001CA10 cCharacterAnimation__UpdateSeatedPose func  # called by Update: places the character in its vehicle seat (van and pickup offsets) and leans with the motion
+0001CA10 cCharacterBody__UpdateSeatedPose func  # called by Update: places the character in its vehicle seat (van and pickup offsets) and leans with the motion
 001DD820 Wahoo__cWahooData__BuildTreeNode func  # recursive
 001DE6D0 Wahoo__cWahooData__BuildTree func  # called by the constructor
 001DB3B0 Wahoo__cProjectionTarget__DrawNode func  # recursive: frustum test per node, called by Draw
@@ -4595,7 +4595,7 @@
 00065FE0 MetallicaFX__cSmokeStackViewManager__Render func  # called by cWorldEffectManager::RenderLate: draws the smoke views as blended sprites
 00089B00 cHUDPlayerHealth__DrawBars func  # called by Draw
 0003EA20 ik_ProbeGround func  # finds the ground under a point: bounding-box overlap test, then a terrain triangle query
-00016470 cCharacterAnimation__UpdateGroundContact func  # called by Update: probes the ground under the character and stores the contact
+00016470 cCharacterBody__UpdateGroundContact func  # called by Update: probes the ground under the character and stores the contact
 001AE760 Plancake__cDOStretchSprite__RebuildLayout func  # recomputes the stretched pieces from the size, borders and aspect values
 000481D0 ikMainAnimalLeg__PlaceFootprint func  # called by Process: bounds around the foot, terrain lookup, then a decal
 0006CAA0 Decal__cDecalManager__AddDecal func  # builds a 4-vertex decal on the terrain
@@ -4982,9 +4982,9 @@
 002129F5 xapi_CompareStringA func  # (flags, s1, n1, s2, n2): bit 0 = ignore case
 002108E5 XGetAVPack func  # HalBootSMCVideoMode
 0003B0D0 CharacterSkeleton_MapBone func  # (generic bone 0..0x1E, skeleton type 0..7): bone index in that skeleton
-00042700 cCharacterAnimation__SendEvent func  # (event, target, three params): passes an animation event to the state machine, the IK chains and every listener
-000424A0 cCharacterAnimation__HandleEvent func  # switches animation state on mount, dismount, enter and leave events
-00012D10 cObjectCharacter__SendAnimEvent func  # forwards to cCharacterAnimation__SendEvent when the character has an animation object
+00042700 ikControl__SendEvent func  # (event, target, three params): passes an animation event to the state machine, the IK chains and every listener
+000424A0 ikControl__HandleEvent func  # switches animation state on mount, dismount, enter and leave events
+00012D10 cObjectCharacter__SendAnimEvent func  # forwards to ikControl__SendEvent when the character has an animation object
 0008EE00 Message_Send func  # (scope, target, message, three params): scope 3 = one receiver, otherwise every viewport's player
 00182420 Pingu__cPinguData__BeginRender func  # (instance): renderer, fade alpha, lighting mode
 00182A50 Pingu__cPinguData__DrawOpaque func  # (instance)
@@ -5081,7 +5081,7 @@
 00184FD0 Plancake__cDisplayObject__SetPosition func  # slot 0x1B (x, y) at +0x78; tells the layer
 00185010 Plancake__cDisplayObject__SetSize func  # slot 0x1C (width, height) at +0x80; tells the layer
 00037290 cWeaponInventory__TakeWeapon_2 func  # identical second copy
-0003F9A0 cObjectAgent__GetHeadPos_2 func
+0003F9A0 ikControl__GetHeadPos_2 func
 000ACF40 cMissionAgentPool__Alloc_2 func  # the same pool template for another element type
 000B8060 cMissionAgentPool__Alloc_3 func
 000E4BD0 cSoundObjectSet__GetInstance_2 func
@@ -8441,7 +8441,7 @@
 0003E310 ikLookTarget__Update func  # (dt) called from ikControl__Update on ikControl+0xf4: picks the target slot stamped this frame (+0x40 vs counter +0x48), smooths it into +4 (head target read by ikJointHead__Process at +0x10/ikMain* at +4), advances the frame counter (probable class name)
 0003BBC0 ikLookTarget__SetTarget func  # (x, y, z, slot) stores the look position in slot (+0x28 + slot*12) and stamps it with the frame counter +0x48; called on ikControl+0xf4 by the head-look code and cObjectAgentLocal__method_000A3190 (probable class name)
 0003AB50 ikControl__GetLookTarget func  # (out) copies the smoothed look position at (+0xf4)->+4
-00015D40 cCharacterBody__UpdateHeadLook func  # (ctx, dt) from ikControl__Update on character+0x54 (the 0x2f0-byte cCharacterBody, owner at +0x214): vector from the head position (cObjectAgent__GetHeadPos) to the target, acos against two angle limits, random glances (RandomInt/RandomFloat), then ikLookTarget__SetTarget(..., 1) on ikControl+0xf4 (probable)
+00015D40 cCharacterBody__UpdateHeadLook func  # (ctx, dt) from ikControl__Update on character+0x54 (the 0x2f0-byte cCharacterBody, owner at +0x214): vector from the head position (ikControl__GetHeadPos) to the target, acos against two angle limits, random glances (RandomInt/RandomFloat), then ikLookTarget__SetTarget(..., 1) on ikControl+0xf4 (probable)
 00049F40 ikMountMesh__ctor func  # ctor of the 0x10C-byte object new'd into ikControl+0x114 by ikControl__ctor: clears the vertex (+0x78), triangle (+0x7c) arrays and counts (probable class name: skinned surface of a mount used by ikMainRiderLeg)
 00049F90 ikMountMesh__FreeArrays func  # operator_delete_array on the vertex array +0x78 and the triangle array +0x7c (probable class name)
 0004EBB0 ikMountMesh__Init func  # (ikControl) from ikControl__Init: counts the model's vertices, allocates 0x38-byte skinned vertices (+0x78: pos, normal, 4 bone indices from shorts, 4 weights) and 12-byte index triangles (+0x7c, count +0xf8) (probable class name)
@@ -8457,7 +8457,7 @@
 0003BEB0 ikControl__UpdateMatrices func  # builds the world matrix +0x1c from the character's orientation/position vfuncs (+0x48/+0x44) scaled by cObjectCharacter__GetModelScale, inverse into +0x5c (Matrix44_Invert); from ikControl__Update, cObjectCharacter__Init, func_0001D1E0
 0003AAC0 ikControl__LocalToWorld func  # (out, in) Vector3_TransformPoint44 by the ikControl world matrix +0x1c
 0003AB30 ikControl__WorldToLocal func  # (out, in) Vector3_TransformPoint44 by the inverse matrix +0x5c (ikMainAnimalLeg, ikMainRiderLeg)
-0003A830 ikControl__IsGroundWalkable func  # (normal x,y,z): animals always 1; otherwise acos(normal.y) must be under pi/4; from cCharacterAnimation__UpdateGroundContact (probable)
+0003A830 ikControl__IsGroundWalkable func  # (normal x,y,z): animals always 1; otherwise acos(normal.y) must be under pi/4; from cCharacterBody__UpdateGroundContact (probable)
 00012DF0 cObjectCharacter__IsAnimal func  # skeleton type ([+0x60]+0x20) is 1, 3 or 5; ikControl__Init uses it to pick ikComAnimal (+0xd0) over ikComWalking (probable)
 00012E30 cObjectCharacter__GetMountSetupIndex func  # skeleton type 2 -> 0, 4 -> 1, else -1; used as the index of the 0x104-byte per-vehicle rider setups by ikMountMesh__UpdateContactPoints, ikMainRiderLeg__Process, ikJointRiderHead__Process (probable)
 00012E50 cObjectCharacter__GetModelScale func  # 1.0 for skeleton types 1-5, 12.0 otherwise; scales the IK world matrix (ikControl__UpdateMatrices), render and projected bounds (probable)
