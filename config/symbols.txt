@@ -2222,3 +2222,53 @@
 001969F0 Plancake__cDOListBox__InsertItem func  # (item {id, text, two values}, index or -1 to append)
 00188720 Plancake__cDOListBox__SetSelectedIndex func  # (index) -> +0x108, then ValidateSelection
 001883E0 Plancake__cDOListBox__ValidateSelection func  # moves the selection off disabled items, updates the bound value (+0xb4) and the scroll position
+0008A070 HUDDebug_DrawQuad func  # (x, y, w, h, colour ...): one sprite quad between BeginDebugDraw / EndDebugDraw (debug HUD pages)
+00089F00 HUDDebug_DrawGauge func  # bar with a fill fraction; flag 2 selects the vertical form (vehicle parameter and sound pages)
+00121460 Frustum_ClassifySphere func  # (sphere): stores the six plane distances at +0x60; 0 = outside, 1 = fully inside, 2-4 = which planes it crosses
+00172A50 Oats__cSerialiseXML__BuildElementPath func  # rebuilds the path of the current element (+0x78) from the element stack; called by every typed Serialise
+001F3A00 FormatMemorySize func  # (out, bytes, unit or 0 = automatic): bytes, KB or MB text for the profiler and memory log reports
+00146550 TextParser_ReadInt func  # (cursor, out): next token through atoi; 0 at the end of the text
+00172510 Oats_XMLPrintf func  # (stream, format, ...): formats into a static buffer (0x331168) and writes it (stream slot 3)
+00189940 Plancake__cDrawState__ctor func  # zero rect, alpha 1, default sprite and text parameters
+001C3FA0 Smash__cCollPairTable__Set func  # (type a, type b, handler): table[a][b] = handler, and table[b][a] = handler flagged as swapped (InitCollisions)
+001C4000 Smash__cCollPairTable__Set_2 func  # same code, used for the second table
+001467F0 Float_RampTowards func  # (value, target, rate, extra rate while the value still has the opposite sign, dt): moves and clamps at the target (drive forces)
+001BEA70 Savage__cTriStrip__Begin func  # cPrimitive slot 1: (vertex count): creates the shared shader set on first use, reserves count * 0x24 bytes of vertex space (+0x20)
+001BCDE0 Savage__cTriStrip__Draw func  # cPrimitive slot 2: SetStream and D3DDevice_DrawVertices for the vertices added
+001BA4D0 Savage__cPrimitive__Begin func  # (vertex count): makes the Savage renderer current, then slot 1
+001B9F20 Savage__cPrimitive__End func  # slot 2 (draw)
+001BA9E0 Savage__cVertex__Set func  # (position, normal, colour as 4 floats, uv): fills one 0x24-byte vertex
+001BA0F0 Savage__cSavageRenderer__SetColour func  # (4 floats) -> +0xf8, dirty flag 8
+001BD4C0 Savage__cSavageRenderer__SetWorldMatrix func  # (matrix 3x4 or identity when the flag is 0): +0x50 world, +0x10 world * view-projection of the current camera
+00026470 cOrientedBox__ContainsPoint func  # (point): |dot(p - centre, axis i)| <= half extent i (centre +0, axes +0xc, extents +0x30)
+00135220 Utf8_MakeLower func  # (text): lower-cases each character in place (archive paths, extension tables)
+0013ED40 cPooledList__EraseRange_4 func  # another instantiation (sigslot connection lists)
+001B0650 cSpriteRef__GetTexture func  # {texture name, sprite name, texture, sprite}: creates the Crayon texture from the name on first use
+001B06E0 cSpriteRef__GetSprite func  # looks the sprite name up in the texture's sprite table on first use; a default entry (0x331730) if missing
+00171F40 Oats__cXMLNode__FindChild func  # (name, any node type): first child (+0xc) with that name; type 2 nodes only unless the flag is set
+00172080 Oats__cXMLNode__FindNextSibling func  # same search starting from the next sibling (+0x24)
+00189A70 Plancake__cDrawState__SetTexture func  # (texture or 0 = the display manager's default, +0x128)
+001FD1D0 NServer_ReadQuotedString func  # (out, max): reads a '...' string with backslash escapes from the connection
+001FD390 NServer_ReadInt func  # (out): skips whitespace, reads an optionally negative decimal number
+00157140 cSpriteInstance__SetSprite func  # (sprite sheet, name): copies the named sprite's UV rectangle and size; full 0..1 rectangle and 0 when the name is missing
+00184B70 Plancake_GetAspectValue func  # (index): float from the table at 0x2F6938
+000DCF00 Wittgenstein__cPath__DistanceToNode func  # (node, out distance): sums the segment lengths (+8) up to the node; false if it is not on the path
+0032D1A0 g_pRenderTargetStack  # stack of render cameras (+0x10 depth, +0x14 entries); +0x58 is the screen aspect ratio; set by cRenderTargetStack__ctor
+0013C920 cRenderTargetStack__ctor func  # stores itself in g_pRenderTargetStack
+0013BCA0 cRenderTargetStack__ClearCurrent func  # clears the current camera's targets with its clear colour, depth and flags (+0x140..+0x158)
+0013A980 Crayon__cTextureManager__Clear func  # (clear parameters): flags bit 0 colour, 4 depth, 8 stencil -> D3D Clear
+001B9E20 cMatrix44__GetTransposed func  # (out)
+00021930 Quaternion_Multiply func  # (out, a, b)
+0005AE40 cFrustum__Copy func  # (source): the 0x40-byte header and the planes
+0013F780 SetPixelShaderConstant func  # jumps to D3DDevice_SetPixelShaderConstant
+0013F7D0 cInlineVertexWriter__ctor func  # five zero dwords; member of the font, sprite and Lobo renderers
+0013F7F0 cInlineVertexWriter__SetVertexSize func  # (bytes) -> dwords per vertex (+0xc)
+0013F890 cInlineVertexWriter__SetVertexCount func  # (count): patches the push-buffer inline-array header for count vertices
+001724A0 Oats__cXMLAttributeSet__Find func  # (name): case-insensitive search of the circular attribute list
+001C87F0 Store_SplitFileSystemPath func  # (path, out file system, out rest): splits "name|path" at the '|'; false if there is none
+001E1B00 Yoke__cDeviceManager__SetRumble func  # (port, motor, strength 0..1): stores it for the next update if the pad is present and rumble is enabled
+00199590 Plancake__cDrawState__ApplyTo func  # (child state): maps the child's rect into this one, multiplies alpha, adds depth (clamped to -1..1)
+0002BA90 cPooledList__EraseRange_5 func
+0010F2C0 cPooledList__EraseRange_6 func  # trigger lists
+0002A040 cPooledIntList__AllocNode_2 func
+000D8A00 cPooledIntList__AllocNode_3 func
